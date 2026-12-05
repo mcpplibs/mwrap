@@ -26,11 +26,14 @@ feature dependency:
 compat.<lib> = "<upstream version>"
 ```
 
-The test project depends on this package by path, with that feature:
+The test project depends on this package by path, with that feature. The key is quoted so
+that a `mcpplibs.mwrap.<other>` package can stand beside it in the same table (mcpp
+docs/05-dependencies.md: a package and a package of its namespace):
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { path = "../../..", features = ["<lib>"] }
+# Quoted: mcpplibs.mwrap is also the namespace of the mcpplibs.mwrap.<lib> packages.
+"mcpplibs.mwrap" = { path = "../../..", features = ["<lib>"] }
 ```
 
 Upstream version, source hash and license are recorded in [`upstreams/<lib>/`](../upstreams/README.md),

@@ -5,7 +5,9 @@
     gen_readme.py --check    fail when a README is not what the catalog says
 
 The block is a short table of the featured libraries, open, then one folded table per
-category whose summary gives the category and how many libraries it has.
+category whose summary gives the category and how many libraries it has. A row gives the
+library's feature in the collection (its module is mcpplibs.mwrap.<feature>) and the package
+that carries the library on its own.
 """
 
 from __future__ import annotations
@@ -22,13 +24,13 @@ TEXT = {
     "en": {
         "file": "README.md",
         "count": "{libraries} libraries in {categories} categories. Commonly used:",
-        "head": "| Library | Module | Upstream | Wrapper |",
+        "head": "| Library | Feature | Upstream | Own package |",
         "builtin": "built in",
     },
     "zh": {
         "file": "README.zh.md",
         "count": "共 {libraries} 个库，{categories} 个分类。常用的几个：",
-        "head": "| 库 | 模块 | 上游版本 | 封装 |",
+        "head": "| 库 | feature | 上游版本 | 独立包 |",
         "builtin": "内置",
     },
 }
@@ -37,13 +39,10 @@ TEXT = {
 def row(entry: dict, text: dict) -> str:
     name = entry["name"]
     if entry["kind"] == "builtin":
-        wrapper = f"[modules/{name}](modules/{name}) · {text['builtin']}"
-        module = f"mcpplibs.mwrap.{name}"
+        own = f"[modules/{name}](modules/{name}) · {text['builtin']}"
     else:
-        slug = entry["repo"].split("/", 1)[1]
-        wrapper = f"[{slug}](https://github.com/{entry['repo']}) {entry['version']}"
-        module = entry["package"]
-    return f"| {entry['title']} | `{module}` | {entry['upstream']} | {wrapper} |"
+        own = f"[`{entry['package']}`](https://github.com/{entry['repo']}) {entry['version']}"
+    return f"| {entry['title']} | `{name}` | {entry['upstream']} | {own} |"
 
 
 def table(entries: list[dict], text: dict) -> list[str]:

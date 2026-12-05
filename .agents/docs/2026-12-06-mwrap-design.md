@@ -359,11 +359,14 @@ PR1 的名单收录了索引中现有的 48 个官方封装（读自 mcpp-index 
 2. 嵌套的测试工程经 path 依赖本包并开启 feature，可以同时 `import mcpplibs.mwrap;` 和
    `import mcpplibs.mwrap.<lib>;`。
 3. 该包可以与索引里的 `mcpplibs.mwrap.libc` 17.0.0.1 同处一个依赖图，三个模块一起导入通过。
-4. **清单书写冲突**：同一个 `[dependencies]` 表里不能同时写不带引号的
-   `mcpplibs.mwrap = { … }` 和 `mcpplibs.mwrap.libc = "…"`，TOML 的内联表不能再被扩展，
-   mcpp 会把 `libc` 当成前者的一个未知字段。把总入口写成带引号的 `"mcpplibs.mwrap" = { … }`
-   可以共存并通过测试。带引号的写法在现规范里记为 2026.11.8.1 起弃用、2027.2 移除
-   （针对"不需要引号的键"）；这里是否算"需要引号"要向 mcpp 确认。
+4. **清单书写**：同一个 `[dependencies]` 表里不能同时写不带引号的
+   `mcpplibs.mwrap = { … }` 和 `mcpplibs.mwrap.libc = "…"`，TOML 的内联表不能再被扩展。
+   mcpp 的文档（docs/05-dependencies.md）已经规定了这种情况：一个包和它 namespace 下的包同表时，
+   其中一个用带引号的键，这种带引号的写法不在弃用范围内。实测 `"mcpplibs.mwrap" = { … }`
+   与 `mcpplibs.mwrap.libc` 共存，`--strict` 下无告警（2026.11.20.1 与 2026.11.27.1）。
+   所以本仓库凡是依赖总入口的地方都写带引号的键，并加一行注释说明原因。
+   两个都不加引号时 mcpp 的诊断不清楚（一种顺序报"unrecognized key"，另一种顺序没有清单层面的提示，
+   依赖被静默丢弃），已提 [mcpp#1043](https://github.com/mcpp-community/mcpp/issues/1043)。
 5. 已知限制：feature 不能带 `target_cfg`，所以内置库的源码不能有按平台区分的部分。
    薄封装的平台差异都在 `compat.<lib>` 里，符合这个限制。
 
@@ -385,9 +388,7 @@ PR1 的名单收录了索引中现有的 48 个官方封装（读自 mcpp-index 
 
 需要 review 时确定：
 
-1. **总入口的包名**。第 12 节第 4 条的书写冲突意味着：使用者如果既要总入口又要直接依赖某个独立包，
-   总入口那一行得加引号。可选做法：保持 `mcpplibs.mwrap` 并向 mcpp 确认带引号的写法长期有效；
-   或者给总入口换一个不与 namespace `mcpplibs.mwrap` 重叠的包名，模块名不受影响。
+1. ~~总入口的包名~~ 已定：保持 `mcpplibs.mwrap`，依赖它时写带引号的键（第 12 节第 4 条）。
 2. 总版本的格式和发布节奏。PR1 的清单暂用 `0.1.0`：以后改成日历版本 `YYYY.M.N` 是单调递增的，
    反过来则不行，所以这个起点对两种选择都安全。
 3. 上游"非新库"的年限（提议滚动 3 年，按项目谱系）。
