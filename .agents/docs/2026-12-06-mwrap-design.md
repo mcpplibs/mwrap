@@ -428,6 +428,11 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
 15. **迁入保持字节与行为**：28 个官方封装按发布 tag 迁入，模块单元、宏头文件、测试原样；改动只有三类：子 feature 的
     `MCPP_FEATURE_<F>` 宏名（imgui 的 docking、viewports）、嵌套测试工程的依赖路径、box2d 一个测试的 include 路径。
     本地抽测 zlib、concurrentqueue、libwebp（含嵌套测试工程和模板）通过，其余以 CI 为准。
+16. **迁入时要连同仓库的编译选项**：box2d-m 的 `[build] cxxflags = ["-ffp-contract=off"]` 同样作用于它的测试；迁入后只挂在
+    模块单元上，测试里搭场景的浮点运算在 macOS 的 Clang 上被合成 FMA，确定性哈希对不上（Linux 的 GCC 在 -O0 下不合成，
+    所以没暴露）。`migrate_repo.py` 现在把仓库的 cxxflags 也写进测试工程。
+17. **开窗口的模板**：imgui 的 window、docking 模板在没有显示器的 CI 机器上无法运行。`tools/template_tests.toml` 声明它们，
+    Linux 上用 `xvfb-run` 加 `--smoke-test` 运行（与 imgui-m 原来的做法相同），其它平台只构建。
 
 【待验证】：
 
