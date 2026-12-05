@@ -6,8 +6,10 @@
 > The design and its reasons: [.agents/docs/2026-12-06-mwrap-design.md](../.agents/docs/2026-12-06-mwrap-design.md).
 
 The [mwrap specification](../spec/mwrap.md) says how any C or C++ library is wrapped as C++
-modules, and anyone may publish a wrapper under it (`<owner>.mwrap.<lib>`). This document is about
-something narrower: which wrappers the collection `mcpplibs.mwrap` admits, and how.
+modules, and it stays open: anyone may publish and maintain a wrapper of their own under it, as
+`<owner>.mwrap.<lib>` in mcpp-index. This document is narrower. It is about the collection that
+mcpplibs maintains, `mcpplibs.mwrap`: which libraries it has, where their wrappers live, and how a
+library joins.
 
 ## One package, one feature per library
 
@@ -15,47 +17,44 @@ A consumer depends on the collection at one version and turns on the libraries i
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
 ```
 
 The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
-names are unchanged. No library is on by default, and a feature is never removed.
+names are unchanged. No library is on by default, and a feature is never removed. A library's
+templates are `templates/<lib>` and `templates/<lib>-<name>`:
+`mcpp new app --template mcpplibs.mwrap@0.1.0:zlib`.
 
-## Three kinds of library
+## Two kinds of library
 
-| Kind | Where the wrapper is | What the feature does | Its versions |
-|---|---|---|---|
-| builtin | this repository, `modules/<lib>/`, over `compat.<lib>` | compiles the units of `modules/<lib>/src` | an upstream pin in `upstreams/<lib>/`, moved by a collection release |
-| official | its own repository `mcpplibs/<lib>-m`, package `mcpplibs.mwrap.<lib>` | depends on that package at one version | the package follows upstream (the specification's rule) |
-| third-party | its author's repository, package `<owner>.mwrap.<lib>` | compiles a naming layer that imports the package at one release tag and exports its names as `mcpplibs.mwrap.<lib>` | the author's; the collection pins one |
+| Kind | Where the wrapper is | What the feature does |
+|---|---|---|
+| builtin | this repository: `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>*` | compiles the units of `modules/<lib>/src` over `compat.<lib>` |
+| standalone | a repository of its own under the organization, `mcpplibs/<lib>-m`, package `mcpplibs.mwrap.<lib>` | depends on that package at one version |
 
-To a consumer the three are the same: a feature and a module name. Which kind a library is shows
-only in the catalog.
+A library is built in unless its wrapper is complex. Complex means any of: vendored upstream
+sources, a `build.mcpp` (generation, adaptation), patches or a port layer, build-time tools or
+plugins, dependencies that differ by target, or a size and feature matrix that would dominate the
+collection's CI. opencv-m and ffmpeg-m are the typical standalone wrappers. A standalone wrapper's
+package version follows upstream (the specification's rule); a built-in library's upstream version
+is a pin in `upstreams/<lib>/upstream.toml`, moved by a collection release.
 
-A library is built in when its wrapper is plain module units and macro mappings over an existing
-`compat.<lib>`: no vendored upstream sources, no `build.mcpp`, one active major line. A library
-that needs more (vendored sources, code generation, a large feature matrix, its own release
-cadence) has its own repository. A built-in library that grows moves to its own repository and
-keeps its feature and module name; so does a third-party library the organization takes over.
+To a consumer the two are the same: a feature and a module name.
 
-## Versions
+## How a library joins
 
-The collection has its own version, unrelated to any upstream version. Each version of the
-collection locks one list: for every library, the package version (official, third party) or
-upstream pin (builtin) it ships. `catalog.toml` at a release tag is that list. Everything admitted
-between two releases ships in the next one.
+- **A new wrapper** is written here, built in (`tools/new_lib.py builtin`), or, when it is complex,
+  as a new repository `mcpplibs/<lib>-m` that the collection wires in as a standalone feature.
+- **An existing wrapper**, the organization's own or a personal `<owner>.mwrap.<lib>`, joins by
+  bringing its implementation here (`tools/migrate_repo.py`): its units, tests, templates and upstream
+  documents move into the repository, its module names become `mcpplibs.mwrap.<lib>`, and the
+  collection maintains it from then on. A complex one moves to a repository under mcpplibs instead.
+  The collection does not depend on a personal repository.
+- The original repository and its published packages are not changed by joining: a personal
+  wrapper may go on as it was under the specification.
 
-*Proposed:* calendar versions `YYYY.M.N`; a fixed cadence with a freeze in which every library
-passes on Linux, macOS and Windows; a library that fails at the freeze keeps its previous pin;
-a security fix may be released outside the cadence.
-
-A program that needs another upstream version of an official library depends on that library's
-own package instead of the collection.
-
-## What is admitted
-
-The upstream, for every kind:
+The upstream, for every library:
 
 - is an established library: not created recently (*proposed:* at least three years since its
   first stable release, counted over the project's whole lineage), widely used (many stars, or the
@@ -64,41 +63,54 @@ The upstream, for every kind:
 - is infrastructure: a library other libraries and programs use as a part (compression, hashing
   and cryptography, parsing and serialization, databases, networking, text and encodings, image
   and audio codecs, memory and concurrency, mathematics and geometry, scripting, system), not an
-  application or a large framework;
+  application;
 - is maintained, under a license compatible with the Apache-2.0 wrapper, and does not ship C++
   modules of its own.
 
 A new library does not need the collection: it ships modules in its own repository under its own
-name, as `fmtlib.fmt` and `nlohmann.json` do in the index.
+name, as `fmtlib.fmt` and `nlohmann.json` do in the index. For an existing personal wrapper, its
+stars are a reference for the reviewers, not a rule.
 
-A third-party wrapper in addition:
+## The simple official repositories moved in
 
-- is a wrapper people use: more than 100 stars on its own repository is the reference, not a
-  rule; the repository maintainers decide, and a library they have admitted is not held to it;
-- is published with immutable `mwrap-<version>` tags (registered in mcpp-index as
-  `<owner>.mwrap.<lib>`; until it is, the collection pins its release tag by `git`);
-- passes the collection's gates: the export audit, its tests and template, CI on the three
-  platforms, a bilingual README;
-- *proposed:* has no `build.mcpp`, or one that is reviewed on its own; its pinned archive is
-  mirrored where the organization controls it; every new pin is reviewed again.
+The organization's wrappers that are not complex were brought in at their release tags (28 of
+them), and the personal pilot `Sunrisepeak/sqlite3-m` with them; 20 complex ones stay standalone.
+Each built-in library records `migrated-from = "<repo>@<tag>"`. After the move:
+
+- the moved repositories are archived (read-only), and their published packages
+  `mcpplibs.mwrap.<lib>` stay in mcpp-index, installable, at the versions they have;
+- new work on those wrappers happens here, and reaches users through the collection;
+- one program does not link the collection's `mcpplibs.mwrap.<lib>` and the old package of the same
+  name together: two modules of one name are refused. A program moves from the old package to the
+  collection's feature in one step.
+
+## Versions
+
+The collection has its own version, unrelated to any upstream version. Each version locks one list:
+the upstream pin of every built-in library and the package version of every standalone one.
+`catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
+next one. The version is `0.1.0` now and moves to calendar versions `YYYY.M.N`, with a fixed cadence
+and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
+fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
+
+A program that needs another upstream version of a standalone library depends on its package
+instead of the collection.
 
 ## States
 
 | State | Where | Meaning |
 |---|---|---|
-| registered | mcpp-index | installable; anyone may register a wrapper |
 | candidate | this repository, `status = "candidate"` | tested here, not yet admitted; a release refuses it |
 | certified | a release's catalog | shipped with that release |
 
-A library added by a reviewed pull request is admitted (certified); `candidate` is for one that
-is to be tested here before the decision. The third-party pilot, `sqlite3`
-(`sunrisepeak.mwrap.sqlite3`), is admitted: its repository is new and below 100 stars, which the
-review accepted, and it is pinned by its release tag until it is registered in the index.
+A library added by a reviewed pull request is certified; `candidate` is for one to be tested here
+before the decision.
 
 ## Roles
 
 | Role | Answers for | Named in |
 |---|---|---|
 | repository maintainer | the specification, the tools, CI, admission, releases | [maintainers.md](maintainers.md) |
-| wrapper maintainer | one built-in library, or the certification of one third-party library | `maintainers` of the library's catalog entry |
-| upstream | the library itself | the catalog's title, version and the upstream record; naming it implies no endorsement |
+| wrapper maintainer | one built-in library | `maintainers` of its catalog entry |
+| standalone maintainers | one standalone repository | that repository |
+| upstream | the library itself | the catalog's title, version and homepage, and the upstream record; naming it implies no endorsement |

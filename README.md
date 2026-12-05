@@ -24,32 +24,37 @@ import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
 ```
 
-Whether a library is built into this repository, an official package of its own or a certified
-third-party wrapper, it is one feature and one module name.
+Each library has templates to start from (`templates/<lib>*`):
 
-A library that has a package of its own (an official or a third-party one) can also be used
-on its own, at a version you choose, by depending on that package:
-
-```toml
-[dependencies]
-mcpplibs.mwrap.zlib = "1.3.2.1"
+```sh
+mcpp new app --template mcpplibs.mwrap@0.1.0:zlib
 ```
 
-The module is `mcpplibs.mwrap.<lib>` either way, and a wrapper keeps the upstream names:
-only the `#include` becomes an `import`.
-
-A manifest that names both writes one of the two keys quoted, as TOML cannot hold a value and
-a table under the same name (otherwise the keys stay unquoted):
+Most libraries are built into this repository. A complex one (opencv, ffmpeg, boost, …) is a
+repository of its own, `mcpplibs/<lib>-m`; it is a feature all the same, and can also be used on
+its own, at a version you choose, by depending on its package:
 
 ```toml
 [dependencies]
-"mcpplibs.mwrap"    = { version = "0.1.0", features = ["lua"] }
-mcpplibs.mwrap.zlib = "1.3.2.1"
+mcpplibs.mwrap.opencv = "5.0.0.1"
+```
+
+The module is `mcpplibs.mwrap.<lib>` either way, and a wrapper keeps the upstream names: only the
+`#include` becomes an `import`. A manifest that names both the collection and such a package writes
+one of the two keys quoted, as TOML cannot hold a value and a table under the same name (otherwise
+the keys stay unquoted):
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"      = { version = "0.1.0", features = ["zlib"] }
+mcpplibs.mwrap.opencv = "5.0.0.1"
 ```
 
 > The collection is not published yet. Until it is, depend on it by its repository,
-> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`,
-> or on a library's own package. Its default template (`templates/quickstart`) uses `cjson` and `lz4`.
+> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
+> The built-in libraries that had repositories of their own (zlib-m, lua-m, …) moved here; their
+> published packages stay installable, but a program uses either such a package or the
+> collection's feature for a library, not both.
 
 ## Libraries
 
@@ -219,7 +224,9 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 ## Contributing
 
 A library is added in one pull request: [docs/contributing.md](docs/contributing.md) is the procedure
-for each kind (built in, official, third party), and `tools/new_lib.py` starts it. Which libraries
+for a new built-in wrapper (`tools/new_lib.py`), an existing wrapper brought in from its repository
+(`tools/migrate_repo.py`, also how a personal `<owner>.mwrap.<lib>` joins) and a complex standalone
+one. Which libraries
 are admitted, and how the collection is versioned: [docs/collection.md](docs/collection.md).
 CI tests only the libraries a change touches; a manual run tests all of them.
 

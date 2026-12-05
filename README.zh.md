@@ -24,28 +24,33 @@ import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
 ```
 
-无论库是内置在本仓库、是独立的官方包，还是经认证的第三方封装，都是一个 feature 加一个模块名。
+每个库都有可以直接起步的模板（`templates/<lib>*`）：
 
-有独立包的库（官方独立或第三方）也可以单独使用、自己选择版本，此时依赖它的独立包：
-
-```toml
-[dependencies]
-mcpplibs.mwrap.zlib = "1.3.2.1"
+```sh
+mcpp new app --template mcpplibs.mwrap@0.1.0:zlib
 ```
 
-两种方式的模块名都是 `mcpplibs.mwrap.<lib>`。封装保持上游原有的名字，只是把 `#include` 换成 `import`。
-
-同一份清单里两种都写时，给其中一个键加引号，因为 TOML 不能让同一个名字既是值又是表（其它情况下键都不加引号）：
+大多数库内置在本仓库。复杂的库（opencv、ffmpeg、boost 等）有自己的仓库 `mcpplibs/<lib>-m`；它同样是一个 feature，
+也可以单独使用、自己选择版本，此时依赖它的包：
 
 ```toml
 [dependencies]
-"mcpplibs.mwrap"    = { version = "0.1.0", features = ["lua"] }
-mcpplibs.mwrap.zlib = "1.3.2.1"
+mcpplibs.mwrap.opencv = "5.0.0.1"
+```
+
+两种方式的模块名都是 `mcpplibs.mwrap.<lib>`。封装保持上游原有的名字，只是把 `#include` 换成 `import`。同一份清单里
+同时写集合和这样的包时，给其中一个键加引号，因为 TOML 不能让同一个名字既是值又是表（其它情况下键都不加引号）：
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"      = { version = "0.1.0", features = ["zlib"] }
+mcpplibs.mwrap.opencv = "5.0.0.1"
 ```
 
 > 集合尚未发布。在此之前，按仓库依赖它：
-> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`，
-> 或依赖各库的独立包。集合的默认模板（`templates/quickstart`）使用 `cjson` 和 `lz4`。
+> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`。
+> 原先有独立仓库的内置库（zlib-m、lua-m 等）已迁到这里；它们已发布的包仍可安装，但同一个库，一个程序要么用这样的旧包，
+> 要么用集合的 feature，不能两者都用。
 
 ## 库
 
@@ -214,8 +219,8 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 
 ## 贡献
 
-一个 PR 加一个库：[docs/zh/contributing.md](docs/zh/contributing.md) 是三类库（内置、官方独立、第三方）各自的流程，
-`tools/new_lib.py` 生成骨架。收录哪些库、集合如何定版本：[docs/zh/collection.md](docs/zh/collection.md)。
+一个 PR 加一个库：[docs/zh/contributing.md](docs/zh/contributing.md) 是新写内置封装（`tools/new_lib.py`）、从原仓库迁入已有
+封装（`tools/migrate_repo.py`，个人的 `<owner>.mwrap.<lib>` 也这样加入）和接入复杂的独立仓库库的流程。收录哪些库、集合如何定版本：[docs/zh/collection.md](docs/zh/collection.md)。
 CI 只测试改动涉及的库，手动触发时测试全部。
 
 - [mwrap 规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md)

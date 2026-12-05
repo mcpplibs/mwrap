@@ -1,6 +1,6 @@
 # llamacpp
 
-llama.cpp b10069, official: the feature `llamacpp` depends on the package
+llama.cpp b10069, standalone (a complex wrapper of its own repository): the feature `llamacpp` depends on the package
 [`mcpplibs.mwrap.llamacpp`](https://github.com/mcpplibs/llama.cpp-m) b10069.2, which provides
 `import mcpplibs.mwrap.llamacpp;`. The wrapper, its documentation and its upstream record are in that
 repository; a program that wants another version of llama.cpp depends on the package itself.

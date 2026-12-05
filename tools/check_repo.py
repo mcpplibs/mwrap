@@ -8,7 +8,9 @@
 - every built-in library has its upstream record in upstreams/<lib>/, at the catalog's upstream
   version, and the documents that record names are present with the recorded SHA-256 and
   deployed beside programs (runtime.deploy);
-- an official library's feature pins the package version the catalog lists;
+- a standalone library is a repository mcpplibs/<...>-m, and its feature pins the package version
+  the catalog lists (or that version's release tag);
+- every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the catalog names known categories and kinds, and each library once.
 """
 

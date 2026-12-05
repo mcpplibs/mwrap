@@ -2,9 +2,9 @@
 
 [English](../contributing.md)
 
-先对照[收录条件](collection.md#收录条件)确认库合格，再确定类别：mcpp-index 里已有 `compat.<lib>`、封装只是模块单元
-和宏映射的，**内置**；`mcpplibs/<lib>-m` 发布了 `mcpplibs.mwrap.<lib>` 的，**官方独立**；封装是作者仓库里的
-`<owner>.mwrap.<lib>` 的，**第三方**。
+先对照[收录条件](collection.md#库怎样加入)确认库合格，再确定加入方式：mcpp-index 里已有 `compat.<lib>`、封装只是
+模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂、放在
+`mcpplibs/<lib>-m` 的，作为**独立仓库库**接入。
 
 工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
 以及 C 预处理器（`$CC`，或 `cc`）。
@@ -37,50 +37,46 @@
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
-4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）。
+4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`）。
 5. 运行 `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`，然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
 
-## 官方独立库
+## 迁入已有的封装
 
-名单列出了全部官方封装；把其中一个变成 feature 只要一条命令：
+有自己仓库、又不复杂的封装，按某个发布 tag 迁入：
 
 ```sh
-python3 tools/new_lib.py official xz
+git clone --depth 1 --branch mwrap-1.3.2.1 https://github.com/mcpplibs/zlib-m.git /tmp/zlib-m
+python3 tools/migrate_repo.py zlib --clone /tmp/zlib-m --index <mcpp-index checkout>
+# 个人封装迁入时改名：
+python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index checkout> \
+  --rename sunrisepeak.mwrap=mcpplibs.mwrap
+```
+
+它迁移模块单元、宏头文件、测试（连同测试数据和嵌套测试工程）、模板（改名为 `templates/<lib>[-<name>]`）和上游文档，
+写出 feature、子 feature `<lib>-<f>`、`[feature-deps.<lib>]`，并按 compat 描述符写上游记录
+（`migrated-from = "<repo>@<tag>"`）。然后补上或更新名单记录（`kind = "builtin"`、`migrated-from`、`maintainers`），
+运行 `python3 tools/test_module.py <lib>`，并处理工具提示的问题：测试引用了 `tests/` 以外的文件时（如 box2d 的示例场景），
+要把文件放到测试旁边。原仓库的 examples/、conformance/ 留在原处。PR 合入后归档原仓库，已发布的包不动。
+
+## 独立仓库库
+
+名单列出了全部独立仓库封装；把其中一个变成 feature 只要一条命令：
+
+```sh
+python3 tools/new_lib.py standalone md4c
 ```
 
 它写出测试工程和 feature，feature 依赖名单所列版本的包；版本不是数字的（如 llama.cpp 的 `b10069.2`）改用 git 锁定发布 tag，
-因为 mcpp 在 `--strict` 下拒绝不是版本范围的版本字符串。把占位测试换成一段简短的使用代码，证明 feature
-带来了这个库（参考 `modules/zlib/tests`），然后运行。名单里还没有的封装，另加 `--title`、`--category`、
+因为 mcpp 在 `--strict` 下拒绝不是版本范围的版本字符串。把占位测试换成一段简短的使用代码，证明 feature 带来了这个库
+（参考 `modules/slint/tests`），然后运行。新的独立仓库先按规范建成 `mcpplibs/<lib>-m`，并另加 `--title`、`--category`、
 `--version`、`--upstream`。
-
-## 第三方库
-
-封装必须已有发布 tag `mwrap-<version>`，并通过它自己的 CI。
-
-```sh
-python3 tools/new_lib.py third-party sqlite3 --title SQLite --category database \
-  --package sunrisepeak.mwrap.sqlite3 --version 3.45.3 --upstream 3.45.3 \
-  --repo Sunrisepeak/sqlite3-m \
-  --source https://sqlite.org/2024/sqlite-amalgamation-3450300.zip \
-  --sha256 ea170e73e447703e8359308ca2e4366a3ae0c4304a8665896f068c736781c651 \
-  --header sqlite-amalgamation-3450300/sqlite3.h --prefix sqlite3 --prefix SQLITE_ --maintainer <you>
-```
-
-它写出 `surface.toml`、`layer.toml`，以 git 依赖锁定发布 tag 的 feature，名单记录（`--candidate` 标为候选，即先测试再决定），
-并渲染命名层（`tools/layer.py`）：模块 `mcpplibs.mwrap.<lib>` 导入第三方模块、逐个导出头文件声明的名字，
-`mcpplibs.mwrap.<lib>.macros` 提供第三方的宏常量。`surface.toml` 的 `[skip]` 与第三方保持一致，写测试
-（参考 `modules/sqlite3/tests`），确认审计通过。评审后合入即为收录；候选去掉 `status` 即转为已收录。
-
-升级锁定：改 `mcpp.toml` 里的 tag 和名单里的 `version`，用 `python3 tools/layer.py <lib>` 重新渲染；
-`src/` 的差异就是评审对象。
 
 ## CI 检查的规则
 
-- `tools/check_repo.py`：目录、feature、名单记录、上游记录一致；官方库锁定的是名单所列版本；第三方锁定的是
-  名单版本的 tag；每份上游文档都部署。
-- `tools/surface.py check --all`：每个库头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
-  不导出头文件没有声明的名字。
-- `tools/layer.py --check`：命名层就是其记录渲染出的结果。
+- `tools/check_repo.py`：目录、feature、名单记录、上游记录一致；独立仓库必须是 `mcpplibs/<...>-m`，锁定名单版本
+  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库。
+- `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
+  不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格就是名单的内容。
-- `tools/test_module.py <lib>` 跑四个平台；`tools/test_template.py` 测模板。
+- `tools/test_module.py <lib>` 跑四个平台：测试工程、嵌套测试工程、该库的模板。

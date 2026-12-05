@@ -4,30 +4,31 @@
     new_lib.py builtin <lib> --title T --category C --compat-version V --source URL --sha256 H
                        --license SPDX --header PATH [--header PATH ...] --prefix P [--prefix P ...]
                        [--include DIR ...] --document PATH [--document PATH ...] [--maintainer M]
-    new_lib.py official <lib> [--title T --category C --version V --upstream U]
+                       [--candidate]
+    new_lib.py standalone <lib> [--title T --category C --version V --upstream U]
                        (the options only for a wrapper the catalog does not list yet)
-    new_lib.py third-party <lib> --title T --category C --package <owner>.mwrap.<lib> --version V
-                       --upstream U --repo <owner>/<repo> --header PATH --prefix P [--maintainer M]
-                       --source URL --sha256 H
+
+A built-in library is wrapped here; a standalone one is a complex wrapper of its own repository
+mcpplibs/<lib>-m (vendored sources, build.mcpp, patches, build-time tools). A wrapper that has a
+repository already, official or personal, is brought in with tools/migrate_repo.py instead.
 
 What it writes (it refuses to touch a library that exists):
 
 - builtin      modules/<lib>/{surface.toml, tests/}, upstreams/<lib>/upstream.toml and the
                --document files copied from the unpacked archive, then the drafts of
                src/<lib>.cppm and src/macros.cppm (tools/surface.py skeleton);
-- official     modules/<lib>/tests/;
-- third-party  modules/<lib>/{surface.toml, layer.toml, tests/}, then the naming layer
-               (tools/layer.py);
+- standalone   modules/<lib>/tests/;
 
-and for every kind the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry
-in catalog.toml (`--candidate` marks a third party a candidate; an official wrapper the catalog already
-lists keeps its entry). A built-in library's documents are deployed by the root manifest's glob
-`upstreams/*/**`, with nothing to add. Paths of --header, --include and --document are inside
-the archive (for example cJSON-1.7.19/cJSON.h).
+and for both the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry in
+catalog.toml (a standalone wrapper the catalog lists already keeps its entry; --candidate marks
+a built-in one to be tested before the decision to admit it). A built-in library's documents are
+deployed by the root manifest's glob `upstreams/*/**`, with nothing to add. Paths of --header,
+--include and --document are inside the archive (for example cJSON-1.7.19/cJSON.h).
 
-Then: review the drafts, write the tests, run `python3 tools/surface.py check <lib>`,
-`python3 tools/test_module.py <lib>`, `python3 tools/check_repo.py` and
-`python3 tools/gen_readme.py`. docs/contributing.md is the whole procedure.
+Then: review the drafts, write the tests and a template (templates/<lib>/), run
+`python3 tools/surface.py check <lib>`, `python3 tools/test_module.py <lib>`,
+`python3 tools/check_repo.py` and `python3 tools/gen_readme.py`. docs/contributing.md is the
+whole procedure.
 """
 
 from __future__ import annotations
@@ -129,14 +130,15 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
     add_feature(lib, f'{{ sources = ["modules/{lib}/src/*.cppm"] }}', f'compat.{lib} = "{arguments.compat_version}"')
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "builtin",
                  "upstream": arguments.upstream or arguments.compat_version,
+                 "status": "candidate" if arguments.candidate else None,
                  "maintainers": arguments.maintainer or None})
     surface.skeleton(lib, f"mcpplibs.mwrap.{lib}")
 
 
-def official(lib: str, arguments: argparse.Namespace, listed: dict | None) -> None:
-    """A wrapper of its own repository becomes a feature; the catalog may list it already."""
+def standalone(lib: str, arguments: argparse.Namespace, listed: dict | None) -> None:
+    """A complex wrapper of its own repository becomes a feature; the catalog may list it already."""
     version = arguments.version or (listed or {}).get("version")
-    tests(lib, f"\n# The library is the official package mcpplibs.mwrap.{lib}; the tests check the feature brings it.")
+    tests(lib, f"\n# The library is the standalone package mcpplibs.mwrap.{lib}; the tests check the feature brings it.")
     if re.fullmatch(r"\d+(\.\d+)*", version):
         pin = f'mcpplibs.mwrap.{lib} = "{version}"'
     else:  # mcpp --strict refuses a version string that is not a range: pin the release tag
@@ -144,42 +146,21 @@ def official(lib: str, arguments: argparse.Namespace, listed: dict | None) -> No
         pin = f'mcpplibs.mwrap.{lib} = {{ git = "https://github.com/{repo}.git", tag = "mwrap-{version}" }}'
     add_feature(lib, "[]", pin)
     if listed is None:
-        add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "official",
+        add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "standalone",
                      "package": f"mcpplibs.mwrap.{lib}", "version": version,
                      "upstream": arguments.upstream, "repo": f"mcpplibs/{lib}-m"})
 
 
-def third_party(lib: str, arguments: argparse.Namespace) -> None:
-    owner = arguments.package.split(".mwrap.")[0]
-    if not arguments.package.endswith(f".mwrap.{lib}") or owner.startswith("mcpplibs"):
-        raise SystemExit(f"--package must be <owner>.mwrap.{lib}, outside mcpplibs")
-    surface_toml(lib, arguments, inline_upstream=True)
-    write(ROOT / "modules" / lib / "layer.toml",
-          f'# A certified third-party library, rendered by tools/layer.py.\n'
-          f'title  = "{arguments.title}"\nmodule = "{arguments.package}"\n'
-          f'macros = "{arguments.package.replace(".", "::")}::macros"\n')
-    tests(lib, "")
-    add_feature(lib, f'{{ sources = ["modules/{lib}/src/*.cppm"] }}',
-                f'{arguments.package} = {{ git = "https://github.com/{arguments.repo}.git", tag = "mwrap-{arguments.version}" }}')
-    add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "third-party",
-                 "package": arguments.package, "version": arguments.version, "upstream": arguments.upstream,
-                 "repo": arguments.repo, "status": "candidate" if arguments.candidate else None, "maintainers": arguments.maintainer or None})
-    import layer  # noqa: PLC0415  (after the files it reads exist)
-    for path, text in layer.render(lib).items():
-        write(path, text)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("kind", choices=("builtin", "official", "third-party"))
+    parser.add_argument("kind", choices=("builtin", "standalone"))
     parser.add_argument("lib")
     parser.add_argument("--title")
     parser.add_argument("--category")
-    for option in ("--compat-version", "--source", "--sha256", "--license", "--version", "--upstream",
-                   "--package", "--repo"):
+    for option in ("--compat-version", "--source", "--sha256", "--license", "--version", "--upstream"):
         parser.add_argument(option)
     parser.add_argument("--candidate", action="store_true",
-                        help="third-party: tested here before the decision to admit it (status = candidate)")
+                        help="builtin: tested here before the decision to admit it (status = candidate)")
     for option in ("--header", "--include", "--prefix", "--document", "--maintainer"):
         parser.add_argument(option, action="append", default=[])
     arguments = parser.parse_args()
@@ -188,23 +169,22 @@ def main() -> int:
         raise SystemExit(f"{lib}: a library name is a module name segment ([a-z][a-z0-9_]*)")
     catalog = load_toml(ROOT / "catalog.toml")
     listed = next((e for e in catalog.get("library", []) if e["name"] == lib), None)
-    # An official wrapper the catalog lists without a feature yet is the one case of an existing name.
-    promoting = arguments.kind == "official" and listed is not None and listed.get("kind") == "official"
+    # A standalone wrapper the catalog lists without a feature yet is the one case of an existing name.
+    promoting = arguments.kind == "standalone" and listed is not None and listed.get("kind") == "standalone"
     if (ROOT / "modules" / lib).exists() or (listed is not None and not promoting):
         raise SystemExit(f"{lib}: already a library of the collection")
     categories = [c["id"] for c in catalog.get("category", [])]
     if not promoting and arguments.category not in categories:
         raise SystemExit(f"--category must be one of {', '.join(categories)}")
     needed = {"builtin": ("title", "compat_version", "source", "sha256", "license", "header", "prefix", "document"),
-              "official": () if promoting else ("title", "version", "upstream"),
-              "third-party": ("title", "package", "version", "upstream", "repo", "header", "prefix", "source", "sha256")}
+              "standalone": () if promoting else ("title", "version", "upstream")}
     missing = [name for name in needed[arguments.kind] if not getattr(arguments, name)]
     if missing:
         raise SystemExit(f"{arguments.kind} needs: {', '.join('--' + m.replace('_', '-') for m in missing)}")
-    if arguments.kind == "official":
-        official(lib, arguments, listed)
+    if arguments.kind == "standalone":
+        standalone(lib, arguments, listed)
     else:
-        {"builtin": builtin, "third-party": third_party}[arguments.kind](lib, arguments)
+        builtin(lib, arguments)
     return 0
 
 

@@ -27,6 +27,12 @@ source = "<the file in the upstream repository, at the release tag>"
 sha256 = "<of the file here>"
 ```
 
+A library moved in from a repository of its own also records `migrated-from = "<repo>@<tag>"`
+and keeps that repository's NOTICE as `NOTICE-wrapper`; one built from several upstream packages
+(opus: opus, opusfile, ogg) lists the others as `[[archive]]` entries (name, version, license,
+source, sha256, provider); the C library, a standard implemented by the target, has `standard =
+true` and no archive.
+
 The archive is also what the export audit reads the headers from (`tools/surface.py`, which
 checks it against `sha256`).
 
@@ -43,5 +49,5 @@ to   = "licenses/mwrap/upstreams"      # licenses/mwrap/upstreams/<lib>/<path>
 Every built-in library's documents are deployed whether its feature is on or not: a deploy entry
 cannot follow a feature. Git does not convert line endings here (`.gitattributes`).
 
-A wrapper with its own repository, official or third party, keeps its upstream record there
+A standalone wrapper keeps its upstream record in its own repository
 (`upstream/documents.json`).
