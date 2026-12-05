@@ -91,6 +91,9 @@ def deployed_files(manifest: dict) -> set[str]:
     for entry in manifest.get("runtime", {}).get("deploy", []):
         for pattern in expand_braces(entry.get("from", "")):
             if any(c in pattern for c in "*?["):
+                # A trailing `**` matches files only from Python 3.13; `**/*` does on every version.
+                if pattern.endswith("**"):
+                    pattern += "/*"
                 files |= {p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern) if p.is_file()}
             else:
                 files.add(pattern)
