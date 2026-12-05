@@ -33,6 +33,7 @@ Then: review the drafts, write the tests, run `python3 tools/surface.py check <l
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import shutil
@@ -136,7 +137,12 @@ def official(lib: str, arguments: argparse.Namespace, listed: dict | None) -> No
     """A wrapper of its own repository becomes a feature; the catalog may list it already."""
     version = arguments.version or (listed or {}).get("version")
     tests(lib, f"\n# The library is the official package mcpplibs.mwrap.{lib}; the tests check the feature brings it.")
-    add_feature(lib, "[]", f'mcpplibs.mwrap.{lib} = "{version}"')
+    if re.fullmatch(r"\d+(\.\d+)*", version):
+        pin = f'mcpplibs.mwrap.{lib} = "{version}"'
+    else:  # mcpp --strict refuses a version string that is not a range: pin the release tag
+        repo = (listed or {}).get("repo", f"mcpplibs/{lib}-m")
+        pin = f'mcpplibs.mwrap.{lib} = {{ git = "https://github.com/{repo}.git", tag = "mwrap-{version}" }}'
+    add_feature(lib, "[]", pin)
     if listed is None:
         add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "official",
                      "package": f"mcpplibs.mwrap.{lib}", "version": version,

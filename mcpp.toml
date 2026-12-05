@@ -68,7 +68,9 @@ mcpplibs.mwrap.slint = "1.19.0.3"
 mcpplibs.mwrap.godot_cpp = "10.0.0.1"
 
 [feature-deps.llamacpp]
-mcpplibs.mwrap.llamacpp = "b10069.2"
+# Pinned by its release tag: "b10069.2" is not a numeric version, and mcpp refuses a version
+# string that is not a range under --strict.
+mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git", tag = "mwrap-b10069.2" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

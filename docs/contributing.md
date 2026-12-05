@@ -58,7 +58,8 @@ python3 tools/new_lib.py official xz
 ```
 
 It writes the test project and the feature, which depends on the package at the version the
-catalog lists. Replace the placeholder test with a short use of the library that shows the
+catalog lists; a version that is not numeric (llama.cpp's `b10069.2`) is pinned by the release
+tag instead, since mcpp `--strict` refuses a version string that is not a range. Replace the placeholder test with a short use of the library that shows the
 feature brings it (`modules/zlib/tests`), and run it. A wrapper not in the catalog yet takes
 `--title`, `--category`, `--version` and `--upstream` too.
 

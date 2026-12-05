@@ -49,7 +49,8 @@
 python3 tools/new_lib.py official xz
 ```
 
-它写出测试工程和 feature，feature 依赖名单所列版本的包。把占位测试换成一段简短的使用代码，证明 feature
+它写出测试工程和 feature，feature 依赖名单所列版本的包；版本不是数字的（如 llama.cpp 的 `b10069.2`）改用 git 锁定发布 tag，
+因为 mcpp 在 `--strict` 下拒绝不是版本范围的版本字符串。把占位测试换成一段简短的使用代码，证明 feature
 带来了这个库（参考 `modules/zlib/tests`），然后运行。名单里还没有的封装，另加 `--title`、`--category`、
 `--version`、`--upstream`。
 

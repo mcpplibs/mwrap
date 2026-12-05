@@ -420,6 +420,9 @@ CI 的环境由 xlings 管理：每个作业经 `.github/actions/setup-xlings` �
 11. **git 依赖锁定第三方发布 tag**：`{ git = "...", tag = "mwrap-3.45.3" }` 可用，`check_repo.py` 要求锁定的是名单版本的 tag。
 12. **xlings 的 mcpp 是项目范围的 shim**：在仓库外的临时目录里不能运行，模板测试因此渲染到仓库内的 `target/templates/`。
 13. **Windows 的 UCRT 没有可链接的 `printf` 符号**（`__builtin_printf` 在 lld-link 下未定义）：测试里用 `<cstdio>`。
+14. **非数字版本不能写成版本依赖**：mcpp 把不是版本范围的版本字符串（llama.cpp 的 `b10069.2`）当作精确索引键并报
+    schema 警告，`--strict` 下即为错误，没有别的写法。llamacpp 因此和第三方一样用 git 锁定发布 tag
+    （`tag = "mwrap-b10069.2"`）；`check_repo.py` 对官方和第三方都要求锁定的是名单版本或其 `mwrap-<version>` tag。
 
 【待验证】：
 

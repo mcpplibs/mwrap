@@ -139,6 +139,23 @@ def dependency_keys(table: dict, prefix: str = "") -> dict[str, object]:
     return found
 
 
+def check_pin(name: str, entry: dict, pinned: object) -> None:
+    """A package of the collection is pinned at the catalog's version: by that version, or by the
+    release tag mwrap-<version> of its repository (immutable, never a branch), which is how a
+    version that is not numeric (llama.cpp's b10069.2) or a package not in the index is named."""
+    if pinned is None:
+        error(f"mcpp.toml: [feature-deps.{name}] does not depend on {entry.get('package')}")
+    elif isinstance(pinned, dict) and "git" in pinned:
+        if pinned.get("tag") != f"mwrap-{entry.get('version')}":
+            error(f"mcpp.toml: [feature-deps.{name}] pins {pinned}, not the tag "
+                  f"mwrap-{entry.get('version')} of the catalog's version")
+    else:
+        version = pinned.get("version") if isinstance(pinned, dict) else pinned
+        if version != entry.get("version"):
+            error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {version!r}, "
+                  f"the catalog lists {entry.get('version')!r}")
+
+
 def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
     """modules/<lib>/ by kind:
 
@@ -185,27 +202,11 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
                 error(f"{where}/src: an official library's units are in its own repository ({entry.get('repo')})")
             if sources:
                 error(f"mcpp.toml: feature {name!r} of an official library takes sources")
-            pinned = deps.get(entry.get("package", ""))
-            pinned = pinned.get("version") if isinstance(pinned, dict) else pinned
-            if pinned != entry.get("version"):
-                error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {pinned!r}, "
-                      f"the catalog lists {entry.get('version')!r}")
+            check_pin(name, entry, deps.get(entry.get("package", "")))
         elif kind == "third-party":
             if not (directory / "layer.toml").is_file():
                 error(f"{where}/layer.toml is missing (what tools/layer.py renders the naming layer from)")
-            pinned = deps.get(entry.get("package", ""))
-            if pinned is None:
-                error(f"mcpp.toml: [feature-deps.{name}] does not depend on {entry.get('package')}")
-            elif isinstance(pinned, dict) and "git" in pinned:
-                # A repository is pinned by its release tag (immutable), never a branch.
-                if pinned.get("tag") != f"mwrap-{entry.get('version')}":
-                    error(f"mcpp.toml: [feature-deps.{name}] pins {pinned}, not the tag "
-                          f"mwrap-{entry.get('version')} of the catalog's version")
-            else:
-                version = pinned.get("version") if isinstance(pinned, dict) else pinned
-                if version != entry.get("version"):
-                    error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {version!r}, "
-                          f"the catalog lists {entry.get('version')!r}")
+            check_pin(name, entry, deps.get(entry.get("package", "")))
     for feature, body in features.items():
         owner = feature_module(feature, modules)
         if owner is None:
