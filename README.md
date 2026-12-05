@@ -15,19 +15,20 @@ Depend on the collection and turn on the libraries you use, one feature each:
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
 import mcpplibs.mwrap.zlib;
+import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
-import mcpplibs.mwrap.sqlite3;
 ```
 
 Whether a library is built into this repository, an official package of its own or a certified
 third-party wrapper, it is one feature and one module name.
 
-To use one library on its own, at a version you choose, depend on its package instead:
+A library that has a package of its own (an official or a third-party one) can also be used
+on its own, at a version you choose, by depending on that package:
 
 ```toml
 [dependencies]

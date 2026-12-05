@@ -15,18 +15,18 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
 import mcpplibs.mwrap.zlib;
+import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
-import mcpplibs.mwrap.sqlite3;
 ```
 
 无论库是内置在本仓库、是独立的官方包，还是经认证的第三方封装，都是一个 feature 加一个模块名。
 
-只想单独使用某一个库、自己选择它的版本时，改为依赖它的独立包：
+有独立包的库（官方独立或第三方）也可以单独使用、自己选择版本，此时依赖它的独立包：
 
 ```toml
 [dependencies]
