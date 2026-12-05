@@ -1,0 +1,25 @@
+# Where modules/xxhash comes from. Migrated from mcpplibs/xxhash-m at mwrap-0.8.3.1; tools/check_repo.py checks
+# the documents below.
+name     = "xxHash"
+version  = "0.8.3"
+license  = "BSD-2-Clause"
+source   = "https://github.com/Cyan4973/xxHash/archive/refs/tags/v0.8.3.tar.gz"
+sha256   = "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80"
+provider = "compat.xxhash@0.8.3"
+migrated-from = "mcpplibs/xxhash-m@mwrap-0.8.3.1"
+note     = "Nothing of xxHash is vendored: the library is compat.xxhash 0.8.3's, from the same tarball. Its README and license are retained here. The conformance run builds the release's tests/sanity_test.c against compat.xxhash, from the tarball downloaded at test time, with its XXH_IMPLEMENTATION definition replaced so that the library computes every hash."
+
+[[document]]
+path   = "xxhash/README.md"
+source = "https://github.com/Cyan4973/xxHash/blob/v0.8.3/README.md"
+sha256 = "750a69246094fb9db7fe857cc81d1e9a95e30e93b0d534e461c1c762061081f1"
+
+[[document]]
+path   = "xxhash/LICENSE"
+source = "https://github.com/Cyan4973/xxHash/blob/v0.8.3/LICENSE"
+sha256 = "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/xxhash-m/blob/mwrap-0.8.3.1/NOTICE"
+sha256 = "b28fd4860ed0ae3aff604d12340485cbb6e62450ed5ee766add3c6d92d7332a9"

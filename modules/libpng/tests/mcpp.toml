@@ -1,0 +1,10 @@
+# The tests of libpng, migrated from mcpplibs/libpng-m at mwrap-1.6.43.1: a consumer of the collection, by path.
+[package]
+name    = "libpng-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["libpng"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

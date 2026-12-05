@@ -1,0 +1,11 @@
+# The tests of mbedtls, migrated from mcpplibs/mbedtls-m at mwrap-3.6.8.1: a consumer of the collection, by path.
+[package]
+name    = "mbedtls-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["mbedtls"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

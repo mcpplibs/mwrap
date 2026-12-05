@@ -5,7 +5,9 @@
     test_module.py --all
 
 A library's tests are their own mcpp project, modules/<lib>/tests, which depends on this
-package by path with the library's feature: what a consumer of the collection writes.
+package by path with the library's feature: what a consumer of the collection writes. A nested
+project, modules/<lib>/tests/tests/<name>/mcpp.toml, tests another combination of its features;
+the library's templates (templates/<lib>, templates/<lib>-<name>) are rendered, built and run.
 The mcpp to run is $MCPP, or `mcpp` on PATH.
 """
 
@@ -17,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import ROOT, module_names  # noqa: E402
+from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 
 def main() -> int:
@@ -44,9 +46,19 @@ def main() -> int:
             print(f"{name}: modules/{name}/tests/mcpp.toml is missing", file=sys.stderr)
             failed.append(name)
             continue
-        print(f"==> {name}", flush=True)
-        if subprocess.run([mcpp, "test", "--strict", *extra], cwd=project).returncode != 0:
-            failed.append(name)
+        # The library's test project, the nested ones (a project per feature combination), and
+        # its templates (templates/<lib>, templates/<lib>-<name>).
+        projects = [project, *sorted(p.parent for p in (project / "tests").glob("*/mcpp.toml"))]
+        for directory in projects:
+            print(f"==> {name}: {directory.relative_to(ROOT)}", flush=True)
+            if subprocess.run([mcpp, "test", "--strict", *extra], cwd=directory).returncode != 0:
+                failed.append(f"{name} ({directory.relative_to(ROOT)})")
+        templates = [p.name for p in sorted((ROOT / "templates").glob("*"))
+                     if p.is_dir() and (p.name == name or p.name.startswith(name + "-"))
+                     and feature_module(p.name, known) == name]
+        if templates and subprocess.run([sys.executable, str(ROOT / "tools" / "test_template.py"), *templates],
+                                        cwd=ROOT).returncode != 0:
+            failed.append(f"{name} (templates)")
     if failed:
         print(f"failed: {' '.join(failed)}", file=sys.stderr)
         return 1

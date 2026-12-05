@@ -1,0 +1,11 @@
+# The tests of dr_libs, migrated from mcpplibs/dr_libs-m at mwrap-2026.03.03.1: a consumer of the collection, by path.
+[package]
+name    = "dr_libs-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["dr_libs"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"
+compat.miniaudio = "0.11.25"

@@ -1,0 +1,3 @@
+[template]
+description  = "Allocation with import mcpplibs.mwrap.mimalloc: a private heap, aligned blocks, an STL container over mimalloc, and the statistics"
+post_message = "Run `mcpp run`, or `mcpp run -- <blocks>`."

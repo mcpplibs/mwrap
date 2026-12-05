@@ -28,14 +28,46 @@ default = []
 cjson       = { sources = ["modules/cjson/src/*.cppm"] }
 cjson-utils = { sources = ["modules/cjson/src/utils/*.cppm"], implies = ["cjson"] }
 lz4         = { sources = ["modules/lz4/src/*.cppm"] }
-sqlite3     = { sources = ["modules/sqlite3/src/*.cppm"] }
 utf8proc    = { sources = ["modules/utf8proc/src/*.cppm"] }
-zlib        = []
-zstd        = []
-lua         = []
 slint       = []
-godot_cpp   = []
 llamacpp    = []
+zlib = { sources = ["modules/zlib/src/*.cppm"] }
+zstd = { sources = ["modules/zstd/src/*.cppm"] }
+xz = { sources = ["modules/xz/src/*.cppm"] }
+libarchive = { sources = ["modules/libarchive/src/*.cppm"] }
+mbedtls = { sources = ["modules/mbedtls/src/*.cppm"] }
+xxhash = { sources = ["modules/xxhash/src/*.cppm"] }
+freetype = { sources = ["modules/freetype/src/*.cppm"] }
+harfbuzz = { sources = ["modules/harfbuzz/src/*.cppm"] }
+fribidi = { sources = ["modules/fribidi/src/*.cppm", "modules/fribidi/src/*.cpp"] }
+sheenbidi = { sources = ["modules/sheenbidi/src/*.cppm"] }
+libpng = { sources = ["modules/libpng/src/*.cppm"] }
+libwebp = { sources = ["modules/libwebp/src/*.cppm", "modules/libwebp/src/*.cpp"] }
+libwebp-demux = { sources = ["modules/libwebp/src/demux/*.cppm", "modules/libwebp/src/demux/*.cpp"], implies = ["libwebp"], forward = ["compat.libwebp/demux"] }
+libwebp-mux = { sources = ["modules/libwebp/src/mux/*.cppm", "modules/libwebp/src/mux/*.cpp"], implies = ["libwebp"], forward = ["compat.libwebp/mux"] }
+wuffs = { sources = ["modules/wuffs/src/*.cppm"] }
+libvpx = { sources = ["modules/libvpx/src/*.cppm", "modules/libvpx/src/*.cpp"] }
+opus = { sources = ["modules/opus/src/*.cppm"] }
+miniaudio = { sources = ["modules/miniaudio/src/*.cppm", "modules/miniaudio/src/*.cpp"] }
+dr_libs = { sources = ["modules/dr_libs/src/*.cppm"] }
+lua = { sources = ["modules/lua/src/*.cppm"] }
+quickjs_ng = { sources = ["modules/quickjs_ng/src/*.cppm", "modules/quickjs_ng/src/*.cpp"] }
+pocketpy = { sources = ["modules/pocketpy/src/*.cppm"] }
+mimalloc = { sources = ["modules/mimalloc/src/*.cppm"] }
+concurrentqueue = { sources = ["modules/concurrentqueue/src/*.cppm", "modules/concurrentqueue/src/*.cpp"] }
+concurrentqueue-c-api = { sources = ["modules/concurrentqueue/src/c_api/*.cppm"], implies = ["concurrentqueue"], forward = ["compat.concurrentqueue/c-api"] }
+concurrentqueue-no-thread-local = { implies = ["concurrentqueue"], defines = ["MOODYCAMEL_NO_THREAD_LOCAL"] }
+box2d = { sources = ["modules/box2d/src/*.cppm"], flags = [{ glob = "modules/box2d/src/**", cxxflags = ["-ffp-contract=off"] }] }
+imgui = { sources = ["modules/imgui/src/imgui.cppm", "modules/imgui/src/macros.cppm", "modules/imgui/src/core.cppm", "modules/imgui/src/backends/backend.cppm", "modules/imgui/src/backends/platform_glfw.cppm", "modules/imgui/src/backends/renderer_opengl3.cppm", "modules/imgui/src/backends/glfw_opengl3.cppm", "modules/imgui/src/backends/headless.cppm", "modules/imgui/src/backends/glfw_impl.cpp", "modules/imgui/src/backends/opengl3_impl.cpp"] }
+imgui-app = { sources = ["modules/imgui/src/app.cppm"], implies = ["imgui"] }
+imgui-docking = { implies = ["imgui"] }
+imgui-viewports = { implies = ["imgui"] }
+imgui-docking-full = { implies = ["imgui-docking", "imgui-viewports", "imgui"] }
+accesskit = { sources = ["modules/accesskit/src/*.cppm"] }
+godot_cpp = { sources = ["modules/godot_cpp/src/**/*.cppm"], flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["-Wno-expose-global-module-tu-local"] }] }
+libc = { sources = ["modules/libc/src/*.cppm"] }
+abseil = { sources = ["modules/abseil/src/*.cppm"] }
+sqlite3 = { sources = ["modules/sqlite3/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -46,31 +78,106 @@ compat.cjson = { version = "1.7.19", features = ["utils"] }
 [feature-deps.lz4]
 compat.lz4 = "1.10.0"
 
-[feature-deps.sqlite3]
-sunrisepeak.mwrap.sqlite3 = { git = "https://github.com/Sunrisepeak/sqlite3-m.git", tag = "mwrap-3.45.3" }
-
 [feature-deps.utf8proc]
 compat.utf8proc = "2.10.0"
 
-[feature-deps.zlib]
-mcpplibs.mwrap.zlib = "1.3.2.1"
-
-[feature-deps.zstd]
-mcpplibs.mwrap.zstd = "1.5.7.1"
-
-[feature-deps.lua]
-mcpplibs.mwrap.lua = "5.4.7.1"
-
 [feature-deps.slint]
 mcpplibs.mwrap.slint = "1.19.0.3"
-
-[feature-deps.godot_cpp]
-mcpplibs.mwrap.godot_cpp = "10.0.0.1"
 
 [feature-deps.llamacpp]
 # Pinned by its release tag: "b10069.2" is not a numeric version, and mcpp refuses a version
 # string that is not a range under --strict.
 mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git", tag = "mwrap-b10069.2" }
+
+[feature-deps.zlib]
+compat.zlib = "1.3.2"
+
+[feature-deps.zstd]
+compat.zstd = "1.5.7"
+
+[feature-deps.xz]
+compat.xz = "5.8.3"
+
+[feature-deps.libarchive]
+compat.libarchive = "3.8.7"
+
+[feature-deps.mbedtls]
+compat.mbedtls = "3.6.8"
+
+[feature-deps.xxhash]
+compat.xxhash = "0.8.3"
+
+[feature-deps.freetype]
+compat.freetype = "2.13.3"
+
+[feature-deps.harfbuzz]
+compat.harfbuzz = "14.3.0"
+compat.freetype = "2.13.3"
+
+[feature-deps.fribidi]
+compat.fribidi = "1.0.16"
+
+[feature-deps.sheenbidi]
+compat.sheenbidi = "3.0.0"
+
+[feature-deps.libpng]
+compat.libpng = "1.6.43"
+
+[feature-deps.libwebp]
+compat.libwebp = "1.5.0"
+
+[feature-deps.wuffs]
+compat.wuffs = "0.3.6"
+
+[feature-deps.libvpx]
+compat.libvpx = "1.17.0"
+compat.libwebm = "1.0.0.32"
+
+[feature-deps.opus]
+compat.opus = "1.6.1"
+compat.opusfile = "0.12"
+compat.ogg = "1.3.6"
+
+[feature-deps.miniaudio]
+compat.miniaudio = "0.11.25"
+
+[feature-deps.dr_libs]
+compat.dr_libs = "2026.03.03"
+
+[feature-deps.lua]
+compat.lua = "5.4.7"
+
+[feature-deps.quickjs_ng]
+compat.quickjs-ng = "0.17.0"
+
+[feature-deps.pocketpy]
+compat.pocketpy = "2.2.0"
+
+[feature-deps.mimalloc]
+compat.mimalloc = "3.6.1"
+
+[feature-deps.concurrentqueue]
+compat.concurrentqueue = "1.0.5"
+
+[feature-deps.box2d]
+compat.box2d = "3.2.0"
+
+[feature-deps.imgui]
+compat.imgui = "1.92.8-docking"
+compat.glfw = "3.4"
+compat.opengl = "2026.05.31"
+
+[feature-deps.accesskit]
+compat.accesskit = "0.23.1"
+
+[feature-deps.godot_cpp]
+compat.godot-cpp = "10.0.0"
+
+[feature-deps.abseil]
+compat.abseil = "20250512.1"
+
+[feature-deps.sqlite3]
+compat.sqlite3 = "3.45.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

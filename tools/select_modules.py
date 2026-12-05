@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Select what a change tests: the core package, which libraries, the specification mirror.
 
-A change under modules/<lib>/, upstreams/<lib>/ or include/mwrap/<lib>/ tests that library.
+A change under modules/<lib>/, upstreams/<lib>/, include/mwrap/<lib>/ or templates/<lib>[-<name>]/
+tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
 library, anything else in the manifest tests everything. A change to the core tests or the
-templates tests the core package. A change to the shared machinery (src/, the pinned tools,
+collection's own template (templates/quickstart) tests the core package. A change to the shared machinery (src/, the pinned tools,
 the workflows, the scripts the workflow runs) tests everything. Documents test nothing.
 
     select_modules.py --base <rev>        the difference between <rev> and HEAD
@@ -94,8 +95,17 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
                 everything = True
             else:
                 chosen |= touched
-        elif path.startswith(("tests/", "templates/", "tools/test_template.py")):
+        elif path.startswith("templates/"):
+            # templates/<lib> or templates/<lib>-<name> belongs to its library; quickstart to the core.
+            owner = feature_module(path.split("/")[1], modules) if path.count("/") >= 2 else None
+            if owner:
+                chosen.add(owner)
+            else:
+                core = True
+        elif path.startswith(("tests/", "tools/test_template.py")):
             core = True
+        elif path.startswith("include/") and not path.startswith("include/mwrap/"):
+            everything = True  # a header outside include/mwrap/<lib>/: anyone may include it
         elif path.startswith(("modules/", "upstreams/", "include/mwrap/")):
             parts = path.split("/")
             if parts[0] == "include":

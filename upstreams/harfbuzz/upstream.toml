@@ -1,0 +1,30 @@
+# Where modules/harfbuzz comes from. Migrated from mcpplibs/harfbuzz-m at mwrap-14.3.0.1; tools/check_repo.py checks
+# the documents below.
+name     = "HarfBuzz"
+version  = "14.3.0"
+license  = "MIT"
+source   = "https://github.com/harfbuzz/harfbuzz/archive/refs/tags/14.3.0.tar.gz"
+sha256   = "566e996a1b40486954fb7110ffe6eb88a0f7958bb466cdb023b0302618acea4a"
+provider = "compat.harfbuzz@14.3.0"
+migrated-from = "mcpplibs/harfbuzz-m@mwrap-14.3.0.1"
+note     = "Nothing of HarfBuzz is vendored: the library is compat.harfbuzz 14.3.0, built from the same tarball (src/harfbuzz.cc with HAVE_FREETYPE over compat.freetype). Its README, license and authors are retained here."
+
+[[document]]
+path   = "harfbuzz/README.md"
+source = "https://github.com/harfbuzz/harfbuzz/blob/14.3.0/README.md"
+sha256 = "03f6bebae3d16ea78a651fa1bbc9838354edca3ad39ed692fe5abecb93c29316"
+
+[[document]]
+path   = "harfbuzz/COPYING"
+source = "https://github.com/harfbuzz/harfbuzz/blob/14.3.0/COPYING"
+sha256 = "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+
+[[document]]
+path   = "harfbuzz/AUTHORS"
+source = "https://github.com/harfbuzz/harfbuzz/blob/14.3.0/AUTHORS"
+sha256 = "19bfe8f5ed100636cd24ab0c90a3f71c21d8b02d9ba00719447a0faab364d49f"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/harfbuzz-m/blob/mwrap-14.3.0.1/NOTICE"
+sha256 = "7bbcd20a6dc0298de61d2c58d87fd33d98d15ee1b8e573c1fe42f490b4329d40"

@@ -1,0 +1,10 @@
+# The tests of imgui, migrated from mcpplibs/imgui-m at mwrap-1.92.8.1: a consumer of the collection, by path.
+[package]
+name    = "imgui-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["imgui"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

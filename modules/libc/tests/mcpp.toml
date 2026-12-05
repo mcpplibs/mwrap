@@ -1,0 +1,11 @@
+# The tests of libc, migrated from mcpplibs/libc-m at mwrap-17.0.0.1: a consumer of the collection, by path.
+[package]
+name    = "libc-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["libc"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

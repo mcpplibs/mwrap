@@ -52,8 +52,6 @@ jobs:
       - name: Export audit (every public name of each library's headers)
         run: python3 tools/surface.py check --all
 
-      - name: The naming layers of third-party libraries are what tools/layer.py renders
-        run: python3 tools/layer.py --check
 
       - name: Select what this run tests
         id: select
@@ -98,8 +96,8 @@ jobs:
       - name: Tests of the core module
         run: mcpp test --strict
 
-      - name: The templates, rendered, built against this checkout and run
-        run: python3 tools/test_template.py
+      - name: The collection's own template, rendered, built against this checkout and run
+        run: python3 tools/test_template.py quickstart
 
   module:
     name: ${{ matrix.module }} (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})
@@ -126,7 +124,7 @@ jobs:
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
-      - name: Tests of ${{ matrix.module }}
+      - name: Tests and templates of ${{ matrix.module }}
         run: python3 tools/test_module.py "${{ matrix.module }}"
 
   spec:

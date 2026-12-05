@@ -1,0 +1,10 @@
+# The tests of opus, migrated from mcpplibs/opus-m at mwrap-1.6.1.1: a consumer of the collection, by path.
+[package]
+name    = "opus-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["opus"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

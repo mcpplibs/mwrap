@@ -1,4 +1,4 @@
-# The tests of the sqlite3 feature: a consumer of the collection, by path.
+# The tests of sqlite3, migrated from Sunrisepeak/sqlite3-m at 5c00566: a consumer of the collection, by path.
 [package]
 name    = "sqlite3-tests"
 version = "0.0.0"

@@ -1,0 +1,10 @@
+# The tests of miniaudio, migrated from mcpplibs/miniaudio-m at mwrap-0.11.25.1: a consumer of the collection, by path.
+[package]
+name    = "miniaudio-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["miniaudio"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

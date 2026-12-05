@@ -1,0 +1,25 @@
+# Where modules/abseil comes from. Migrated from mcpplibs/abseil-m at mwrap-20250512.1; tools/check_repo.py checks
+# the documents below.
+name     = "Abseil"
+version  = "20250512.1"
+license  = "Apache-2.0"
+source   = "https://github.com/abseil/abseil-cpp/releases/download/20250512.1/abseil-cpp-20250512.1.tar.gz"
+sha256   = "9b7a064305e9fd94d124ffa6cc358592eb42b5da588fb4e07d09254aa40086db"
+provider = "compat.abseil@20250512.1"
+migrated-from = "mcpplibs/abseil-m@mwrap-20250512.1"
+note     = "Nothing of Abseil is vendored: the library is compat.abseil 20250512.1, built from this same release asset. Its README and license are retained here; tools/surface.py reads the public headers from the same asset (fetched into target/upstream and checked against upstream_sha256)."
+
+[[document]]
+path   = "abseil-cpp/README.md"
+source = "https://github.com/abseil/abseil-cpp/blob/20250512.1/README.md"
+sha256 = "ef96eba1d2e35b51a36ddd9cff4b1eac25a9702341c00ef0c19d601a37516d10"
+
+[[document]]
+path   = "abseil-cpp/LICENSE"
+source = "https://github.com/abseil/abseil-cpp/blob/20250512.1/LICENSE"
+sha256 = "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/abseil-m/blob/mwrap-20250512.1/NOTICE"
+sha256 = "fccfc25edab6fb9a81f98d78f4cafe1608ba4300b3f8ccacc72e2d3151f80f05"

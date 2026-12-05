@@ -1,0 +1,10 @@
+# The tests of freetype, migrated from mcpplibs/freetype-m at mwrap-2.13.3.1: a consumer of the collection, by path.
+[package]
+name    = "freetype-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["freetype"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

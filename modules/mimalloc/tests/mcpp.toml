@@ -1,0 +1,11 @@
+# The tests of mimalloc, migrated from mcpplibs/mimalloc-m at mwrap-3.6.1.1: a consumer of the collection, by path.
+[package]
+name    = "mimalloc-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["mimalloc"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

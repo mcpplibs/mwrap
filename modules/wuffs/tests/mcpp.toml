@@ -1,0 +1,10 @@
+# The tests of wuffs, migrated from mcpplibs/wuffs-m at mwrap-0.3.6: a consumer of the collection, by path.
+[package]
+name    = "wuffs-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["wuffs"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

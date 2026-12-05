@@ -1,5 +1,4 @@
-# The tests of the godot_cpp feature: a consumer of the collection, by path.
-# The library is the official package mcpplibs.mwrap.godot_cpp; the tests check the feature brings it.
+# The tests of godot_cpp, migrated from mcpplibs/godot-cpp-m at mwrap-10.0.0.1: a consumer of the collection, by path.
 [package]
 name    = "godot_cpp-tests"
 version = "0.0.0"

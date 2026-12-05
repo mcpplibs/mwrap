@@ -53,6 +53,10 @@ class Select(unittest.TestCase):
         self.assertEqual(chosen(["templates/quickstart/src/main.cpp.in"]),
                          {"core": True, "modules": [], "spec": False})
 
+    def test_a_library_template_selects_its_library(self):
+        self.assertEqual(chosen(["templates/cjson/mcpp.toml.in", "templates/lz4-frame/src/main.cpp.in"]),
+                         {"core": False, "modules": ["cjson", "lz4"], "spec": False})
+
     def test_shared_machinery_selects_everything(self):
         for path in ("src/mwrap.cppm", ".xlings.json", ".github/workflows/ci.yml", ".github/actions/setup-xlings/action.yml",
                      "tools/test_module.py"):

@@ -1,0 +1,10 @@
+# The tests of box2d, migrated from mcpplibs/box2d-m at mwrap-3.2.0.1: a consumer of the collection, by path.
+[package]
+name    = "box2d-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["box2d"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"
