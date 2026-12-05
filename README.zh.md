@@ -1,11 +1,13 @@
 # mwrap
 
-[English](README.md) · [简体中文](README.zh.md)
+> 为成熟的 C 和 C++ 基础设施库提供 C++ 模块封装，每个库一个 feature。
 
-为成熟的 C 和 C++ 基础设施库提供 C++ 模块封装，面向
-[mcpp](https://github.com/mcpp-community/mcpp)，同时是 mwrap 规范的归属仓库。
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![mcpp-community](https://img.shields.io/badge/mcpp--community-mwrap-blue)](https://github.com/mcpp-community)
+[![CI](https://github.com/mcpplibs/mwrap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mcpplibs/mwrap/actions/workflows/ci.yml)
 
-[规范](spec/zh/mwrap.md) · [包索引](https://github.com/mcpplibs/mcpp-index) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md)
+[English](README.md) · **简体中文** · [规范](spec/zh/mwrap.md) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
 ## 使用
 

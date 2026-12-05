@@ -1,11 +1,13 @@
 # mwrap
 
-[English](README.md) · [简体中文](README.zh.md)
+> C++ module wrappers for established C and C++ infrastructure libraries, one feature per library.
 
-C++ module wrappers for established C and C++ infrastructure libraries, for
-[mcpp](https://github.com/mcpp-community/mcpp), and the home of the mwrap specification.
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![mcpp-community](https://img.shields.io/badge/mcpp--community-mwrap-blue)](https://github.com/mcpp-community)
+[![CI](https://github.com/mcpplibs/mwrap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mcpplibs/mwrap/actions/workflows/ci.yml)
 
-[Specification](spec/mwrap.md) · [Package index](https://github.com/mcpplibs/mcpp-index) · [Design](.agents/docs/2026-12-06-mwrap-design.md)
+**English** · [简体中文](README.zh.md) · [Specification](spec/mwrap.md) · [Design](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
 ## Usage
 
