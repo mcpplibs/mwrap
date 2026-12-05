@@ -10,6 +10,8 @@ runs:
     - name: Install Xlings (Linux/macOS)
       if: runner.os != 'Windows'
       shell: bash
+      env:
+        XLINGS_NON_INTERACTIVE: 1  # without it the installer reads /dev/tty
       run: |
         curl -fsSL https://raw.githubusercontent.com/openxlings/xlings/refs/heads/main/tools/other/quick_install.sh | bash
         echo "$HOME/.xlings/subos/current/bin" >> "$GITHUB_PATH"
@@ -17,6 +19,8 @@ runs:
     - name: Install Xlings (Windows)
       if: runner.os == 'Windows'
       shell: pwsh
+      env:
+        XLINGS_NON_INTERACTIVE: 1
       run: |
         irm https://raw.githubusercontent.com/openxlings/xlings/main/tools/other/quick_install.ps1 | iex
         "$env:USERPROFILE\.xlings\subos\current\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
