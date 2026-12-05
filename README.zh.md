@@ -15,8 +15,7 @@
 
 ```toml
 [dependencies]
-# 加引号：mcpplibs.mwrap 同时是各个 mcpplibs.mwrap.<lib> 包的 namespace。
-"mcpplibs.mwrap" = { version = "0.1.0", features = ["zlib", "lua"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lua"] }
 ```
 
 ```cpp
@@ -32,6 +31,14 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 ```
 
 两种方式的模块名都是 `mcpplibs.mwrap.<lib>`。封装保持上游原有的名字，只是把 `#include` 换成 `import`。
+
+同一份清单里两种都写时，给其中一个键加引号，因为 TOML 不能让同一个名字既是值又是表（其它情况下键都不加引号）：
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"    = { version = "0.1.0", features = ["lua"] }
+mcpplibs.mwrap.zlib = "1.3.2.1"
+```
 
 > 集合还在建设中：尚未发布，也还没有任何 feature。在此之前请通过独立包使用各个库。
 

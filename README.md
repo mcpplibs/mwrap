@@ -15,8 +15,7 @@ Depend on the collection and turn on the libraries you use, one feature each:
 
 ```toml
 [dependencies]
-# Quoted: mcpplibs.mwrap is also the namespace of the mcpplibs.mwrap.<lib> packages.
-"mcpplibs.mwrap" = { version = "0.1.0", features = ["zlib", "lua"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lua"] }
 ```
 
 ```cpp
@@ -33,6 +32,15 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 
 The module is `mcpplibs.mwrap.<lib>` either way, and a wrapper keeps the upstream names:
 only the `#include` becomes an `import`.
+
+A manifest that names both writes one of the two keys quoted, as TOML cannot hold a value and
+a table under the same name (otherwise the keys stay unquoted):
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"    = { version = "0.1.0", features = ["lua"] }
+mcpplibs.mwrap.zlib = "1.3.2.1"
+```
 
 > The collection is under construction: it is not published and has no feature yet.
 > Until it is, a library is used through its own package.
