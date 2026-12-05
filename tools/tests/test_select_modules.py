@@ -54,7 +54,7 @@ class Select(unittest.TestCase):
                          {"core": True, "modules": [], "spec": False})
 
     def test_shared_machinery_selects_everything(self):
-        for path in ("src/mwrap.cppm", ".xlings.json", ".github/workflows/ci.yml", ".github/actions/setup-mcpp/action.yml",
+        for path in ("src/mwrap.cppm", ".xlings.json", ".github/workflows/ci.yml", ".github/actions/setup-xlings/action.yml",
                      "tools/test_module.py"):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
 

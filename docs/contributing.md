@@ -7,7 +7,8 @@ kind: **builtin** when `compat.<lib>` exists in mcpp-index and the wrapper is on
 macro mappings; **official** when `mcpplibs/<lib>-m` publishes `mcpplibs.mwrap.<lib>`;
 **third-party** when the wrapper is `<owner>.mwrap.<lib>` in its author's repository.
 
-The tools need Python 3.11+, a C preprocessor (`$CC`, or `cc`) and mcpp (`.xlings.json`).
+The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the
+repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc`).
 
 ## A built-in library
 

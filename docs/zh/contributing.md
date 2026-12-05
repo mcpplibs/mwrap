@@ -6,7 +6,8 @@
 和宏映射的，**内置**；`mcpplibs/<lib>-m` 发布了 `mcpplibs.mwrap.<lib>` 的，**官方独立**；封装是作者仓库里的
 `<owner>.mwrap.<lib>` 的，**第三方**。
 
-工具需要 Python 3.11+、C 预处理器（`$CC`，或 `cc`）和 mcpp（`.xlings.json`）。
+工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
+以及 C 预处理器（`$CC`，或 `cc`）。
 
 ## 内置库
 

@@ -37,9 +37,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      # Python and mcpp from .xlings.json; the export audit's preprocessor is the runner's cc.
+      - uses: ./.github/actions/setup-xlings
 
       - name: The repository's records agree (version, modules, features, catalog, upstreams)
         run: python3 tools/check_repo.py
@@ -89,11 +88,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: ./.github/actions/setup-mcpp
+      - uses: ./.github/actions/setup-xlings
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
@@ -127,11 +122,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: ./.github/actions/setup-mcpp
+      - uses: ./.github/actions/setup-xlings
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
@@ -147,9 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: ./.github/actions/setup-xlings
 
       - name: spec/ is the text of mcpp-index docs/
         run: python3 tools/check_spec_sync.py

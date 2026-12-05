@@ -246,7 +246,7 @@ mwrap/
   README.md  README.zh.md      简介、用法、库表格（表格由 catalog.toml 生成）
   LICENSE  NOTICE              封装为 Apache-2.0，上游保留各自许可
   mcpp.toml                    包 mcpplibs.mwrap：核心模块，加每个库一个 feature
-  .xlings.json                 锁定的 mcpp 版本
+  .xlings.json                 锁定的 mcpp 与 Python 版本（CI 和本地都由 xlings 安装）
   catalog.toml                 名单：分类，以及每个库的类别、版本、上游版本、来源
   src/mwrap.cppm               核心模块 mcpplibs.mwrap：集合自身的版本信息
   tests/                       核心模块的测试
@@ -258,7 +258,7 @@ mwrap/
   tools/                       加库、导出审计、命名层渲染、选库、按库测试、一致性检查、README 生成、规范比对、模板测试
   docs/                        集合规则、贡献流程（中英）、维护者
   .github/workflows/ci.yml     CI
-  .github/actions/setup-mcpp/  安装 xlings、mcpp 和工具链的共用步骤
+  .github/actions/setup-xlings/ 安装 xlings 及 .xlings.json 锁定的 mcpp、Python，可选地设定工具链
   .agents/docs/                设计与计划记录
   .agents/skills/              加库 SOP 的 skill（mwrap-add-library）
 ```
@@ -327,6 +327,10 @@ upstreams/<lib>/
 一个库的测试是它自己的 mcpp 工程 `modules/<lib>/tests`，经 path 依赖本包并开启该库的 feature，
 与使用者的写法一致。CI 调用的都是仓库里的脚本，本地可以用同样的命令复现：
 `python3 tools/test_module.py <lib>`。
+
+CI 的环境由 xlings 管理：每个作业经 `.github/actions/setup-xlings` 安装 xlings，再按 `.xlings.json` 安装 mcpp
+和 Python 3.13（不用 `actions/setup-python`），编译作业再设定工具链；本地 `xlings install` 得到同一套工具。
+唯一的例外是导出审计用的 C 预处理器，取 runner 自带的 `cc`（xlings 的 GCC 单独做 `cc -E` 时找不到系统头文件）。
 
 尚未做的：缓存；库多了之后全量运行的分片；每周定时的全量运行；发布 workflow；
 供独立 `-m` 仓库引用的可复用 workflow。
