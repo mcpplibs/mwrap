@@ -32,7 +32,14 @@ checks it against `sha256`).
 
 `python3 tools/check_repo.py` requires the record for every built-in library, its `version` equal
 to the catalog's `upstream`, each document present with its recorded SHA-256 and deployed beside
-programs by a `[[runtime.deploy]]` of the root manifest (to `licenses/mwrap/upstreams/<lib>/`).
+programs. One glob entry of the root manifest does it for every library, the records included:
+
+```toml
+[[runtime.deploy]]
+from = "upstreams/*/**"
+to   = "licenses/mwrap/upstreams"      # licenses/mwrap/upstreams/<lib>/<path>
+```
+
 Every built-in library's documents are deployed whether its feature is on or not: a deploy entry
 cannot follow a feature. Git does not convert line endings here (`.gitattributes`).
 

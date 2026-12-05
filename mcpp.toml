@@ -33,6 +33,9 @@ utf8proc    = { sources = ["modules/utf8proc/src/*.cppm"] }
 zlib        = []
 zstd        = []
 lua         = []
+slint       = []
+godot_cpp   = []
+llamacpp    = []
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -58,39 +61,23 @@ mcpplibs.mwrap.zstd = "1.5.7.1"
 [feature-deps.lua]
 mcpplibs.mwrap.lua = "5.4.7.1"
 
+[feature-deps.slint]
+mcpplibs.mwrap.slint = "1.19.0.3"
+
+[feature-deps.godot_cpp]
+mcpplibs.mwrap.godot_cpp = "10.0.0.1"
+
+[feature-deps.llamacpp]
+mcpplibs.mwrap.llamacpp = "b10069.2"
+
+# Beside every program that uses the collection: the wrapper's license and notice, and the
+# upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
+# same paths). A deploy entry cannot follow a feature (mcpp 2026.11), so a library that is off
+# has its notices deployed too: harmless, where leaving out one that is on is not.
 [[runtime.deploy]]
-from = "LICENSE"
+from = "{LICENSE,NOTICE}"
 to   = "licenses/mwrap"
 
 [[runtime.deploy]]
-from = "NOTICE"
-to   = "licenses/mwrap"
-
-# The upstream documents of the built-in libraries (upstreams/<lib>/), every one of them: a
-# deploy entry cannot follow a feature (mcpp 2026.11), and deploying the notices of a library
-# that is off is harmless where leaving out one that is on is not. tools/check_repo.py holds
-# this list to upstreams/.
-
-[[runtime.deploy]]
-from = "upstreams/cjson/LICENSE"
-to   = "licenses/mwrap/upstreams/cjson"
-
-[[runtime.deploy]]
-from = "upstreams/cjson/README.md"
-to   = "licenses/mwrap/upstreams/cjson"
-
-[[runtime.deploy]]
-from = "upstreams/lz4/lib/LICENSE"
-to   = "licenses/mwrap/upstreams/lz4/lib"
-
-[[runtime.deploy]]
-from = "upstreams/lz4/lib/README.md"
-to   = "licenses/mwrap/upstreams/lz4/lib"
-
-[[runtime.deploy]]
-from = "upstreams/utf8proc/LICENSE.md"
-to   = "licenses/mwrap/upstreams/utf8proc"
-
-[[runtime.deploy]]
-from = "upstreams/utf8proc/README.md"
-to   = "licenses/mwrap/upstreams/utf8proc"
+from = "upstreams/*/**"
+to   = "licenses/mwrap/upstreams"

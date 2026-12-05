@@ -22,7 +22,7 @@
    ```
 
    它写出 `upstreams/<lib>/`（每份文档的 `source` URL 需手填）、`modules/<lib>/surface.toml`、测试工程、
-   带 `compat.<lib>` 依赖的 feature 和文档的部署项、名单记录，以及 `src/<lib>.cppm`、`src/macros.cppm` 的草稿。
+   带 `compat.<lib>` 依赖的 feature、名单记录（文档由根清单的 glob `upstreams/*/**` 部署），以及 `src/<lib>.cppm`、`src/macros.cppm` 的草稿。
 2. 审草稿。`python3 tools/surface.py check <lib>` 列出剩下的名字：
    - 不是常量表达式的对象式宏，改为对应类型的 `inline const`；
    - 做计算的函数式宏，改为宏命名空间里的函数，每个参数只求值一次（如 `cJSON_SetNumberValue`）；
@@ -65,10 +65,10 @@ python3 tools/new_lib.py third-party sqlite3 --title SQLite --category database 
   --header sqlite-amalgamation-3450300/sqlite3.h --prefix sqlite3 --prefix SQLITE_ --maintainer <you>
 ```
 
-它写出 `surface.toml`、`layer.toml`，以 git 依赖锁定发布 tag 的 feature，名单记录（`status = "candidate"`），
+它写出 `surface.toml`、`layer.toml`，以 git 依赖锁定发布 tag 的 feature，名单记录（`--candidate` 标为候选，即先测试再决定），
 并渲染命名层（`tools/layer.py`）：模块 `mcpplibs.mwrap.<lib>` 导入第三方模块、逐个导出头文件声明的名字，
 `mcpplibs.mwrap.<lib>.macros` 提供第三方的宏常量。`surface.toml` 的 `[skip]` 与第三方保持一致，写测试
-（参考 `modules/sqlite3/tests`），确认审计通过。候选满足[收录条件](collection.md#收录条件)后转为已认证。
+（参考 `modules/sqlite3/tests`），确认审计通过。评审后合入即为收录；候选去掉 `status` 即转为已收录。
 
 升级锁定：改 `mcpp.toml` 里的 tag 和名单里的 `version`，用 `python3 tools/layer.py <lib>` 重新渲染；
 `src/` 的差异就是评审对象。

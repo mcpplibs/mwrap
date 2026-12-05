@@ -22,8 +22,9 @@ checks an agent has to make and the traps already met.
     pointers without a define, like bzlib.h, rules a library out until the descriptor handles it).
   - `pkgs/mwrap/<lib>.lua` with namespace `mcpplibs.mwrap` → **official**; the catalog already
     lists it.
-  - `<owner>.mwrap.<lib>` → **third-party**; it needs a release tag `mwrap-<version>`, green CI, and
-    starts as a candidate.
+  - `<owner>.mwrap.<lib>` → **third-party**; it needs a release tag `mwrap-<version>` and green CI.
+    100 stars is a reference for the reviewers, not a gate; pass `--candidate` only when asked to
+    test it before the decision.
 - The name is the upstream's short name, a module segment `[a-z][a-z0-9_]*`, and is never reused.
 
 ## 2. Scaffold

@@ -73,8 +73,10 @@ name, as `fmtlib.fmt` and `nlohmann.json` do in the index.
 
 A third-party wrapper in addition:
 
-- has more than 100 stars on its own repository (necessary, not sufficient);
-- is registered in mcpp-index as `<owner>.mwrap.<lib>`, with immutable `mwrap-<version>` tags;
+- is a wrapper people use: more than 100 stars on its own repository is the reference, not a
+  rule; the repository maintainers decide, and a library they have admitted is not held to it;
+- is published with immutable `mwrap-<version>` tags (registered in mcpp-index as
+  `<owner>.mwrap.<lib>`; until it is, the collection pins its release tag by `git`);
 - passes the collection's gates: the export audit, its tests and template, CI on the three
   platforms, a bilingual README;
 - *proposed:* has no `build.mcpp`, or one that is reviewed on its own; its pinned archive is
@@ -85,11 +87,13 @@ A third-party wrapper in addition:
 | State | Where | Meaning |
 |---|---|---|
 | registered | mcpp-index | installable; anyone may register a wrapper |
-| candidate | this repository, `status = "candidate"` | tested here; not yet meeting every admission rule; a release refuses it |
+| candidate | this repository, `status = "candidate"` | tested here, not yet admitted; a release refuses it |
 | certified | a release's catalog | shipped with that release |
 
-The third-party pilot, `sqlite3` (`sunrisepeak.mwrap.sqlite3`), is a candidate: its repository is
-new and below 100 stars, and it is used by its release tag rather than through the index.
+A library added by a reviewed pull request is admitted (certified); `candidate` is for one that
+is to be tested here before the decision. The third-party pilot, `sqlite3`
+(`sunrisepeak.mwrap.sqlite3`), is admitted: its repository is new and below 100 stars, which the
+review accepted, and it is pinned by its release tag until it is registered in the index.
 
 ## Roles
 

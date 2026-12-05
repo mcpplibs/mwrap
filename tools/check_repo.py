@@ -62,7 +62,7 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
             error(f"{where}: unknown category {entry.get('category')!r}")
         if entry.get("kind") not in KINDS:
             error(f"{where}: kind must be one of {', '.join(KINDS)}")
-        for key in ("title", "upstream"):
+        for key in ("title", "summary", "summary_zh", "homepage", "upstream"):
             if not entry.get(key):
                 error(f"{where}: {key} is missing")
         if entry.get("status", "certified") not in STATUSES:
@@ -74,6 +74,27 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
                 if not entry.get(key):
                     error(f"{where}: {key} is missing")
     return libraries
+
+
+def expand_braces(pattern: str) -> list[str]:
+    """`{a,b}` alternatives, as mcpp reads a deploy path (one level is enough here)."""
+    match = re.search(r"\{([^{}]*)\}", pattern)
+    if not match:
+        return [pattern]
+    return [x for choice in match.group(1).split(",")
+            for x in expand_braces(pattern[:match.start()] + choice + pattern[match.end():])]
+
+
+def deployed_files(manifest: dict) -> set[str]:
+    """The files the manifest's [[runtime.deploy]] entries name, their globs expanded."""
+    files: set[str] = set()
+    for entry in manifest.get("runtime", {}).get("deploy", []):
+        for pattern in expand_braces(entry.get("from", "")):
+            if any(c in pattern for c in "*?["):
+                files |= {p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern) if p.is_file()}
+            else:
+                files.add(pattern)
+    return files
 
 
 def check_upstream(name: str) -> None:
@@ -91,7 +112,7 @@ def check_upstream(name: str) -> None:
     documents = data.get("document", [])
     if not documents:
         error(f"upstreams/{name}/upstream.toml: no [[document]] (the upstream license is retained here)")
-    deployed = {entry.get("from") for entry in load_toml(ROOT / "mcpp.toml").get("runtime", {}).get("deploy", [])}
+    deployed = deployed_files(load_toml(ROOT / "mcpp.toml"))
     for document in documents:
         path = directory / document.get("path", "")
         if not path.is_file():

@@ -1,6 +1,6 @@
 # sqlite3
 
-[SQLite](https://sqlite.org/) 3.45.3, certified third party (candidate): the implementation is
+[SQLite](https://sqlite.org/) 3.45.3, certified third party: the implementation is
 [`sunrisepeak.mwrap.sqlite3`](https://github.com/Sunrisepeak/sqlite3-m) at its release tag
 `mwrap-3.45.3`, over `compat.sqlite3`. This directory is the collection's naming layer.
 
@@ -15,7 +15,8 @@ it does not forward the third-party module, so `sunrisepeak::…` names do not r
 The macro constants are `mcpplibs::mwrap::sqlite3::macros::SQLITE_OK`, … (the third party's,
 through using-declarations).
 
-As a candidate it is tested here and not yet admitted to a release: the wrapper repository does
-not have the 100 stars a certified third party needs.
+The wrapper repository is new and below the 100 stars the admission rules take as a reference;
+the review admitted it as the third-party pilot. It is pinned by its release tag until it is
+registered in mcpp-index.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py sqlite3`).

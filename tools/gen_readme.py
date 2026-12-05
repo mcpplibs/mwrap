@@ -5,10 +5,11 @@
     gen_readme.py --check    fail when a README is not what the catalog says
 
 The block is a short table of the featured libraries, open, then one folded table per
-category whose summary gives the category and how many libraries it has. A row gives the
-library's feature in the collection (its module is mcpplibs.mwrap.<feature>), or — when the
-library is listed but not yet a feature, and where the library comes from: built in, its own
-official package, or a certified third-party package.
+category whose summary gives the category and how many libraries it has. A row is the library
+and its feature in the collection (its module is mcpplibs.mwrap.<feature>; no feature when the
+library is listed but not yet one), one sentence on what it is for, where mwrap has it (built
+in, its official package, a certified third-party package) and the upstream version, linked
+to the upstream project.
 """
 
 from __future__ import annotations
@@ -25,10 +26,11 @@ TEXT = {
     "en": {
         "file": "README.md",
         "count": "{libraries} libraries in {categories} categories, {features} of them features of the "
-                 "collection so far ({kinds}); a feature of — is a library listed but not yet a feature. "
-                 "Commonly used:",
+                 "collection so far ({kinds}); a library shown without a `feature` is listed but not yet "
+                 "one. Commonly used:",
         "kinds": {"builtin": "{n} built in", "official": "{n} official", "third-party": "{n} third party"},
-        "head": "| Library | Feature | Upstream | Source |",
+        "head": "| Library / `feature` | Description | mwrap | Upstream |",
+        "summary": "summary",
         "builtin": "built in",
         "third-party": "third party",
         "candidate": "candidate",
@@ -36,9 +38,10 @@ TEXT = {
     "zh": {
         "file": "README.zh.md",
         "count": "共 {libraries} 个库，{categories} 个分类，其中 {features} 个已是集合的 feature（{kinds}）；"
-                 "feature 为 — 的库已列入名单，尚未成为 feature。常用的几个：",
+                 "没有标出 `feature` 的库已列入名单，尚未成为 feature。常用的几个：",
         "kinds": {"builtin": "内置 {n} 个", "official": "官方 {n} 个", "third-party": "第三方 {n} 个"},
-        "head": "| 库 | feature | 上游版本 | 来源 |",
+        "head": "| 库 / `feature` | 简介 | mwrap | 上游 |",
+        "summary": "summary_zh",
         "builtin": "内置",
         "third-party": "第三方",
         "candidate": "候选",
@@ -47,17 +50,19 @@ TEXT = {
 
 
 def row(entry: dict, text: dict, features: set[str]) -> str:
+    """Library / `feature` | one sentence | where mwrap has it | the upstream version, linked."""
     name = entry["name"]
+    library = f"{entry['title']} / `{name}`" if name in features else entry["title"]
     if entry["kind"] == "builtin":
-        source = f"[{text['builtin']}](modules/{name})"
+        mwrap = f"[{text['builtin']}](modules/{name})"
     else:
-        source = f"[`{entry['package']}`](https://github.com/{entry['repo']}) {entry['version']}"
+        mwrap = f"[`{entry['package']}` {entry['version']}](https://github.com/{entry['repo']})"
         if entry["kind"] == "third-party":
-            source += f" · {text['third-party']}"
+            mwrap += f" · {text['third-party']}"
     if entry.get("status") == "candidate":
-        source += f" · {text['candidate']}"
-    feature = f"`{name}`" if name in features else "—"
-    return f"| {entry['title']} | {feature} | {entry['upstream']} | {source} |"
+        mwrap += f" · {text['candidate']}"
+    upstream = f"[{entry['upstream']}]({entry['homepage']})"
+    return f"| {library} | {entry[text['summary']]} | {mwrap} | {upstream} |"
 
 
 def table(entries: list[dict], text: dict, features: set[str]) -> list[str]:

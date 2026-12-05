@@ -24,8 +24,8 @@ The tools need Python 3.11+, a C preprocessor (`$CC`, or `cc`) and mcpp (`.xling
    ```
 
    It writes `upstreams/<lib>/` (fill in each document's `source` URL), `modules/<lib>/surface.toml`,
-   a test project, the feature with its `compat.<lib>` dependency and the deploy entries of the
-   documents, the catalog entry, and drafts of `src/<lib>.cppm` and `src/macros.cppm`.
+   a test project, the feature with its `compat.<lib>` dependency, the catalog entry (the
+   documents are deployed by the root manifest's glob `upstreams/*/**`), and drafts of `src/<lib>.cppm` and `src/macros.cppm`.
 2. Review the drafts. `python3 tools/surface.py check <lib>` lists what is left:
    - an object-like macro that is not a constant expression becomes `inline const` of its type;
    - a function-like macro that computes becomes a function in the macros namespace that evaluates
@@ -75,12 +75,12 @@ python3 tools/new_lib.py third-party sqlite3 --title SQLite --category database 
 ```
 
 It writes `surface.toml` and `layer.toml`, the feature with a `git` dependency on the release tag,
-the catalog entry (`status = "candidate"`), and renders the naming layer (`tools/layer.py`): a
+the catalog entry (`--candidate` marks it a candidate, to be tested before the decision), and renders the naming layer (`tools/layer.py`): a
 module `mcpplibs.mwrap.<lib>` that imports the third-party module and exports every name the
 headers declare, and `mcpplibs.mwrap.<lib>.macros` with the third party's macro constants. Keep the
 third party's `[skip]` list in `surface.toml`, write the tests (`modules/sqlite3/tests`), and check
-that the audit passes. A candidate becomes certified when it meets
-[the admission rules](collection.md#what-is-admitted).
+that the audit passes. Merging the reviewed pull request admits it; a candidate is admitted by
+removing its `status`.
 
 Moving the pin: change the tag in `mcpp.toml` and the `version` in the catalog, re-render with
 `python3 tools/layer.py <lib>`; the difference of `src/` is what the review reads.

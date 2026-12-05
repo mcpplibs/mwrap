@@ -58,8 +58,8 @@ mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
 
 第三方封装另外要求：
 
-- 封装仓库 star 大于 100（必要条件，不是充分条件）；
-- 已以 `<owner>.mwrap.<lib>` 登记在 mcpp-index，有不可变的 `mwrap-<version>` tag；
+- 是有人在用的封装：封装仓库 star 大于 100 是参考，不是硬性规则；由仓库维护者裁定，已经审核收录的库不受此限制；
+- 以不可变的 `mwrap-<version>` tag 发布（以 `<owner>.mwrap.<lib>` 登记在 mcpp-index；登记之前，集合用 `git` 锁定其发布 tag）；
 - 通过集合的门禁：导出审计、测试与模板、三平台 CI、双语 README；
 - 提议：没有 `build.mcpp`，或其 `build.mcpp` 单独评审；锁定的归档镜像到组织可控的位置；每次升级锁定都重新评审。
 
@@ -68,11 +68,11 @@ mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
 | 状态 | 位置 | 含义 |
 |---|---|---|
 | 已登记 | mcpp-index | 可安装；任何人都可登记封装 |
-| 候选 | 本仓库，`status = "candidate"` | 在这里测试；尚未满足全部收录条件；发版时拒绝 |
+| 候选 | 本仓库，`status = "candidate"` | 在这里测试，尚未决定收录；发版时拒绝 |
 | 已认证 | 某次发布的名单 | 随该次发布 |
 
-第三方试点 `sqlite3`（`sunrisepeak.mwrap.sqlite3`）是候选：仓库是新建的，不到 100 star，且通过发布 tag
-而不是索引使用。
+经评审合入的 PR 加入的库即为已收录（已认证）；`candidate` 用于需要先在这里测试、再做决定的库。第三方试点 `sqlite3`
+（`sunrisepeak.mwrap.sqlite3`）已收录：仓库是新建的，不到 100 star，评审接受了这一点；登记到索引之前，用发布 tag 锁定。
 
 ## 角色
 

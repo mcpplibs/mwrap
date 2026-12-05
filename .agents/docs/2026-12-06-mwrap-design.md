@@ -2,7 +2,8 @@
 
 > 日期：2026-12-06
 > 状态：草案，待 review。PR1 建立了基础结构（清单、核心模块、CI、工具、规范镜像、名单），并实现了第一批库：
-> 内置 cjson、lz4、utf8proc，官方独立 zlib、zstd、lua，第三方试点 sqlite3（`sunrisepeak.mwrap.sqlite3`，候选）。
+> 内置 cjson、lz4、utf8proc，官方独立 zlib、zstd、lua，第三方试点 sqlite3（`sunrisepeak.mwrap.sqlite3`，已收录）；
+> review 后又把 slint、godot-cpp、llama.cpp 加为 feature，共 10 个。
 > 包尚未发布。实现中的实测结果写在第 12 节。
 > 标注约定：未标注的条目是讨论中已确定的方向；标【提议】的是起草时补充、需要确认的；
 > 标【待验证】的是依赖 mcpp 引擎行为、尚未实测的。
@@ -209,7 +210,7 @@ mwrap 的核心目标是对 C 和 C++ 的基础设施做模块化支持，所以
 
 ### 6.3 认证第三方的附加条件
 
-- 封装仓库 star 大于 100。star 是必要条件，不是充分条件。
+- 封装仓库 star 大于 100 是参考，不是硬性规则：由仓库维护者裁定，已经审核收录的库不受此限制（review 确定）。
 - 已以 `<owner>.mwrap.<lib>` 登记在 mcpp-index，有不可变的 tag 发布。
 - 通过 mwrap 的门禁：导出审计、模板测试、三平台 CI、双语 README、可运行模板。
 - 【提议】不带 `build.mcpp`，或经单独评审（它在使用者构建时执行代码）。
@@ -342,8 +343,9 @@ upstreams/<lib>/
 `upstream`、`repo`、`featured`，以及 `status`（`certified` 默认，或 `candidate`）和 `maintainers`
 （内置库和第三方必填）。【提议】后续补充：语言、平台；由 `maintainers` 生成 CODEOWNERS。
 名单共 52 个库、12 类：索引中现有的 48 个官方封装（读自 mcpp-index `pkgs/mwrap/`，提交 c439c78b），
-加上 3 个内置库和 1 个第三方候选；其中 7 个已是 feature。README 的表格标出每个库的 feature（不是 feature 的写 —）
-和来源（内置、官方包、第三方包、候选）。不折叠的常用库小表改为 6 个已是 feature 的库，其余按分类折叠。
+加上 3 个内置库和 1 个第三方；其中 10 个已是 feature。每条记录还有一句话简介 `summary`/`summary_zh` 和上游地址
+`homepage`。README 表格四列：库 / `feature`（不是 feature 的只写库名）、简介、mwrap（内置，或包名与版本、链到封装仓库）、
+上游（版本，链到上游项目）。不折叠的常用库小表是 6 个已是 feature 的库，其余按分类折叠。
 
 ## 10. 加库 SOP
 
@@ -405,7 +407,9 @@ upstreams/<lib>/
 8. **feature 不能加 include 目录**：feature 的表不接受 `include_dirs`，所以宏头文件统一放在 `include/mwrap/<lib>/`。
 9. **`runtime.deploy` 不能按 feature 生效**（原待验证第 1 条）：只开 `zlib` 时，`[[runtime.deploy]]` 列出的 cjson 许可证
    也被部署；而 compat 包自己不部署上游许可证。为了不漏掉已启用库的许可声明，内置库的上游文档全部无条件部署
-   （到 `licenses/mwrap/upstreams/<lib>/`），由 `check_repo.py` 保证每份都在部署列表里。多部署未启用库的许可证无害，
+   （到 `licenses/mwrap/upstreams/<lib>/`），由 `check_repo.py` 保证每份都被部署。部署项的 `from` 支持 glob
+   （mcpp 2026.11.17.1 起），所以只要两条：`from = "{LICENSE,NOTICE}"` 和 `from = "upstreams/*/**"`（后者保留
+   `<lib>/` 下的相对路径，连同 `upstream.toml` 一起部署），加库不用再改。多部署未启用库的许可证无害，
    漏部署才有问题。若 mcpp 支持按 feature 部署，可再收紧（建议向 mcpp 提需求，尚未提）。
 10. **统一命名层的两跳导出**（原待验证第 4 条）：Clang 23 正常；GCC 16.1/16.2 读不回再导出的"结构体标签兼同名
     typedef"，见 5.4，已用在全局模块片段包含上游头文件的办法绕过。宏常量用逐名 using 声明导出。
@@ -422,30 +426,30 @@ upstreams/<lib>/
 
 ## 13. 待决问题
 
-需要 review 时确定：
+review 已确定：
 
-1. ~~总入口的包名~~ 已定：保持 `mcpplibs.mwrap`。键只在与 `mcpplibs.mwrap.<lib>` 同表时加引号（第 12 节第 4 条）。
-2. 总版本的格式和发布节奏。清单暂用 `0.1.0`：以后改成日历版本 `YYYY.M.N` 是单调递增的，
-   反过来则不行，所以这个起点对两种选择都安全。
-3. 上游"非新库"的年限（提议滚动 3 年，按项目谱系）。
-4. 现有官方封装里更像框架或应用层的几个（slint、godot-cpp、llama.cpp）是否进入总入口的 feature。
-   提议不进。名单列出全部官方封装，是否成为 feature 是另一回事：目前只有 zlib、zstd、lua 三个是 feature。
-5. ~~第三方试点选哪个库~~ 已实现：sqlite3，仓库 [Sunrisepeak/sqlite3-m](https://github.com/Sunrisepeak/sqlite3-m)，
-   包 `sunrisepeak.mwrap.sqlite3` 3.45.3，tag `mwrap-3.45.3`，四平台 CI 通过。尚未登记到 mcpp-index（需要向索引提 PR）。
-6. 试点仓库达不到 100 star。现在的做法是名单里标 `status = "candidate"`：它在本仓库测试、README 标为候选，
-   但发版时应被拒绝（发布检查尚未实现）。另一种做法是在规范里明写启动期例外。
-7. 规范两边同文时以哪边为先：改动先在哪个仓库提，另一边跟进。
-8. 分类的划分（新增了"数据库"）和 README 里不折叠的常用库：已改为 6 个已是 feature 的库（zlib、Zstandard、LZ4、Lua、
-   cJSON、SQLite）。
-9. 名单里的版本会随各封装发版而落后于索引。是把它当作"锁定版本"接受滞后，还是加一个定期同步的任务。
-10. 内置库的封装维护者暂填 `Sunrisepeak`。
-11. `runtime.deploy` 无条件部署所有内置库的上游许可证（第 12 节第 9 条）是否可接受，以及是否向 mcpp 提按 feature 部署的需求。
+1. 总入口的包名保持 `mcpplibs.mwrap`；键只在与 `mcpplibs.mwrap.<lib>` 同表时加引号（第 12 节第 4 条）。
+2. 总版本：按提议。现在是 `0.1.0`，方向是日历版本 `YYYY.M.N`、固定节奏、发版前冻结（`0.1.0` 之后改日历版本仍单调递增）。
+3. 第三方的 100 star 只是参考，由仓库维护者裁定；已经审核收录的库不受此限制。sqlite3 试点据此收录，名单里不再标候选；
+   `candidate` 状态保留给"先在这里测试、再做决定"的库（`new_lib.py --candidate`）。
+4. slint、godot-cpp、llama.cpp 加入总入口的 feature。
+5. 内置库的封装维护者填 `Sunrisepeak`。
+6. 第三方试点是 sqlite3（Sunrisepeak/sqlite3-m，`sunrisepeak.mwrap.sqlite3` 3.45.3，tag `mwrap-3.45.3`）。
+
+仍待确定：
+
+1. 上游"非新库"的年限（提议滚动 3 年，按项目谱系）。
+2. 规范两边同文时以哪边为先：改动先在哪个仓库提，另一边跟进。
+3. 分类的划分（新增了"数据库"）。
+4. 名单里的版本会随各封装发版而落后于索引：当作锁定版本接受滞后，还是加一个定期同步的任务。
+5. 内置库的上游许可证无条件部署（未启用的库也部署）是否可接受；是否向 mcpp 提按 feature 部署的需求。
+6. sqlite3-m 登记到 mcpp-index。
 
 ## 14. 分期
 
 | PR | 内容 | 状态 |
 |---|---|---|
 | PR1（本 PR） | 设计方案、README、清单与核心模块、`modules/` 与 `upstreams/` 的结构、名单与 README 表格、工具、CI、规范镜像 | 已完成 |
-| PR1（本 PR，续） | 第一批库：内置 cjson、lz4、utf8proc；官方 zlib、zstd、lua；第三方候选 sqlite3。导出审计、命名层渲染、模板与模板测试、加库工具与 skill、集合规则与贡献文档 | 已完成，待 review |
+| PR1（本 PR，续） | 第一批库：内置 cjson、lz4、utf8proc；官方 zlib、zstd、lua、slint、godot-cpp、llama.cpp；第三方 sqlite3。导出审计、命名层渲染、模板与模板测试、加库工具与 skill、集合规则与贡献文档 | 已完成，待 review |
 | 下一步 | 第 12 节剩余实测；sqlite3-m 登记到 mcpp-index；发布检查（拒绝候选、锁定名单）与发布 workflow | |
 | 之后 | 集合规则写成规范，两边一起改写"官方关键字"一条；共享工具与可复用 workflow 供独立 `-m` 仓库使用；更多库；第一个 mwrap 版本 | |

@@ -20,9 +20,10 @@ What it writes (it refuses to touch a library that exists):
                (tools/layer.py);
 
 and for every kind the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry
-in catalog.toml (a third party starts as a candidate; an official wrapper the catalog already
-lists keeps its entry). A built-in library's documents are deployed (runtime.deploy). Paths of --header, --include and
---document are inside the archive (for example cJSON-1.7.19/cJSON.h).
+in catalog.toml (`--candidate` marks a third party a candidate; an official wrapper the catalog already
+lists keeps its entry). A built-in library's documents are deployed by the root manifest's glob
+`upstreams/*/**`, with nothing to add. Paths of --header, --include and --document are inside
+the archive (for example cJSON-1.7.19/cJSON.h).
 
 Then: review the drafts, write the tests, run `python3 tools/surface.py check <lib>`,
 `python3 tools/test_module.py <lib>`, `python3 tools/check_repo.py` and
@@ -74,7 +75,10 @@ def add_feature(lib: str, body: str, deps: str) -> None:
     text = path.read_text(encoding="utf-8")
     features_end = text.index("\n\n", text.index("[features]"))
     text = text[:features_end] + f"\n{lib.ljust(11)} = {body}" + text[features_end:]
+    # Before the deploy entries and the comment block that heads them.
     anchor = text.index("\n[[runtime.deploy]]") if "\n[[runtime.deploy]]" in text else len(text)
+    while text.rfind("\n", 0, anchor) >= 0 and text[text.rfind("\n", 0, anchor) + 1:anchor].startswith("#"):
+        anchor = text.rfind("\n", 0, anchor)
     text = text[:anchor].rstrip("\n") + f"\n\n[feature-deps.{lib}]\n{deps}\n" + text[anchor:]
     path.write_text(text, encoding="utf-8")
     print(f"added the feature {lib} to mcpp.toml")
@@ -125,13 +129,6 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "builtin",
                  "upstream": arguments.upstream or arguments.compat_version,
                  "maintainers": arguments.maintainer or None})
-    path = ROOT / "mcpp.toml"
-    deploys = "".join(f'\n[[runtime.deploy]]\nfrom = "upstreams/{lib}/{Path(*Path(d).parts[1:]).as_posix()}"\n'
-                      f'to   = "licenses/mwrap/upstreams/{lib}'
-                      f'{"" if len(Path(d).parts) == 2 else "/" + Path(*Path(d).parts[1:-1]).as_posix()}"\n'
-                      for d in arguments.document)
-    path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n" + deploys, encoding="utf-8")
-    print(f"deployed the upstream documents of {lib} in mcpp.toml")
     surface.skeleton(lib, f"mcpplibs.mwrap.{lib}")
 
 
@@ -160,7 +157,7 @@ def third_party(lib: str, arguments: argparse.Namespace) -> None:
                 f'{arguments.package} = {{ git = "https://github.com/{arguments.repo}.git", tag = "mwrap-{arguments.version}" }}')
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "third-party",
                  "package": arguments.package, "version": arguments.version, "upstream": arguments.upstream,
-                 "repo": arguments.repo, "status": "candidate", "maintainers": arguments.maintainer or None})
+                 "repo": arguments.repo, "status": "candidate" if arguments.candidate else None, "maintainers": arguments.maintainer or None})
     import layer  # noqa: PLC0415  (after the files it reads exist)
     for path, text in layer.render(lib).items():
         write(path, text)
@@ -175,6 +172,8 @@ def main() -> int:
     for option in ("--compat-version", "--source", "--sha256", "--license", "--version", "--upstream",
                    "--package", "--repo"):
         parser.add_argument(option)
+    parser.add_argument("--candidate", action="store_true",
+                        help="third-party: tested here before the decision to admit it (status = candidate)")
     for option in ("--header", "--include", "--prefix", "--document", "--maintainer"):
         parser.add_argument(option, action="append", default=[])
     arguments = parser.parse_args()
