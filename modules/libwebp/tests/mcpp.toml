@@ -1,0 +1,14 @@
+# The tests of libwebp, migrated from mcpplibs/libwebp-m at mwrap-1.5.0.1: a consumer of the collection, by path.
+[package]
+name    = "libwebp-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["libwebp"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

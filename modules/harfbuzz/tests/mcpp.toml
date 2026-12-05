@@ -1,0 +1,10 @@
+# The tests of harfbuzz, migrated from mcpplibs/harfbuzz-m at mwrap-14.3.0.1: a consumer of the collection, by path.
+[package]
+name    = "harfbuzz-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["harfbuzz"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

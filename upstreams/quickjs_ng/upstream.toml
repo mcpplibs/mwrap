@@ -1,0 +1,25 @@
+# Where modules/quickjs_ng comes from. Migrated from mcpplibs/quickjs-ng-m at mwrap-0.17.0.1; tools/check_repo.py checks
+# the documents below.
+name     = "QuickJS-ng"
+version  = "0.17.0"
+license  = "MIT AND Unicode-3.0"
+source   = "https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz"
+sha256   = "559bc4c420475e55c7ab4510adbc562f55d7524d75e8e89d79ce4bb02f5687d9"
+provider = "compat.quickjs-ng@0.17.0"
+migrated-from = "mcpplibs/quickjs-ng-m@mwrap-0.17.0.1"
+note     = "Nothing of QuickJS-ng is vendored: the engine is compat.quickjs-ng 0.17.0, built from the same tarball (without quickjs-libc). Its README and license are retained here."
+
+[[document]]
+path   = "quickjs-ng/README.md"
+source = "https://github.com/quickjs-ng/quickjs/blob/v0.17.0/README.md"
+sha256 = "fe2760de5a67464245431d4916c9ad190a29ecc041e0f6c28bcce5d0d6fbfc3b"
+
+[[document]]
+path   = "quickjs-ng/LICENSE"
+source = "https://github.com/quickjs-ng/quickjs/blob/v0.17.0/LICENSE"
+sha256 = "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/quickjs-ng-m/blob/mwrap-0.17.0.1/NOTICE"
+sha256 = "66e1aba48a625dd522d70fe3ed84eb6334cdd17e74d2e487ed67baa45812fe16"

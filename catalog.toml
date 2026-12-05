@@ -1,0 +1,728 @@
+# The libraries of the collection: what README.md and README.zh.md list, and what
+# tools/check_repo.py holds the repository to. One [[library]] per library.
+#
+#   kind           builtin     wrapped in this repository: modules/<lib>/, upstreams/<lib>/, templates/<lib>*
+#                  standalone  a complex wrapper of its own repository, mcpplibs/<lib>-m, package
+#                              mcpplibs.mwrap.<lib> (vendored sources, build.mcpp, patches, build-time
+#                              tools, target-dependent dependencies)
+#   summary        one sentence on what the library is for (summary_zh: the same in Chinese)
+#   homepage       the upstream project
+#   upstream       the upstream version the library wraps
+#   package        a standalone library's package; version: the version this collection lists
+#   migrated-from  a built-in library that was a repository of its own: the <repo>@<tag> it came from
+#   status         certified (the default): in the collection's next version
+#                  candidate: tested here, not yet admitted; a release refuses it
+#   maintainers    who answers for a built-in library's wrapper
+#
+# A library is a feature of the collection when mcpp.toml declares it (every built-in library
+# does; a standalone one once it is wired in); the others are listed so that the collection names
+# every official wrapper.
+#
+# The official entries were read from mcpp-index (pkgs/mwrap/) at commit c439c78b.
+
+[[category]]
+id = "compression"
+en = "Compression"
+zh = "压缩"
+
+[[category]]
+id = "crypto"
+en = "Cryptography and hashing"
+zh = "加密与哈希"
+
+[[category]]
+id = "text"
+en = "Text and fonts"
+zh = "文本与字体"
+
+[[category]]
+id = "image"
+en = "Images"
+zh = "图像"
+
+[[category]]
+id = "media"
+en = "Audio and video"
+zh = "音频与视频"
+
+[[category]]
+id = "scripting"
+en = "Scripting and language bindings"
+zh = "脚本与语言绑定"
+
+[[category]]
+id = "rpc"
+en = "Serialization and RPC"
+zh = "序列化与 RPC"
+
+[[category]]
+id = "database"
+en = "Databases"
+zh = "数据库"
+
+[[category]]
+id = "base"
+en = "Base libraries and runtime"
+zh = "基础库与运行时"
+
+[[category]]
+id = "geometry"
+en = "Geometry, physics and animation"
+zh = "几何、物理与动画"
+
+[[category]]
+id = "ui"
+en = "GUI and platform"
+zh = "图形界面与平台"
+
+[[category]]
+id = "ai"
+en = "AI inference"
+zh = "AI 推理"
+
+[[library]]
+name          = "zlib"
+title         = "zlib"
+summary       = "Deflate compression and gzip/zlib streams"
+summary_zh    = "Deflate 压缩与 gzip/zlib 流"
+homepage      = "https://github.com/madler/zlib"
+category      = "compression"
+kind          = "builtin"
+upstream      = "1.3.2"
+migrated-from = "mcpplibs/zlib-m@mwrap-1.3.2.1"
+maintainers   = ["Sunrisepeak"]
+featured      = true
+
+[[library]]
+name          = "zstd"
+title         = "Zstandard"
+summary       = "Fast compression with high ratios"
+summary_zh    = "高压缩比的快速压缩"
+homepage      = "https://github.com/facebook/zstd"
+category      = "compression"
+kind          = "builtin"
+upstream      = "1.5.7"
+migrated-from = "mcpplibs/zstd-m@mwrap-1.5.7.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "xz"
+title         = "XZ Utils (liblzma)"
+summary       = "LZMA2 compression (.xz, .lzma)"
+summary_zh    = "LZMA2 压缩（.xz、.lzma）"
+homepage      = "https://github.com/tukaani-project/xz"
+category      = "compression"
+kind          = "builtin"
+upstream      = "5.8.3"
+migrated-from = "mcpplibs/xz-m@mwrap-5.8.3.2"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "libarchive"
+title         = "libarchive"
+summary       = "Reading and writing tar, zip, 7z and other archives"
+summary_zh    = "读写 tar、zip、7z 等归档格式"
+homepage      = "https://github.com/libarchive/libarchive"
+category      = "compression"
+kind          = "builtin"
+upstream      = "3.8.7"
+migrated-from = "mcpplibs/libarchive-m@mwrap-3.8.7.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name        = "lz4"
+title       = "LZ4"
+summary     = "Extremely fast compression, block and frame formats"
+summary_zh  = "极快的压缩，块格式与帧格式"
+homepage    = "https://github.com/lz4/lz4"
+category    = "compression"
+kind        = "builtin"
+upstream    = "1.10.0"
+maintainers = ["Sunrisepeak"]
+
+[[library]]
+name       = "openssl"
+title      = "OpenSSL"
+summary    = "TLS and general-purpose cryptography"
+summary_zh = "TLS 与通用密码学"
+homepage   = "https://github.com/openssl/openssl"
+category   = "crypto"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.openssl"
+version    = "3.5.9"
+upstream   = "3.5.9"
+repo       = "mcpplibs/openssl-m"
+
+[[library]]
+name          = "mbedtls"
+title         = "Mbed TLS"
+summary       = "Compact TLS and cryptography for embedded use"
+summary_zh    = "面向嵌入式的轻量 TLS 与密码学"
+homepage      = "https://github.com/Mbed-TLS/mbedtls"
+category      = "crypto"
+kind          = "builtin"
+upstream      = "3.6.8"
+migrated-from = "mcpplibs/mbedtls-m@mwrap-3.6.8.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "xxhash"
+title         = "xxHash"
+summary       = "Extremely fast non-cryptographic hashing"
+summary_zh    = "极快的非加密哈希"
+homepage      = "https://github.com/Cyan4973/xxHash"
+category      = "crypto"
+kind          = "builtin"
+upstream      = "0.8.3"
+migrated-from = "mcpplibs/xxhash-m@mwrap-0.8.3.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "freetype"
+title         = "FreeType"
+summary       = "Font loading and glyph rasterization"
+summary_zh    = "字体加载与字形光栅化"
+homepage      = "https://gitlab.freedesktop.org/freetype/freetype"
+category      = "text"
+kind          = "builtin"
+upstream      = "2.13.3"
+migrated-from = "mcpplibs/freetype-m@mwrap-2.13.3.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "harfbuzz"
+title         = "HarfBuzz"
+summary       = "Text shaping for every script"
+summary_zh    = "适用于各种文字的文本整形"
+homepage      = "https://github.com/harfbuzz/harfbuzz"
+category      = "text"
+kind          = "builtin"
+upstream      = "14.3.0"
+migrated-from = "mcpplibs/harfbuzz-m@mwrap-14.3.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "fribidi"
+title         = "GNU FriBidi"
+summary       = "The Unicode bidirectional algorithm"
+summary_zh    = "Unicode 双向文本算法"
+homepage      = "https://github.com/fribidi/fribidi"
+category      = "text"
+kind          = "builtin"
+upstream      = "1.0.16"
+migrated-from = "mcpplibs/fribidi-m@mwrap-1.0.16.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "sheenbidi"
+title         = "SheenBidi"
+summary       = "A fast Unicode bidirectional algorithm"
+summary_zh    = "快速的 Unicode 双向文本算法"
+homepage      = "https://github.com/Tehreer/SheenBidi"
+category      = "text"
+kind          = "builtin"
+upstream      = "3.0.0"
+migrated-from = "mcpplibs/sheenbidi-m@mwrap-3.0.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "md4c"
+title      = "MD4C"
+summary    = "CommonMark and GFM Markdown parsing"
+summary_zh = "CommonMark 与 GFM Markdown 解析"
+homepage   = "https://github.com/mity/md4c"
+category   = "text"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.md4c"
+version    = "0.5.3.1"
+upstream   = "0.5.3"
+repo       = "mcpplibs/md4c-m"
+
+[[library]]
+name        = "utf8proc"
+title       = "utf8proc"
+summary     = "Unicode normalization, case folding and graphemes for UTF-8"
+summary_zh  = "UTF-8 的 Unicode 规范化、大小写折叠与字素"
+homepage    = "https://github.com/JuliaStrings/utf8proc"
+category    = "text"
+kind        = "builtin"
+upstream    = "2.10.0"
+maintainers = ["Sunrisepeak"]
+
+[[library]]
+name          = "libpng"
+title         = "libpng"
+summary       = "Reading and writing PNG images"
+summary_zh    = "读写 PNG 图像"
+homepage      = "https://github.com/pnggroup/libpng"
+category      = "image"
+kind          = "builtin"
+upstream      = "1.6.43"
+migrated-from = "mcpplibs/libpng-m@mwrap-1.6.43.1"
+maintainers   = ["Sunrisepeak"]
+featured      = true
+
+[[library]]
+name       = "libjpeg_turbo"
+title      = "libjpeg-turbo"
+summary    = "SIMD-accelerated JPEG coding"
+summary_zh = "SIMD 加速的 JPEG 编解码"
+homepage   = "https://github.com/libjpeg-turbo/libjpeg-turbo"
+category   = "image"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.libjpeg_turbo"
+version    = "3.2.1"
+upstream   = "3.2.1"
+repo       = "mcpplibs/libjpeg-turbo-m"
+
+[[library]]
+name          = "libwebp"
+title         = "libwebp"
+summary       = "Encoding and decoding WebP images"
+summary_zh    = "WebP 图像编解码"
+homepage      = "https://github.com/webmproject/libwebp"
+category      = "image"
+kind          = "builtin"
+upstream      = "1.5.0"
+migrated-from = "mcpplibs/libwebp-m@mwrap-1.5.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "wuffs"
+title         = "Wuffs"
+summary       = "Memory-safe decoders for images and compressed data"
+summary_zh    = "内存安全的图像与压缩数据解码器"
+homepage      = "https://github.com/google/wuffs"
+category      = "image"
+kind          = "builtin"
+upstream      = "0.3.6"
+migrated-from = "mcpplibs/wuffs-m@mwrap-0.3.6"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "basis_universal"
+title      = "Basis Universal"
+summary    = "Supercompressed GPU textures (KTX2, .basis)"
+summary_zh = "超压缩 GPU 纹理（KTX2、.basis）"
+homepage   = "https://github.com/BinomialLLC/basis_universal"
+category   = "image"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.basis_universal"
+version    = "2.50.1"
+upstream   = "2.50"
+repo       = "mcpplibs/basis-universal-m"
+
+[[library]]
+name       = "opencv"
+title      = "OpenCV"
+summary    = "Computer vision and image processing"
+summary_zh = "计算机视觉与图像处理"
+homepage   = "https://github.com/opencv/opencv"
+category   = "image"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.opencv"
+version    = "5.0.0.1"
+upstream   = "5.0.0"
+repo       = "mcpplibs/opencv-m"
+
+[[library]]
+name       = "ffmpeg"
+title      = "FFmpeg"
+summary    = "Decoding, encoding and muxing audio and video"
+summary_zh = "音视频编解码与封装"
+homepage   = "https://ffmpeg.org/"
+category   = "media"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.ffmpeg"
+version    = "8.1.2.1"
+upstream   = "8.1.2"
+repo       = "mcpplibs/ffmpeg-m"
+
+[[library]]
+name          = "libvpx"
+title         = "libvpx"
+summary       = "VP8 and VP9 video coding"
+summary_zh    = "VP8 与 VP9 视频编解码"
+homepage      = "https://github.com/webmproject/libvpx"
+category      = "media"
+kind          = "builtin"
+upstream      = "1.17.0"
+migrated-from = "mcpplibs/libvpx-m@mwrap-1.17.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "opus"
+title         = "Opus"
+summary       = "The Opus speech and audio codec"
+summary_zh    = "Opus 语音与音频编解码"
+homepage      = "https://github.com/xiph/opus"
+category      = "media"
+kind          = "builtin"
+upstream      = "1.6.1"
+migrated-from = "mcpplibs/opus-m@mwrap-1.6.1.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "miniaudio"
+title         = "miniaudio"
+summary       = "Audio playback, capture and decoding in one library"
+summary_zh    = "单库实现音频播放、录制与解码"
+homepage      = "https://github.com/mackron/miniaudio"
+category      = "media"
+kind          = "builtin"
+upstream      = "0.11.25"
+migrated-from = "mcpplibs/miniaudio-m@mwrap-0.11.25.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "dr_libs"
+title         = "dr_libs"
+summary       = "Single-file decoders for WAV, FLAC and MP3"
+summary_zh    = "WAV、FLAC、MP3 单文件解码器"
+homepage      = "https://github.com/mackron/dr_libs"
+category      = "media"
+kind          = "builtin"
+upstream      = "2026.03.03"
+migrated-from = "mcpplibs/dr_libs-m@mwrap-2026.03.03.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "lua"
+title         = "Lua"
+summary       = "The embeddable Lua language"
+summary_zh    = "可嵌入的 Lua 语言"
+homepage      = "https://www.lua.org/"
+category      = "scripting"
+kind          = "builtin"
+upstream      = "5.4.7"
+migrated-from = "mcpplibs/lua-m@mwrap-5.4.7.1"
+maintainers   = ["Sunrisepeak"]
+featured      = true
+
+[[library]]
+name          = "quickjs_ng"
+title         = "QuickJS-ng"
+summary       = "A small embeddable JavaScript engine"
+summary_zh    = "小巧的可嵌入 JavaScript 引擎"
+homepage      = "https://github.com/quickjs-ng/quickjs"
+category      = "scripting"
+kind          = "builtin"
+upstream      = "0.17.0"
+migrated-from = "mcpplibs/quickjs-ng-m@mwrap-0.17.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "pocketpy"
+title         = "PocketPy"
+summary       = "A lightweight embeddable Python interpreter"
+summary_zh    = "轻量的可嵌入 Python 解释器"
+homepage      = "https://github.com/pocketpy/pocketpy"
+category      = "scripting"
+kind          = "builtin"
+upstream      = "2.2.0"
+migrated-from = "mcpplibs/pocketpy-m@mwrap-2.2.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "nanobind"
+title      = "nanobind"
+summary    = "Small, fast Python bindings for C++"
+summary_zh = "小巧高效的 C++ Python 绑定"
+homepage   = "https://github.com/wjakob/nanobind"
+category   = "scripting"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.nanobind"
+version    = "3.1.0"
+upstream   = "3.1.0"
+repo       = "mcpplibs/nanobind-m"
+
+[[library]]
+name       = "protobuf"
+title      = "Protocol Buffers"
+summary    = "Protocol Buffers serialization"
+summary_zh = "Protocol Buffers 序列化"
+homepage   = "https://github.com/protocolbuffers/protobuf"
+category   = "rpc"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.protobuf"
+version    = "35.1"
+upstream   = "35.1"
+repo       = "mcpplibs/protobuf-m"
+
+[[library]]
+name       = "grpc"
+title      = "gRPC"
+summary    = "RPC over HTTP/2 with Protocol Buffers"
+summary_zh = "基于 HTTP/2 与 Protocol Buffers 的 RPC"
+homepage   = "https://github.com/grpc/grpc"
+category   = "rpc"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.grpc"
+version    = "1.83.0.1"
+upstream   = "1.83.0"
+repo       = "mcpplibs/grpc-m"
+
+[[library]]
+name        = "cjson"
+title       = "cJSON"
+summary     = "An ultralightweight JSON parser and printer"
+summary_zh  = "超轻量的 JSON 解析与输出"
+homepage    = "https://github.com/DaveGamble/cJSON"
+category    = "rpc"
+kind        = "builtin"
+upstream    = "1.7.19"
+maintainers = ["Sunrisepeak"]
+featured    = true
+
+[[library]]
+name          = "sqlite3"
+title         = "SQLite"
+summary       = "The embedded SQL database engine"
+summary_zh    = "嵌入式 SQL 数据库引擎"
+homepage      = "https://sqlite.org/"
+category      = "database"
+kind          = "builtin"
+upstream      = "3.45.3"
+migrated-from = "Sunrisepeak/sqlite3-m@5c00566"
+maintainers   = ["Sunrisepeak"]
+featured      = true
+
+[[library]]
+name          = "libc"
+title         = "C standard library"
+summary       = "The C standard library of ISO C17, from the target"
+summary_zh    = "目标平台提供的 ISO C17 标准库"
+homepage      = "https://www.iso.org/standard/74528.html"
+category      = "base"
+kind          = "builtin"
+upstream      = "ISO C17"
+migrated-from = "mcpplibs/libc-m@mwrap-17.0.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "abseil"
+title         = "Abseil"
+summary       = "Google's C++ common libraries"
+summary_zh    = "Google 的 C++ 基础库"
+homepage      = "https://github.com/abseil/abseil-cpp"
+category      = "base"
+kind          = "builtin"
+upstream      = "20250512.1"
+migrated-from = "mcpplibs/abseil-m@mwrap-20250512.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "boost"
+title      = "Boost"
+summary    = "Peer-reviewed portable C++ libraries"
+summary_zh = "经同行评审的可移植 C++ 库"
+homepage   = "https://www.boost.org/"
+category   = "base"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.boost"
+version    = "1.92.0"
+upstream   = "1.92.0"
+repo       = "mcpplibs/boost-m"
+
+[[library]]
+name          = "mimalloc"
+title         = "mimalloc"
+summary       = "A compact, fast general-purpose allocator"
+summary_zh    = "紧凑高效的通用内存分配器"
+homepage      = "https://github.com/microsoft/mimalloc"
+category      = "base"
+kind          = "builtin"
+upstream      = "3.6.1"
+migrated-from = "mcpplibs/mimalloc-m@mwrap-3.6.1.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "concurrentqueue"
+title         = "moodycamel::ConcurrentQueue"
+summary       = "A fast lock-free multi-producer multi-consumer queue"
+summary_zh    = "快速的无锁多生产者多消费者队列"
+homepage      = "https://github.com/cameron314/concurrentqueue"
+category      = "base"
+kind          = "builtin"
+upstream      = "1.0.5"
+migrated-from = "mcpplibs/concurrentqueue-m@mwrap-1.0.5.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "box2d"
+title         = "Box2D"
+summary       = "2D rigid-body physics"
+summary_zh    = "二维刚体物理"
+homepage      = "https://github.com/erincatto/box2d"
+category      = "geometry"
+kind          = "builtin"
+upstream      = "3.2.0"
+migrated-from = "mcpplibs/box2d-m@mwrap-3.2.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "jolt"
+title      = "Jolt Physics"
+summary    = "Multithreaded 3D rigid-body physics"
+summary_zh = "多线程三维刚体物理"
+homepage   = "https://github.com/jrouwe/JoltPhysics"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.jolt"
+version    = "5.6.0"
+upstream   = "5.6.0"
+repo       = "mcpplibs/jolt-m"
+
+[[library]]
+name       = "manifold"
+title      = "Manifold"
+summary    = "Robust mesh Boolean operations"
+summary_zh = "稳健的网格布尔运算"
+homepage   = "https://github.com/elalish/manifold"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.manifold"
+version    = "3.5.5.1"
+upstream   = "3.5.5"
+repo       = "mcpplibs/manifold-m"
+
+[[library]]
+name       = "meshoptimizer"
+title      = "meshoptimizer"
+summary    = "Mesh optimization for GPU rendering"
+summary_zh = "面向 GPU 渲染的网格优化"
+homepage   = "https://github.com/zeux/meshoptimizer"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.meshoptimizer"
+version    = "1.3.1"
+upstream   = "1.3"
+repo       = "mcpplibs/meshoptimizer-m"
+
+[[library]]
+name       = "cgltf"
+title      = "cgltf"
+summary    = "Single-file glTF 2.0 loading and writing"
+summary_zh = "单文件 glTF 2.0 读写"
+homepage   = "https://github.com/jkuhlmann/cgltf"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.cgltf"
+version    = "1.15"
+upstream   = "1.15"
+repo       = "mcpplibs/cgltf-m"
+
+[[library]]
+name       = "recastnavigation"
+title      = "Recast & Detour"
+summary    = "Navigation meshes and pathfinding"
+summary_zh = "导航网格与寻路"
+homepage   = "https://github.com/recastnavigation/recastnavigation"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.recastnavigation"
+version    = "1.6.0.2"
+upstream   = "1.6.0"
+repo       = "mcpplibs/recastnavigation-m"
+
+[[library]]
+name       = "acl"
+title      = "Animation Compression Library"
+summary    = "Animation clip compression"
+summary_zh = "动画片段压缩"
+homepage   = "https://github.com/nfrechette/acl"
+category   = "geometry"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.acl"
+version    = "2.1.0"
+upstream   = "2.1.0"
+repo       = "mcpplibs/acl-m"
+
+[[library]]
+name       = "sdl3"
+title      = "SDL 3"
+summary    = "Windows, input, audio and graphics across platforms"
+summary_zh = "跨平台的窗口、输入、音频与图形"
+homepage   = "https://github.com/libsdl-org/SDL"
+category   = "ui"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.sdl3"
+version    = "3.4.18.1"
+upstream   = "3.4.18"
+repo       = "mcpplibs/sdl3-m"
+
+[[library]]
+name          = "imgui"
+title         = "Dear ImGui"
+summary       = "Immediate-mode GUI"
+summary_zh    = "即时模式 GUI"
+homepage      = "https://github.com/ocornut/imgui"
+category      = "ui"
+kind          = "builtin"
+upstream      = "1.92.8"
+migrated-from = "mcpplibs/imgui-m@mwrap-1.92.8.1"
+maintainers   = ["Sunrisepeak"]
+featured      = true
+
+[[library]]
+name       = "slint"
+title      = "Slint"
+summary    = "Declarative native GUI toolkit"
+summary_zh = "声明式原生 GUI 工具包"
+homepage   = "https://github.com/slint-ui/slint"
+category   = "ui"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.slint"
+version    = "1.19.0.3"
+upstream   = "1.19.0"
+repo       = "mcpplibs/slint-m"
+
+[[library]]
+name          = "accesskit"
+title         = "AccessKit"
+summary       = "Cross-platform UI accessibility"
+summary_zh    = "跨平台 UI 无障碍"
+homepage      = "https://github.com/AccessKit/accesskit-c"
+category      = "ui"
+kind          = "builtin"
+upstream      = "0.23.1"
+migrated-from = "mcpplibs/accesskit-m@mwrap-0.23.1.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name          = "godot_cpp"
+title         = "godot-cpp"
+summary       = "C++ bindings for Godot GDExtension"
+summary_zh    = "Godot GDExtension 的 C++ 绑定"
+homepage      = "https://github.com/godotengine/godot-cpp"
+category      = "ui"
+kind          = "builtin"
+upstream      = "10.0.0"
+migrated-from = "mcpplibs/godot-cpp-m@mwrap-10.0.0.1"
+maintainers   = ["Sunrisepeak"]
+
+[[library]]
+name       = "onnxruntime"
+title      = "ONNX Runtime"
+summary    = "ONNX model inference"
+summary_zh = "ONNX 模型推理"
+homepage   = "https://github.com/microsoft/onnxruntime"
+category   = "ai"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.onnxruntime"
+version    = "1.25.1.1"
+upstream   = "1.25.1"
+repo       = "mcpplibs/onnxruntime-m"
+
+[[library]]
+name       = "llamacpp"
+title      = "llama.cpp"
+summary    = "LLM inference in C/C++"
+summary_zh = "C/C++ 大语言模型推理"
+homepage   = "https://github.com/ggml-org/llama.cpp"
+category   = "ai"
+kind       = "standalone"
+package    = "mcpplibs.mwrap.llamacpp"
+version    = "b10069.2"
+upstream   = "b10069"
+repo       = "mcpplibs/llama.cpp-m"

@@ -1,0 +1,7 @@
+# The tests of the lz4 feature: a consumer of the collection, by path.
+[package]
+name    = "lz4-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["lz4"] }

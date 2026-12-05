@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check sqlite3): <sqlite3.h> of the amalgamation that
+# upstreams/sqlite3/upstream.toml records (the one compat.sqlite3 3.45.3 builds).
+headers  = ["sqlite-amalgamation-3450300/sqlite3.h"]
+include  = ["sqlite-amalgamation-3450300"]
+prefixes = ["sqlite3", "sqlite_", "SQLITE_", "SQLITE3_", "Fts5", "fts5", "FTS5_"]
+
+[skip]
+SQLITE_EXTERN = "the storage class of the header's variables (extern), not a value"
+SQLITE_STDCALL = "a calling-convention spelling (SQLITE_APICALL, empty off Windows), not a value"

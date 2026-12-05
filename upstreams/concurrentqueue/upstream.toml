@@ -1,0 +1,25 @@
+# Where modules/concurrentqueue comes from. Migrated from mcpplibs/concurrentqueue-m at mwrap-1.0.5.1; tools/check_repo.py checks
+# the documents below.
+name     = "moodycamel::ConcurrentQueue"
+version  = "1.0.5"
+license  = "BSD-2-Clause AND BSL-1.0"
+source   = "https://github.com/cameron314/concurrentqueue/archive/refs/tags/v1.0.5.tar.gz"
+sha256   = "4d6368a27492d86011fde5ca0cf386dce7c49cd425aa3d9b063ca6ec373a6ef3"
+provider = "compat.concurrentqueue@1.0.5"
+migrated-from = "mcpplibs/concurrentqueue-m@mwrap-1.0.5.1"
+note     = "Nothing of concurrentqueue is vendored: the headers (and, with the c-api feature, the C API sources) are compat.concurrentqueue 1.0.5's, from the same tarball. Its README and license are retained here. The conformance run builds the release's tests/unittests against the module, from the tarball downloaded at test time."
+
+[[document]]
+path   = "concurrentqueue/README.md"
+source = "https://github.com/cameron314/concurrentqueue/blob/v1.0.5/README.md"
+sha256 = "6dd0a6732be4ee5a9a6e2c7da5e4dc135f301e59c7d76bb4cf5d4a3ce269991f"
+
+[[document]]
+path   = "concurrentqueue/LICENSE.md"
+source = "https://github.com/cameron314/concurrentqueue/blob/v1.0.5/LICENSE.md"
+sha256 = "22331571e5e3dbe4c79ad715e23127bdf3beabd75052c953ddabf191ef799e14"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/concurrentqueue-m/blob/mwrap-1.0.5.1/NOTICE"
+sha256 = "c58e4930ec87e3a52a330f2c23edb52e52003f217607d54caa199f2478aabd17"

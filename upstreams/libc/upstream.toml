@@ -1,0 +1,14 @@
+# Where modules/libc comes from. Migrated from mcpplibs/libc-m at mwrap-17.0.0.1; tools/check_repo.py checks
+# the documents below.
+name     = "C standard library"
+version  = "ISO C17"
+license  = "NONE"
+source   = "ISO/IEC 9899:2018, Programming languages \u2014 C (C17), Annex B: the library summary"
+standard = true   # a standard, not an archive: the implementation is the target's
+migrated-from = "mcpplibs/libc-m@mwrap-17.0.0.1"
+note     = "Nothing is vendored and no upstream document is retained: the standard is not redistributable, and the implementation is the target's C library (glibc, musl, the Windows CRT, macOS libSystem, openkal-musl, mingw), selected by mcpp's target. tools/iso_c.toml lists the macro names of Annex B."
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/libc-m/blob/mwrap-17.0.0.1/NOTICE"
+sha256 = "607348a0a09437ba44d4f68a23c1d64c5634604e8fc45242b0cd3f8f221ce23b"

@@ -1,0 +1,25 @@
+# Where modules/mbedtls comes from. Migrated from mcpplibs/mbedtls-m at mwrap-3.6.8.1; tools/check_repo.py checks
+# the documents below.
+name     = "Mbed TLS"
+version  = "3.6.8"
+license  = "Apache-2.0"
+source   = "https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/mbedtls-3.6.8.tar.gz"
+sha256   = "245c192db137c25224b02f72c06f77144d1f2f29823648a022e20fc159b45260"
+provider = "compat.mbedtls@3.6.8"
+migrated-from = "mcpplibs/mbedtls-m@mwrap-3.6.8.1"
+note     = "Nothing of Mbed TLS is vendored: the library is compat.mbedtls 3.6.8's, from the same tag. Its README and license are retained here. tools/generate.py reads the headers of the compat.mbedtls package mcpp resolved, so the export list is audited against the library that is linked."
+
+[[document]]
+path   = "mbedtls/README.md"
+source = "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/README.md"
+sha256 = "6ea15aafaf9765a730b651eeb5376bf54b646c5ee5fcc6b7c80d6d0d209a3fb4"
+
+[[document]]
+path   = "mbedtls/LICENSE"
+source = "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/LICENSE"
+sha256 = "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/mbedtls-m/blob/mwrap-3.6.8.1/NOTICE"
+sha256 = "bb63eabe009b4efaabd0ea5708f6cbcbfca820753d4c63da5d412bbd8cd96409"

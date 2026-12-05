@@ -1,0 +1,7 @@
+# The tests of accesskit, migrated from mcpplibs/accesskit-m at mwrap-0.23.1.1: a consumer of the collection, by path.
+[package]
+name    = "accesskit-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["accesskit"] }

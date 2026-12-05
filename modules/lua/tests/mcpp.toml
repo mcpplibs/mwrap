@@ -1,0 +1,10 @@
+# The tests of lua, migrated from mcpplibs/lua-m at mwrap-5.4.7.1: a consumer of the collection, by path.
+[package]
+name    = "lua-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["lua"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

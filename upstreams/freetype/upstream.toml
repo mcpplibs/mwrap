@@ -1,0 +1,40 @@
+# Where modules/freetype comes from. Migrated from mcpplibs/freetype-m at mwrap-2.13.3.1; tools/check_repo.py checks
+# the documents below.
+name     = "FreeType"
+version  = "2.13.3"
+license  = "FreeType"
+source   = "https://github.com/freetype/freetype/archive/refs/tags/VER-2-15-0.tar.gz"
+sha256   = "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103"
+provider = "compat.freetype@2.13.3"
+migrated-from = "mcpplibs/freetype-m@mwrap-2.13.3.1"
+note     = "Nothing of FreeType is vendored: the library is compat.freetype 2.13.3, built from the same tarball. Its README, license selector, the FreeType License and the notices of the statically linked BDF and PCF drivers are retained here."
+
+[[document]]
+path   = "freetype/README"
+source = "https://gitlab.freedesktop.org/freetype/freetype/-/blob/VER-2-13-3/README"
+sha256 = "304b99f680248e42f9c656d36c8c41cda74cf6eebbc5af4d11c4abc1b0d9e2b9"
+
+[[document]]
+path   = "freetype/LICENSE.TXT"
+source = "https://gitlab.freedesktop.org/freetype/freetype/-/blob/VER-2-13-3/LICENSE.TXT"
+sha256 = "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+
+[[document]]
+path   = "freetype/docs/FTL.TXT"
+source = "https://gitlab.freedesktop.org/freetype/freetype/-/blob/VER-2-13-3/docs/FTL.TXT"
+sha256 = "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+
+[[document]]
+path   = "freetype/src/bdf/README"
+source = "https://gitlab.freedesktop.org/freetype/freetype/-/blob/VER-2-13-3/src/bdf/README"
+sha256 = "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+
+[[document]]
+path   = "freetype/src/pcf/README"
+source = "https://gitlab.freedesktop.org/freetype/freetype/-/blob/VER-2-13-3/src/pcf/README"
+sha256 = "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/freetype-m/blob/mwrap-2.13.3.1/NOTICE"
+sha256 = "3947908a3ac866655777c7c128dcd450a8edbcbc1ac17c1216876d9532ed2582"

@@ -1,0 +1,7 @@
+# The tests of libvpx, migrated from mcpplibs/libvpx-m at mwrap-1.17.0.1: a consumer of the collection, by path.
+[package]
+name    = "libvpx-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["libvpx"] }

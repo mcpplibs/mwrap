@@ -1,0 +1,4 @@
+[template]
+description  = "Build a JSON document with cJSON and round-trip it through LZ4: two features of mcpplibs.mwrap"
+default      = true
+post_message = "Run `mcpp run`. Add a library by adding its feature to the dependency in mcpp.toml."

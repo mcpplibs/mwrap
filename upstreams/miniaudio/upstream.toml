@@ -1,0 +1,25 @@
+# Where modules/miniaudio comes from. Migrated from mcpplibs/miniaudio-m at mwrap-0.11.25.1; tools/check_repo.py checks
+# the documents below.
+name     = "miniaudio"
+version  = "0.11.25"
+license  = "MIT-0 AND Unlicense"
+source   = "https://github.com/mackron/miniaudio/archive/refs/tags/0.11.25.tar.gz"
+sha256   = "b900edcffe979816e2560a0580b9b1216d674b4f17fbadeca8f777a7f8ab0274"
+provider = "compat.miniaudio@0.11.25"
+migrated-from = "mcpplibs/miniaudio-m@mwrap-0.11.25.1"
+note     = "Nothing of miniaudio is vendored: the library is compat.miniaudio 0.11.25, built from the same tag archive (upstream's miniaudio.c, which compiles miniaudio.h with MINIAUDIO_IMPLEMENTATION). Its README and license (a choice of the Unlicense / public domain or MIT No Attribution) are retained here."
+
+[[document]]
+path   = "miniaudio/README.md"
+source = "https://github.com/mackron/miniaudio/blob/0.11.25/README.md"
+sha256 = "3189aa9039ba073fab747948435e0fa5e279a32384c311ac87e9ff970eef037e"
+
+[[document]]
+path   = "miniaudio/LICENSE"
+source = "https://github.com/mackron/miniaudio/blob/0.11.25/LICENSE"
+sha256 = "457f1b500e0adf6bc059edddfa78a2f62012e7c3bb43476c20e0bd23b25ba0eb"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/miniaudio-m/blob/mwrap-0.11.25.1/NOTICE"
+sha256 = "43a978ba0566839682d944a706b4b79cd42fc7e375b9791769bef28e3dbd5e35"

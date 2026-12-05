@@ -1,0 +1,25 @@
+# Where modules/libarchive comes from. Migrated from mcpplibs/libarchive-m at mwrap-3.8.7.1; tools/check_repo.py checks
+# the documents below.
+name     = "libarchive"
+version  = "3.8.7"
+license  = "BSD-2-Clause AND BSD-3-Clause AND BSD-2-Clause-NetBSD AND CC0-1.0 AND OpenSSL AND Apache-2.0 AND public-domain"
+source   = "https://libarchive.org/downloads/libarchive-3.8.7.tar.gz"
+sha256   = "4b787cca6697a95c7725e45293c973c208cbdc71ae2279f30ef09f52472b9166"
+provider = "compat.libarchive@3.8.7"
+migrated-from = "mcpplibs/libarchive-m@mwrap-3.8.7.1"
+note     = "Nothing of libarchive is vendored: the library is compat.libarchive 3.8.7's, from the same tarball. Its README and license summary are retained here. The conformance run builds the release's libarchive/test suite against compat.libarchive, from the tarball downloaded at test time."
+
+[[document]]
+path   = "libarchive/README.md"
+source = "https://github.com/libarchive/libarchive/blob/v3.8.7/README.md"
+sha256 = "158527b45cc55cce474530d54e8c7e1a6fd3f57c6cf0967777421c07ea34398d"
+
+[[document]]
+path   = "libarchive/COPYING"
+source = "https://github.com/libarchive/libarchive/blob/v3.8.7/COPYING"
+sha256 = "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/libarchive-m/blob/mwrap-3.8.7.1/NOTICE"
+sha256 = "4c2377642229bd4fd168e21c37395a1a8cbd8953003136409100986098a5557b"
