@@ -175,6 +175,10 @@ def main() -> int:
     lines = [f"# The tests of {lib}, migrated from {repo} at {tag}: a consumer of the collection, by path.",
              "[package]", f'name    = "{lib}-tests"', 'version = "0.0.0"', "",
              "[dependencies]", f'mcpplibs.mwrap = {{ path = "../../..", features = ["{lib}"] }}']
+    if manifest.get("build", {}).get("cxxflags"):
+        # The repository's [build] cxxflags reached its own tests too (box2d: -ffp-contract=off).
+        lines[5:5] = ["[build]", "# The repository's [build] cxxflags, which reached its tests too.",
+                      f"cxxflags = {toml_value(manifest['build']['cxxflags'])}", ""]
     if dev:
         lines += ["", "[dev-dependencies]", *(f"{k} = {toml_value(v)}" for k, v in dev.items())]
     if nested or manifest.get("test"):

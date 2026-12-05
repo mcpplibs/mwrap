@@ -7,7 +7,9 @@ The rendering substitutes {{project.name}}, {{self.name}} (the selector mcpplibs
 {{self.version}}. The rendered manifest must name the collection by its unquoted key, at this
 version; its features are kept and the version is replaced by `path = <this checkout>`. The
 project is rendered under target/templates/ (the mcpp of .xlings.json is a project-scoped shim
-that runs only inside this repository), built with --strict and run. $MCPP, or `mcpp` on PATH.
+that runs only inside this repository), built with --strict and run; tools/template_tests.toml
+names the templates that open a window (run under xvfb-run on Linux, built only elsewhere) or take
+arguments. $MCPP, or `mcpp` on PATH.
 """
 
 from __future__ import annotations
@@ -42,6 +44,7 @@ def main() -> int:
     identity, version = f"{package['namespace']}.{package['name']}", package["version"]
     names = sys.argv[1:] or sorted(p.name for p in (ROOT / "templates").iterdir() if p.is_dir())
     mcpp = os.environ.get("MCPP", "mcpp")
+    special = load_toml(ROOT / "tools" / "template_tests.toml")
     for name in names:
         project = ROOT / "target" / "templates" / name / "quickstart"
         shutil.rmtree(project, ignore_errors=True)
@@ -60,7 +63,17 @@ def main() -> int:
         lines[matches[0]] = (f"{identity} = {{ path = {json.dumps(ROOT.as_posix())}, "
                              f"features = {json.dumps(dependency['features'])} }}")
         manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        for command in ([mcpp, "build", "--strict"], [mcpp, "run"]):
+        how = special.get(name, {})
+        run = [mcpp, "run", *(["--", *how["run-args"]] if how.get("run-args") else [])]
+        if how.get("display"):
+            if sys.platform.startswith("linux") and shutil.which("xvfb-run"):
+                run = ["xvfb-run", "-a", *run]
+            else:
+                run = None  # a window and no virtual display here: built, not run
+        for command in ([mcpp, "build", "--strict"], run):
+            if command is None:
+                print(f"+ ({name}) not run: it opens a window, and this machine has no virtual display", flush=True)
+                continue
             print(f"+ ({name}) {' '.join(command)}", flush=True)
             if subprocess.run(command, cwd=project).returncode != 0:
                 return 1

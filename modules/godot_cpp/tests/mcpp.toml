@@ -3,5 +3,9 @@
 name    = "godot_cpp-tests"
 version = "0.0.0"
 
+[build]
+# The repository's [build] cxxflags reached its tests too.
+cxxflags = ["-Wno-expose-global-module-tu-local"]
+
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["godot_cpp"] }

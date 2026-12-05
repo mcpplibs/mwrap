@@ -29,8 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change here can change the result of every library's tests.
-EVERYTHING = (".xlings.json", "src/", ".github/", "tools/test_module.py",
-              "tools/select_modules.py", "tools/mwrap_repo.py")
+EVERYTHING = (".xlings.json", "src/", ".github/", "tools/test_module.py", "tools/test_template.py",
+              "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 # The manifest sections that belong to one library, keyed by feature name.
 PER_FEATURE = ("features", "feature-deps")
@@ -102,7 +102,7 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
                 chosen.add(owner)
             else:
                 core = True
-        elif path.startswith(("tests/", "tools/test_template.py")):
+        elif path.startswith("tests/"):
             core = True
         elif path.startswith("include/") and not path.startswith("include/mwrap/"):
             everything = True  # a header outside include/mwrap/<lib>/: anyone may include it

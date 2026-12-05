@@ -3,6 +3,11 @@
 name    = "box2d-tests"
 version = "0.0.0"
 
+[build]
+# The repository's [build] cxxflags reached its tests too: the scene setup of determinism_test
+# does float arithmetic that an FMA would change (Clang contracts by default on macOS).
+cxxflags = ["-ffp-contract=off"]
+
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["box2d"] }
 
