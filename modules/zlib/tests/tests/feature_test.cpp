@@ -1,7 +1,7 @@
 // The zlib feature brings mcpplibs.mwrap.zlib, version 1.3.2: compress and inflate a buffer.
-import mcpplibs.mwrap.zlib;
-
 #include <cstring>
+
+import mcpplibs.mwrap.zlib;
 
 namespace macros = mcpplibs::mwrap::zlib::macros;
 

@@ -1,9 +1,9 @@
 // The naming layer: SQLite through mcpplibs.mwrap.sqlite3 only. The third-party module is
 // not imported here, and its names are not needed: the types, functions and constants are
 // the collection's (the constants in mcpplibs::mwrap::sqlite3::macros).
-import mcpplibs.mwrap.sqlite3;
-
 #include <cstring>
+
+import mcpplibs.mwrap.sqlite3;
 
 namespace macros = mcpplibs::mwrap::sqlite3::macros;
 

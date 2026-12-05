@@ -15,13 +15,17 @@ Depend on the collection and turn on the libraries you use, one feature each:
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lua"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
 ```
 
 ```cpp
 import mcpplibs.mwrap.zlib;
-import mcpplibs.mwrap.lua;
+import mcpplibs.mwrap.cjson;
+import mcpplibs.mwrap.sqlite3;
 ```
+
+Whether a library is built into this repository, an official package of its own or a certified
+third-party wrapper, it is one feature and one module name.
 
 To use one library on its own, at a version you choose, depend on its package instead:
 
@@ -42,8 +46,9 @@ a table under the same name (otherwise the keys stay unquoted):
 mcpplibs.mwrap.zlib = "1.3.2.1"
 ```
 
-> The collection is under construction: it is not published and has no feature yet.
-> Until it is, a library is used through its own package.
+> The collection is not published yet. Until it is, depend on it by its repository,
+> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`,
+> or on a library's own package. Its default template (`templates/quickstart`) uses `cjson` and `lz4`.
 
 ## Libraries
 
@@ -212,15 +217,16 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 
 ## Contributing
 
-A library enters the collection as a directory under [modules/](modules/README.md) with its
-upstream record under [upstreams/](upstreams/README.md), or as an entry of
-[catalog.toml](catalog.toml) for a wrapper that has its own repository.
+A library is added in one pull request: [docs/contributing.md](docs/contributing.md) is the procedure
+for each kind (built in, official, third party), and `tools/new_lib.py` starts it. Which libraries
+are admitted, and how the collection is versioned: [docs/collection.md](docs/collection.md).
 CI tests only the libraries a change touches; a manual run tests all of them.
 
-- [mwrap specification](spec/mwrap.md)
-- [README layout](spec/mwrap-readme.md)
-- [Licensing](spec/mwrap-licensing.md)
+- [mwrap specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md)
+- [Maintainers](docs/maintainers.md) · [the add-a-library skill](.agents/skills/mwrap-add-library/SKILL.md)
 
 ## License
 
-Wrappers are Apache-2.0. Upstream libraries retain their own licenses.
+Wrappers are Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Upstream libraries retain their own
+licenses: those of the built-in libraries are kept in [upstreams/](upstreams/README.md) and deployed
+beside programs.

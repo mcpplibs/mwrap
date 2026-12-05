@@ -1,8 +1,8 @@
 // The frame format: compress with preferences built from the mapped initializer, decompress.
-import mcpplibs.mwrap.lz4;
-
 #include <cstring>
 #include <vector>
+
+import mcpplibs.mwrap.lz4;
 
 namespace macros = mcpplibs::mwrap::lz4::macros;
 

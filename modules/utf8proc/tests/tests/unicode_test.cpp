@@ -1,8 +1,8 @@
 // Normalization, case folding, properties, width and grapheme breaks through the module.
-import mcpplibs.mwrap.utf8proc;
-
 #include <cstdlib>
 #include <cstring>
+
+import mcpplibs.mwrap.utf8proc;
 
 namespace macros = mcpplibs::mwrap::utf8proc::macros;
 

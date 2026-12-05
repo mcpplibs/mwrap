@@ -1,7 +1,7 @@
 // cjson-utils: JSON Pointer and JSON Merge Patch through mcpplibs.mwrap.cjson.utils.
-import mcpplibs.mwrap.cjson.utils;
-
 #include <cstring>
+
+import mcpplibs.mwrap.cjson.utils;
 
 int main() {
     int failures = 0;

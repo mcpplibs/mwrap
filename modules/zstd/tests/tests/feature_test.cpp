@@ -1,8 +1,8 @@
 // The zstd feature brings mcpplibs.mwrap.zstd, version 1.5.7: a one-shot round trip.
-import mcpplibs.mwrap.zstd;
-
 #include <cstring>
 #include <vector>
+
+import mcpplibs.mwrap.zstd;
 
 int main() {
     int failures = ZSTD_versionNumber() != 10507;

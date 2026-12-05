@@ -15,13 +15,16 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lua"] }
+mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson", "sqlite3"] }
 ```
 
 ```cpp
 import mcpplibs.mwrap.zlib;
-import mcpplibs.mwrap.lua;
+import mcpplibs.mwrap.cjson;
+import mcpplibs.mwrap.sqlite3;
 ```
+
+无论库是内置在本仓库、是独立的官方包，还是经认证的第三方封装，都是一个 feature 加一个模块名。
 
 只想单独使用某一个库、自己选择它的版本时，改为依赖它的独立包：
 
@@ -40,7 +43,9 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 mcpplibs.mwrap.zlib = "1.3.2.1"
 ```
 
-> 集合还在建设中：尚未发布，也还没有任何 feature。在此之前请通过独立包使用各个库。
+> 集合尚未发布。在此之前，按仓库依赖它：
+> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`，
+> 或依赖各库的独立包。集合的默认模板（`templates/quickstart`）使用 `cjson` 和 `lz4`。
 
 ## 库
 
@@ -209,15 +214,14 @@ mcpplibs.mwrap.zlib = "1.3.2.1"
 
 ## 贡献
 
-库进入集合有两种方式：在 [modules/](modules/README.md) 下建目录并在
-[upstreams/](upstreams/README.md) 下记录上游；或者对已有独立仓库的封装，在
-[catalog.toml](catalog.toml) 里加一条记录。
+一个 PR 加一个库：[docs/zh/contributing.md](docs/zh/contributing.md) 是三类库（内置、官方独立、第三方）各自的流程，
+`tools/new_lib.py` 生成骨架。收录哪些库、集合如何定版本：[docs/zh/collection.md](docs/zh/collection.md)。
 CI 只测试改动涉及的库，手动触发时测试全部。
 
-- [mwrap 规范](spec/zh/mwrap.md)
-- [README 规范](spec/zh/mwrap-readme.md)
-- [许可规范](spec/zh/mwrap-licensing.md)
+- [mwrap 规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md)
+- [维护者](docs/maintainers.md) · [加库 skill](.agents/skills/mwrap-add-library/SKILL.md)
 
 ## License
 
-封装采用 Apache-2.0；上游库保留各自的许可证。
+封装采用 Apache-2.0（[LICENSE](LICENSE)、[NOTICE](NOTICE)）。上游库保留各自的许可证：内置库的许可证保存在
+[upstreams/](upstreams/README.md)，并随程序部署。

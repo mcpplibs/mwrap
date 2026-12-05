@@ -1,11 +1,12 @@
 // Parse, read, print and build documents through the module, upstream names unchanged.
-import mcpplibs.mwrap.cjson;
-
+#include <cstdio>
 #include <cstring>
+
+import mcpplibs.mwrap.cjson;
 
 static int failures = 0;
 static void expect(bool ok, const char* what) {
-    if (!ok) { ++failures; __builtin_printf("FAIL: %s\n", what); }
+    if (!ok) { ++failures; std::fprintf(stderr, "FAIL: %s\n", what); }
 }
 
 int main() {

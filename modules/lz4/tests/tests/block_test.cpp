@@ -1,8 +1,8 @@
 // The block format, plain and high-compression: a round trip through the module.
-import mcpplibs.mwrap.lz4;
-
 #include <cstring>
 #include <vector>
+
+import mcpplibs.mwrap.lz4;
 
 namespace macros = mcpplibs::mwrap::lz4::macros;
 
