@@ -1,35 +1,192 @@
 # mwrap
 
-为成熟的 C 和 C++ 基础设施库提供 C++ 模块封装，同时是 mwrap 规范的归属仓库。
+[English](README.md) · [简体中文](README.zh.md)
 
-[English](README.md)
+为成熟的 C 和 C++ 基础设施库提供 C++ 模块封装，面向
+[mcpp](https://github.com/mcpp-community/mcpp)，同时是 mwrap 规范的归属仓库。
 
-> 状态：设计阶段，目前没有可安装的内容。设计方案见
-> [.agents/docs/2026-12-06-mwrap-design.md](.agents/docs/2026-12-06-mwrap-design.md)。
+[规范](spec/zh/mwrap.md) · [包索引](https://github.com/mcpplibs/mcpp-index) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md)
 
-## 仓库用途
+## 使用
 
-- **规范**：模块封装遵循的规则（命名、版本、宏、feature、许可）。
-- **认证集合**：包 `mcpplibs.mwrap`，每个库一个 feature，每个版本附带锁定的模块版本和上游版本名单。
-- **共享设施**：导出审计、模板测试、发布检查、可复用 CI，以及加库流程。
+```toml
+[dependencies]
+mcpplibs.mwrap.zlib = "1.3.2.1"
+```
 
-库有三类来源：本仓库内置的封装、官方独立仓库（`mcpplibs/<lib>-m`）、认证的第三方封装
-（`<owner>.mwrap.<lib>`）。
+```cpp
+import mcpplibs.mwrap.zlib;
+```
 
-## 目录
+封装保持上游原有的名字，只是把 `#include` 换成 `import`。
+`mcpp new demo --template mcpplibs.mwrap.zlib@1.3.2.1` 可从封装自带的模板开始。
 
-| 路径 | 用途 |
-|---|---|
-| `spec/` | 规范文档 |
-| `libs/` | 内置封装，一库一目录 |
-| `tools/` | 共享工具 |
-| `tests/` | 跨库测试 |
-| `docs/` | 贡献与维护指南 |
-| `.github/workflows/` | CI 与可复用 workflow |
-| `.agents/` | 设计记录与 skill |
+目前每个库是各自独立的包。总入口包 `mcpplibs.mwrap`（每个库一个 feature）还在建设中，尚未发布。
 
-以上目录目前都是占位。
+## 库
 
-## 许可
+<!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-封装部分使用 [Apache-2.0](LICENSE)，上游库保留各自的许可。
+共 48 个库，11 个分类。常用的几个：
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| zlib | `mcpplibs.mwrap.zlib` | 1.3.2 | [zlib-m](https://github.com/mcpplibs/zlib-m) 1.3.2.1 |
+| Zstandard | `mcpplibs.mwrap.zstd` | 1.5.7 | [zstd-m](https://github.com/mcpplibs/zstd-m) 1.5.7.1 |
+| OpenSSL | `mcpplibs.mwrap.openssl` | 3.5.9 | [openssl-m](https://github.com/mcpplibs/openssl-m) 3.5.9 |
+| libpng | `mcpplibs.mwrap.libpng` | 1.6.43 | [libpng-m](https://github.com/mcpplibs/libpng-m) 1.6.43.1 |
+| Lua | `mcpplibs.mwrap.lua` | 5.4.7 | [lua-m](https://github.com/mcpplibs/lua-m) 5.4.7.1 |
+| Boost | `mcpplibs.mwrap.boost` | 1.92.0 | [boost-m](https://github.com/mcpplibs/boost-m) 1.92.0 |
+
+<details>
+<summary>压缩 · 4</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| zlib | `mcpplibs.mwrap.zlib` | 1.3.2 | [zlib-m](https://github.com/mcpplibs/zlib-m) 1.3.2.1 |
+| Zstandard | `mcpplibs.mwrap.zstd` | 1.5.7 | [zstd-m](https://github.com/mcpplibs/zstd-m) 1.5.7.1 |
+| XZ Utils (liblzma) | `mcpplibs.mwrap.xz` | 5.8.3 | [xz-m](https://github.com/mcpplibs/xz-m) 5.8.3.2 |
+| libarchive | `mcpplibs.mwrap.libarchive` | 3.8.7 | [libarchive-m](https://github.com/mcpplibs/libarchive-m) 3.8.7.1 |
+
+</details>
+
+<details>
+<summary>加密与哈希 · 3</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| OpenSSL | `mcpplibs.mwrap.openssl` | 3.5.9 | [openssl-m](https://github.com/mcpplibs/openssl-m) 3.5.9 |
+| Mbed TLS | `mcpplibs.mwrap.mbedtls` | 3.6.8 | [mbedtls-m](https://github.com/mcpplibs/mbedtls-m) 3.6.8.1 |
+| xxHash | `mcpplibs.mwrap.xxhash` | 0.8.3 | [xxhash-m](https://github.com/mcpplibs/xxhash-m) 0.8.3.1 |
+
+</details>
+
+<details>
+<summary>文本与字体 · 5</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| FreeType | `mcpplibs.mwrap.freetype` | 2.13.3 | [freetype-m](https://github.com/mcpplibs/freetype-m) 2.13.3.1 |
+| HarfBuzz | `mcpplibs.mwrap.harfbuzz` | 14.3.0 | [harfbuzz-m](https://github.com/mcpplibs/harfbuzz-m) 14.3.0.1 |
+| GNU FriBidi | `mcpplibs.mwrap.fribidi` | 1.0.16 | [fribidi-m](https://github.com/mcpplibs/fribidi-m) 1.0.16.1 |
+| SheenBidi | `mcpplibs.mwrap.sheenbidi` | 3.0.0 | [sheenbidi-m](https://github.com/mcpplibs/sheenbidi-m) 3.0.0.1 |
+| MD4C | `mcpplibs.mwrap.md4c` | 0.5.3 | [md4c-m](https://github.com/mcpplibs/md4c-m) 0.5.3.1 |
+
+</details>
+
+<details>
+<summary>图像 · 6</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| libpng | `mcpplibs.mwrap.libpng` | 1.6.43 | [libpng-m](https://github.com/mcpplibs/libpng-m) 1.6.43.1 |
+| libjpeg-turbo | `mcpplibs.mwrap.libjpeg_turbo` | 3.2.1 | [libjpeg-turbo-m](https://github.com/mcpplibs/libjpeg-turbo-m) 3.2.1 |
+| libwebp | `mcpplibs.mwrap.libwebp` | 1.5.0 | [libwebp-m](https://github.com/mcpplibs/libwebp-m) 1.5.0.1 |
+| Wuffs | `mcpplibs.mwrap.wuffs` | 0.3.6 | [wuffs-m](https://github.com/mcpplibs/wuffs-m) 0.3.6 |
+| Basis Universal | `mcpplibs.mwrap.basis_universal` | 2.50 | [basis-universal-m](https://github.com/mcpplibs/basis-universal-m) 2.50.1 |
+| OpenCV | `mcpplibs.mwrap.opencv` | 5.0.0 | [opencv-m](https://github.com/mcpplibs/opencv-m) 5.0.0.1 |
+
+</details>
+
+<details>
+<summary>音频与视频 · 5</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| FFmpeg | `mcpplibs.mwrap.ffmpeg` | 8.1.2 | [ffmpeg-m](https://github.com/mcpplibs/ffmpeg-m) 8.1.2.1 |
+| libvpx | `mcpplibs.mwrap.libvpx` | 1.17.0 | [libvpx-m](https://github.com/mcpplibs/libvpx-m) 1.17.0.1 |
+| Opus | `mcpplibs.mwrap.opus` | 1.6.1 | [opus-m](https://github.com/mcpplibs/opus-m) 1.6.1.1 |
+| miniaudio | `mcpplibs.mwrap.miniaudio` | 0.11.25 | [miniaudio-m](https://github.com/mcpplibs/miniaudio-m) 0.11.25.1 |
+| dr_libs | `mcpplibs.mwrap.dr_libs` | 2026.03.03 | [dr_libs-m](https://github.com/mcpplibs/dr_libs-m) 2026.03.03.1 |
+
+</details>
+
+<details>
+<summary>脚本与语言绑定 · 4</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| Lua | `mcpplibs.mwrap.lua` | 5.4.7 | [lua-m](https://github.com/mcpplibs/lua-m) 5.4.7.1 |
+| QuickJS-ng | `mcpplibs.mwrap.quickjs_ng` | 0.17.0 | [quickjs-ng-m](https://github.com/mcpplibs/quickjs-ng-m) 0.17.0.1 |
+| PocketPy | `mcpplibs.mwrap.pocketpy` | 2.2.0 | [pocketpy-m](https://github.com/mcpplibs/pocketpy-m) 2.2.0.1 |
+| nanobind | `mcpplibs.mwrap.nanobind` | 3.1.0 | [nanobind-m](https://github.com/mcpplibs/nanobind-m) 3.1.0 |
+
+</details>
+
+<details>
+<summary>序列化与 RPC · 2</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| Protocol Buffers | `mcpplibs.mwrap.protobuf` | 35.1 | [protobuf-m](https://github.com/mcpplibs/protobuf-m) 35.1 |
+| gRPC | `mcpplibs.mwrap.grpc` | 1.83.0 | [grpc-m](https://github.com/mcpplibs/grpc-m) 1.83.0.1 |
+
+</details>
+
+<details>
+<summary>基础库与运行时 · 5</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| C standard library | `mcpplibs.mwrap.libc` | ISO C17 | [libc-m](https://github.com/mcpplibs/libc-m) 17.0.0.1 |
+| Abseil | `mcpplibs.mwrap.abseil` | 20250512.1 | [abseil-m](https://github.com/mcpplibs/abseil-m) 20250512.1 |
+| Boost | `mcpplibs.mwrap.boost` | 1.92.0 | [boost-m](https://github.com/mcpplibs/boost-m) 1.92.0 |
+| mimalloc | `mcpplibs.mwrap.mimalloc` | 3.6.1 | [mimalloc-m](https://github.com/mcpplibs/mimalloc-m) 3.6.1.1 |
+| moodycamel::ConcurrentQueue | `mcpplibs.mwrap.concurrentqueue` | 1.0.5 | [concurrentqueue-m](https://github.com/mcpplibs/concurrentqueue-m) 1.0.5.1 |
+
+</details>
+
+<details>
+<summary>几何、物理与动画 · 7</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| Box2D | `mcpplibs.mwrap.box2d` | 3.2.0 | [box2d-m](https://github.com/mcpplibs/box2d-m) 3.2.0.1 |
+| Jolt Physics | `mcpplibs.mwrap.jolt` | 5.6.0 | [jolt-m](https://github.com/mcpplibs/jolt-m) 5.6.0 |
+| Manifold | `mcpplibs.mwrap.manifold` | 3.5.5 | [manifold-m](https://github.com/mcpplibs/manifold-m) 3.5.5.1 |
+| meshoptimizer | `mcpplibs.mwrap.meshoptimizer` | 1.3 | [meshoptimizer-m](https://github.com/mcpplibs/meshoptimizer-m) 1.3.1 |
+| cgltf | `mcpplibs.mwrap.cgltf` | 1.15 | [cgltf-m](https://github.com/mcpplibs/cgltf-m) 1.15 |
+| Recast & Detour | `mcpplibs.mwrap.recastnavigation` | 1.6.0 | [recastnavigation-m](https://github.com/mcpplibs/recastnavigation-m) 1.6.0.2 |
+| Animation Compression Library | `mcpplibs.mwrap.acl` | 2.1.0 | [acl-m](https://github.com/mcpplibs/acl-m) 2.1.0 |
+
+</details>
+
+<details>
+<summary>图形界面与平台 · 5</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| SDL 3 | `mcpplibs.mwrap.sdl3` | 3.4.18 | [sdl3-m](https://github.com/mcpplibs/sdl3-m) 3.4.18.1 |
+| Dear ImGui | `mcpplibs.mwrap.imgui` | 1.92.8 | [imgui-m](https://github.com/mcpplibs/imgui-m) 1.92.8.1 |
+| Slint | `mcpplibs.mwrap.slint` | 1.19.0 | [slint-m](https://github.com/mcpplibs/slint-m) 1.19.0.3 |
+| AccessKit | `mcpplibs.mwrap.accesskit` | 0.23.1 | [accesskit-m](https://github.com/mcpplibs/accesskit-m) 0.23.1.1 |
+| godot-cpp | `mcpplibs.mwrap.godot_cpp` | 10.0.0 | [godot-cpp-m](https://github.com/mcpplibs/godot-cpp-m) 10.0.0.1 |
+
+</details>
+
+<details>
+<summary>AI 推理 · 2</summary>
+
+| 库 | 模块 | 上游版本 | 封装 |
+|---|---|---|---|
+| ONNX Runtime | `mcpplibs.mwrap.onnxruntime` | 1.25.1 | [onnxruntime-m](https://github.com/mcpplibs/onnxruntime-m) 1.25.1.1 |
+| llama.cpp | `mcpplibs.mwrap.llamacpp` | b10069 | [llama.cpp-m](https://github.com/mcpplibs/llama.cpp-m) b10069.2 |
+
+</details>
+
+<!-- libraries:end -->
+
+## 贡献
+
+库进入集合有两种方式：在 [modules/](modules/README.md) 下建目录并在
+[upstreams/](upstreams/README.md) 下记录上游；或者对已有独立仓库的封装，在
+[catalog.toml](catalog.toml) 里加一条记录。
+CI 只测试改动涉及的库，手动触发时测试全部。
+
+- [mwrap 规范](spec/zh/mwrap.md)
+- [README 规范](spec/zh/mwrap-readme.md)
+- [许可规范](spec/zh/mwrap-licensing.md)
+
+## License
+
+封装采用 Apache-2.0；上游库保留各自的许可证。

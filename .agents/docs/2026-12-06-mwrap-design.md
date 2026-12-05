@@ -1,7 +1,8 @@
 # mwrap 仓库设计方案
 
 > 日期：2026-12-06
-> 状态：草案，待 review。本文只定方向和结构，不含任何实现。
+> 状态：草案，待 review。仓库的基础结构（清单、核心模块、CI、工具、规范镜像、名单）已随 PR1 建立，
+> 还没有任何内置库，包也没有发布。
 > 标注约定：未标注的条目是讨论中已确定的方向；标【提议】的是起草时补充、需要确认的；
 > 标【待验证】的是依赖 mcpp 引擎行为、尚未实测的。
 
@@ -57,7 +58,7 @@ mwrap 规范本身保持通用：任何人都可以按规范封装任何库并�
 
 | 类别 | 代码位置 | 包身份 | 版本 | `mcpplibs.mwrap.<lib>` 模块的提供者 |
 |---|---|---|---|---|
-| 内置 | mwrap 仓库 `libs/<lib>/` | 无独立包，是 `mcpplibs.mwrap` 的一部分 | 随 mwrap 总版本 | mwrap 包自己的源码 |
+| 内置 | mwrap 仓库 `modules/<lib>/` | 无独立包，是 `mcpplibs.mwrap` 的一部分 | 随 mwrap 总版本 | mwrap 包自己的源码 |
 | 官方独立 | `mcpplibs/<lib>-m` | `mcpplibs.mwrap.<lib>` | 跟随上游版本（现规范不变） | 独立包 |
 | 认证第三方 | `<owner>/<lib>-m` | `<owner>.mwrap.<lib>` | 由作者决定，mwrap 锁定具体版本 | mwrap 包里的统一命名层（见 5.4） |
 
@@ -83,12 +84,12 @@ mwrap 规范本身保持通用：任何人都可以按规范封装任何库并�
 [package]
 namespace = "mcpplibs"
 name      = "mwrap"
-version   = "2027.1.0"
+version   = "0.1.0"
 
 [features]
 default = []
-cjson   = { sources = ["libs/cjson/src/*.cppm"] }     # 内置
-sqlite3 = { sources = ["libs/sqlite3/src/*.cppm"] }   # 认证第三方：统一命名层
+cjson   = { sources = ["modules/cjson/src/*.cppm"] }     # 内置
+sqlite3 = { sources = ["modules/sqlite3/src/*.cppm"] }   # 认证第三方：统一命名层
 zstd    = []                                          # 官方独立：只有依赖
 
 [feature-deps.cjson]
@@ -117,15 +118,16 @@ feature 只增不删。库的来源类别变化时（见 6.5）feature 名和模
 
 | 库 | 类别 | 来源 | 模块版本 | 上游版本 | 封装维护者 |
 |---|---|---|---|---|---|
-| cjson | 内置 | `libs/cjson` | 随 mwrap | 1.7.19 | @… |
+| cjson | 内置 | `modules/cjson` | 随 mwrap | 1.7.19 | @… |
 | zstd | 官方独立 | `mcpplibs.mwrap.zstd` | 1.5.7.1 | 1.5.7 | @… |
 | sqlite3 | 认证第三方 | `sunrisepeak.mwrap.sqlite3` | 3.45.3 | 3.45.3 | @sunrisepeak |
 
 （表中内容为示意。）
 
-【提议】名单以仓库根的 `catalog.toml` 为唯一事实源：README 表格、包元数据
-`[package.metadata.mwrap]`、CODEOWNERS 和根 `mcpp.toml` 的 feature 段都由它生成。
-某个 tag 处的 `catalog.toml` 就是该版本的锁定名单。
+名单在仓库根的 `catalog.toml`。PR1 里它已经是 README 表格的来源（`tools/gen_readme.py`），
+并由 `tools/check_repo.py` 与目录、feature、上游记录互相核对。
+【提议】进一步让它成为唯一事实源：包元数据 `[package.metadata.mwrap]`、CODEOWNERS 和根 `mcpp.toml`
+的 feature 段也由它生成，某个 tag 处的 `catalog.toml` 就是该版本的锁定名单。
 
 ### 5.4 统一命名层
 
@@ -217,115 +219,197 @@ mwrap 的核心目标是对 C 和 C++ 的基础设施做模块化支持，所以
 
 ## 7. 仓库布局
 
+PR1 建立的结构：
+
 ```text
 mwrap/
-  README.md  README.zh.md      总入口与目录表（表格由 catalog.toml 生成）
+  README.md  README.zh.md      简介、用法、库表格（表格由 catalog.toml 生成）
   LICENSE  NOTICE              封装为 Apache-2.0，上游保留各自许可
-  catalog.toml                 唯一事实源：每个库一条记录（后续 PR）
-  mcpp.toml                    包 mcpplibs.mwrap，由 catalog.toml 生成（后续 PR）
-  spec/                        规范：mwrap、README、许可、收录规则
-  libs/<lib>/                  内置封装与认证第三方的统一命名层，一库一目录
-  tools/                       共享工具：导出审计、模板测试、发布检查、new_lib、生成器
-  tests/                       跨库的集成测试与已安装消费者测试
-  docs/                        贡献指南、维护者指南
-  .github/workflows/           CI、发布，以及供独立 -m 仓库引用的可复用 workflow
+  mcpp.toml                    包 mcpplibs.mwrap：核心模块，加每个库一个 feature
+  .xlings.json                 锁定的 mcpp 版本
+  catalog.toml                 名单：分类，以及每个库的类别、版本、上游版本、来源
+  src/mwrap.cppm               核心模块 mcpplibs.mwrap：集合自身的版本信息
+  tests/                       核心模块的测试
+  modules/<lib>/               内置封装与认证第三方的统一命名层，一库一目录
+  upstreams/<lib>/             内置库的上游记录：版本、来源、哈希、许可证，及原样保留的上游文档
+  spec/                        规范，与 mcpp-index 的 docs/mwrap*.md 逐字节相同
+  tools/                       选库、按库测试、一致性检查、README 生成、规范比对
+  docs/                        贡献指南、维护者指南（占位）
+  .github/workflows/ci.yml     CI
+  .github/actions/setup-mcpp/  安装 xlings、mcpp 和工具链的共用步骤
   .agents/docs/                设计与计划记录
-  .agents/skills/              加库 SOP 的 skill
+  .agents/skills/              加库 SOP 的 skill（占位）
 ```
 
-`libs/<lib>/` 内部沿用现规范的 `-m` 仓库布局：
+`modules/<lib>/` 内部（详见 `modules/README.md`）：
 
 ```text
-libs/<lib>/
-  src/<lib>.cppm               根模块
-  src/macros.cppm              可映射为常量和函数的宏
-  include/mwrap/<lib>/macros.hpp   必须保持为宏的
-  upstream/                    上游 README、LICENSE、来源 pin 与校验和
-  templates/<name>/            可运行模板
-  tests/                       API、行为、头文件与模块混用
+modules/<lib>/
+  src/<lib>.cppm                    根模块 mcpplibs.mwrap.<lib>
+  src/macros.cppm                   可映射为常量和函数的宏
+  include/mwrap/<lib>/macros.hpp    必须保持为宏的
+  tests/mcpp.toml                   该库的测试工程
+  tests/tests/*.cpp
+  templates/<name>/                 可运行模板
   README.md
 ```
 
-【提议】用一库一目录而不是平铺的 `src/<lib>.cppm`：CODEOWNERS 能按路径指定封装维护者，
-毕业时整个目录搬走即可。
+`upstreams/<lib>/`（详见 `upstreams/README.md`）：
 
-本 PR 只建立顶层目录的占位，不含 `catalog.toml`、`mcpp.toml` 和任何库。
+```text
+upstreams/<lib>/
+  upstream.toml      name、version、license、source、sha256 或 commit、provider，
+                     以及每份保留文档的 path、source、sha256
+  LICENSE            上游许可证，字节不变
+  README             上游 README，字节不变
+```
 
-## 8. 角色与标识
+上游信息集中在 `upstreams/` 而不是分散在各库目录里，许可证审计和版本盘点只看一个目录。
+记录的字段与独立 `-m` 仓库的 `upstream/documents.json` 对应，多出版本和 SPDX 许可证两项。
+认证第三方和官方独立的库不在这里记录，它们的上游信息在各自仓库。
+
+核心模块 `mcpplibs.mwrap` 只导出集合自身的版本（`version_major`、`version_minor`、`version_patch`、
+`version_string`），不导出任何库。库一律通过 `mcpplibs.mwrap.<lib>` 导入。
+【提议】有了内置库之后，核心模块再提供"本次构建启用了哪些库、各自的上游版本"的查询。
+
+## 8. CI
+
+目标：改动只触发对应库的测试，保留手动触发的全量测试。
+
+| 改动 | 触发 |
+|---|---|
+| `modules/<lib>/**`、`upstreams/<lib>/**` | 该库 |
+| `mcpp.toml` 中某个库自己的 feature、`feature-deps` | 该库 |
+| `mcpp.toml` 的其它部分 | 全部 |
+| `src/`、`.xlings.json`、`.github/`、选库和按库测试的脚本 | 全部 |
+| `tests/` | 核心包 |
+| `spec/` | 规范比对 |
+| 文档、`catalog.toml`、README | 只跑记录检查 |
+| 手动触发，输入 `all`（默认） | 全部 |
+| 手动触发，输入库名 | 指定的库 |
+
+`mcpp.toml` 按内容而不是按文件判断：升级一个库的依赖版本、新增一个库都要改根清单，
+如果改清单就触发全部，按库触发就失去意义。`tools/select_modules.py` 解析改动前后的清单，
+只有某个库自己的段变化时才只选那个库，其余变化（版本号、`default`、构建设置）选全部。
+解析失败或拿不到基准版本时也选全部。
+
+作业：
+
+| 作业 | 内容 | 平台 |
+|---|---|---|
+| records and selection | `check_repo.py`、README 表格与名单一致、工具自身的单元测试、选库 | Linux |
+| core | 构建不带任何库的包，跑核心模块测试 | Linux GCC、Linux LLVM、macOS LLVM、Windows LLVM |
+| `<lib>` | `tools/test_module.py <lib>`：该库的测试工程 | 同上四个 |
+| specification mirror | `spec/` 与 mcpp-index 的 `docs/` 逐字节比对 | Linux |
+| CI | 汇总；分支保护只需要要求这一个检查 | Linux |
+
+一个库的测试是它自己的 mcpp 工程 `modules/<lib>/tests`，经 path 依赖本包并开启该库的 feature，
+与使用者的写法一致。CI 调用的都是仓库里的脚本，本地可以用同样的命令复现：
+`python3 tools/test_module.py <lib>`。
+
+尚未做的：缓存；库多了之后全量运行的分片；每周定时的全量运行；发布 workflow；
+供独立 `-m` 仓库引用的可复用 workflow。
+
+## 9. 角色与标识
 
 | 角色 | 职责 | 标识位置 |
 |---|---|---|
 | 仓库维护者 | 规范、工具、CI、收录裁定、发布 | `docs/` 的维护者名单 |
 | 封装维护者 | 某个库的封装，跟进上游版本 | `catalog.toml` 的字段，生成 CODEOWNERS 和名单表格 |
-| 上游 | 库本身 | 名单里的链接和许可证；只是标识，不代表上游背书 |
+| 上游 | 库本身 | 名单里的名称、版本和许可证；只是标识，不代表上游背书 |
 
-【提议】`catalog.toml` 每条记录的字段：库名、语言、分类、类别（内置 / 官方独立 / 认证第三方）、
-来源（目录或包身份）、锁定的模块版本、上游版本、上游地址、上游许可证、封装维护者、平台、状态。
+`catalog.toml` 目前每条记录的字段：`name`、`title`、`category`、`kind`、`package`、`version`、
+`upstream`、`repo`、`featured`。【提议】后续补充：语言、封装维护者、平台、状态。
+PR1 的名单收录了索引中现有的 48 个官方封装（读自 mcpp-index `pkgs/mwrap/`，提交 c439c78b），
+分 11 类。README 里先放一张不折叠的常用库小表，其余按分类折叠，折叠标题写分类和数量。
 
-## 9. 加库 SOP
+## 10. 加库 SOP
 
 【提议】写成 skill，并由 `tools/new_lib` 生成骨架。内置库的流程：
 
 1. 对照收录规则确认上游合格，确认 `compat.<lib>` 已存在。
-2. 生成 `libs/<lib>/` 骨架，记录上游 pin 和许可证。
+2. 建 `modules/<lib>/` 和 `upstreams/<lib>/`，记录上游版本、哈希和许可证。
 3. 写根模块和宏映射，跑导出审计。
-4. 写测试和默认模板。
-5. 加 `catalog.toml` 记录，重新生成清单和表格。
-6. 提 PR，三平台 CI 通过后合并，随下一个 mwrap 版本发布。
+4. 写测试工程和默认模板。
+5. 在 `mcpp.toml` 加 feature 和 `feature-deps`，在 `catalog.toml` 加记录，重新生成 README 表格。
+6. 提 PR。CI 只跑这个库，四个平台通过后合并，随下一个 mwrap 版本发布。
 
 官方独立和认证第三方只做第 1、5、6 步，第三方另加统一命名层和导出名单。
 
-## 10. 对现有规范和 mcpp-index 的改动
+## 11. 与 mcpp-index 的关系
 
-- 规范文档从 `mcpp-index/docs/` 迁入 `spec/`，索引侧保留指向新位置的链接。
-- 规范增加三节：三类来源、总版本与锁定名单、收录规则。
-- "官方关键字专属于组织托管的封装"这一条改写为：官方名 = 组织托管，
-  或经评审并锁定版本后由 mwrap 统一命名层提供。
+- 规范在两个仓库里是同一份文本：`spec/mwrap*.md`、`spec/zh/mwrap*.md` 与 mcpp-index 的
+  `docs/mwrap*.md`、`docs/zh/mwrap*.md` 逐字节相同。索引在评审描述符的地方需要这些规则，
+  本仓库是编写封装的地方。修改时两边一起改，`tools/check_spec_sync.py` 负责比对。
+- 集合自身的规则（三类来源、总版本与锁定名单、收录规则）还没有写成规范。写成之后是单独的文档，
+  不并入 `mwrap.md`，这样 `mwrap.md` 可以继续与索引保持一致。
+- "官方关键字专属于组织托管的封装"这一条需要改写为：官方名 = 组织托管，
+  或经评审并锁定版本后由 mwrap 统一命名层提供。这是两边一起改的规范改动，不在 PR1 里。
 - `tests/check_mwrap_repo_identity.lua` 目前强制官方包的 repo 和下载地址在
-  `github.com/mcpplibs/<...>-m` 下。总入口包 `mcpplibs.mwrap` 的身份是 namespace `mcpplibs`、
-  name `mwrap`，是否落入该检查、描述符放在哪个目录，需要在登记时确定。
+  `github.com/mcpplibs/<...>-m` 下。总入口包的身份是 namespace `mcpplibs`、name `mwrap`，
+  登记到索引时描述符放在哪个目录、是否落入该检查，需要届时确定。
 - 独立 `-m` 仓库逐步改为引用 mwrap 仓库的可复用 workflow 和共享工具，不要求一次完成。
 
-## 11. 待验证的引擎行为
+## 12. 引擎行为：已实测与待验证
 
-以下各项决定细节，不决定方向。应在写清单之前用最小工程在 mcpp 上实测：
+已实测（Linux x86_64，mcpp 2026.11.20.1，GCC 16.1.0 / 16.2.0 与 LLVM 23.1.3）：
 
-1. 包 `mcpplibs.mwrap`（namespace `mcpplibs`，name `mwrap`）能否与 namespace `mcpplibs.mwrap`
-   下的现有包共存；它导出 `mcpplibs.mwrap.<lib>` 模块是否触发归属告警。不通过则总入口换包名，
-   模块名不受影响。
-2. `runtime.deploy` 能否按 feature 生效。不能的话，未启用的库的上游许可证也会被部署。
-3. 总入口锁定的版本与使用者直接依赖同一个独立包时，解析器如何合并。
-4. 内置库对 `compat.<lib>` 写范围约束时，使用者能否自己锁一个补丁版本。可行的话，
+1. 包 `mcpplibs.mwrap`（namespace `mcpplibs`，name `mwrap`）可以构建；它用 feature 挂
+   `modules/<lib>/src/*.cppm`，导出模块 `mcpplibs.mwrap.<lib>`，`--strict` 下无告警。
+2. 嵌套的测试工程经 path 依赖本包并开启 feature，可以同时 `import mcpplibs.mwrap;` 和
+   `import mcpplibs.mwrap.<lib>;`。
+3. 该包可以与索引里的 `mcpplibs.mwrap.libc` 17.0.0.1 同处一个依赖图，三个模块一起导入通过。
+4. **清单书写冲突**：同一个 `[dependencies]` 表里不能同时写不带引号的
+   `mcpplibs.mwrap = { … }` 和 `mcpplibs.mwrap.libc = "…"`，TOML 的内联表不能再被扩展，
+   mcpp 会把 `libc` 当成前者的一个未知字段。把总入口写成带引号的 `"mcpplibs.mwrap" = { … }`
+   可以共存并通过测试。带引号的写法在现规范里记为 2026.11.8.1 起弃用、2027.2 移除
+   （针对"不需要引号的键"）；这里是否算"需要引号"要向 mcpp 确认。
+5. 已知限制：feature 不能带 `target_cfg`，所以内置库的源码不能有按平台区分的部分。
+   薄封装的平台差异都在 `compat.<lib>` 里，符合这个限制。
+
+以上实测用的是临时的探针库，没有提交。CI 锁定的 mcpp 是 2026.11.23.1（与 mcpp-index 的 CI 一致），
+本地是 2026.11.20.1，锁定版本上的结果以 PR 的 CI 为准。
+
+【待验证】：
+
+1. `runtime.deploy` 能否按 feature 生效。不能的话，未启用的库的上游许可证也会被部署。
+2. 总入口锁定的版本与使用者直接依赖同一个独立包时，解析器如何合并。
+3. 内置库对 `compat.<lib>` 写范围约束时，使用者能否自己锁一个补丁版本。可行的话，
    "升级被捆绑"的代价会小很多（安全更新不必等总版本）。
-5. 统一命名层的两跳导出（第三方模块 → mwrap 模块 → 使用者）在 GCC 和 Clang 上的行为：
+4. 统一命名层的两跳导出（第三方模块 → mwrap 模块 → 使用者）在 GCC 和 Clang 上的行为：
    类型定义的可达性、ADL 运算符的导出、`using namespace` 形式是否足够。
-6. 空 feature 的写法，以及 feature 依赖上 `reexport = true` 的行为。
-7. 已知限制：feature 不能带 `target_cfg`（mcpp 2026.11.20.1 实测），所以内置库的源码不能有
-   按平台区分的部分。薄封装的平台差异都在 `compat.<lib>` 里，符合这个限制。
+5. 只有依赖、没有源码的 feature 的写法，以及 feature 依赖上 `reexport = true` 的行为。
+6. Windows 和 macOS 上的以上各项。
 
-## 12. 待决问题
+## 13. 待决问题
 
 需要 review 时确定：
 
-1. 总版本的格式（提议日历版本 `YYYY.M.N`）和发布节奏（每月或每季）。
-2. 上游"非新库"的年限（提议滚动 3 年，按项目谱系）。
-3. 现有官方封装里更像框架或应用层的几个（slint、godot-cpp、llama.cpp）是否进入总入口的名单。
-   提议不进：它们继续作为独立包存在，总入口只收基础设施。
-4. 第三方试点：以 sunrisepeak 名下新建一个 mwrap 生态里还没有的常用基础库封装，走完整个第三方通道。
+1. **总入口的包名**。第 12 节第 4 条的书写冲突意味着：使用者如果既要总入口又要直接依赖某个独立包，
+   总入口那一行得加引号。可选做法：保持 `mcpplibs.mwrap` 并向 mcpp 确认带引号的写法长期有效；
+   或者给总入口换一个不与 namespace `mcpplibs.mwrap` 重叠的包名，模块名不受影响。
+2. 总版本的格式和发布节奏。PR1 的清单暂用 `0.1.0`：以后改成日历版本 `YYYY.M.N` 是单调递增的，
+   反过来则不行，所以这个起点对两种选择都安全。
+3. 上游"非新库"的年限（提议滚动 3 年，按项目谱系）。
+4. 现有官方封装里更像框架或应用层的几个（slint、godot-cpp、llama.cpp）是否进入总入口的 feature。
+   提议不进。PR1 的名单和 README 表格里列了它们，因为它们是现有的官方封装；名单与总入口的 feature
+   是否同一个范围，由这个问题决定。
+5. 第三方试点：以 sunrisepeak 名下新建一个 mwrap 生态里还没有的常用基础库封装，走完整个第三方通道。
    候选是 sqlite3 或 lz4（索引里 `compat.sqlite3`、`compat.lz4` 已有，尚无 mwrap 封装）。
-5. 试点仓库是新建的，达不到 100 star。提议试点只走到"候选"状态，不进正式名单，
+6. 试点仓库是新建的，达不到 100 star。提议试点只走到"候选"状态，不进正式名单，
    达标后再转正；另一种做法是在规范里明写启动期例外。
-6. `catalog.toml` 作为唯一事实源并生成根清单，这一做法是否接受。
-7. README 是否按现有规范保持 `README.md`（英文）加 `README.zh.md` 两份。
+7. 规范两边同文时以哪边为先：改动先在哪个仓库提，另一边跟进。
+8. 分类的划分和 README 里不折叠的 6 个常用库（zlib、Zstandard、OpenSSL、libpng、Lua、Boost）的选择。
+9. 名单里的版本会随各封装发版而落后于索引。是把它当作"锁定版本"接受滞后，还是加一个定期同步的任务。
 
-## 13. 分期
+## 14. 分期
 
 | PR | 内容 |
 |---|---|
-| PR1（本 PR） | 设计方案、最简 README、目录占位 |
-| PR2 | 第 11 节的引擎实测，结果写回本文 |
-| PR3 | 规范迁入 `spec/`，补三节新内容；mcpp-index 侧改链接 |
-| PR4 | 共享工具与可复用 workflow |
-| PR5 | `catalog.toml`、生成器、总入口清单，以及第一个内置库 |
+| PR1（本 PR） | 设计方案、README、清单与核心模块、`modules/` 与 `upstreams/` 的结构、名单与 README 表格、工具、CI、规范镜像 |
+| PR2 | 第一个内置库，走通 `modules/`、`upstreams/`、feature、按库 CI 的全流程 |
+| PR3 | 第 12 节剩余的引擎实测，结果写回本文 |
+| PR4 | 集合规则写成规范；两边一起改写"官方关键字"一条 |
+| PR5 | 导出审计、模板测试等共享工具，可复用 workflow，发布 workflow |
 | PR6 | 加库 skill 与 `new_lib` |
-| 之后 | 官方独立库接入名单；第三方试点；第一个 mwrap 版本 |
+| 之后 | 总入口接入官方独立库；第三方试点；第一个 mwrap 版本 |

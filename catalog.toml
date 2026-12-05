@@ -1,0 +1,551 @@
+# The libraries of the collection: what README.md and README.zh.md list, and what
+# tools/check_repo.py holds the repository to. One [[library]] per library.
+#
+#   kind     builtin      wrapped in this repository (modules/<lib>/, upstreams/<lib>/)
+#            official     its own repository mcpplibs/<lib>-m, package mcpplibs.mwrap.<lib>
+#            third-party  certified package <owner>.mwrap.<lib>, named here by modules/<lib>/
+#   version  the module (package) version this collection lists
+#   upstream the upstream version that module wraps
+#
+# The official entries were read from mcpp-index (pkgs/mwrap/) at commit c439c78b.
+
+[[category]]
+id = "compression"
+en = "Compression"
+zh = "压缩"
+
+[[category]]
+id = "crypto"
+en = "Cryptography and hashing"
+zh = "加密与哈希"
+
+[[category]]
+id = "text"
+en = "Text and fonts"
+zh = "文本与字体"
+
+[[category]]
+id = "image"
+en = "Images"
+zh = "图像"
+
+[[category]]
+id = "media"
+en = "Audio and video"
+zh = "音频与视频"
+
+[[category]]
+id = "scripting"
+en = "Scripting and language bindings"
+zh = "脚本与语言绑定"
+
+[[category]]
+id = "rpc"
+en = "Serialization and RPC"
+zh = "序列化与 RPC"
+
+[[category]]
+id = "base"
+en = "Base libraries and runtime"
+zh = "基础库与运行时"
+
+[[category]]
+id = "geometry"
+en = "Geometry, physics and animation"
+zh = "几何、物理与动画"
+
+[[category]]
+id = "ui"
+en = "GUI and platform"
+zh = "图形界面与平台"
+
+[[category]]
+id = "ai"
+en = "AI inference"
+zh = "AI 推理"
+
+[[library]]
+name     = "zlib"
+title    = "zlib"
+category = "compression"
+kind     = "official"
+package  = "mcpplibs.mwrap.zlib"
+version  = "1.3.2.1"
+upstream = "1.3.2"
+repo     = "mcpplibs/zlib-m"
+featured = true
+
+[[library]]
+name     = "zstd"
+title    = "Zstandard"
+category = "compression"
+kind     = "official"
+package  = "mcpplibs.mwrap.zstd"
+version  = "1.5.7.1"
+upstream = "1.5.7"
+repo     = "mcpplibs/zstd-m"
+featured = true
+
+[[library]]
+name     = "xz"
+title    = "XZ Utils (liblzma)"
+category = "compression"
+kind     = "official"
+package  = "mcpplibs.mwrap.xz"
+version  = "5.8.3.2"
+upstream = "5.8.3"
+repo     = "mcpplibs/xz-m"
+
+[[library]]
+name     = "libarchive"
+title    = "libarchive"
+category = "compression"
+kind     = "official"
+package  = "mcpplibs.mwrap.libarchive"
+version  = "3.8.7.1"
+upstream = "3.8.7"
+repo     = "mcpplibs/libarchive-m"
+
+[[library]]
+name     = "openssl"
+title    = "OpenSSL"
+category = "crypto"
+kind     = "official"
+package  = "mcpplibs.mwrap.openssl"
+version  = "3.5.9"
+upstream = "3.5.9"
+repo     = "mcpplibs/openssl-m"
+featured = true
+
+[[library]]
+name     = "mbedtls"
+title    = "Mbed TLS"
+category = "crypto"
+kind     = "official"
+package  = "mcpplibs.mwrap.mbedtls"
+version  = "3.6.8.1"
+upstream = "3.6.8"
+repo     = "mcpplibs/mbedtls-m"
+
+[[library]]
+name     = "xxhash"
+title    = "xxHash"
+category = "crypto"
+kind     = "official"
+package  = "mcpplibs.mwrap.xxhash"
+version  = "0.8.3.1"
+upstream = "0.8.3"
+repo     = "mcpplibs/xxhash-m"
+
+[[library]]
+name     = "freetype"
+title    = "FreeType"
+category = "text"
+kind     = "official"
+package  = "mcpplibs.mwrap.freetype"
+version  = "2.13.3.1"
+upstream = "2.13.3"
+repo     = "mcpplibs/freetype-m"
+
+[[library]]
+name     = "harfbuzz"
+title    = "HarfBuzz"
+category = "text"
+kind     = "official"
+package  = "mcpplibs.mwrap.harfbuzz"
+version  = "14.3.0.1"
+upstream = "14.3.0"
+repo     = "mcpplibs/harfbuzz-m"
+
+[[library]]
+name     = "fribidi"
+title    = "GNU FriBidi"
+category = "text"
+kind     = "official"
+package  = "mcpplibs.mwrap.fribidi"
+version  = "1.0.16.1"
+upstream = "1.0.16"
+repo     = "mcpplibs/fribidi-m"
+
+[[library]]
+name     = "sheenbidi"
+title    = "SheenBidi"
+category = "text"
+kind     = "official"
+package  = "mcpplibs.mwrap.sheenbidi"
+version  = "3.0.0.1"
+upstream = "3.0.0"
+repo     = "mcpplibs/sheenbidi-m"
+
+[[library]]
+name     = "md4c"
+title    = "MD4C"
+category = "text"
+kind     = "official"
+package  = "mcpplibs.mwrap.md4c"
+version  = "0.5.3.1"
+upstream = "0.5.3"
+repo     = "mcpplibs/md4c-m"
+
+[[library]]
+name     = "libpng"
+title    = "libpng"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.libpng"
+version  = "1.6.43.1"
+upstream = "1.6.43"
+repo     = "mcpplibs/libpng-m"
+featured = true
+
+[[library]]
+name     = "libjpeg_turbo"
+title    = "libjpeg-turbo"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.libjpeg_turbo"
+version  = "3.2.1"
+upstream = "3.2.1"
+repo     = "mcpplibs/libjpeg-turbo-m"
+
+[[library]]
+name     = "libwebp"
+title    = "libwebp"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.libwebp"
+version  = "1.5.0.1"
+upstream = "1.5.0"
+repo     = "mcpplibs/libwebp-m"
+
+[[library]]
+name     = "wuffs"
+title    = "Wuffs"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.wuffs"
+version  = "0.3.6"
+upstream = "0.3.6"
+repo     = "mcpplibs/wuffs-m"
+
+[[library]]
+name     = "basis_universal"
+title    = "Basis Universal"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.basis_universal"
+version  = "2.50.1"
+upstream = "2.50"
+repo     = "mcpplibs/basis-universal-m"
+
+[[library]]
+name     = "opencv"
+title    = "OpenCV"
+category = "image"
+kind     = "official"
+package  = "mcpplibs.mwrap.opencv"
+version  = "5.0.0.1"
+upstream = "5.0.0"
+repo     = "mcpplibs/opencv-m"
+
+[[library]]
+name     = "ffmpeg"
+title    = "FFmpeg"
+category = "media"
+kind     = "official"
+package  = "mcpplibs.mwrap.ffmpeg"
+version  = "8.1.2.1"
+upstream = "8.1.2"
+repo     = "mcpplibs/ffmpeg-m"
+
+[[library]]
+name     = "libvpx"
+title    = "libvpx"
+category = "media"
+kind     = "official"
+package  = "mcpplibs.mwrap.libvpx"
+version  = "1.17.0.1"
+upstream = "1.17.0"
+repo     = "mcpplibs/libvpx-m"
+
+[[library]]
+name     = "opus"
+title    = "Opus"
+category = "media"
+kind     = "official"
+package  = "mcpplibs.mwrap.opus"
+version  = "1.6.1.1"
+upstream = "1.6.1"
+repo     = "mcpplibs/opus-m"
+
+[[library]]
+name     = "miniaudio"
+title    = "miniaudio"
+category = "media"
+kind     = "official"
+package  = "mcpplibs.mwrap.miniaudio"
+version  = "0.11.25.1"
+upstream = "0.11.25"
+repo     = "mcpplibs/miniaudio-m"
+
+[[library]]
+name     = "dr_libs"
+title    = "dr_libs"
+category = "media"
+kind     = "official"
+package  = "mcpplibs.mwrap.dr_libs"
+version  = "2026.03.03.1"
+upstream = "2026.03.03"
+repo     = "mcpplibs/dr_libs-m"
+
+[[library]]
+name     = "lua"
+title    = "Lua"
+category = "scripting"
+kind     = "official"
+package  = "mcpplibs.mwrap.lua"
+version  = "5.4.7.1"
+upstream = "5.4.7"
+repo     = "mcpplibs/lua-m"
+featured = true
+
+[[library]]
+name     = "quickjs_ng"
+title    = "QuickJS-ng"
+category = "scripting"
+kind     = "official"
+package  = "mcpplibs.mwrap.quickjs_ng"
+version  = "0.17.0.1"
+upstream = "0.17.0"
+repo     = "mcpplibs/quickjs-ng-m"
+
+[[library]]
+name     = "pocketpy"
+title    = "PocketPy"
+category = "scripting"
+kind     = "official"
+package  = "mcpplibs.mwrap.pocketpy"
+version  = "2.2.0.1"
+upstream = "2.2.0"
+repo     = "mcpplibs/pocketpy-m"
+
+[[library]]
+name     = "nanobind"
+title    = "nanobind"
+category = "scripting"
+kind     = "official"
+package  = "mcpplibs.mwrap.nanobind"
+version  = "3.1.0"
+upstream = "3.1.0"
+repo     = "mcpplibs/nanobind-m"
+
+[[library]]
+name     = "protobuf"
+title    = "Protocol Buffers"
+category = "rpc"
+kind     = "official"
+package  = "mcpplibs.mwrap.protobuf"
+version  = "35.1"
+upstream = "35.1"
+repo     = "mcpplibs/protobuf-m"
+
+[[library]]
+name     = "grpc"
+title    = "gRPC"
+category = "rpc"
+kind     = "official"
+package  = "mcpplibs.mwrap.grpc"
+version  = "1.83.0.1"
+upstream = "1.83.0"
+repo     = "mcpplibs/grpc-m"
+
+[[library]]
+name     = "libc"
+title    = "C standard library"
+category = "base"
+kind     = "official"
+package  = "mcpplibs.mwrap.libc"
+version  = "17.0.0.1"
+upstream = "ISO C17"
+repo     = "mcpplibs/libc-m"
+
+[[library]]
+name     = "abseil"
+title    = "Abseil"
+category = "base"
+kind     = "official"
+package  = "mcpplibs.mwrap.abseil"
+version  = "20250512.1"
+upstream = "20250512.1"
+repo     = "mcpplibs/abseil-m"
+
+[[library]]
+name     = "boost"
+title    = "Boost"
+category = "base"
+kind     = "official"
+package  = "mcpplibs.mwrap.boost"
+version  = "1.92.0"
+upstream = "1.92.0"
+repo     = "mcpplibs/boost-m"
+featured = true
+
+[[library]]
+name     = "mimalloc"
+title    = "mimalloc"
+category = "base"
+kind     = "official"
+package  = "mcpplibs.mwrap.mimalloc"
+version  = "3.6.1.1"
+upstream = "3.6.1"
+repo     = "mcpplibs/mimalloc-m"
+
+[[library]]
+name     = "concurrentqueue"
+title    = "moodycamel::ConcurrentQueue"
+category = "base"
+kind     = "official"
+package  = "mcpplibs.mwrap.concurrentqueue"
+version  = "1.0.5.1"
+upstream = "1.0.5"
+repo     = "mcpplibs/concurrentqueue-m"
+
+[[library]]
+name     = "box2d"
+title    = "Box2D"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.box2d"
+version  = "3.2.0.1"
+upstream = "3.2.0"
+repo     = "mcpplibs/box2d-m"
+
+[[library]]
+name     = "jolt"
+title    = "Jolt Physics"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.jolt"
+version  = "5.6.0"
+upstream = "5.6.0"
+repo     = "mcpplibs/jolt-m"
+
+[[library]]
+name     = "manifold"
+title    = "Manifold"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.manifold"
+version  = "3.5.5.1"
+upstream = "3.5.5"
+repo     = "mcpplibs/manifold-m"
+
+[[library]]
+name     = "meshoptimizer"
+title    = "meshoptimizer"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.meshoptimizer"
+version  = "1.3.1"
+upstream = "1.3"
+repo     = "mcpplibs/meshoptimizer-m"
+
+[[library]]
+name     = "cgltf"
+title    = "cgltf"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.cgltf"
+version  = "1.15"
+upstream = "1.15"
+repo     = "mcpplibs/cgltf-m"
+
+[[library]]
+name     = "recastnavigation"
+title    = "Recast & Detour"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.recastnavigation"
+version  = "1.6.0.2"
+upstream = "1.6.0"
+repo     = "mcpplibs/recastnavigation-m"
+
+[[library]]
+name     = "acl"
+title    = "Animation Compression Library"
+category = "geometry"
+kind     = "official"
+package  = "mcpplibs.mwrap.acl"
+version  = "2.1.0"
+upstream = "2.1.0"
+repo     = "mcpplibs/acl-m"
+
+[[library]]
+name     = "sdl3"
+title    = "SDL 3"
+category = "ui"
+kind     = "official"
+package  = "mcpplibs.mwrap.sdl3"
+version  = "3.4.18.1"
+upstream = "3.4.18"
+repo     = "mcpplibs/sdl3-m"
+
+[[library]]
+name     = "imgui"
+title    = "Dear ImGui"
+category = "ui"
+kind     = "official"
+package  = "mcpplibs.mwrap.imgui"
+version  = "1.92.8.1"
+upstream = "1.92.8"
+repo     = "mcpplibs/imgui-m"
+
+[[library]]
+name     = "slint"
+title    = "Slint"
+category = "ui"
+kind     = "official"
+package  = "mcpplibs.mwrap.slint"
+version  = "1.19.0.3"
+upstream = "1.19.0"
+repo     = "mcpplibs/slint-m"
+
+[[library]]
+name     = "accesskit"
+title    = "AccessKit"
+category = "ui"
+kind     = "official"
+package  = "mcpplibs.mwrap.accesskit"
+version  = "0.23.1.1"
+upstream = "0.23.1"
+repo     = "mcpplibs/accesskit-m"
+
+[[library]]
+name     = "godot_cpp"
+title    = "godot-cpp"
+category = "ui"
+kind     = "official"
+package  = "mcpplibs.mwrap.godot_cpp"
+version  = "10.0.0.1"
+upstream = "10.0.0"
+repo     = "mcpplibs/godot-cpp-m"
+
+[[library]]
+name     = "onnxruntime"
+title    = "ONNX Runtime"
+category = "ai"
+kind     = "official"
+package  = "mcpplibs.mwrap.onnxruntime"
+version  = "1.25.1.1"
+upstream = "1.25.1"
+repo     = "mcpplibs/onnxruntime-m"
+
+[[library]]
+name     = "llamacpp"
+title    = "llama.cpp"
+category = "ai"
+kind     = "official"
+package  = "mcpplibs.mwrap.llamacpp"
+version  = "b10069.2"
+upstream = "b10069"
+repo     = "mcpplibs/llama.cpp-m"

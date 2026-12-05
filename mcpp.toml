@@ -1,0 +1,32 @@
+# The mwrap collection: C++ module wrappers for established C and C++
+# infrastructure libraries, one feature per library. Specification: spec/mwrap.md.
+[package]
+namespace   = "mcpplibs"
+name        = "mwrap"
+version     = "0.1.0"
+description = "mwrap: C++ module wrappers for established C and C++ infrastructure libraries (import mcpplibs.mwrap.<lib>;), one feature per library"
+license     = "Apache-2.0"
+authors     = ["mcpp-community"]
+repo        = "https://github.com/mcpplibs/mwrap"
+platforms   = ["linux", "macos", "windows"]
+
+[targets.mwrap]
+kind = "lib"
+
+[build]
+# The collection's own module (mcpplibs.mwrap). A library's units are added by
+# its feature, from modules/<lib>/src.
+sources = ["src/*.cppm"]
+
+[features]
+# No library is on by default. A library's feature is its directory name under
+# modules/; a sub-feature of a library is `<lib>-<name>`.
+default = []
+
+[[runtime.deploy]]
+from = "LICENSE"
+to   = "licenses/mwrap"
+
+[[runtime.deploy]]
+from = "NOTICE"
+to   = "licenses/mwrap"

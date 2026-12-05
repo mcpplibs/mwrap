@@ -1,38 +1,193 @@
 # mwrap
 
-C++ module wrappers for established C and C++ infrastructure libraries, and the
-home of the mwrap specification.
+[English](README.md) · [简体中文](README.zh.md)
 
-[简体中文](README.zh.md)
+C++ module wrappers for established C and C++ infrastructure libraries, for
+[mcpp](https://github.com/mcpp-community/mcpp), and the home of the mwrap specification.
 
-> Status: design stage. Nothing here is installable yet. The design is in
-> [.agents/docs/2026-12-06-mwrap-design.md](.agents/docs/2026-12-06-mwrap-design.md) (Chinese).
+[Specification](spec/mwrap.md) · [Package index](https://github.com/mcpplibs/mcpp-index) · [Design](.agents/docs/2026-12-06-mwrap-design.md)
 
-## What this repository is for
+## Usage
 
-- **Specification**: the rules a module wrapper follows (names, versions, macros, features, licensing).
-- **Certified collection**: the package `mcpplibs.mwrap`, one feature per library, each release with a
-  locked list of module versions and upstream versions.
-- **Shared tooling**: export audits, template tests, release checks, reusable CI, and the procedure for
-  adding a library.
+```toml
+[dependencies]
+mcpplibs.mwrap.zlib = "1.3.2.1"
+```
 
-Libraries come from three sources: wrappers built into this repository, official standalone
-repositories (`mcpplibs/<lib>-m`), and certified third-party wrappers (`<owner>.mwrap.<lib>`).
+```cpp
+import mcpplibs.mwrap.zlib;
+```
 
-## Layout
+A wrapper keeps the upstream names; only the `#include` becomes an `import`.
+`mcpp new demo --template mcpplibs.mwrap.zlib@1.3.2.1` starts from a wrapper's template.
 
-| Path | Purpose |
-|---|---|
-| `spec/` | Specification documents |
-| `libs/` | Built-in wrappers, one directory per library |
-| `tools/` | Shared tools |
-| `tests/` | Cross-library tests |
-| `docs/` | Contributor and maintainer guides |
-| `.github/workflows/` | CI and reusable workflows |
-| `.agents/` | Design records and skills |
+Each library is its own package today. The collection package `mcpplibs.mwrap`, one feature
+per library, is under construction and not published.
 
-These directories are placeholders for now.
+## Libraries
+
+<!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
+
+48 libraries in 11 categories. Commonly used:
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| zlib | `mcpplibs.mwrap.zlib` | 1.3.2 | [zlib-m](https://github.com/mcpplibs/zlib-m) 1.3.2.1 |
+| Zstandard | `mcpplibs.mwrap.zstd` | 1.5.7 | [zstd-m](https://github.com/mcpplibs/zstd-m) 1.5.7.1 |
+| OpenSSL | `mcpplibs.mwrap.openssl` | 3.5.9 | [openssl-m](https://github.com/mcpplibs/openssl-m) 3.5.9 |
+| libpng | `mcpplibs.mwrap.libpng` | 1.6.43 | [libpng-m](https://github.com/mcpplibs/libpng-m) 1.6.43.1 |
+| Lua | `mcpplibs.mwrap.lua` | 5.4.7 | [lua-m](https://github.com/mcpplibs/lua-m) 5.4.7.1 |
+| Boost | `mcpplibs.mwrap.boost` | 1.92.0 | [boost-m](https://github.com/mcpplibs/boost-m) 1.92.0 |
+
+<details>
+<summary>Compression · 4</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| zlib | `mcpplibs.mwrap.zlib` | 1.3.2 | [zlib-m](https://github.com/mcpplibs/zlib-m) 1.3.2.1 |
+| Zstandard | `mcpplibs.mwrap.zstd` | 1.5.7 | [zstd-m](https://github.com/mcpplibs/zstd-m) 1.5.7.1 |
+| XZ Utils (liblzma) | `mcpplibs.mwrap.xz` | 5.8.3 | [xz-m](https://github.com/mcpplibs/xz-m) 5.8.3.2 |
+| libarchive | `mcpplibs.mwrap.libarchive` | 3.8.7 | [libarchive-m](https://github.com/mcpplibs/libarchive-m) 3.8.7.1 |
+
+</details>
+
+<details>
+<summary>Cryptography and hashing · 3</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| OpenSSL | `mcpplibs.mwrap.openssl` | 3.5.9 | [openssl-m](https://github.com/mcpplibs/openssl-m) 3.5.9 |
+| Mbed TLS | `mcpplibs.mwrap.mbedtls` | 3.6.8 | [mbedtls-m](https://github.com/mcpplibs/mbedtls-m) 3.6.8.1 |
+| xxHash | `mcpplibs.mwrap.xxhash` | 0.8.3 | [xxhash-m](https://github.com/mcpplibs/xxhash-m) 0.8.3.1 |
+
+</details>
+
+<details>
+<summary>Text and fonts · 5</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| FreeType | `mcpplibs.mwrap.freetype` | 2.13.3 | [freetype-m](https://github.com/mcpplibs/freetype-m) 2.13.3.1 |
+| HarfBuzz | `mcpplibs.mwrap.harfbuzz` | 14.3.0 | [harfbuzz-m](https://github.com/mcpplibs/harfbuzz-m) 14.3.0.1 |
+| GNU FriBidi | `mcpplibs.mwrap.fribidi` | 1.0.16 | [fribidi-m](https://github.com/mcpplibs/fribidi-m) 1.0.16.1 |
+| SheenBidi | `mcpplibs.mwrap.sheenbidi` | 3.0.0 | [sheenbidi-m](https://github.com/mcpplibs/sheenbidi-m) 3.0.0.1 |
+| MD4C | `mcpplibs.mwrap.md4c` | 0.5.3 | [md4c-m](https://github.com/mcpplibs/md4c-m) 0.5.3.1 |
+
+</details>
+
+<details>
+<summary>Images · 6</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| libpng | `mcpplibs.mwrap.libpng` | 1.6.43 | [libpng-m](https://github.com/mcpplibs/libpng-m) 1.6.43.1 |
+| libjpeg-turbo | `mcpplibs.mwrap.libjpeg_turbo` | 3.2.1 | [libjpeg-turbo-m](https://github.com/mcpplibs/libjpeg-turbo-m) 3.2.1 |
+| libwebp | `mcpplibs.mwrap.libwebp` | 1.5.0 | [libwebp-m](https://github.com/mcpplibs/libwebp-m) 1.5.0.1 |
+| Wuffs | `mcpplibs.mwrap.wuffs` | 0.3.6 | [wuffs-m](https://github.com/mcpplibs/wuffs-m) 0.3.6 |
+| Basis Universal | `mcpplibs.mwrap.basis_universal` | 2.50 | [basis-universal-m](https://github.com/mcpplibs/basis-universal-m) 2.50.1 |
+| OpenCV | `mcpplibs.mwrap.opencv` | 5.0.0 | [opencv-m](https://github.com/mcpplibs/opencv-m) 5.0.0.1 |
+
+</details>
+
+<details>
+<summary>Audio and video · 5</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| FFmpeg | `mcpplibs.mwrap.ffmpeg` | 8.1.2 | [ffmpeg-m](https://github.com/mcpplibs/ffmpeg-m) 8.1.2.1 |
+| libvpx | `mcpplibs.mwrap.libvpx` | 1.17.0 | [libvpx-m](https://github.com/mcpplibs/libvpx-m) 1.17.0.1 |
+| Opus | `mcpplibs.mwrap.opus` | 1.6.1 | [opus-m](https://github.com/mcpplibs/opus-m) 1.6.1.1 |
+| miniaudio | `mcpplibs.mwrap.miniaudio` | 0.11.25 | [miniaudio-m](https://github.com/mcpplibs/miniaudio-m) 0.11.25.1 |
+| dr_libs | `mcpplibs.mwrap.dr_libs` | 2026.03.03 | [dr_libs-m](https://github.com/mcpplibs/dr_libs-m) 2026.03.03.1 |
+
+</details>
+
+<details>
+<summary>Scripting and language bindings · 4</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| Lua | `mcpplibs.mwrap.lua` | 5.4.7 | [lua-m](https://github.com/mcpplibs/lua-m) 5.4.7.1 |
+| QuickJS-ng | `mcpplibs.mwrap.quickjs_ng` | 0.17.0 | [quickjs-ng-m](https://github.com/mcpplibs/quickjs-ng-m) 0.17.0.1 |
+| PocketPy | `mcpplibs.mwrap.pocketpy` | 2.2.0 | [pocketpy-m](https://github.com/mcpplibs/pocketpy-m) 2.2.0.1 |
+| nanobind | `mcpplibs.mwrap.nanobind` | 3.1.0 | [nanobind-m](https://github.com/mcpplibs/nanobind-m) 3.1.0 |
+
+</details>
+
+<details>
+<summary>Serialization and RPC · 2</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| Protocol Buffers | `mcpplibs.mwrap.protobuf` | 35.1 | [protobuf-m](https://github.com/mcpplibs/protobuf-m) 35.1 |
+| gRPC | `mcpplibs.mwrap.grpc` | 1.83.0 | [grpc-m](https://github.com/mcpplibs/grpc-m) 1.83.0.1 |
+
+</details>
+
+<details>
+<summary>Base libraries and runtime · 5</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| C standard library | `mcpplibs.mwrap.libc` | ISO C17 | [libc-m](https://github.com/mcpplibs/libc-m) 17.0.0.1 |
+| Abseil | `mcpplibs.mwrap.abseil` | 20250512.1 | [abseil-m](https://github.com/mcpplibs/abseil-m) 20250512.1 |
+| Boost | `mcpplibs.mwrap.boost` | 1.92.0 | [boost-m](https://github.com/mcpplibs/boost-m) 1.92.0 |
+| mimalloc | `mcpplibs.mwrap.mimalloc` | 3.6.1 | [mimalloc-m](https://github.com/mcpplibs/mimalloc-m) 3.6.1.1 |
+| moodycamel::ConcurrentQueue | `mcpplibs.mwrap.concurrentqueue` | 1.0.5 | [concurrentqueue-m](https://github.com/mcpplibs/concurrentqueue-m) 1.0.5.1 |
+
+</details>
+
+<details>
+<summary>Geometry, physics and animation · 7</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| Box2D | `mcpplibs.mwrap.box2d` | 3.2.0 | [box2d-m](https://github.com/mcpplibs/box2d-m) 3.2.0.1 |
+| Jolt Physics | `mcpplibs.mwrap.jolt` | 5.6.0 | [jolt-m](https://github.com/mcpplibs/jolt-m) 5.6.0 |
+| Manifold | `mcpplibs.mwrap.manifold` | 3.5.5 | [manifold-m](https://github.com/mcpplibs/manifold-m) 3.5.5.1 |
+| meshoptimizer | `mcpplibs.mwrap.meshoptimizer` | 1.3 | [meshoptimizer-m](https://github.com/mcpplibs/meshoptimizer-m) 1.3.1 |
+| cgltf | `mcpplibs.mwrap.cgltf` | 1.15 | [cgltf-m](https://github.com/mcpplibs/cgltf-m) 1.15 |
+| Recast & Detour | `mcpplibs.mwrap.recastnavigation` | 1.6.0 | [recastnavigation-m](https://github.com/mcpplibs/recastnavigation-m) 1.6.0.2 |
+| Animation Compression Library | `mcpplibs.mwrap.acl` | 2.1.0 | [acl-m](https://github.com/mcpplibs/acl-m) 2.1.0 |
+
+</details>
+
+<details>
+<summary>GUI and platform · 5</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| SDL 3 | `mcpplibs.mwrap.sdl3` | 3.4.18 | [sdl3-m](https://github.com/mcpplibs/sdl3-m) 3.4.18.1 |
+| Dear ImGui | `mcpplibs.mwrap.imgui` | 1.92.8 | [imgui-m](https://github.com/mcpplibs/imgui-m) 1.92.8.1 |
+| Slint | `mcpplibs.mwrap.slint` | 1.19.0 | [slint-m](https://github.com/mcpplibs/slint-m) 1.19.0.3 |
+| AccessKit | `mcpplibs.mwrap.accesskit` | 0.23.1 | [accesskit-m](https://github.com/mcpplibs/accesskit-m) 0.23.1.1 |
+| godot-cpp | `mcpplibs.mwrap.godot_cpp` | 10.0.0 | [godot-cpp-m](https://github.com/mcpplibs/godot-cpp-m) 10.0.0.1 |
+
+</details>
+
+<details>
+<summary>AI inference · 2</summary>
+
+| Library | Module | Upstream | Wrapper |
+|---|---|---|---|
+| ONNX Runtime | `mcpplibs.mwrap.onnxruntime` | 1.25.1 | [onnxruntime-m](https://github.com/mcpplibs/onnxruntime-m) 1.25.1.1 |
+| llama.cpp | `mcpplibs.mwrap.llamacpp` | b10069 | [llama.cpp-m](https://github.com/mcpplibs/llama.cpp-m) b10069.2 |
+
+</details>
+
+<!-- libraries:end -->
+
+## Contributing
+
+A library enters the collection as a directory under [modules/](modules/README.md) with its
+upstream record under [upstreams/](upstreams/README.md), or as an entry of
+[catalog.toml](catalog.toml) for a wrapper that has its own repository.
+CI tests only the libraries a change touches; a manual run tests all of them.
+
+- [mwrap specification](spec/mwrap.md)
+- [README layout](spec/mwrap-readme.md)
+- [Licensing](spec/mwrap-licensing.md)
 
 ## License
 
-Wrapper contributions are under [Apache-2.0](LICENSE). Upstream libraries keep their own licenses.
+Wrappers are Apache-2.0. Upstream libraries retain their own licenses.

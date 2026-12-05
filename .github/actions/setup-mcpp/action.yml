@@ -1,0 +1,44 @@
+name: Set up mcpp
+description: Install xlings, the mcpp release .xlings.json pins, and one toolchain as the default.
+inputs:
+  toolchain:
+    description: "<name>@<version>, for example gcc@16.2.0"
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install Xlings (Linux/macOS)
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        curl -fsSL https://raw.githubusercontent.com/openxlings/xlings/refs/heads/main/tools/other/quick_install.sh | bash
+        echo "$HOME/.xlings/subos/current/bin" >> "$GITHUB_PATH"
+
+    - name: Install Xlings (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        irm https://raw.githubusercontent.com/openxlings/xlings/main/tools/other/quick_install.ps1 | iex
+        "$env:USERPROFILE\.xlings\subos\current\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+    - name: Install project tools (.xlings.json)
+      shell: bash
+      env:
+        XLINGS_NON_INTERACTIVE: 1
+      run: |
+        for attempt in 1 2 3; do
+          xlings update > /dev/null 2>&1 || true
+          if xlings install; then break; fi
+          [ "$attempt" = 3 ] && exit 1
+          sleep 30
+        done
+        mcpp --version
+
+    - name: Select the toolchain
+      shell: bash
+      env:
+        XLINGS_NON_INTERACTIVE: 1
+        TOOLCHAIN: ${{ inputs.toolchain }}
+      run: |
+        mcpp toolchain install "${TOOLCHAIN%@*}" "${TOOLCHAIN#*@}"
+        mcpp toolchain default "$TOOLCHAIN"
