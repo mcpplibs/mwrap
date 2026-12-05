@@ -4,3 +4,6 @@ Copyright (c) 2026 mcpp-community contributors
 The wrapper contributions are licensed under the Apache License, Version 2.0.
 Upstream code, copied interfaces and dependencies retain their original
 licenses and copyright notices.
+The upstream licenses and READMEs of the libraries wrapped in this repository
+are retained byte for byte in upstreams/<lib>/, with their provenance and
+checksums in upstreams/<lib>/upstream.toml, and are deployed beside programs.

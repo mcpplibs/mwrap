@@ -1,0 +1,17 @@
+# Where modules/cjson comes from. tools/check_repo.py checks the documents below.
+name     = "cJSON"
+version  = "1.7.19"
+license  = "MIT"
+source   = "https://github.com/DaveGamble/cJSON/archive/refs/tags/v1.7.19.tar.gz"
+sha256   = "7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562"
+provider = "compat.cjson@1.7.19"
+
+[[document]]
+path   = "LICENSE"
+source = "https://github.com/DaveGamble/cJSON/blob/v1.7.19/LICENSE"
+sha256 = "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c"
+
+[[document]]
+path   = "README.md"
+source = "https://github.com/DaveGamble/cJSON/blob/v1.7.19/README.md"
+sha256 = "c588125722bcd6e91e7e322fe9ce90252a5eca5c9fdf81ec967a3d45102010d6"

@@ -1,0 +1,5 @@
+# A certified third-party library: the collection's mcpplibs.mwrap.sqlite3 is rendered from
+# these names by tools/layer.py (python3 tools/layer.py sqlite3).
+title  = "SQLite"
+module = "sunrisepeak.mwrap.sqlite3"
+macros = "sunrisepeak::mwrap::sqlite3::macros"

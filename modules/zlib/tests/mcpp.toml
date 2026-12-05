@@ -1,0 +1,8 @@
+# The tests of the zlib feature: a consumer of the collection, by path. The library is the
+# official package mcpplibs.mwrap.zlib; these tests check that the feature brings it.
+[package]
+name    = "zlib-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["zlib"] }

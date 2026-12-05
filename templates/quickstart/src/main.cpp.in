@@ -1,0 +1,27 @@
+// {{project.name}}: two libraries of the mwrap collection, each one feature of the dependency.
+// The APIs are the upstream ones; only the #include became an import.
+import std;
+import mcpplibs.mwrap.cjson;
+import mcpplibs.mwrap.lz4;
+
+int main() {
+    cJSON* doc = cJSON_CreateObject();
+    cJSON* libs = cJSON_AddArrayToObject(doc, "libraries");
+    for (const char* name : {"zlib", "zstd", "lz4", "cjson", "utf8proc", "sqlite3", "lua"})
+        cJSON_AddItemToArray(libs, cJSON_CreateString(name));
+    char* text = cJSON_Print(doc);
+    const int size = static_cast<int>(std::strlen(text)) + 1;
+
+    std::vector<char> packed(LZ4_compressBound(size));
+    const int packed_size = LZ4_compress_default(text, packed.data(), size, static_cast<int>(packed.size()));
+    std::vector<char> back(size);
+    LZ4_decompress_safe(packed.data(), back.data(), packed_size, size);
+
+    cJSON* parsed = cJSON_Parse(back.data());
+    std::println("{} bytes of JSON, {} with LZ4 {}, {} libraries after the round trip",
+                 size, packed_size, LZ4_versionString(),
+                 cJSON_GetArraySize(cJSON_GetObjectItem(parsed, "libraries")));
+    cJSON_Delete(parsed);
+    cJSON_free(text);
+    cJSON_Delete(doc);
+}

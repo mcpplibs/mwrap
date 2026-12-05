@@ -1,0 +1,7 @@
+# The tests of the cjson feature: a consumer of the collection, by path.
+[package]
+name    = "cjson-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["cjson", "cjson-utils"] }

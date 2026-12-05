@@ -1,0 +1,20 @@
+# The export audit (tools/surface.py check lz4): the public headers of the archive that
+# upstreams/lz4/upstream.toml records. The experimental and static-linking-only parts
+# (LZ4_STATIC_LINKING_ONLY, LZ4F_STATIC_LINKING_ONLY, lz4file.h) are not the stable
+# interface and are not read.
+headers  = ["lz4-1.10.0/lib/lz4.h", "lz4-1.10.0/lib/lz4hc.h", "lz4-1.10.0/lib/lz4frame.h"]
+include  = ["lz4-1.10.0/lib"]
+prefixes = ["LZ4", "lz4", "LZ4F_", "LZ4HC_"]
+
+[skip]
+LZ4LIB_API = "the declaration macro of the functions (export visibility), not an interface"
+LZ4LIB_VISIBILITY = "the declaration macro of the functions (export visibility), not an interface"
+LZ4FLIB_API = "the declaration macro of the functions (export visibility), not an interface"
+LZ4FLIB_VISIBILITY = "the declaration macro of the functions (export visibility), not an interface"
+LZ4_DEPRECATED = "the deprecation attribute of declarations, not an interface"
+LZ4F_OBSOLETE_ENUM = "the pre-1.7 enumerator spellings, which the header leaves off (LZ4F_ENABLE_OBSOLETE_ENUMS)"
+LZ4F_DEPRECATE = "the deprecation attribute of declarations, not an interface"
+LZ4_QUOTE = "a stringification helper of LZ4_VERSION_STRING, which is mapped"
+LZ4_EXPAND_AND_QUOTE = "a stringification helper of LZ4_VERSION_STRING, which is mapped"
+LZ4_LIB_VERSION = "the token sequence 1.10.0, only meaningful when stringified (LZ4_VERSION_STRING is mapped)"
+LZ4_FREESTANDING = "a build switch of lz4.c; the build leaves it 0"

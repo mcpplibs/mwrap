@@ -50,6 +50,12 @@ jobs:
       - name: Tests of the tools
         run: python3 -m unittest discover -s tools/tests
 
+      - name: Export audit (every public name of each library's headers)
+        run: python3 tools/surface.py check --all
+
+      - name: The naming layers of third-party libraries are what tools/layer.py renders
+        run: python3 tools/layer.py --check
+
       - name: Select what this run tests
         id: select
         env:
@@ -83,6 +89,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - uses: ./.github/actions/setup-mcpp
         with:
           toolchain: ${{ matrix.leg.toolchain }}
@@ -92,6 +102,9 @@ jobs:
 
       - name: Tests of the core module
         run: mcpp test --strict
+
+      - name: The templates, rendered, built against this checkout and run
+        run: python3 tools/test_template.py
 
   module:
     name: ${{ matrix.module }} (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})

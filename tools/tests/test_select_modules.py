@@ -38,6 +38,9 @@ class Select(unittest.TestCase):
     def test_an_upstream_record_selects_its_library(self):
         self.assertEqual(chosen(["upstreams/lz4/upstream.toml"])["modules"], ["lz4"])
 
+    def test_a_macro_header_selects_its_library(self):
+        self.assertEqual(chosen(["include/mwrap/cjson/macros.hpp"])["modules"], ["cjson"])
+
     def test_documents_select_nothing(self):
         self.assertEqual(chosen(["README.md", "docs/a.md", ".agents/docs/b.md", "catalog.toml",
                                  "modules/README.md", "upstreams/README.md"]),
@@ -45,6 +48,10 @@ class Select(unittest.TestCase):
 
     def test_core_tests_select_the_core_only(self):
         self.assertEqual(chosen(["tests/version_test.cpp"]), {"core": True, "modules": [], "spec": False})
+
+    def test_a_template_selects_the_core(self):
+        self.assertEqual(chosen(["templates/quickstart/src/main.cpp.in"]),
+                         {"core": True, "modules": [], "spec": False})
 
     def test_shared_machinery_selects_everything(self):
         for path in ("src/mwrap.cppm", ".xlings.json", ".github/workflows/ci.yml", ".github/actions/setup-mcpp/action.yml",

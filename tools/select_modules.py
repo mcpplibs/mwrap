@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Select what a change tests: the core package, which libraries, the specification mirror.
 
-A change under modules/<lib>/ or upstreams/<lib>/ tests that library. A change to mcpp.toml
-is read by section: a library's own feature and feature-deps test that library, anything
-else in the manifest tests everything. A change to the shared machinery (src/, the pinned
-tools, the workflows, the scripts the workflow runs) tests everything. Documents test nothing.
+A change under modules/<lib>/, upstreams/<lib>/ or include/mwrap/<lib>/ tests that library.
+A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
+library, anything else in the manifest tests everything. A change to the core tests or the
+templates tests the core package. A change to the shared machinery (src/, the pinned tools,
+the workflows, the scripts the workflow runs) tests everything. Documents test nothing.
 
     select_modules.py --base <rev>        the difference between <rev> and HEAD
     select_modules.py --modules all       everything (the manual full run)
@@ -93,10 +94,12 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
                 everything = True
             else:
                 chosen |= touched
-        elif path.startswith("tests/"):
+        elif path.startswith(("tests/", "templates/", "tools/test_template.py")):
             core = True
-        elif path.startswith(("modules/", "upstreams/")):
+        elif path.startswith(("modules/", "upstreams/", "include/mwrap/")):
             parts = path.split("/")
+            if parts[0] == "include":
+                parts = parts[1:]  # include/mwrap/<lib>/...: the library's macro header
             if len(parts) < 3:
                 continue  # a file directly in modules/ or upstreams/: a document
             if parts[1] in modules:

@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 KINDS = ("builtin", "official", "third-party")
+# certified: in the collection's next version. candidate: tested in this repository, not yet
+# admitted (a release refuses it).
+STATUSES = ("certified", "candidate")
 
 
 def module_names(root: Path = ROOT) -> list[str]:

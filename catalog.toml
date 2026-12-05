@@ -1,11 +1,17 @@
 # The libraries of the collection: what README.md and README.zh.md list, and what
 # tools/check_repo.py holds the repository to. One [[library]] per library.
 #
-#   kind     builtin      wrapped in this repository (modules/<lib>/, upstreams/<lib>/)
-#            official     its own repository mcpplibs/<lib>-m, package mcpplibs.mwrap.<lib>
-#            third-party  certified package <owner>.mwrap.<lib>, named here by modules/<lib>/
-#   version  the module (package) version this collection lists
-#   upstream the upstream version that module wraps
+#   kind         builtin      wrapped in this repository (modules/<lib>/, upstreams/<lib>/)
+#                official     its own repository mcpplibs/<lib>-m, package mcpplibs.mwrap.<lib>
+#                third-party  package <owner>.mwrap.<lib>, named here by modules/<lib>/ (tools/layer.py)
+#   version      the package version this collection lists (official and third-party)
+#   upstream     the upstream version the library wraps
+#   status       certified (the default): in the collection's next version
+#                candidate: tested here, not yet admitted; a release refuses it
+#   maintainers  who answers for a wrapper kept here (builtin) or certified here (third-party)
+#
+# A library is a feature of the collection when modules/<lib>/ exists and mcpp.toml declares
+# the feature; the others are listed so that the collection names every official wrapper.
 #
 # The official entries were read from mcpp-index (pkgs/mwrap/) at commit c439c78b.
 
@@ -43,6 +49,11 @@ zh = "脚本与语言绑定"
 id = "rpc"
 en = "Serialization and RPC"
 zh = "序列化与 RPC"
+
+[[category]]
+id = "database"
+en = "Databases"
+zh = "数据库"
 
 [[category]]
 id = "base"
@@ -107,6 +118,15 @@ upstream = "3.8.7"
 repo     = "mcpplibs/libarchive-m"
 
 [[library]]
+name        = "lz4"
+title       = "LZ4"
+category    = "compression"
+kind        = "builtin"
+upstream    = "1.10.0"
+maintainers = ["Sunrisepeak"]
+featured    = true
+
+[[library]]
 name     = "openssl"
 title    = "OpenSSL"
 category = "crypto"
@@ -115,7 +135,6 @@ package  = "mcpplibs.mwrap.openssl"
 version  = "3.5.9"
 upstream = "3.5.9"
 repo     = "mcpplibs/openssl-m"
-featured = true
 
 [[library]]
 name     = "mbedtls"
@@ -188,6 +207,14 @@ upstream = "0.5.3"
 repo     = "mcpplibs/md4c-m"
 
 [[library]]
+name        = "utf8proc"
+title       = "utf8proc"
+category    = "text"
+kind        = "builtin"
+upstream    = "2.10.0"
+maintainers = ["Sunrisepeak"]
+
+[[library]]
 name     = "libpng"
 title    = "libpng"
 category = "image"
@@ -196,7 +223,6 @@ package  = "mcpplibs.mwrap.libpng"
 version  = "1.6.43.1"
 upstream = "1.6.43"
 repo     = "mcpplibs/libpng-m"
-featured = true
 
 [[library]]
 name     = "libjpeg_turbo"
@@ -360,6 +386,28 @@ upstream = "1.83.0"
 repo     = "mcpplibs/grpc-m"
 
 [[library]]
+name        = "cjson"
+title       = "cJSON"
+category    = "rpc"
+kind        = "builtin"
+upstream    = "1.7.19"
+maintainers = ["Sunrisepeak"]
+featured    = true
+
+[[library]]
+name        = "sqlite3"
+title       = "SQLite"
+category    = "database"
+kind        = "third-party"
+package     = "sunrisepeak.mwrap.sqlite3"
+version     = "3.45.3"
+upstream    = "3.45.3"
+repo        = "Sunrisepeak/sqlite3-m"
+status      = "candidate"
+maintainers = ["Sunrisepeak"]
+featured    = true
+
+[[library]]
 name     = "libc"
 title    = "C standard library"
 category = "base"
@@ -388,7 +436,6 @@ package  = "mcpplibs.mwrap.boost"
 version  = "1.92.0"
 upstream = "1.92.0"
 repo     = "mcpplibs/boost-m"
-featured = true
 
 [[library]]
 name     = "mimalloc"

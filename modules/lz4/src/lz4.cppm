@@ -1,0 +1,158 @@
+// mcpplibs.mwrap.lz4 — LZ4 (block, high-compression and frame formats) as a C++ module. Every
+// exported name is the upstream global of <lz4.h>, <lz4hc.h> and <lz4frame.h>, unchanged; the
+// macros are in mcpplibs.mwrap.lz4.macros, re-exported here.
+module;
+#include <lz4.h>
+#include <lz4hc.h>
+#include <lz4frame.h>
+
+export module mcpplibs.mwrap.lz4;
+
+export import mcpplibs.mwrap.lz4.macros;
+
+// types
+export using ::LZ4F_CDict;
+export using ::LZ4F_blockChecksum_t;
+export using ::LZ4F_blockMode_t;
+export using ::LZ4F_blockSizeID_t;
+export using ::LZ4F_cctx;
+export using ::LZ4F_compressOptions_t;
+export using ::LZ4F_compressionContext_t;
+export using ::LZ4F_contentChecksum_t;
+export using ::LZ4F_dctx;
+export using ::LZ4F_decompressOptions_t;
+export using ::LZ4F_decompressionContext_t;
+export using ::LZ4F_errorCode_t;
+export using ::LZ4F_frameInfo_t;
+export using ::LZ4F_frameType_t;
+export using ::LZ4F_preferences_t;
+export using ::LZ4HC_CCtx_internal;
+export using ::LZ4_byte;
+export using ::LZ4_i8;
+export using ::LZ4_streamDecode_t;
+export using ::LZ4_streamDecode_t_internal;
+export using ::LZ4_streamDecode_u;
+export using ::LZ4_streamHC_t;
+export using ::LZ4_streamHC_u;
+export using ::LZ4_stream_t;
+export using ::LZ4_stream_t_internal;
+export using ::LZ4_stream_u;
+export using ::LZ4_u16;
+export using ::LZ4_u32;
+
+// enumerators
+export using ::LZ4F_blockChecksumEnabled;
+export using ::LZ4F_blockIndependent;
+export using ::LZ4F_blockLinked;
+export using ::LZ4F_contentChecksumEnabled;
+export using ::LZ4F_default;
+export using ::LZ4F_frame;
+export using ::LZ4F_max1MB;
+export using ::LZ4F_max256KB;
+export using ::LZ4F_max4MB;
+export using ::LZ4F_max64KB;
+export using ::LZ4F_noBlockChecksum;
+export using ::LZ4F_noContentChecksum;
+export using ::LZ4F_skippableFrame;
+
+// functions
+export using ::LZ4F_compressBegin;
+export using ::LZ4F_compressBegin_usingCDict;
+export using ::LZ4F_compressBegin_usingDict;
+export using ::LZ4F_compressBound;
+export using ::LZ4F_compressEnd;
+export using ::LZ4F_compressFrame;
+export using ::LZ4F_compressFrameBound;
+export using ::LZ4F_compressFrame_usingCDict;
+export using ::LZ4F_compressUpdate;
+export using ::LZ4F_compressionLevel_max;
+export using ::LZ4F_createCDict;
+export using ::LZ4F_createCompressionContext;
+export using ::LZ4F_createDecompressionContext;
+export using ::LZ4F_decompress;
+export using ::LZ4F_decompress_usingDict;
+export using ::LZ4F_flush;
+export using ::LZ4F_freeCDict;
+export using ::LZ4F_freeCompressionContext;
+export using ::LZ4F_freeDecompressionContext;
+export using ::LZ4F_getErrorName;
+export using ::LZ4F_getFrameInfo;
+export using ::LZ4F_getVersion;
+export using ::LZ4F_headerSize;
+export using ::LZ4F_isError;
+export using ::LZ4F_resetDecompressionContext;
+export using ::LZ4_attach_HC_dictionary;
+export using ::LZ4_attach_dictionary;
+export using ::LZ4_compress;
+export using ::LZ4_compressBound;
+export using ::LZ4_compressHC;
+export using ::LZ4_compressHC2;
+export using ::LZ4_compressHC2_continue;
+export using ::LZ4_compressHC2_limitedOutput;
+export using ::LZ4_compressHC2_limitedOutput_continue;
+export using ::LZ4_compressHC2_limitedOutput_withStateHC;
+export using ::LZ4_compressHC2_withStateHC;
+export using ::LZ4_compressHC_continue;
+export using ::LZ4_compressHC_limitedOutput;
+export using ::LZ4_compressHC_limitedOutput_continue;
+export using ::LZ4_compressHC_limitedOutput_withStateHC;
+export using ::LZ4_compressHC_withStateHC;
+export using ::LZ4_compress_HC;
+export using ::LZ4_compress_HC_continue;
+export using ::LZ4_compress_HC_continue_destSize;
+export using ::LZ4_compress_HC_destSize;
+export using ::LZ4_compress_HC_extStateHC;
+export using ::LZ4_compress_continue;
+export using ::LZ4_compress_default;
+export using ::LZ4_compress_destSize;
+export using ::LZ4_compress_fast;
+export using ::LZ4_compress_fast_continue;
+export using ::LZ4_compress_fast_extState;
+export using ::LZ4_compress_limitedOutput;
+export using ::LZ4_compress_limitedOutput_continue;
+export using ::LZ4_compress_limitedOutput_withState;
+export using ::LZ4_compress_withState;
+export using ::LZ4_create;
+export using ::LZ4_createHC;
+export using ::LZ4_createStream;
+export using ::LZ4_createStreamDecode;
+export using ::LZ4_createStreamHC;
+export using ::LZ4_decoderRingBufferSize;
+export using ::LZ4_decompress_fast;
+export using ::LZ4_decompress_fast_continue;
+export using ::LZ4_decompress_fast_usingDict;
+export using ::LZ4_decompress_fast_withPrefix64k;
+export using ::LZ4_decompress_safe;
+export using ::LZ4_decompress_safe_continue;
+export using ::LZ4_decompress_safe_partial;
+export using ::LZ4_decompress_safe_partial_usingDict;
+export using ::LZ4_decompress_safe_usingDict;
+export using ::LZ4_decompress_safe_withPrefix64k;
+export using ::LZ4_freeHC;
+export using ::LZ4_freeStream;
+export using ::LZ4_freeStreamDecode;
+export using ::LZ4_freeStreamHC;
+export using ::LZ4_initStream;
+export using ::LZ4_initStreamHC;
+export using ::LZ4_loadDict;
+export using ::LZ4_loadDictHC;
+export using ::LZ4_loadDictSlow;
+export using ::LZ4_resetStream;
+export using ::LZ4_resetStreamHC;
+export using ::LZ4_resetStreamHC_fast;
+export using ::LZ4_resetStreamState;
+export using ::LZ4_resetStreamStateHC;
+export using ::LZ4_resetStream_fast;
+export using ::LZ4_saveDict;
+export using ::LZ4_saveDictHC;
+export using ::LZ4_setStreamDecode;
+export using ::LZ4_sizeofState;
+export using ::LZ4_sizeofStateHC;
+export using ::LZ4_sizeofStreamState;
+export using ::LZ4_sizeofStreamStateHC;
+export using ::LZ4_slideInputBuffer;
+export using ::LZ4_slideInputBufferHC;
+export using ::LZ4_uncompress;
+export using ::LZ4_uncompress_unknownOutputSize;
+export using ::LZ4_versionNumber;
+export using ::LZ4_versionString;

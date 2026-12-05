@@ -17,11 +17,46 @@ kind = "lib"
 # The collection's own module (mcpplibs.mwrap). A library's units are added by
 # its feature, from modules/<lib>/src.
 sources = ["src/*.cppm"]
+# The macro headers of every library, <mwrap/<lib>/macros.hpp>. A feature cannot add an
+# include directory, so they share one; a header of a library that is off is inert.
+include_dirs = ["include"]
 
 [features]
 # No library is on by default. A library's feature is its directory name under
 # modules/; a sub-feature of a library is `<lib>-<name>`.
 default = []
+cjson       = { sources = ["modules/cjson/src/*.cppm"] }
+cjson-utils = { sources = ["modules/cjson/src/utils/*.cppm"], implies = ["cjson"] }
+lz4         = { sources = ["modules/lz4/src/*.cppm"] }
+sqlite3     = { sources = ["modules/sqlite3/src/*.cppm"] }
+utf8proc    = { sources = ["modules/utf8proc/src/*.cppm"] }
+zlib        = []
+zstd        = []
+lua         = []
+
+[feature-deps.cjson]
+compat.cjson = "1.7.19"
+
+[feature-deps.cjson-utils]
+compat.cjson = { version = "1.7.19", features = ["utils"] }
+
+[feature-deps.lz4]
+compat.lz4 = "1.10.0"
+
+[feature-deps.sqlite3]
+sunrisepeak.mwrap.sqlite3 = { git = "https://github.com/Sunrisepeak/sqlite3-m.git", tag = "mwrap-3.45.3" }
+
+[feature-deps.utf8proc]
+compat.utf8proc = "2.10.0"
+
+[feature-deps.zlib]
+mcpplibs.mwrap.zlib = "1.3.2.1"
+
+[feature-deps.zstd]
+mcpplibs.mwrap.zstd = "1.5.7.1"
+
+[feature-deps.lua]
+mcpplibs.mwrap.lua = "5.4.7.1"
 
 [[runtime.deploy]]
 from = "LICENSE"
@@ -30,3 +65,32 @@ to   = "licenses/mwrap"
 [[runtime.deploy]]
 from = "NOTICE"
 to   = "licenses/mwrap"
+
+# The upstream documents of the built-in libraries (upstreams/<lib>/), every one of them: a
+# deploy entry cannot follow a feature (mcpp 2026.11), and deploying the notices of a library
+# that is off is harmless where leaving out one that is on is not. tools/check_repo.py holds
+# this list to upstreams/.
+
+[[runtime.deploy]]
+from = "upstreams/cjson/LICENSE"
+to   = "licenses/mwrap/upstreams/cjson"
+
+[[runtime.deploy]]
+from = "upstreams/cjson/README.md"
+to   = "licenses/mwrap/upstreams/cjson"
+
+[[runtime.deploy]]
+from = "upstreams/lz4/lib/LICENSE"
+to   = "licenses/mwrap/upstreams/lz4/lib"
+
+[[runtime.deploy]]
+from = "upstreams/lz4/lib/README.md"
+to   = "licenses/mwrap/upstreams/lz4/lib"
+
+[[runtime.deploy]]
+from = "upstreams/utf8proc/LICENSE.md"
+to   = "licenses/mwrap/upstreams/utf8proc"
+
+[[runtime.deploy]]
+from = "upstreams/utf8proc/README.md"
+to   = "licenses/mwrap/upstreams/utf8proc"

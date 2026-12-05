@@ -1,0 +1,8 @@
+# The tests of the zstd feature: a consumer of the collection, by path. The library is the
+# official package mcpplibs.mwrap.zstd; these tests check that the feature brings it.
+[package]
+name    = "zstd-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["zstd"] }

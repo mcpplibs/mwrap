@@ -2,10 +2,13 @@
 """Check that the repository's records agree with one another.
 
 - the version in mcpp.toml and the constants of src/mwrap.cppm;
-- every library directory under modules/ has its root module, its test project, its
-  feature and its catalog entry, and a feature's sources stay inside its own directory;
-- every built-in library has its upstream record in upstreams/<lib>/, and the documents
-  that record names are present with the recorded SHA-256;
+- every library directory under modules/ has its test project, its feature and its catalog
+  entry, and holds what its kind needs (see check_modules); a feature's sources stay inside
+  its own directory;
+- every built-in library has its upstream record in upstreams/<lib>/, at the catalog's upstream
+  version, and the documents that record names are present with the recorded SHA-256 and
+  deployed beside programs (runtime.deploy);
+- an official library's feature pins the package version the catalog lists;
 - the catalog names known categories and kinds, and each library once.
 """
 
@@ -17,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import KINDS, MODULE_NAME, ROOT, feature_module, load_toml, module_names  # noqa: E402
+from mwrap_repo import KINDS, MODULE_NAME, STATUSES, ROOT, feature_module, load_toml, module_names  # noqa: E402
 
 errors: list[str] = []
 
@@ -62,6 +65,10 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
         for key in ("title", "upstream"):
             if not entry.get(key):
                 error(f"{where}: {key} is missing")
+        if entry.get("status", "certified") not in STATUSES:
+            error(f"{where}: status must be one of {', '.join(STATUSES)}")
+        if entry.get("kind") in ("builtin", "third-party") and not entry.get("maintainers"):
+            error(f"{where}: maintainers is missing (who answers for the wrapper)")
         if entry.get("kind") in ("official", "third-party"):
             for key in ("package", "version", "repo"):
                 if not entry.get(key):
@@ -84,40 +91,101 @@ def check_upstream(name: str) -> None:
     documents = data.get("document", [])
     if not documents:
         error(f"upstreams/{name}/upstream.toml: no [[document]] (the upstream license is retained here)")
+    deployed = {entry.get("from") for entry in load_toml(ROOT / "mcpp.toml").get("runtime", {}).get("deploy", [])}
     for document in documents:
         path = directory / document.get("path", "")
         if not path.is_file():
             error(f"upstreams/{name}/{document.get('path')}: recorded but not present")
         elif hashlib.sha256(path.read_bytes()).hexdigest() != document.get("sha256"):
             error(f"upstreams/{name}/{document.get('path')}: SHA-256 differs from the record")
+        if f"upstreams/{name}/{document.get('path')}" not in deployed:
+            error(f"mcpp.toml: upstreams/{name}/{document.get('path')} has no [[runtime.deploy]] "
+                  "(a program that links the library ships its notices)")
+
+
+def dependency_keys(table: dict, prefix: str = "") -> dict[str, object]:
+    """A dependency table's entries by dotted key (`mcpplibs.mwrap.zlib`), however TOML nested them."""
+    found: dict[str, object] = {}
+    for key, value in table.items():
+        name = f"{prefix}{key}"
+        if isinstance(value, dict) and not ({"version", "git", "path", "workspace"} & value.keys()):
+            found |= dependency_keys(value, name + ".")
+        else:
+            found[name] = value
+    return found
 
 
 def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
+    """modules/<lib>/ by kind:
+
+    builtin      src/<lib>.cppm, surface.toml, tests/; upstreams/<lib>/; the feature takes the sources
+    official     tests/ only; the feature has no sources and depends on the catalog's package and version
+    third-party  layer.toml, surface.toml, src/ (tools/layer.py), tests/; the feature takes the sources
+                 and depends on the catalog's package
+    """
     modules = module_names()
     features = {k: v for k, v in manifest.get("features", {}).items() if k != "default"}
+    feature_deps = manifest.get("feature-deps", {})
     for name in modules:
         where = f"modules/{name}"
+        directory = ROOT / "modules" / name
         if not MODULE_NAME.match(name):
             error(f"{where}: the directory name is not a module name segment ([a-z][a-z0-9_]*)")
-        if not (ROOT / "modules" / name / "src" / f"{name}.cppm").is_file():
-            error(f"{where}/src/{name}.cppm is missing (the root module mcpplibs.mwrap.{name})")
-        if not (ROOT / "modules" / name / "tests" / "mcpp.toml").is_file():
+        if not (directory / "tests" / "mcpp.toml").is_file():
             error(f"{where}/tests/mcpp.toml is missing (the library's test project)")
         if name not in features:
             error(f"mcpp.toml: no feature {name!r} for {where}")
         entry = libraries.get(name)
         if entry is None:
             error(f"catalog.toml: no library {name!r} for {where}")
-        elif entry.get("kind") == "official":
-            error(f"catalog.toml: {name!r} is official (its own repository) yet has {where}")
-        elif entry.get("kind") == "builtin":
+            continue
+        kind = entry.get("kind")
+        body = features.get(name, {})
+        sources = body.get("sources", []) if isinstance(body, dict) else []
+        deps = dependency_keys(feature_deps.get(name, {}))
+        if kind in ("builtin", "third-party"):
+            if not (directory / "src" / f"{name}.cppm").is_file():
+                error(f"{where}/src/{name}.cppm is missing (the root module mcpplibs.mwrap.{name})")
+            if not (directory / "surface.toml").is_file():
+                error(f"{where}/surface.toml is missing (what the export audit reads)")
+            if f"modules/{name}/src/*.cppm" not in sources:
+                error(f"mcpp.toml: feature {name!r} does not take modules/{name}/src/*.cppm")
+        if kind == "builtin":
             check_upstream(name)
+            record = ROOT / "upstreams" / name / "upstream.toml"
+            if record.is_file() and load_toml(record).get("version") != entry.get("upstream"):
+                error(f"catalog.toml: {name!r} upstream {entry.get('upstream')!r} is not the version "
+                      f"upstreams/{name}/upstream.toml records")
+        elif kind == "official":
+            if (directory / "src").exists():
+                error(f"{where}/src: an official library's units are in its own repository ({entry.get('repo')})")
+            if sources:
+                error(f"mcpp.toml: feature {name!r} of an official library takes sources")
+            pinned = deps.get(entry.get("package", ""))
+            pinned = pinned.get("version") if isinstance(pinned, dict) else pinned
+            if pinned != entry.get("version"):
+                error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {pinned!r}, "
+                      f"the catalog lists {entry.get('version')!r}")
+        elif kind == "third-party":
+            if not (directory / "layer.toml").is_file():
+                error(f"{where}/layer.toml is missing (what tools/layer.py renders the naming layer from)")
+            pinned = deps.get(entry.get("package", ""))
+            if pinned is None:
+                error(f"mcpp.toml: [feature-deps.{name}] does not depend on {entry.get('package')}")
+            elif isinstance(pinned, dict) and "git" in pinned:
+                # A repository is pinned by its release tag (immutable), never a branch.
+                if pinned.get("tag") != f"mwrap-{entry.get('version')}":
+                    error(f"mcpp.toml: [feature-deps.{name}] pins {pinned}, not the tag "
+                          f"mwrap-{entry.get('version')} of the catalog's version")
+            else:
+                version = pinned.get("version") if isinstance(pinned, dict) else pinned
+                if version != entry.get("version"):
+                    error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {version!r}, "
+                          f"the catalog lists {entry.get('version')!r}")
     for feature, body in features.items():
         owner = feature_module(feature, modules)
         if owner is None:
-            if feature not in libraries or libraries[feature].get("kind") != "official":
-                error(f"mcpp.toml: feature {feature!r} belongs to no library under modules/ "
-                      "and no official library of the catalog")
+            error(f"mcpp.toml: feature {feature!r} belongs to no library under modules/")
             continue
         for pattern in (body.get("sources", []) if isinstance(body, dict) else []):
             if not pattern.startswith(f"modules/{owner}/"):
@@ -125,10 +193,15 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
     for name, entry in libraries.items():
         if entry.get("kind") in ("builtin", "third-party") and name not in modules:
             error(f"catalog.toml: {name!r} is {entry['kind']} but modules/{name}/ does not exist")
+    for top in ("upstreams", "include/mwrap"):
+        base = ROOT / top
+        for directory in sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []:
+            if directory.name not in modules:
+                error(f"{top}/{directory.name}/: no library of that name under modules/")
     upstreams = ROOT / "upstreams"
     for directory in sorted(p for p in upstreams.iterdir() if p.is_dir()) if upstreams.is_dir() else []:
         if libraries.get(directory.name, {}).get("kind") != "builtin":
-            error(f"upstreams/{directory.name}/: no built-in library of that name in catalog.toml")
+            error(f"upstreams/{directory.name}/: only a built-in library records its upstream here")
 
 
 def main() -> int:
