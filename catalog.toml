@@ -104,7 +104,6 @@ kind          = "builtin"
 upstream      = "1.5.7"
 migrated-from = "mcpplibs/zstd-m@mwrap-1.5.7.1"
 maintainers   = ["Sunrisepeak"]
-featured      = true
 
 [[library]]
 name          = "xz"
@@ -140,7 +139,6 @@ category    = "compression"
 kind        = "builtin"
 upstream    = "1.10.0"
 maintainers = ["Sunrisepeak"]
-featured    = true
 
 [[library]]
 name       = "openssl"
@@ -262,6 +260,7 @@ kind          = "builtin"
 upstream      = "1.6.43"
 migrated-from = "mcpplibs/libpng-m@mwrap-1.6.43.1"
 maintainers   = ["Sunrisepeak"]
+featured      = true
 
 [[library]]
 name       = "libjpeg_turbo"
@@ -663,6 +662,7 @@ kind          = "builtin"
 upstream      = "1.92.8"
 migrated-from = "mcpplibs/imgui-m@mwrap-1.92.8.1"
 maintainers   = ["Sunrisepeak"]
+featured      = true
 
 [[library]]
 name       = "slint"

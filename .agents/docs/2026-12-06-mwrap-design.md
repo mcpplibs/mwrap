@@ -344,7 +344,7 @@ CI 的环境由 xlings 管理：每个作业经 `.github/actions/setup-xlings` �
 【提议】后续补充：语言、平台；由 `maintainers` 生成 CODEOWNERS。
 名单共 52 个库、12 类：内置 32 个、独立仓库 20 个，其中 34 个已是 feature。README 表格五列：库、feature、简介、
 mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的链到本仓库，独立的链到其仓库对应发布 tag）、
-上游（版本，链到上游项目）。不折叠的常用库小表是 6 个，其余按分类折叠。
+上游（版本，链到上游项目）。不折叠的常用库小表是 6 个功能各不相同、名字短、知名度高的库（zlib、libpng、Lua、cJSON、SQLite、Dear ImGui），其余按分类折叠。
 
 ## 10. 加库 SOP
 
