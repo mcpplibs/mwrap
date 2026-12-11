@@ -1,4 +1,4 @@
-// {{project.name}} — generated from {{self.name}}@{{self.version}}:window
+// {{project.name}} — generated from mcpplibs.mwrap@{{self.version}}:window
 import std;
 import mcpplibs.mwrap.imgui.core;
 import mcpplibs.mwrap.imgui.app;

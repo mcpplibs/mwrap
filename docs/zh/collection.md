@@ -15,7 +15,7 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.2", features = ["zlib", "lz4", "cjson"] }
 ```
 
 `import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm`，由
@@ -28,7 +28,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
-`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib`。
+`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.12.2:zlib`。
 
 ## 两类库
 

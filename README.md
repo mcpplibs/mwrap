@@ -19,7 +19,7 @@ a repository of its own and is listed here.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.2", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -48,9 +48,9 @@ I want to know or do before you change anything.
 Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.12.1            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
+mcpp new app --template mcpplibs.mwrap@2026.12.12.2            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.12.2:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 ```
 
 </details>
