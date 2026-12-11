@@ -72,6 +72,13 @@ def check_agent_sheet(manifest: dict) -> None:
     if not (lines[:1] == ["---"] and any(l.startswith("name: ") for l in lines[:6])
             and any(l.startswith("description: ") for l in lines[:6])):
         error(f"{named}: the front matter (name, description) is missing")
+    floor = str(manifest["package"].get("mcpp", "")).lstrip(">=")
+    try:
+        if tuple(int(p) for p in floor.split(".")) < MIN_MCPP_FOR_SHEET:
+            raise ValueError
+    except ValueError:
+        error(f"mcpp.toml: [package] mcpp is {manifest['package'].get('mcpp')!r}; the sheet and the umbrella "
+              f"module need '>=2026.12.6.1'")
     pinned = load_toml_json(ROOT / ".xlings.json").get("workspace", {}).get("xim:mcpp", "")
     try:
         version = tuple(int(part) for part in pinned.split("."))
@@ -90,8 +97,8 @@ def load_toml_json(path: Path) -> dict:
 README_LINES = 150
 # Features tests/all-features leaves out, and why (also stated in its mcpp.toml).
 ALL_FEATURES_EXCLUDED = {
-    "xxhash": "<xxhash.h> resolves to compat.lz4's copy when lz4 is on",
-    "imgui": "the link fails beside the other libraries (X11 runtime closure)",
+    "xxhash": "compat.lz4 and compat.zstd shadow <xxhash.h> (mcpp-index#1017); drop this entry when it is merged",
+    "imgui": "an executable that links glfw fails mcpp's runtime closure check (two libX11 copies), alone or not",
     "imgui-app": "imgui", "imgui-docking": "imgui", "imgui-viewports": "imgui", "imgui-docking-full": "imgui",
 }
 

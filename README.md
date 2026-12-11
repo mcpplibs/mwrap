@@ -1,6 +1,6 @@
 # mwrap
 
-> C++ module wrappers for established C and C++ infrastructure libraries, one feature per library.
+> `import mcpplibs.mwrap;` - C++23 module wrappers for well-known C and C++ libraries: zlib, SQLite, Lua, libpng, Dear ImGui and more.
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -9,9 +9,12 @@
 
 **English** · [简体中文](README.zh.md) · [Specification](spec/mwrap.md) · [Design](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-mwrap wraps established C and C++ libraries as C++23 modules. Each library is one feature of one
-package: `import mcpplibs.mwrap.zlib;` replaces `#include <zlib.h>`, and the upstream names stay.
-Nothing is on by default.
+A wrapper puts a library's own headers behind a C++23 module: `import mcpplibs.mwrap.zlib;` replaces
+`#include <zlib.h>`, and every upstream name stays, so the library's own documentation still applies.
+One dependency line, one feature per library, none on by default; `import mcpplibs.mwrap;` brings in
+every library whose feature is on. Most wrappers are built into this repository and tested with GCC and
+Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) lives in a repository of its own and
+is a feature all the same.
 
 ## Quick start
 
@@ -233,21 +236,22 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## Contributing
 
-One library per pull request. Check that it is [admitted](docs/collection.md#how-a-library-joins) (an established
-infrastructure library, not an application, no C++ modules of its own), then follow
-[docs/contributing.md](docs/contributing.md): a new built-in wrapper, an existing wrapper brought in, or a
-complex one in `mcpplibs/<lib>-m`. CI tests only the libraries a change touches.
+One library per pull request. It has to be an established infrastructure library (not an application, no C++
+modules of its own): [what is admitted](docs/collection.md#how-a-library-joins). Three ways in, each with its tool:
 
-<details open>
-<summary>With an Agent</summary>
+- a new built-in wrapper, when `compat.<lib>` exists in mcpp-index: `python3 tools/new_lib.py builtin <lib> ...`
+- an existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`: `python3 tools/migrate_repo.py <lib> ...`
+- a complex wrapper, in `mcpplibs/<lib>-m`: `python3 tools/new_lib.py standalone <lib>`
+
+Before the pull request: `python3 tools/test_module.py <lib>`, `python3 tools/gen_umbrella.py`, `python3 tools/gen_readme.py`
+and `python3 tools/check_repo.py`. CI tests only the libraries a change touches. The steps are in
+[docs/contributing.md](docs/contributing.md). Or give an agent this:
 
 ```text
 Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
 whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
-
-</details>
 
 [Specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md) ·
 [Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) ·

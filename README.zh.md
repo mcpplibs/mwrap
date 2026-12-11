@@ -1,6 +1,6 @@
 # mwrap
 
-> 为成熟的 C 和 C++ 基础设施库提供 C++ 模块封装，每个库一个 feature。
+> `import mcpplibs.mwrap;` - 知名 C 和 C++ 库的 C++23 模块封装：zlib、SQLite、Lua、libpng、Dear ImGui 等。
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -9,8 +9,9 @@
 
 [English](README.md) · **简体中文** · [规范](spec/zh/mwrap.md) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-mwrap 把成熟的 C 和 C++ 库封装为 C++23 模块。每个库是同一个包的一个 feature：`import mcpplibs.mwrap.zlib;`
-替代 `#include <zlib.h>`，上游的名字不变。默认一个库都不开。
+封装把库自己的头文件放进 C++23 模块：`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`，上游的名字全部不变，
+所以库自己的文档仍然适用。一行依赖、每个库一个 feature、默认一个都不开；`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
+大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）有自己的仓库，同样是 feature。
 
 ## 快速开始
 
@@ -230,20 +231,20 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## 贡献
 
-一个 PR 加一个库。先确认它在[收录范围](docs/zh/collection.md)内（成熟的基础设施库，不是应用，自身没有 C++ module），
-再按 [docs/zh/contributing.md](docs/zh/contributing.md)：新写内置封装、迁入已有封装，或接入 `mcpplibs/<lib>-m` 里的复杂封装。
-CI 只测试改动涉及的库。
+一个 PR 加一个库。它必须是成熟的基础设施库（不是应用，自身没有 C++ module）：[收录范围](docs/zh/collection.md)。三种加入方式，各有工具：
 
-<details open>
-<summary>用 Agent</summary>
+- 新写内置封装，mcpp-index 里已有 `compat.<lib>`：`python3 tools/new_lib.py builtin <lib> ...`
+- 已有封装，组织的或个人的 `<owner>.mwrap.<lib>`：`python3 tools/migrate_repo.py <lib> ...`
+- 复杂的封装，放在 `mcpplibs/<lib>-m`：`python3 tools/new_lib.py standalone <lib>`
+
+提 PR 之前：`python3 tools/test_module.py <lib>`、`python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py`、
+`python3 tools/check_repo.py`。CI 只测试改动涉及的库。步骤见 [docs/zh/contributing.md](docs/zh/contributing.md)。也可以直接给 agent 这段提示词：
 
 ```text
 Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
 whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
-
-</details>
 
 [规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md) ·
 [集合规则](docs/zh/collection.md) · [维护者](docs/maintainers.md) ·

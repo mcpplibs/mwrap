@@ -445,10 +445,16 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
     `src/mwrap.cppm` 可以在 `#ifdef` 下 `export import` 各库的模块（`tools/gen_umbrella.py` 写出，`check_repo.py` 检查）。
     GCC 16.1 与 LLVM 23.1.3 上把 37 个内置库一次全开，只 import 总模块，编译、链接、运行通过
     （`tests/all-features`，CI 四个平台）。整体 `export import` 不触发第 10 条的两跳再导出问题。同时发现两个冲突，
-    都不是总模块造成的：(a) `xxhash` 与 `lz4`（及带入它的 `libarchive`）同开时，`#include <xxhash.h>` 找到
-    compat.lz4 的头文件目录里自带的那份，xxhash 的宏模块无法编译；需要索引侧（compat.lz4 的 include 目录）处理，
-    暂时在测试里排除并写明原因；(b) `imgui` 与其余库同开时链接失败，X11 库"从一个文件链接、从另一个文件加载"
-    （mcpp 的运行时闭包检查），未缩小原因。使用建议：同时开多个 feature 时明确导入要用的模块，不要用总模块。
+    都不是总模块造成的：(a) `xxhash` 与 `lz4`、`zstd`（及带入 lz4 的 `libarchive`）同开时，`#include <xxhash.h>` 找到它们 include
+    目录里自带的旧版（compat.lz4 暴露 `lib/`，compat.zstd 暴露 `lib/common`），xxhash 的宏模块无法编译；compat.lz4 还把自带 xxhash.c
+    按原名编译，与 compat.xxhash 链接时重复定义。已在 mcpp-index#1017 修复（lz4 只暴露五个公共头的转发、XXH_NAMESPACE=LZ4_，
+    zstd 用 private_include_dirs）；合入前测试里排除 xxhash，合入后删掉排除项。(b) 用到 `imgui` 的可执行程序在 Linux 上被
+    mcpp 2026.11.27.1 起的运行时闭包检查拒绝：`libX11.so.6` 等从 `compat.x11`（compat.glfw 源码构建）链接，却从 `xim:libX11`
+    （compat.glx-runtime 的 `xim:graphics` 栈）加载，进程里有两份 X11 客户端库。与其他库无关，单开 imgui 也如此；逐个换 mcpp 版本
+    验证：2026.11.22.1、11.26.1 在扫描阶段就拒绝条件导入（"import statement inside conditional preprocessor block"），11.27.1、
+    12.6.1、12.9.1 都在闭包检查处失败。原先 PR 的 CI 锁定 2026.11.23.1 时未被这个检查拦住。修复在 mcpp-index 的依赖图（X11 栈只留一个
+    提供者），尚未处理。总模块要求 mcpp 2026.11.27.1 起，sheet 要求 2026.12.6.1 起，`mcpp.toml` 的 `[package] mcpp = ">=2026.12.6.1"`
+    写明下限。使用建议：同时开多个 feature 时明确导入要用的模块，不要用总模块。
 
 【待验证】：
 

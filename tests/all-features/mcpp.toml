@@ -2,10 +2,12 @@
 # (`import mcpplibs.mwrap;`), to find names and headers that clash. A consumer, by path.
 #
 # Left out, each for a reason found by this test (tools/check_repo.py holds the list to the manifest):
-#   xxhash   with lz4 (and libarchive, which brings it) `#include <xxhash.h>` finds the copy in
-#            compat.lz4's include directory, and the module does not build
-#   imgui    (and its sub-features) with the rest on, the link fails: the X11 libraries are linked from
-#            one file and loaded from another (mcpp's runtime closure check)
+#   xxhash   compat.lz4 and compat.zstd put their own, older xxhash.h on the include path, so with lz4
+#            or zstd on the xxhash module does not build; fixed in mcpp-index#1017 - drop xxhash from
+#            this list (and from ALL_FEATURES_EXCLUDED) when it is merged
+#   imgui    (and its sub-features) an executable that links glfw is refused by mcpp's runtime closure
+#            check: libX11 and the libraries under it are linked from compat.x11 and loaded from xim:libX11;
+#            alone or beside others, so it is not a clash between libraries
 [package]
 name    = "all-features"
 version = "0.0.0"

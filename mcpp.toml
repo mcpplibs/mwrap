@@ -1,15 +1,17 @@
-# The mwrap collection: C++ module wrappers for established C and C++
-# infrastructure libraries, one feature per library. Specification: spec/mwrap.md.
+# The mwrap collection: C++ module wrappers for well-known C and C++ libraries, one feature per
+# library. Specification: spec/mwrap.md.
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
 version     = "2026.12.12.1"
-description = "mwrap: C++ module wrappers for established C and C++ infrastructure libraries (import mcpplibs.mwrap.<lib>;), one feature per library"
+description = "import mcpplibs.mwrap; - C++23 module wrappers for well-known C and C++ libraries: zlib, SQLite, Lua, libpng, Dear ImGui and more"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
 repo        = "https://github.com/mcpplibs/mwrap"
 # What `mcpp info mcpplibs.mwrap --agent-skill-doc` prints: the collection for an agent, so printed whole.
 agent_skill_doc = "docs/skill.md"
+# The umbrella module imports behind #ifdef (mcpp 2026.11.27.1 and later) and the sheet needs 2026.12.6.1.
+mcpp        = ">=2026.12.6.1"
 platforms   = ["linux", "macos", "windows"]
 
 [targets.mwrap]
