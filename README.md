@@ -234,19 +234,15 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## Contributing
 
-Start with a repository of your own, `<owner>/<lib>-m` (package `<owner>.mwrap.<lib>`; the skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md) creates one with an AI), which may go to mcpp-index as it is.
-A library joins the collection through an issue and one pull request that closes it; the author reviews it by hand at least
-once and says so in a comment, whoever wrote it. It has to be [known and fit](docs/collection.md#how-a-library-joins): 1000+
-stars upstream, or your own `-m` repository at 100+ stars over a headers-only upstream (an upstream with modules goes to
-mcpp-index). Three ways in, each with its tool:
+Start with a repository of your own, `<owner>/<lib>-m`: the skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md)
+creates one with an AI, and it may go to mcpp-index as it is. A library joins the collection through an issue and one pull
+request that closes it, reviewed by hand by its author ([the rules](docs/collection.md#how-a-library-joins)). Three ways in:
 
 - a new built-in wrapper, when `compat.<lib>` exists in mcpp-index: `python3 tools/new_lib.py builtin <lib> ...`
 - an existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`: `python3 tools/migrate_repo.py <lib> ...`
-- a complex wrapper stays a repository of its own and is only listed: a `catalog.toml` entry, `python3 tools/gen_readme.py`
+- a complex wrapper stays a repository of its own and is only listed: a `catalog.toml` entry
 
-Before the pull request: `python3 tools/test_module.py <lib>`, `python3 tools/gen_umbrella.py`, `python3 tools/gen_readme.py`
-and `python3 tools/check_repo.py`. CI tests only the libraries a change touches. The steps are in
-[docs/contributing.md](docs/contributing.md). Or give an agent this:
+The steps and the checks are in [docs/contributing.md](docs/contributing.md). Or give an agent this:
 
 ```text
 Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
