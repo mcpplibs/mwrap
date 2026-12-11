@@ -54,10 +54,8 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 </details>
 
 <details>
-<summary>尚未发布 · 独立仓库的库 · 旧包</summary>
+<summary>独立仓库的库 · 旧包</summary>
 
-- 集合发布之前，用仓库依赖：
-  `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`。
 - 复杂的库（opencv、ffmpeg、boost 等）保持独立仓库，只在上面的表格里列出，没有 feature：`mcpp info <包> --agent-skill-doc`
   会打印它自己的 sheet，里面写明怎么依赖。
 - 原来有独立仓库的内置库（zlib-m、lua-m 等）已迁入这里，已发布的包仍可安装；同一个库，程序用旧包或用 feature，二选一。
