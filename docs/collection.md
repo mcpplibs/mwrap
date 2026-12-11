@@ -20,6 +20,13 @@ A consumer depends on the collection at one version and turns on the libraries i
 mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
+`import mcpplibs.mwrap;` is the umbrella: the module re-exports the module of every feature that is on
+(`src/mwrap.cppm`, written by `tools/gen_umbrella.py` from `mcpp.toml`; mcpp defines `MCPP_FEATURE_<NAME>`
+for each active feature). With several features on, import the modules you use instead, so that the names of
+different libraries stay apart; `tests/all-features` turns the built-in libraries on at once and imports the
+umbrella, and what it leaves out is listed there with the reason (today: `xxhash` beside `lz4` or `libarchive`,
+which share the header name `xxhash.h`; `imgui`, whose link fails beside the rest).
+
 The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
 names are unchanged. No library is on by default, and a feature is never removed. A library's

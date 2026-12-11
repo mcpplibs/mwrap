@@ -58,7 +58,8 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
 
 4. Write `modules/<lib>/README.md` (feature, modules, macros, one example) and a template,
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]`).
-5. `python3 tools/check_repo.py` and `python3 tools/gen_readme.py` (it writes the README tables of both languages
+5. `python3 tools/gen_umbrella.py` (the umbrella module `mcpplibs.mwrap` re-exports each feature's module), then
+   `python3 tools/check_repo.py` and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
    CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
    and Windows, and nothing else.
@@ -108,6 +109,9 @@ under the specification first, and takes `--title`, `--category`, `--version` an
   `surface.toml` is exported, mapped, kept as a macro or skipped with a reason; nothing is exported
   that the headers do not declare. A new built-in library has one; a migrated one gets one.
 - `tools/gen_readme.py --check`: the README tables and the feature list of `docs/skill.md` are what the catalog and the manifest say.
+- `tools/gen_umbrella.py --check` (inside `check_repo.py`): `src/mwrap.cppm` is what the features say; a new
+  built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out
+  there with its reason in `ALL_FEATURES_EXCLUDED`.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `.xlings.json` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates.

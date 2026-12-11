@@ -441,6 +441,15 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
     agent 提示词，提示词与术语在中英文 README 里都用英文；规范增加"Agent sheet"和"Agent 提示词"两节，需与 mcpp-index 同步。
     尚未验证：包发布后 `mcpp info mcpplibs.mwrap --agent-skill-doc` 的实际输出，以及 payload 是否含 `modules/<lib>/README.md`。
 
+19. **总模块 `import mcpplibs.mwrap;`**：mcpp 编译包的源码时为每个开启的 feature 定义 `MCPP_FEATURE_<NAME>`，所以
+    `src/mwrap.cppm` 可以在 `#ifdef` 下 `export import` 各库的模块（`tools/gen_umbrella.py` 写出，`check_repo.py` 检查）。
+    GCC 16.1 与 LLVM 23.1.3 上把 37 个内置库一次全开，只 import 总模块，编译、链接、运行通过
+    （`tests/all-features`，CI 四个平台）。整体 `export import` 不触发第 10 条的两跳再导出问题。同时发现两个冲突，
+    都不是总模块造成的：(a) `xxhash` 与 `lz4`（及带入它的 `libarchive`）同开时，`#include <xxhash.h>` 找到
+    compat.lz4 的头文件目录里自带的那份，xxhash 的宏模块无法编译；需要索引侧（compat.lz4 的 include 目录）处理，
+    暂时在测试里排除并写明原因；(b) `imgui` 与其余库同开时链接失败，X11 库"从一个文件链接、从另一个文件加载"
+    （mcpp 的运行时闭包检查），未缩小原因。使用建议：同时开多个 feature 时明确导入要用的模块，不要用总模块。
+
 【待验证】：
 
 1. 总入口锁定的版本与使用者直接依赖同一个独立包时，解析器如何合并。

@@ -49,7 +49,8 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    ```
 
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`）。
-5. 运行 `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
+5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
+   `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
 
@@ -91,6 +92,8 @@ python3 tools/new_lib.py standalone md4c
 - `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
+- `tools/gen_umbrella.py --check`（在 `check_repo.py` 里）：`src/mwrap.cppm` 就是各 feature 的内容；新的内置库加入
+  `tests/all-features`（把所有库一次全开，CI 四个平台），或在 `ALL_FEATURES_EXCLUDED` 里写明原因后排除。
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `.xlings.json` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台：测试工程、嵌套测试工程、该库的模板。

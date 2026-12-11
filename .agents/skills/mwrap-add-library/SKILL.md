@@ -72,10 +72,16 @@ repository or its index entries; archiving it is a separate step after the merge
 
 ## 6. Records and pull request
 
-- `python3 tools/check_repo.py`, `python3 tools/gen_readme.py`, `python3 -m unittest discover -s tools/tests`.
+- `python3 tools/gen_umbrella.py` (writes the umbrella module `mcpplibs.mwrap` from the features), then
+  `python3 tools/check_repo.py`, `python3 tools/gen_readme.py`, `python3 -m unittest discover -s tools/tests`.
   `gen_readme.py` writes the library tables of README.md and README.zh.md and the feature list of
   `docs/skill.md` (the collection's sheet for agents): never edit those blocks by hand. Add the
   catalog entry's `summary` and `summary_zh`; the rest of the READMEs is not touched by a new library.
+- A new built-in library also goes into `tests/all-features/mcpp.toml` (every library on at once, through
+  `import mcpplibs.mwrap;`); `check_repo.py` demands it. If it clashes with another (a header name two
+  `compat.*` packages share, a name two modules both export), do not hide it: leave the library out there with its
+  reason in `ALL_FEATURES_EXCLUDED` and in the manifest comment, and say so in the pull request.
+- When writing user code that turns on several libraries, import the modules you use, not the umbrella.
 - Prompts and technical terms (feature, import, template, skill) stay English in both READMEs.
 - `modules/<lib>/README.md` (see the others), the document `source` URLs in `upstreams/<lib>/upstream.toml`.
 - The collection's key in manifests is unquoted (`mcpplibs.mwrap = { … }`); quote one key only when

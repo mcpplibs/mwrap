@@ -20,9 +20,10 @@ mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"]
 ```
 
 ```cpp
-import mcpplibs.mwrap.zlib;
-import mcpplibs.mwrap.lz4;
-import mcpplibs.mwrap.cjson;
+import mcpplibs.mwrap;               // every library whose feature is on
+// or one by one: with several libraries on, this keeps their names apart
+// import mcpplibs.mwrap.zlib;
+// import mcpplibs.mwrap.lz4;
 ```
 
 <details open>

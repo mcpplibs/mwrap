@@ -13,6 +13,8 @@
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
   the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
+- src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
+  every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
 - the catalog names known categories and kinds, and each library once.
 """
@@ -86,6 +88,33 @@ def load_toml_json(path: Path) -> dict:
 
 
 README_LINES = 150
+# Features tests/all-features leaves out, and why (also stated in its mcpp.toml).
+ALL_FEATURES_EXCLUDED = {
+    "xxhash": "<xxhash.h> resolves to compat.lz4's copy when lz4 is on",
+    "imgui": "the link fails beside the other libraries (X11 runtime closure)",
+    "imgui-app": "imgui", "imgui-docking": "imgui", "imgui-viewports": "imgui", "imgui-docking-full": "imgui",
+}
+
+
+def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
+    import gen_umbrella
+    current = gen_umbrella.TARGET.read_text(encoding="utf-8")
+    if gen_umbrella.BEGIN not in current or gen_umbrella.wanted(manifest, current) != current:
+        error("src/mwrap.cppm is not what the features of mcpp.toml say (run tools/gen_umbrella.py)")
+    path = ROOT / "tests" / "all-features" / "mcpp.toml"
+    if not path.is_file():
+        error("tests/all-features/mcpp.toml is missing")
+        return
+    dependency = load_toml(path).get("dependencies", {}).get("mcpplibs", {}).get("mwrap", {})
+    on = set(dependency.get("features", [])) if isinstance(dependency, dict) else set()
+    standalone = {name for name, entry in libraries.items() if entry["kind"] == "standalone"}
+    wanted = {f for f in manifest.get("features", {}) if f != "default" and f not in standalone} - set(ALL_FEATURES_EXCLUDED)
+    if on != wanted:
+        error("tests/all-features: features differ from mcpp.toml's built-in ones "
+              f"(missing {sorted(wanted - on)}, unknown or excluded {sorted(on - wanted)}); "
+              "a library left out needs a reason in ALL_FEATURES_EXCLUDED")
+
+
 
 
 def check_readmes() -> None:
@@ -294,6 +323,7 @@ def main() -> int:
     check_readmes()
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
+    check_umbrella(manifest, libraries)
     for message in errors:
         print(f"error: {message}", file=sys.stderr)
     if not errors:

@@ -18,6 +18,12 @@
 mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
+`import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm`，由
+`tools/gen_umbrella.py` 按 `mcpp.toml` 写出；mcpp 为每个开启的 feature 定义 `MCPP_FEATURE_<NAME>`）。同时开多个
+feature 时，建议改为明确导入要用的模块，让不同库的名字互不干扰；`tests/all-features` 把内置库一次全开并导入总模块，
+没有放进去的在其中列出并写明原因（目前：`xxhash` 与 `lz4` 或 `libarchive` 同用时头文件名 `xxhash.h` 冲突；
+`imgui` 与其余库同开时链接失败）。
+
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
 `templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib`。
