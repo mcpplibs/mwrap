@@ -13,6 +13,7 @@
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
   the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
+- each README stays within 150 lines outside its `<details>` blocks;
 - the catalog names known categories and kinds, and each library once.
 """
 
@@ -81,6 +82,17 @@ def check_agent_sheet(manifest: dict) -> None:
 def load_toml_json(path: Path) -> dict:
     import json
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+README_LINES = 150
+
+
+def check_readmes() -> None:
+    for name in ("README.md", "README.zh.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        shown = len(re.sub(r"<details.*?</details>", "", text, flags=re.S).splitlines())
+        if shown > README_LINES:
+            error(f"{name}: {shown} lines outside <details>, the limit is {README_LINES}")
 
 
 def check_catalog(catalog: dict) -> dict[str, dict]:
@@ -278,6 +290,7 @@ def main() -> int:
     manifest = load_toml(ROOT / "mcpp.toml")
     check_version(manifest)
     check_agent_sheet(manifest)
+    check_readmes()
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
     for message in errors:

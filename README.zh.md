@@ -32,15 +32,13 @@ mcpp 会打印集合自己写给 agent 的 sheet（`[package] agent_skill_doc`�
 怎么开 feature、封装是什么样子、每个库的页面、测试和 template 在哪里。
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
-https://github.com/mcpplibs/mwrap) and follow it: add the zlib and cJSON features
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` and follow it: add the zlib and cJSON features
 of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
 and report what you did.
 ```
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
-https://github.com/mcpplibs/mwrap), then compare the compression libraries of the
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc`, then compare the compression libraries of the
 collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
 and its tests.
 ```

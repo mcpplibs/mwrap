@@ -33,15 +33,13 @@ mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`
 how to turn a feature on, how a wrapper looks, where each library's page, tests and template are.
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
-https://github.com/mcpplibs/mwrap) and follow it: add the zlib and cJSON features
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` and follow it: add the zlib and cJSON features
 of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
 and report what you did.
 ```
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
-https://github.com/mcpplibs/mwrap), then compare the compression libraries of the
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc`, then compare the compression libraries of the
 collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
 and its tests.
 ```
