@@ -56,10 +56,8 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 </details>
 
 <details>
-<summary>Not published yet · libraries of their own · the old packages</summary>
+<summary>Libraries of their own · the old packages</summary>
 
-- Until the collection is published, depend on its repository:
-  `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
 - A complex library (opencv, ffmpeg, boost, ...) stays a repository of its own and is only listed in the tables above, with no
   feature: `mcpp info <package> --agent-skill-doc` prints its own sheet, which says how to depend on it.
 - The built-in libraries that had repositories of their own (zlib-m, lua-m, ...) moved here; their published

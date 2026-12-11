@@ -37,7 +37,6 @@ int main() {
 - Macros: constants and computing macros are in `mcpplibs::mwrap::<lib>::macros`
   (`import mcpplibs.mwrap.<lib>.macros;`). A macro that has to stay one (a loop, token pasting) is in
   `<mwrap/<lib>/macros.hpp>`: include it before the imports.
-- Not yet published: depend by repository, `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
 - Do not depend on the old package `mcpplibs.mwrap.<lib>` (zlib-m, lua-m, ...) and the collection's feature
   of the same library together: mcpp refuses two modules of one name. Use one of them.
 - A complex library (opencv, ffmpeg, boost, ...) is a repository of its own and has no feature here: run
