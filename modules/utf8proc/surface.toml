@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check utf8proc): the public header of the archive that
+# upstreams/utf8proc/upstream.toml records, read as the build reads it (UTF8PROC_STATIC, which
+# compat.utf8proc defines for its consumers).
+headers  = ["utf8proc-2.10.0/utf8proc.h"]
+include  = ["utf8proc-2.10.0"]
+prefixes = ["utf8proc", "UTF8PROC"]
+defines  = ["UTF8PROC_STATIC"]

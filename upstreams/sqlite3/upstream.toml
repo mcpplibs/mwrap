@@ -1,0 +1,25 @@
+# Where modules/sqlite3 comes from. Migrated from Sunrisepeak/sqlite3-m at 5c00566 (after its tag mwrap-3.45.3: test-only changes); tools/check_repo.py checks
+# the documents below.
+name     = "SQLite"
+version  = "3.45.3"
+license  = "LicenseRef-Public-Domain"
+source   = "https://sqlite.org/2024/sqlite-amalgamation-3450300.zip"
+sha256   = "ea170e73e447703e8359308ca2e4366a3ae0c4304a8665896f068c736781c651"
+provider = "compat.sqlite3@3.45.3"
+migrated-from = "Sunrisepeak/sqlite3-m@5c00566"
+note     = "Nothing is vendored: the implementation is compat.sqlite3 3.45.3, built from this amalgamation. The amalgamation carries no license file, so SQLite's LICENSE.md and README.md are retained from the source repository at the same release tag."
+
+[[document]]
+path   = "sqlite3/LICENSE.md"
+source = "https://github.com/sqlite/sqlite/blob/version-3.45.3/LICENSE.md"
+sha256 = "9c6479123f32a1ed50d9a0af203dfe8972e65035b0cdeef436b5f8d0924517fe"
+
+[[document]]
+path   = "sqlite3/README.md"
+source = "https://github.com/sqlite/sqlite/blob/version-3.45.3/README.md"
+sha256 = "59a7e2dc5d0b92aa0ef58e29ff6ea11ac3f700b1d6552b2cd63accc6ed12e4e3"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/Sunrisepeak/sqlite3-m/blob/mwrap-3.45.3/NOTICE"
+sha256 = "b4795a9a383416de902bf6bc9e69a1581da9e8848888960c06832dbc6053e338"

@@ -1,0 +1,11 @@
+# The tests of xz, migrated from mcpplibs/xz-m at mwrap-5.8.3.2: a consumer of the collection, by path.
+[package]
+name    = "xz-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["xz"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

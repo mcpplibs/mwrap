@@ -1,0 +1,7 @@
+# The tests of the utf8proc feature: a consumer of the collection, by path.
+[package]
+name    = "utf8proc-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["utf8proc"] }

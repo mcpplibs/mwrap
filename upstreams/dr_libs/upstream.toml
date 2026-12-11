@@ -1,0 +1,25 @@
+# Where modules/dr_libs comes from. Migrated from mcpplibs/dr_libs-m at mwrap-2026.03.03.1; tools/check_repo.py checks
+# the documents below.
+name     = "dr_libs"
+version  = "2026.03.03"
+license  = "MIT-0 AND Unlicense"
+source   = "https://github.com/mackron/dr_libs/archive/fa931f3285ced10ace628f7f1ac951e1951e7ea6.tar.gz"
+sha256   = "b56be5930399b9ea81591a837e0c9ee959a5d57e90dac96e0af37dde1fa0bb7e"
+provider = "compat.dr_libs@2026.03.03"
+migrated-from = "mcpplibs/dr_libs-m@mwrap-2026.03.03.1"
+note     = "Nothing of dr_libs is vendored: the library is compat.dr_libs 2026.03.03, built from the same commit archive (the wav-0.14.5 commit, whose dr_flac.h and dr_mp3.h are byte-identical to the flac-0.13.3 and mp3-0.7.3 tags) through one generated implementation TU. Its README and license (a choice of Unlicense or MIT-0) are retained here."
+
+[[document]]
+path   = "dr_libs/README.md"
+source = "https://github.com/mackron/dr_libs/blob/fa931f3285ced10ace628f7f1ac951e1951e7ea6/README.md"
+sha256 = "a9871b7ee951b4a83552b220c794936ca667d3185c0f40d11b516d542e27e538"
+
+[[document]]
+path   = "dr_libs/LICENSE"
+source = "https://github.com/mackron/dr_libs/blob/fa931f3285ced10ace628f7f1ac951e1951e7ea6/LICENSE"
+sha256 = "dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/dr_libs-m/blob/mwrap-2026.03.03.1/NOTICE"
+sha256 = "17bc3018c2e19a82f4236fcdd03cf88ec2d0dcfd5684842465c39fc9552f909e"

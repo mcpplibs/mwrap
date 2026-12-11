@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Check that the repository's records agree with one another.
+
+- the version in mcpp.toml and the constants of src/mwrap.cppm;
+- every library directory under modules/ has its test project, its feature and its catalog
+  entry, and holds what its kind needs (see check_modules); a feature's sources stay inside
+  its own directory;
+- every built-in library has its upstream record in upstreams/<lib>/, at the catalog's upstream
+  version, and the documents that record names are present with the recorded SHA-256 and
+  deployed beside programs (runtime.deploy);
+- a standalone library is a repository mcpplibs/<...>-m, and its feature pins the package version
+  the catalog lists (or that version's release tag);
+- every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
+- the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
+  the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
+- src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
+  every built-in library on at once except those listed, each with its reason;
+- each README stays within 150 lines outside its `<details>` blocks;
+- the catalog names known categories and kinds, and each library once.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mwrap_repo import KINDS, MODULE_NAME, STATUSES, ROOT, feature_module, load_toml, module_names  # noqa: E402
+
+errors: list[str] = []
+
+
+def error(message: str) -> None:
+    errors.append(message)
+
+
+def check_version(manifest: dict) -> None:
+    """The collection's version is a calendar version as mcpp's: year.month.day.build."""
+    version = manifest["package"]["version"]
+    match = re.fullmatch(r"(20\d\d)\.([1-9]|1[0-2])\.([1-9]|[12]\d|3[01])\.([1-9]\d*)", version)
+    if not match:
+        error(f"mcpp.toml: version {version!r} is not year.month.day.build (2026.12.12.1)")
+        return
+    source = (ROOT / "src" / "mwrap.cppm").read_text(encoding="utf-8")
+    for name, value in zip(("year", "month", "day", "build"), match.groups()):
+        found = re.search(rf"version_{name}\s*=\s*(\d+)\s*;", source)
+        if not found or found.group(1) != value:
+            error(f"src/mwrap.cppm: version_{name} is not {value} (mcpp.toml says {version})")
+    found = re.search(r'version_string\[\]\s*=\s*"([^"]*)"', source)
+    if not found or found.group(1) != version:
+        error(f"src/mwrap.cppm: version_string is not \"{version}\"")
+
+
+MIN_MCPP_FOR_SHEET = (2026, 12, 6, 1)
+SHEET_LINES = 120
+
+
+def check_agent_sheet(manifest: dict) -> None:
+    named = manifest["package"].get("agent_skill_doc")
+    if not named:
+        error("mcpp.toml: [package] agent_skill_doc is missing (the collection's sheet for agents)")
+        return
+    path = ROOT / named
+    if not path.is_file():
+        error(f"mcpp.toml: agent_skill_doc {named!r} is not a file")
+        return
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if len(lines) > SHEET_LINES:
+        error(f"{named}: {len(lines)} lines, a sheet is printed whole and stays under {SHEET_LINES}")
+    if not (lines[:1] == ["---"] and any(l.startswith("name: ") for l in lines[:6])
+            and any(l.startswith("description: ") for l in lines[:6])):
+        error(f"{named}: the front matter (name, description) is missing")
+    floor = str(manifest["package"].get("mcpp", "")).lstrip(">=")
+    try:
+        if tuple(int(p) for p in floor.split(".")) < MIN_MCPP_FOR_SHEET:
+            raise ValueError
+    except ValueError:
+        error(f"mcpp.toml: [package] mcpp is {manifest['package'].get('mcpp')!r}; the sheet and the umbrella "
+              f"module need '>=2026.12.6.1'")
+    pinned = load_toml_json(ROOT / ".xlings.json").get("workspace", {}).get("xim:mcpp", "")
+    try:
+        version = tuple(int(part) for part in pinned.split("."))
+    except ValueError:
+        error(f".xlings.json: xim:mcpp {pinned!r} is not a version")
+        return
+    if version < MIN_MCPP_FOR_SHEET:
+        error(f".xlings.json: xim:mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
+
+
+def load_toml_json(path: Path) -> dict:
+    import json
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+README_LINES = 150
+# Features tests/all-features leaves out, and why (also stated in its mcpp.toml).
+ALL_FEATURES_EXCLUDED: dict[str, str] = {}
+
+
+def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
+    import gen_umbrella
+    current = gen_umbrella.TARGET.read_text(encoding="utf-8")
+    if gen_umbrella.BEGIN not in current or gen_umbrella.wanted(manifest, current) != current:
+        error("src/mwrap.cppm is not what the features of mcpp.toml say (run tools/gen_umbrella.py)")
+    path = ROOT / "tests" / "all-features" / "mcpp.toml"
+    if not path.is_file():
+        error("tests/all-features/mcpp.toml is missing")
+        return
+    dependency = load_toml(path).get("dependencies", {}).get("mcpplibs", {}).get("mwrap", {})
+    on = set(dependency.get("features", [])) if isinstance(dependency, dict) else set()
+    standalone = {name for name, entry in libraries.items() if entry["kind"] == "standalone"}
+    wanted = {f for f in manifest.get("features", {}) if f != "default" and f not in standalone} - set(ALL_FEATURES_EXCLUDED)
+    if on != wanted:
+        error("tests/all-features: features differ from mcpp.toml's built-in ones "
+              f"(missing {sorted(wanted - on)}, unknown or excluded {sorted(on - wanted)}); "
+              "a library left out needs a reason in ALL_FEATURES_EXCLUDED")
+
+
+
+
+def check_readmes() -> None:
+    for name in ("README.md", "README.zh.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        shown = len(re.sub(r"<details.*?</details>", "", text, flags=re.S).splitlines())
+        if shown > README_LINES:
+            error(f"{name}: {shown} lines outside <details>, the limit is {README_LINES}")
+
+
+def check_catalog(catalog: dict) -> dict[str, dict]:
+    categories = [c.get("id") for c in catalog.get("category", [])]
+    if len(set(categories)) != len(categories):
+        error("catalog.toml: a category id is repeated")
+    libraries: dict[str, dict] = {}
+    for entry in catalog.get("library", []):
+        name = entry.get("name", "")
+        where = f"catalog.toml: library {name!r}"
+        if not MODULE_NAME.match(name):
+            error(f"{where}: the name is not a module name segment ([a-z][a-z0-9_]*)")
+        if name in libraries:
+            error(f"{where}: listed twice")
+        libraries[name] = entry
+        if entry.get("category") not in categories:
+            error(f"{where}: unknown category {entry.get('category')!r}")
+        if entry.get("kind") not in KINDS:
+            error(f"{where}: kind must be one of {', '.join(KINDS)}")
+        for key in ("title", "summary", "summary_zh", "homepage", "upstream"):
+            if not entry.get(key):
+                error(f"{where}: {key} is missing")
+        if entry.get("status", "certified") not in STATUSES:
+            error(f"{where}: status must be one of {', '.join(STATUSES)}")
+        if entry.get("kind") == "builtin" and not entry.get("maintainers"):
+            error(f"{where}: maintainers is missing (who answers for the wrapper)")
+        if entry.get("kind") == "standalone":
+            for key in ("package", "repo"):
+                if not entry.get(key):
+                    error(f"{where}: {key} is missing")
+            # A standalone wrapper is listed, never built in: the organization's (mcpplibs/<...>-m, package
+            # mcpplibs.mwrap.<lib>) or a developer's own (<owner>/<...>-m, package <owner>.mwrap.<lib>), the
+            # same binding the index lints. The version is only read for the features wired before (check_pin).
+            repo = entry.get("repo", "")
+            owner = repo.split("/")[0].lower()
+            if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+-m", repo):
+                error(f"{where}: a standalone library is a repository <owner>/<...>-m, not {repo!r}")
+            elif entry.get("package") != f"{owner}.mwrap.{name}" and owner != "mcpplibs":
+                error(f"{where}: package must be {owner}.mwrap.{name}")
+            elif owner == "mcpplibs" and entry.get("package") != f"mcpplibs.mwrap.{name}":
+                error(f"{where}: package must be mcpplibs.mwrap.{name}")
+    return libraries
+
+
+def expand_braces(pattern: str) -> list[str]:
+    """`{a,b}` alternatives, as mcpp reads a deploy path (one level is enough here)."""
+    match = re.search(r"\{([^{}]*)\}", pattern)
+    if not match:
+        return [pattern]
+    return [x for choice in match.group(1).split(",")
+            for x in expand_braces(pattern[:match.start()] + choice + pattern[match.end():])]
+
+
+def deployed_files(manifest: dict) -> set[str]:
+    """The files the manifest's [[runtime.deploy]] entries name, their globs expanded."""
+    files: set[str] = set()
+    for entry in manifest.get("runtime", {}).get("deploy", []):
+        for pattern in expand_braces(entry.get("from", "")):
+            if any(c in pattern for c in "*?["):
+                # A trailing `**` matches files only from Python 3.13; `**/*` does on every version.
+                if pattern.endswith("**"):
+                    pattern += "/*"
+                files |= {p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern) if p.is_file()}
+            else:
+                files.add(pattern)
+    return files
+
+
+def check_upstream(name: str) -> None:
+    directory = ROOT / "upstreams" / name
+    record = directory / "upstream.toml"
+    if not record.is_file():
+        error(f"upstreams/{name}/upstream.toml is missing (a built-in library records its upstream)")
+        return
+    data = load_toml(record)
+    for key in ("name", "version", "license", "source"):
+        if not data.get(key):
+            error(f"upstreams/{name}/upstream.toml: {key} is missing")
+    standard = data.get("standard") is True  # the C library: a standard, implemented by the target
+    if not standard and not (data.get("sha256") or data.get("commit")):
+        error(f"upstreams/{name}/upstream.toml: one of sha256 (an archive) or commit (a repository) is required")
+    for archive in data.get("archive", []):
+        for key in ("name", "version", "license", "source", "sha256"):
+            if not archive.get(key):
+                error(f"upstreams/{name}/upstream.toml: [[archive]] {archive.get('name')!r}: {key} is missing")
+    documents = data.get("document", [])
+    if not documents and not standard:
+        error(f"upstreams/{name}/upstream.toml: no [[document]] (the upstream license is retained here)")
+    deployed = deployed_files(load_toml(ROOT / "mcpp.toml"))
+    for document in documents:
+        path = directory / document.get("path", "")
+        if not path.is_file():
+            error(f"upstreams/{name}/{document.get('path')}: recorded but not present")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != document.get("sha256"):
+            error(f"upstreams/{name}/{document.get('path')}: SHA-256 differs from the record")
+        if f"upstreams/{name}/{document.get('path')}" not in deployed:
+            error(f"mcpp.toml: upstreams/{name}/{document.get('path')} has no [[runtime.deploy]] "
+                  "(a program that links the library ships its notices)")
+
+
+def dependency_keys(table: dict, prefix: str = "") -> dict[str, object]:
+    """A dependency table's entries by dotted key (`mcpplibs.mwrap.zlib`), however TOML nested them."""
+    found: dict[str, object] = {}
+    for key, value in table.items():
+        name = f"{prefix}{key}"
+        if isinstance(value, dict) and not ({"version", "git", "path", "workspace"} & value.keys()):
+            found |= dependency_keys(value, name + ".")
+        else:
+            found[name] = value
+    return found
+
+
+def check_pin(name: str, entry: dict, pinned: object) -> None:
+    """A standalone package is pinned at the catalog's version: by that version, or by the release
+    tag mwrap-<version> of its repository (immutable, never a branch), which is how a version that
+    is not numeric (llama.cpp's b10069.2) is named."""
+    if pinned is None:
+        error(f"mcpp.toml: [feature-deps.{name}] does not depend on {entry.get('package')}")
+    elif isinstance(pinned, dict) and "git" in pinned:
+        if pinned.get("tag") != f"mwrap-{entry.get('version')}":
+            error(f"mcpp.toml: [feature-deps.{name}] pins {pinned}, not the tag "
+                  f"mwrap-{entry.get('version')} of the catalog's version")
+    else:
+        version = pinned.get("version") if isinstance(pinned, dict) else pinned
+        if version != entry.get("version"):
+            error(f"mcpp.toml: [feature-deps.{name}] pins {entry.get('package')} {version!r}, "
+                  f"the catalog lists {entry.get('version')!r}")
+
+
+def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
+    """modules/<lib>/ by kind:
+
+    builtin     src/<lib>.cppm, tests/; upstreams/<lib>/; the feature takes modules/<lib>/src/;
+                surface.toml (the export audit) unless the library was migrated with its own audit
+    standalone  tests/ only; the feature has no sources and pins the catalog's package
+    """
+    modules = module_names()
+    features = {k: v for k, v in manifest.get("features", {}).items() if k != "default"}
+    feature_deps = manifest.get("feature-deps", {})
+    for name in modules:
+        where = f"modules/{name}"
+        directory = ROOT / "modules" / name
+        if not MODULE_NAME.match(name):
+            error(f"{where}: the directory name is not a module name segment ([a-z][a-z0-9_]*)")
+        if not (directory / "tests" / "mcpp.toml").is_file():
+            error(f"{where}/tests/mcpp.toml is missing (the library's test project)")
+        if name not in features:
+            error(f"mcpp.toml: no feature {name!r} for {where}")
+        entry = libraries.get(name)
+        if entry is None:
+            error(f"catalog.toml: no library {name!r} for {where}")
+            continue
+        body = features.get(name, {})
+        sources = body.get("sources", []) if isinstance(body, dict) else []
+        deps = dependency_keys(feature_deps.get(name, {}))
+        if entry.get("kind") == "builtin":
+            if not (directory / "src" / f"{name}.cppm").is_file():
+                error(f"{where}/src/{name}.cppm is missing (the root module mcpplibs.mwrap.{name})")
+            if not any(s.startswith(f"modules/{name}/src/") for s in sources):
+                error(f"mcpp.toml: feature {name!r} takes no sources of modules/{name}/src/")
+            if not (directory / "surface.toml").is_file() and not entry.get("migrated-from"):
+                error(f"{where}/surface.toml is missing (what the export audit reads)")
+            check_upstream(name)
+            record = ROOT / "upstreams" / name / "upstream.toml"
+            if record.is_file() and load_toml(record).get("version") != entry.get("upstream"):
+                error(f"catalog.toml: {name!r} upstream {entry.get('upstream')!r} is not the version "
+                      f"upstreams/{name}/upstream.toml records")
+        else:
+            if (directory / "src").exists():
+                error(f"{where}/src: a standalone library's units are in its own repository ({entry.get('repo')})")
+            if sources:
+                error(f"mcpp.toml: feature {name!r} of a standalone library takes sources")
+            check_pin(name, entry, deps.get(entry.get("package", "")))
+    for feature, body in features.items():
+        owner = feature_module(feature, modules)
+        if owner is None:
+            error(f"mcpp.toml: feature {feature!r} belongs to no library under modules/")
+            continue
+        for pattern in (body.get("sources", []) if isinstance(body, dict) else []):
+            if not pattern.startswith(f"modules/{owner}/"):
+                error(f"mcpp.toml: feature {feature!r} takes sources outside modules/{owner}/: {pattern}")
+    for name, entry in libraries.items():
+        if entry.get("kind") == "builtin" and name not in modules:
+            error(f"catalog.toml: {name!r} is built in but modules/{name}/ does not exist")
+    for top in ("upstreams", "include/mwrap"):
+        base = ROOT / top
+        for directory in sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []:
+            if directory.name not in modules:
+                error(f"{top}/{directory.name}/: no library of that name under modules/")
+    upstreams = ROOT / "upstreams"
+    for directory in sorted(p for p in upstreams.iterdir() if p.is_dir()) if upstreams.is_dir() else []:
+        if libraries.get(directory.name, {}).get("kind") != "builtin":
+            error(f"upstreams/{directory.name}/: only a built-in library records its upstream here")
+    templates = ROOT / "templates"
+    for directory in sorted(p for p in templates.iterdir() if p.is_dir()) if templates.is_dir() else []:
+        if directory.name != "quickstart" and feature_module(directory.name, modules) is None:
+            error(f"templates/{directory.name}/: names no library (templates/<lib> or templates/<lib>-<name>)")
+
+
+def main() -> int:
+    manifest = load_toml(ROOT / "mcpp.toml")
+    check_version(manifest)
+    check_agent_sheet(manifest)
+    check_readmes()
+    libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
+    check_modules(manifest, libraries)
+    check_umbrella(manifest, libraries)
+    for message in errors:
+        print(f"error: {message}", file=sys.stderr)
+    if not errors:
+        print(f"ok: version {manifest['package']['version']}, {len(module_names())} libraries under modules/, "
+              f"{len(libraries)} in the catalog")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

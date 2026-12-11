@@ -1,0 +1,30 @@
+# Where modules/accesskit comes from. Migrated from mcpplibs/accesskit-m at mwrap-0.23.1.1; tools/check_repo.py checks
+# the documents below.
+name     = "AccessKit"
+version  = "0.23.1"
+license  = "MIT AND Apache-2.0"
+source   = "https://github.com/AccessKit/accesskit-c/releases/download/0.23.1/accesskit-c-0.23.1.zip"
+sha256   = "35b7ca8a6f1e038b5da35e1e9e5a0adaed9bfcf21e1496d29598fbbadcc7043f"
+provider = "compat.accesskit@0.23.1"
+migrated-from = "mcpplibs/accesskit-m@mwrap-0.23.1.1"
+note     = "Nothing vendored but upstream's README and licenses: the header and the prebuilt library are compat.accesskit 0.23.1, from the same release archive."
+
+[[document]]
+path   = "README.md"
+source = "https://github.com/AccessKit/accesskit-c/blob/0.23.1/README.md"
+sha256 = "c813d3fd9aed3f6e5d88b56b17d3ffeb1de5b3c0fbf55044f2eee72ffa51dde2"
+
+[[document]]
+path   = "LICENSE-MIT"
+source = "https://github.com/AccessKit/accesskit-c/blob/0.23.1/LICENSE-MIT"
+sha256 = "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+
+[[document]]
+path   = "LICENSE-APACHE"
+source = "https://github.com/AccessKit/accesskit-c/blob/0.23.1/LICENSE-APACHE"
+sha256 = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/accesskit-m/blob/mwrap-0.23.1.1/NOTICE"
+sha256 = "592f2f77a0bf24e209e4bcc61fe8c7a268b80865f3cea5854a8775926c875ddd"

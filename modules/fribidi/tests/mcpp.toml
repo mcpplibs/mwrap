@@ -1,0 +1,10 @@
+# The tests of fribidi, migrated from mcpplibs/fribidi-m at mwrap-1.0.16.1: a consumer of the collection, by path.
+[package]
+name    = "fribidi-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["fribidi"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

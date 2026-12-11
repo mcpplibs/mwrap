@@ -1,0 +1,29 @@
+# Where modules/godot_cpp comes from. Migrated from mcpplibs/godot-cpp-m at mwrap-10.0.0.1; tools/check_repo.py checks
+# the documents below.
+name     = "godot-cpp"
+version  = "10.0.0"
+license  = "MIT"
+source   = "https://github.com/xlings-res/godot-cpp/releases/download/10.0.0/godot-cpp-10.0.0.tar.gz"
+sha256   = "66aaafb642e7a390482dc381818640b1d0e583da2ef0cc9709214bcd13b68264"
+provider = "compat.godot-cpp@10.0.0"
+migrated-from = "mcpplibs/godot-cpp-m@mwrap-10.0.0.1"
+
+[[document]]
+path   = "godot-cpp/README.md"
+source = "https://github.com/godotengine/godot-cpp/tree/10.0.0-stable/README.md"
+sha256 = "be3baedc5a896c42a9a3f208f00302f87e87755aea566782a578ad9b21a12aea"
+
+[[document]]
+path   = "godot-cpp/LICENSE.md"
+source = "https://github.com/godotengine/godot-cpp/tree/10.0.0-stable/LICENSE.md"
+sha256 = "26a5b210d90760156ce886267ce9df235787dcc6cebfd7ecd95ef5b6fdcc95bf"
+
+[[document]]
+path   = "wrapper-legacy/LICENSE"
+source = "Previous wrapper LICENSE, retained copyright and permission notice"
+sha256 = "02bfee1a9607e16b7ac6b178593d42ff142376c6de0e5340057f6223926e5f67"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/godot-cpp-m/blob/mwrap-10.0.0.1/NOTICE"
+sha256 = "bd5e5aa4bc9a981081f010397928b8ffcd3446f906e017ada0258a1666fba667"

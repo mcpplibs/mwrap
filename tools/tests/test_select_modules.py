@@ -1,0 +1,110 @@
+"""python3 -m unittest discover -s tools/tests"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from select_modules import manifest_changes, select  # noqa: E402
+
+MODULES = ["cjson", "lz4", "quickjs_ng"]
+BASE = """
+[package]
+name = "mwrap"
+version = "0.1.0"
+
+[features]
+default = []
+cjson = { sources = ["modules/cjson/src/*.cppm"] }
+lz4 = { sources = ["modules/lz4/src/*.cppm"] }
+
+[feature-deps.cjson]
+compat.cjson = "1.7.19"
+
+[feature-deps.lz4]
+compat.lz4 = "1.10.0"
+"""
+
+
+def chosen(changed, old=BASE, new=BASE):
+    return select(changed, MODULES, old, new)
+
+
+class Select(unittest.TestCase):
+    def test_a_library_directory_selects_that_library(self):
+        self.assertEqual(chosen(["modules/cjson/src/cjson.cppm"]),
+                         {"core": False, "modules": ["cjson"], "spec": False})
+
+    def test_an_upstream_record_selects_its_library(self):
+        self.assertEqual(chosen(["upstreams/lz4/upstream.toml"])["modules"], ["lz4"])
+
+    def test_a_macro_header_selects_its_library(self):
+        self.assertEqual(chosen(["include/mwrap/cjson/macros.hpp"])["modules"], ["cjson"])
+
+    def test_documents_select_nothing(self):
+        self.assertEqual(chosen(["README.md", "docs/a.md", ".agents/docs/b.md", "catalog.toml",
+                                 "modules/README.md", "upstreams/README.md"]),
+                         {"core": False, "modules": [], "spec": False})
+
+    def test_core_tests_select_the_core_only(self):
+        self.assertEqual(chosen(["tests/version_test.cpp"]), {"core": True, "modules": [], "spec": False})
+
+    def test_a_template_selects_the_core(self):
+        self.assertEqual(chosen(["templates/quickstart/src/main.cpp.in"]),
+                         {"core": True, "modules": [], "spec": False})
+
+    def test_a_library_template_selects_its_library(self):
+        self.assertEqual(chosen(["templates/cjson/mcpp.toml.in", "templates/lz4-frame/src/main.cpp.in"]),
+                         {"core": False, "modules": ["cjson", "lz4"], "spec": False})
+
+    def test_shared_machinery_selects_everything(self):
+        for path in ("src/mwrap.cppm", ".xlings.json", ".github/workflows/ci.yml", ".github/actions/setup-xlings/action.yml",
+                     "tools/test_module.py"):
+            self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
+
+    def test_the_specification_selects_the_mirror_check(self):
+        self.assertEqual(chosen(["spec/mwrap.md"]), {"core": False, "modules": [], "spec": True})
+
+    def test_a_removed_library_selects_the_core(self):
+        self.assertEqual(chosen(["modules/gone/src/gone.cppm"]), {"core": True, "modules": [], "spec": False})
+
+    def test_several_changes_add_up(self):
+        self.assertEqual(chosen(["modules/lz4/tests/a.cpp", "modules/cjson/README.md", "tests/x.cpp", "spec/a.md"]),
+                         {"core": True, "modules": ["cjson", "lz4"], "spec": True})
+
+
+class Manifest(unittest.TestCase):
+    def test_a_dependency_pin_of_one_library(self):
+        new = BASE.replace('compat.cjson = "1.7.19"', 'compat.cjson = "1.7.20"')
+        self.assertEqual(manifest_changes(BASE, new, MODULES), {"cjson"})
+        self.assertEqual(chosen(["mcpp.toml"], BASE, new), {"core": False, "modules": ["cjson"], "spec": False})
+
+    def test_a_new_library(self):
+        new = BASE + '\n[feature-deps.quickjs_ng]\ncompat.quickjs-ng = "0.17.0"\n'
+        new = new.replace("default = []", 'default = []\nquickjs_ng = { sources = ["modules/quickjs_ng/src/*.cppm"] }')
+        self.assertEqual(manifest_changes(BASE, new, MODULES), {"quickjs_ng"})
+
+    def test_a_sub_feature_belongs_to_its_library(self):
+        new = BASE.replace("default = []", 'default = []\nlz4-frame = { defines = ["X"] }')
+        self.assertEqual(manifest_changes(BASE, new, MODULES), {"lz4"})
+
+    def test_a_target_conditional_dependency(self):
+        new = BASE + "\n[target.'cfg(windows)'.feature-deps.lz4]\ncompat.x = \"1\"\n"
+        self.assertEqual(manifest_changes(BASE, new, MODULES), {"lz4"})
+
+    def test_anything_else_is_everything(self):
+        self.assertIsNone(manifest_changes(BASE, BASE.replace('"0.1.0"', '"0.2.0"'), MODULES))
+        self.assertIsNone(manifest_changes(BASE, BASE.replace("default = []", 'default = ["cjson"]'), MODULES))
+        self.assertIsNone(manifest_changes(BASE, BASE + '\n[features.unowned]\ndefines = ["X"]\n', MODULES))
+        self.assertIsNone(manifest_changes(BASE, BASE + "\n[target.linux.build]\nsources = [\"a.cpp\"]\n", MODULES))
+
+    def test_no_base_or_a_broken_manifest_is_everything(self):
+        self.assertIsNone(manifest_changes(None, BASE, MODULES))
+        self.assertIsNone(manifest_changes(BASE, "not = [toml", MODULES))
+
+    def test_formatting_alone_is_nothing(self):
+        self.assertEqual(manifest_changes(BASE, BASE.replace("\n\n", "\n\n# a comment\n"), MODULES), set())
+
+
+if __name__ == "__main__":
+    unittest.main()

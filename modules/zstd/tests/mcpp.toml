@@ -1,0 +1,11 @@
+# The tests of zstd, migrated from mcpplibs/zstd-m at mwrap-1.5.7.1: a consumer of the collection, by path.
+[package]
+name    = "zstd-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["zstd"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

@@ -1,0 +1,14 @@
+# How tools/test_template.py runs a template that needs more than a terminal. A template not
+# named here is built and run as it is.
+#
+#   display   = true      it opens a window: on Linux it runs under xvfb-run (when present);
+#                         elsewhere it is built and not run
+#   run-args  = [...]     arguments for `mcpp run -- ...` (a smoke test that exits by itself)
+
+[imgui-window]
+display  = true
+run-args = ["--smoke-test"]
+
+[imgui-docking]
+display  = true
+run-args = ["--smoke-test"]

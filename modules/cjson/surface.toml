@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check cjson): the public headers of the archive that
+# upstreams/cjson/upstream.toml records.
+headers  = ["cJSON-1.7.19/cJSON.h", "cJSON-1.7.19/cJSON_Utils.h"]
+include  = ["cJSON-1.7.19"]
+prefixes = ["cJSON", "CJSON_"]
+
+[skip]
+CJSON_PUBLIC = "the declaration macro of every function (export and calling convention), not an interface"

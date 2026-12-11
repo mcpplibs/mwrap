@@ -1,0 +1,38 @@
+"""What the repository's own tools share: where things are and how they are named."""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MODULE_NAME = re.compile(r"^[a-z][a-z0-9_]*$")
+# builtin: wrapped here. standalone: a complex wrapper of its own repository under mcpplibs.
+KINDS = ("builtin", "standalone")
+# certified: in the collection's next version. candidate: tested in this repository, not yet
+# admitted (a release refuses it).
+STATUSES = ("certified", "candidate")
+
+
+def module_names(root: Path = ROOT) -> list[str]:
+    """The libraries that have a directory under modules/."""
+    directory = root / "modules"
+    if not directory.is_dir():
+        return []
+    return sorted(p.name for p in directory.iterdir() if p.is_dir() and p.name[0] not in "._")
+
+
+def load_toml(path: Path) -> dict:
+    with path.open("rb") as stream:
+        return tomllib.load(stream)
+
+
+def feature_module(feature: str, modules: list[str]) -> str | None:
+    """The library a feature belongs to: `<lib>` itself or a sub-feature `<lib>-<name>`."""
+    best = None
+    for name in modules:
+        if feature == name or feature.startswith(name + "-"):
+            if best is None or len(name) > len(best):
+                best = name
+    return best

@@ -1,0 +1,11 @@
+# The tests of zlib, migrated from mcpplibs/zlib-m at mwrap-1.3.2.1: a consumer of the collection, by path.
+[package]
+name    = "zlib-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["zlib"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

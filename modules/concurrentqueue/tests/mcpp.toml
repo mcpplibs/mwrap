@@ -1,0 +1,11 @@
+# The tests of concurrentqueue, migrated from mcpplibs/concurrentqueue-m at mwrap-1.0.5.1: a consumer of the collection, by path.
+[package]
+name    = "concurrentqueue-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["concurrentqueue"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

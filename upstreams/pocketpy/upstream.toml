@@ -1,0 +1,25 @@
+# Where modules/pocketpy comes from. Migrated from mcpplibs/pocketpy-m at mwrap-2.2.0.1; tools/check_repo.py checks
+# the documents below.
+name     = "PocketPy"
+version  = "2.2.0"
+license  = "MIT"
+source   = "https://github.com/pocketpy/pocketpy/archive/refs/tags/v2.2.0.tar.gz"
+sha256   = "c67cb6a1422abe26114219d2e58441cbb3625bae6b25901d5b7f6f46b23ae8b3"
+provider = "compat.pocketpy@2.2.0"
+migrated-from = "mcpplibs/pocketpy-m@mwrap-2.2.0.1"
+note     = "Nothing of PocketPy is vendored: the interpreter is compat.pocketpy 2.2.0, built from the same tarball. Its README and license are retained here."
+
+[[document]]
+path   = "pocketpy/README.md"
+source = "https://github.com/pocketpy/pocketpy/blob/v2.2.0/README.md"
+sha256 = "4e71fedd81f1775b8025dd0c8f151b16d0fad9a0da28d383fdaf6760ecf1d734"
+
+[[document]]
+path   = "pocketpy/LICENSE"
+source = "https://github.com/pocketpy/pocketpy/blob/v2.2.0/LICENSE"
+sha256 = "5ad14c41f26ed1b8c9a0039ae566bc7ce00277aec1634220eae5db2bb8fc54ef"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/pocketpy-m/blob/mwrap-2.2.0.1/NOTICE"
+sha256 = "74824e55b23bb3d68dcd2e483937b1348a2c7c12b8d416804fb1b820c755de72"

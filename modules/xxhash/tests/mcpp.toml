@@ -1,0 +1,11 @@
+# The tests of xxhash, migrated from mcpplibs/xxhash-m at mwrap-0.8.3.1: a consumer of the collection, by path.
+[package]
+name    = "xxhash-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["xxhash"] }
+
+[test]
+# Not the nested projects' sources: each is a test project of its own.
+discover = ["tests/*.cpp"]

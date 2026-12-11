@@ -1,0 +1,10 @@
+# The tests of pocketpy, migrated from mcpplibs/pocketpy-m at mwrap-2.2.0.1: a consumer of the collection, by path.
+[package]
+name    = "pocketpy-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["pocketpy"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

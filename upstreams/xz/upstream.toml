@@ -1,0 +1,30 @@
+# Where modules/xz comes from. Migrated from mcpplibs/xz-m at mwrap-5.8.3.2; tools/check_repo.py checks
+# the documents below.
+name     = "XZ Utils (liblzma)"
+version  = "5.8.3"
+license  = "0BSD"
+source   = "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
+sha256   = "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+provider = "compat.xz@5.8.3"
+migrated-from = "mcpplibs/xz-m@mwrap-5.8.3.2"
+note     = "Nothing of XZ Utils is vendored: liblzma is compat.xz 5.8.3's, from the same tarball, and the macros of include/mwrap/xz/macros.hpp are upstream's definitions, written out by tools/generate.py. Its README and licenses are retained here. The conformance run decodes the release's tests/files with compat.xz, from the tarball downloaded at test time."
+
+[[document]]
+path   = "xz/README"
+source = "https://github.com/tukaani-project/xz/blob/v5.8.3/README"
+sha256 = "63835489293d61f417043b97bad206447c390e007605ddff97fc70a31e9d6d55"
+
+[[document]]
+path   = "xz/COPYING"
+source = "https://github.com/tukaani-project/xz/blob/v5.8.3/COPYING"
+sha256 = "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+
+[[document]]
+path   = "xz/COPYING.0BSD"
+source = "https://github.com/tukaani-project/xz/blob/v5.8.3/COPYING.0BSD"
+sha256 = "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/xz-m/blob/mwrap-5.8.3.2/NOTICE"
+sha256 = "8ae35a4b55b56c336d00b97b9ba5c75813fec3aca116f5ecbef250ec980ed2c0"

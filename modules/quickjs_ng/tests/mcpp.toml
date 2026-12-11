@@ -1,0 +1,10 @@
+# The tests of quickjs_ng, migrated from mcpplibs/quickjs-ng-m at mwrap-0.17.0.1: a consumer of the collection, by path.
+[package]
+name    = "quickjs_ng-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["quickjs_ng"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"

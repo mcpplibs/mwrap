@@ -1,0 +1,18 @@
+# Where modules/lz4 comes from. tools/check_repo.py checks the documents below.
+name     = "LZ4"
+version  = "1.10.0"
+license  = "BSD-2-Clause"
+source   = "https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz"
+sha256   = "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+provider = "compat.lz4@1.10.0"
+note     = "The library (lib/) is BSD-2-Clause; the command line programs of the repository are GPL-2.0 and are not used."
+
+[[document]]
+path   = "lib/LICENSE"
+source = "https://github.com/lz4/lz4/blob/v1.10.0/lib/LICENSE"
+sha256 = "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+
+[[document]]
+path   = "lib/README.md"
+source = "https://github.com/lz4/lz4/blob/v1.10.0/lib/README.md"
+sha256 = "a26e68719f64ebdef6ea1a9c0ca7bf76892a49d041e336364bcf91bbfb1875eb"

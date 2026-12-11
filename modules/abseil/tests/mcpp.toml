@@ -1,0 +1,10 @@
+# The tests of abseil, migrated from mcpplibs/abseil-m at mwrap-20250512.1: a consumer of the collection, by path.
+[package]
+name    = "abseil-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["abseil"] }
+
+[dev-dependencies]
+compat.gtest = "1.15.2"
