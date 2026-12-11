@@ -231,16 +231,14 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## 贡献
 
-先从自己的仓库开始：`<owner>/<lib>-m`（包 `<owner>.mwrap.<lib>`；skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建），可以直接提交到 mcpp-index。库通过一个 issue 和一个关闭它的 PR 加入集合；
-PR 作者至少人工审核一次并留言确认，无论内容是谁写的。库要[知名且合适](docs/zh/collection.md)：上游 1000+ star，或自己的 `-m` 仓库
-100+ star 且上游只有头文件（上游已有模块的直接进 mcpp-index）。三种加入方式，各有工具：
+先从自己的仓库开始：`<owner>/<lib>-m`。skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建，可以直接提交到 mcpp-index。
+库通过一个 issue 和一个关闭它的 PR 加入集合，由作者人工审核（[规则](docs/zh/collection.md#库怎样加入)）。三种加入方式：
 
 - 新写内置封装，mcpp-index 里已有 `compat.<lib>`：`python3 tools/new_lib.py builtin <lib> ...`
 - 已有封装，组织的或个人的 `<owner>.mwrap.<lib>`：`python3 tools/migrate_repo.py <lib> ...`
-- 复杂的封装保持独立仓库，只列出：在 `catalog.toml` 里加条目，运行 `python3 tools/gen_readme.py`
+- 复杂的封装保持独立仓库，只列出：在 `catalog.toml` 里加条目
 
-提 PR 之前：`python3 tools/test_module.py <lib>`、`python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py`、
-`python3 tools/check_repo.py`。CI 只测试改动涉及的库。步骤见 [docs/zh/contributing.md](docs/zh/contributing.md)。也可以直接给 agent 这段提示词：
+步骤和检查见 [docs/zh/contributing.md](docs/zh/contributing.md)。也可以直接给 agent 这段提示词：
 
 ```text
 Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
