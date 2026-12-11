@@ -17,14 +17,14 @@ A consumer depends on the collection at one version and turns on the libraries i
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
 names are unchanged. No library is on by default, and a feature is never removed. A library's
 templates are `templates/<lib>` and `templates/<lib>-<name>`:
-`mcpp new app --template mcpplibs.mwrap@0.1.0:zlib`.
+`mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib`.
 
 ## Two kinds of library
 
@@ -98,8 +98,9 @@ The sheet, the READMEs' prompts and the contribution prompt are English in both 
 The collection has its own version, unrelated to any upstream version. Each version locks one list:
 the upstream pin of every built-in library and the package version of every standalone one.
 `catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
-next one. The version is `0.1.0` now and moves to calendar versions `YYYY.M.N`, with a fixed cadence
-and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
+next one. The version is a calendar version written as mcpp's is, `YYYY.M.D.N`: the day of the release and its
+number that day, without zero padding (`2026.12.12.1`, then `2026.12.12.2` for a second release that day).
+Releases keep a fixed cadence and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
 A program that needs another upstream version of a standalone library depends on its package

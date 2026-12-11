@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "0.1.0"
+version     = "2026.12.12.1"
 description = "mwrap: C++ module wrappers for established C and C++ infrastructure libraries (import mcpplibs.mwrap.<lib>;), one feature per library"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]

@@ -35,13 +35,14 @@ def error(message: str) -> None:
 
 
 def check_version(manifest: dict) -> None:
+    """The collection's version is a calendar version as mcpp's: year.month.day.build."""
     version = manifest["package"]["version"]
-    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", version)
+    match = re.fullmatch(r"(20\d\d)\.([1-9]|1[0-2])\.([1-9]|[12]\d|3[01])\.([1-9]\d*)", version)
     if not match:
-        error(f"mcpp.toml: version {version!r} is not major.minor.patch")
+        error(f"mcpp.toml: version {version!r} is not year.month.day.build (2026.12.12.1)")
         return
     source = (ROOT / "src" / "mwrap.cppm").read_text(encoding="utf-8")
-    for name, value in zip(("major", "minor", "patch"), match.groups()):
+    for name, value in zip(("year", "month", "day", "build"), match.groups()):
         found = re.search(rf"version_{name}\s*=\s*(\d+)\s*;", source)
         if not found or found.group(1) != value:
             error(f"src/mwrap.cppm: version_{name} is not {value} (mcpp.toml says {version})")

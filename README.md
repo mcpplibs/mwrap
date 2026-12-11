@@ -17,7 +17,7 @@ Nothing is on by default.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -27,21 +27,14 @@ import mcpplibs.mwrap.cjson;
 ```
 
 <details open>
-<summary>With an Agent</summary>
+<summary>Learn or use with an Agent</summary>
 
-mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`, mcpp 2026.12.6.1 or later):
-how to turn a feature on, how a wrapper looks, where each library's page, tests and template are.
-
-```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` and follow it: add the zlib and cJSON features
-of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
-and report what you did.
-```
+mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`, mcpp 2026.12.6.1 or later).
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc`, then compare the compression libraries of the
-collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
-and its tests.
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
+current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
+I want to know or do before you change anything.
 ```
 
 </details>
@@ -52,9 +45,9 @@ and its tests.
 Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@0.1.0            # the default template
-mcpp new app --template mcpplibs.mwrap@0.1.0:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@0.1.0
+mcpp new app --template mcpplibs.mwrap@2026.12.12.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 ```
 
 </details>

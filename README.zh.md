@@ -16,7 +16,7 @@ mwrap 把成熟的 C 和 C++ 库封装为 C++23 模块。每个库是同一个�
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -26,21 +26,14 @@ import mcpplibs.mwrap.cjson;
 ```
 
 <details open>
-<summary>用 Agent</summary>
+<summary>用 Agent 了解或使用</summary>
 
-mcpp 会打印集合自己写给 agent 的 sheet（`[package] agent_skill_doc`，需要 mcpp 2026.12.6.1 或更新）：
-怎么开 feature、封装是什么样子、每个库的页面、测试和 template 在哪里。
-
-```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` and follow it: add the zlib and cJSON features
-of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
-and report what you did.
-```
+mcpp 会打印集合写给 agent 的 sheet（`[package] agent_skill_doc`，需要 mcpp 2026.12.6.1 或更新）。
 
 ```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc`, then compare the compression libraries of the
-collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
-and its tests.
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
+current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
+I want to know or do before you change anything.
 ```
 
 </details>
@@ -51,9 +44,9 @@ and its tests.
 每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@0.1.0            # the default template
-mcpp new app --template mcpplibs.mwrap@0.1.0:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@0.1.0
+mcpp new app --template mcpplibs.mwrap@2026.12.12.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 ```
 
 </details>

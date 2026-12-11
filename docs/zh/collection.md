@@ -15,12 +15,12 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
-`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@0.1.0:zlib`。
+`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.12.1:zlib`。
 
 ## 两类库
 
@@ -76,8 +76,9 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 ## 版本
 
 集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本和每个独立仓库的包版本。
-某个发布 tag 处的 `catalog.toml` 就是这份名单。两次发布之间收录的库随下一次发布。现在是 `0.1.0`，之后改为日历版本
-`YYYY.M.N`，固定节奏，发版前冻结，每个库在 Linux、macOS、Windows 上通过。提议：冻结时不通过的库保持上一版的锁定；
+某个发布 tag 处的 `catalog.toml` 就是这份名单。两次发布之间收录的库随下一次发布。版本号与 mcpp 一样是日历版本
+`YYYY.M.D.N`：发布当天的日期加当天的序号，不补零（`2026.12.12.1`，同一天第二次发布是 `2026.12.12.2`）。
+固定节奏，发版前冻结，每个库在 Linux、macOS、Windows 上通过。提议：冻结时不通过的库保持上一版的锁定；
 安全修复可以不等周期。
 
 需要独立仓库的库的其它上游版本的程序，直接依赖它的包，不经集合。

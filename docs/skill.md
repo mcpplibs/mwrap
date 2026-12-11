@@ -12,7 +12,7 @@ becomes an `import`. No library is on by default.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "0.1.0", features = ["zlib", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "cjson"] }
 ```
 
 ```cpp
@@ -40,13 +40,20 @@ int main() {
   depend on its package: `mcpplibs.mwrap.opencv = "5.0.0.1"`. Writing both that and the collection in
   one table quotes the collection's key: `"mcpplibs.mwrap" = { ... }`.
 
+## Look at a project
+
+When the user asks what mwrap can do for their project: read its `mcpp.toml`, its `#include`s and its
+`[dependencies]` (a vendored copy, a `compat.*` package or a hand-written C binding of a library the
+collection has is a candidate for a feature). Name the features that fit and what each replaces, say
+which libraries it would not touch, and ask what the user wants to know or do before changing anything.
+
 ## Find and learn a library
 
 ```
 mcpp search mwrap                                   # the packages of the collection and the standalone ones
 mcpp info mcpplibs.mwrap --fetch                    # features, versions, license
-mcpp new demo --template mcpplibs.mwrap@0.1.0:zlib # a runnable project for the library
-mcpp new --list-templates mcpplibs.mwrap@0.1.0
+mcpp new demo --template mcpplibs.mwrap@2026.12.12.1:zlib # a runnable project for the library
+mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 ```
 
 A library's page is `modules/<lib>/README.md` in the package (features, modules, macros, one example);
