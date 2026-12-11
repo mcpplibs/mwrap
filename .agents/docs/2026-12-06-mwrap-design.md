@@ -487,8 +487,11 @@ review 已确定：
 10. CI 环境由 xlings 管理（Python 3.13 由 `.xlings.json` 锁定）。
 11. 指导建议：鼓励开发者先自己建 `-m` 仓库（`<owner>.mwrap.<lib>`），按规范的布局与 README，独立维护，也可以提交到 mcpp-index。
 12. 收录到集合：不复杂；上游 1000+ star 或等量的知名度，或自己的 `-m` 仓库 100+ star 且上游只有头文件；上游已支持模块的直接进 mcpp-index。
-13. 复杂的封装默认保持独立仓库；加入集合时可以不内置，而提供 `mcpplibs.mwrap.<lib>` 的重导出模块（工具尚未实现别人的包的重导出）。
+13. 复杂的封装默认保持独立仓库，集合只在 README 表格和 sheet 里列出（名单），不内置、不接成 feature、不重导出，没有版本跨仓库；每个 `-m` 仓库
+    提供标准的 `agent_skill_doc`（`mcpplibs` 下必须，其他推荐），用 `mcpp info <包> --agent-skill-doc` 查用法。slint、llamacpp 是此前接的，保留，不再新增。
+    star 数只是参考，不做检查；名单也可以列个人的 `<owner>/<lib>-m`。20 个独立仓库目前都还没有 sheet，要各自补。
 14. 新增封装要有 issue 和 PR；PR 作者至少人工审核一次并留言确认，保证人与 AI 协作时作者知道内容并已在本地自检（issue 与 PR 模板、skill 都写了）。
+15. 开发者自己的仓库：规范只是指导，由 skill `mwrap-new-wrapper` 让 AI 创建；规范写明如何识别 mwrap 仓库（`<lib>-m`、topics `mcpp` `mwrap` `cpp-modules`、命名空间、布局、README、sheet、模板、CI、`mwrap-<version>` tag）；`mcpplibs` 下严格执行。
 
 仍待确定：
 
@@ -499,7 +502,7 @@ review 已确定：
 5. 名单里独立仓库的版本会随其发版而落后于索引：当作锁定版本接受滞后，还是加一个定期同步的任务。
 6. 内置库的上游许可证无条件部署（未启用的库也部署）是否可接受；是否向 mcpp 提按 feature 部署的需求。
 7. 迁入库的 `surface.toml`（导出审计）补齐的顺序；原仓库的 examples/、conformance/ 是否迁入（例如做成模板或单独的检查）。
-8. 剩下 18 个独立仓库何时接为 feature（目前只有 slint、llamacpp）。
+8. （已定）不再把独立仓库接成 feature，只列出；slint、llamacpp 保留。
 
 ## 14. 分期
 

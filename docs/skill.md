@@ -1,6 +1,6 @@
 ---
 name: mcpplibs-mwrap
-description: Use when a C++23 program needs an established C or C++ library (zlib, zstd, lz4, cJSON, SQLite, Lua, libpng, Dear ImGui, ...) as a module - turn on its feature of mcpplibs.mwrap and `import mcpplibs.mwrap.<lib>;`.
+description: Use when a C++23 program needs a well-known C or C++ library (zlib, zstd, lz4, cJSON, SQLite, Lua, libpng, Dear ImGui, ...) as a module - turn on its feature of mcpplibs.mwrap and `import mcpplibs.mwrap.<lib>;`.
 ---
 
 # mcpplibs.mwrap
@@ -40,10 +40,9 @@ int main() {
 - Not yet published: depend by repository, `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
 - Do not depend on the old package `mcpplibs.mwrap.<lib>` (zlib-m, lua-m, ...) and the collection's feature
   of the same library together: mcpp refuses two modules of one name. Use one of them.
-- A complex library (opencv, ffmpeg, boost, ...) is a repository of its own, `mcpplibs/<lib>-m`, package
-  `mcpplibs.mwrap.<lib>`. Once it is a feature of the collection, turn it on the same way; until then
-  depend on its package: `mcpplibs.mwrap.opencv = "5.0.0.1"`. Writing both that and the collection in
-  one table quotes the collection's key: `"mcpplibs.mwrap" = { ... }`.
+- A complex library (opencv, ffmpeg, boost, ...) is a repository of its own and has no feature here: run
+  `mcpp info <its package> --agent-skill-doc` for its own sheet. A manifest that names the collection and such a package quotes
+  one of the two keys, `"mcpplibs.mwrap" = { ... }`.
 
 ## Look at a project
 
@@ -85,7 +84,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - AI inference: `llamacpp`
 - Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`
 
-In repositories of their own, not features yet (depend on the package `mcpplibs.mwrap.<lib>`): `openssl`, `md4c`, `libjpeg_turbo`, `basis_universal`, `opencv`, `ffmpeg`, `nanobind`, `protobuf`, `grpc`, `boost`, `jolt`, `manifold`, `meshoptimizer`, `cgltf`, `recastnavigation`, `acl`, `sdl3`, `onnxruntime`.
+In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.md4c`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.basis_universal`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.manifold`, `mcpplibs.mwrap.meshoptimizer`, `mcpplibs.mwrap.cgltf`, `mcpplibs.mwrap.recastnavigation`, `mcpplibs.mwrap.acl`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
 
 <!-- features:end -->
 

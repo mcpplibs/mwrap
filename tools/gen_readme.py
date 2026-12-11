@@ -52,14 +52,14 @@ def module_link(entry: dict) -> str:
     name = entry["name"]
     if entry["kind"] == "builtin":
         return f"modules/{name}/src/{name}.cppm"
-    return f"https://github.com/{entry['repo']}/blob/mwrap-{entry['version']}/src/{name}.cppm"
+    return f"https://github.com/{entry['repo']}"
 
 
 def row(entry: dict, text: dict, features: set[str]) -> str:
     """Library | feature | one sentence | `import mcpplibs.mwrap.<lib>;`, linked | upstream version, linked."""
     name = entry["name"]
     feature = f"`{name}`" if name in features else ""
-    mwrap = f"[`import mcpplibs.mwrap.{name};`]({module_link(entry)})"
+    mwrap = f"[`import {entry.get('package') or 'mcpplibs.mwrap.' + name};`]({module_link(entry)})"
     if entry.get("status") == "candidate":
         mwrap += f" · {text['candidate']}"
     upstream = f"[{entry['upstream']}]({entry['homepage']})"
@@ -102,10 +102,11 @@ def skill_block(catalog: dict, features: set[str]) -> str:
     subs = sorted(f for f in features if f not in names)
     if subs:
         lines.append("- Sub-features: " + ", ".join(f"`{n}`" for n in subs))
-    waiting = [e["name"] for e in libraries if e["name"] not in features]
+    waiting = [e for e in libraries if e["name"] not in features]
     if waiting:
-        lines += ["", "In repositories of their own, not features yet (depend on the package "
-                  "`mcpplibs.mwrap.<lib>`): " + ", ".join(f"`{n}`" for n in waiting) + "."]
+        lines += ["", "In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: "
+                  "`mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: "
+                  + ", ".join(f"`{e.get('package') or 'mcpplibs.mwrap.' + e['name']}`" for e in waiting) + "."]
     lines += ["", SKILL_END]
     return "\n".join(lines)
 

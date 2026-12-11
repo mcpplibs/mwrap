@@ -2,13 +2,15 @@
 # tools/check_repo.py holds the repository to. One [[library]] per library.
 #
 #   kind           builtin     wrapped in this repository: modules/<lib>/, upstreams/<lib>/, templates/<lib>*
-#                  standalone  a complex wrapper of its own repository, mcpplibs/<lib>-m, package
-#                              mcpplibs.mwrap.<lib> (vendored sources, build.mcpp, patches, build-time
-#                              tools, target-dependent dependencies)
+#                  standalone  a complex wrapper of its own repository, listed here and not built in: mcpplibs/<lib>-m,
+#                              package mcpplibs.mwrap.<lib>, or a developer's <owner>/<lib>-m, package
+#                              <owner>.mwrap.<lib> (vendored sources, build.mcpp, patches, build-time tools,
+#                              target-dependent dependencies); it ships its own sheet (docs/skill.md)
 #   summary        one sentence on what the library is for (summary_zh: the same in Chinese)
 #   homepage       the upstream project
 #   upstream       the upstream version the library wraps
-#   package        a standalone library's package; version: the version this collection lists
+#   package        a standalone library's package; version: the version this collection lists (read only by a
+#                  feature wired before, slint and llamacpp)
 #   migrated-from  a built-in library that was a repository of its own: the <repo>@<tag> it came from
 #   status         certified (the default): in the collection's next version
 #                  candidate: tested here, not yet admitted; a release refuses it

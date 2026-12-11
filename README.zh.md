@@ -58,8 +58,8 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 - 集合发布之前，用仓库依赖：
   `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`。
-- 复杂的库（opencv、ffmpeg、boost 等）有自己的仓库 `mcpplibs/<lib>-m`，接入后同样是 feature；在此之前，或想自己选版本，
-  依赖它的包 `mcpplibs.mwrap.opencv = "5.0.0.1"`，并给旁边的集合键加引号（`"mcpplibs.mwrap" = { ... }`）。
+- 复杂的库（opencv、ffmpeg、boost 等）保持独立仓库，只在上面的表格里列出，没有 feature：`mcpp info <包> --agent-skill-doc`
+  会打印它自己的 sheet，里面写明怎么依赖。
 - 原来有独立仓库的内置库（zlib-m、lua-m 等）已迁入这里，已发布的包仍可安装；同一个库，程序用旧包或用 feature，二选一。
 
 </details>
@@ -97,7 +97,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
-| OpenSSL |  | TLS 与通用密码学 | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m/blob/mwrap-3.5.9/src/openssl.cppm) | [3.5.9](https://github.com/openssl/openssl) |
+| OpenSSL |  | TLS 与通用密码学 | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
 | Mbed TLS | `mbedtls` | 面向嵌入式的轻量 TLS 与密码学 | [`import mcpplibs.mwrap.mbedtls;`](modules/mbedtls/src/mbedtls.cppm) | [3.6.8](https://github.com/Mbed-TLS/mbedtls) |
 | xxHash | `xxhash` | 极快的非加密哈希 | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
 
@@ -112,7 +112,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 | HarfBuzz | `harfbuzz` | 适用于各种文字的文本整形 | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
 | GNU FriBidi | `fribidi` | Unicode 双向文本算法 | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | SheenBidi | `sheenbidi` | 快速的 Unicode 双向文本算法 | [`import mcpplibs.mwrap.sheenbidi;`](modules/sheenbidi/src/sheenbidi.cppm) | [3.0.0](https://github.com/Tehreer/SheenBidi) |
-| MD4C |  | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](https://github.com/mcpplibs/md4c-m/blob/mwrap-0.5.3.1/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
+| MD4C |  | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](https://github.com/mcpplibs/md4c-m) | [0.5.3](https://github.com/mity/md4c) |
 | utf8proc | `utf8proc` | UTF-8 的 Unicode 规范化、大小写折叠与字素 | [`import mcpplibs.mwrap.utf8proc;`](modules/utf8proc/src/utf8proc.cppm) | [2.10.0](https://github.com/JuliaStrings/utf8proc) |
 
 </details>
@@ -123,11 +123,11 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | libpng | `libpng` | 读写 PNG 图像 | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
-| libjpeg-turbo |  | SIMD 加速的 JPEG 编解码 | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m/blob/mwrap-3.2.1/src/libjpeg_turbo.cppm) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
+| libjpeg-turbo |  | SIMD 加速的 JPEG 编解码 | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
 | Wuffs | `wuffs` | 内存安全的图像与压缩数据解码器 | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
-| Basis Universal |  | 超压缩 GPU 纹理（KTX2、.basis） | [`import mcpplibs.mwrap.basis_universal;`](https://github.com/mcpplibs/basis-universal-m/blob/mwrap-2.50.1/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
-| OpenCV |  | 计算机视觉与图像处理 | [`import mcpplibs.mwrap.opencv;`](https://github.com/mcpplibs/opencv-m/blob/mwrap-5.0.0.1/src/opencv.cppm) | [5.0.0](https://github.com/opencv/opencv) |
+| Basis Universal |  | 超压缩 GPU 纹理（KTX2、.basis） | [`import mcpplibs.mwrap.basis_universal;`](https://github.com/mcpplibs/basis-universal-m) | [2.50](https://github.com/BinomialLLC/basis_universal) |
+| OpenCV |  | 计算机视觉与图像处理 | [`import mcpplibs.mwrap.opencv;`](https://github.com/mcpplibs/opencv-m) | [5.0.0](https://github.com/opencv/opencv) |
 
 </details>
 
@@ -136,7 +136,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
-| FFmpeg |  | 音视频编解码与封装 | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m/blob/mwrap-8.1.2.1/src/ffmpeg.cppm) | [8.1.2](https://ffmpeg.org/) |
+| FFmpeg |  | 音视频编解码与封装 | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
 | libvpx | `libvpx` | VP8 与 VP9 视频编解码 | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | Opus | `opus` | Opus 语音与音频编解码 | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | miniaudio | `miniaudio` | 单库实现音频播放、录制与解码 | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
@@ -152,7 +152,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 | Lua | `lua` | 可嵌入的 Lua 语言 | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
 | QuickJS-ng | `quickjs_ng` | 小巧的可嵌入 JavaScript 引擎 | [`import mcpplibs.mwrap.quickjs_ng;`](modules/quickjs_ng/src/quickjs_ng.cppm) | [0.17.0](https://github.com/quickjs-ng/quickjs) |
 | PocketPy | `pocketpy` | 轻量的可嵌入 Python 解释器 | [`import mcpplibs.mwrap.pocketpy;`](modules/pocketpy/src/pocketpy.cppm) | [2.2.0](https://github.com/pocketpy/pocketpy) |
-| nanobind |  | 小巧高效的 C++ Python 绑定 | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m/blob/mwrap-3.1.0/src/nanobind.cppm) | [3.1.0](https://github.com/wjakob/nanobind) |
+| nanobind |  | 小巧高效的 C++ Python 绑定 | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m) | [3.1.0](https://github.com/wjakob/nanobind) |
 
 </details>
 
@@ -161,8 +161,8 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
-| Protocol Buffers |  | Protocol Buffers 序列化 | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m/blob/mwrap-35.1/src/protobuf.cppm) | [35.1](https://github.com/protocolbuffers/protobuf) |
-| gRPC |  | 基于 HTTP/2 与 Protocol Buffers 的 RPC | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m/blob/mwrap-1.83.0.1/src/grpc.cppm) | [1.83.0](https://github.com/grpc/grpc) |
+| Protocol Buffers |  | Protocol Buffers 序列化 | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
+| gRPC |  | 基于 HTTP/2 与 Protocol Buffers 的 RPC | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | cJSON | `cjson` | 超轻量的 JSON 解析与输出 | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 
 </details>
@@ -183,7 +183,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 |---|---|---|---|---|
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | Abseil | `abseil` | Google 的 C++ 基础库 | [`import mcpplibs.mwrap.abseil;`](modules/abseil/src/abseil.cppm) | [20250512.1](https://github.com/abseil/abseil-cpp) |
-| Boost |  | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m/blob/mwrap-1.92.0/src/boost.cppm) | [1.92.0](https://www.boost.org/) |
+| Boost |  | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | mimalloc | `mimalloc` | 紧凑高效的通用内存分配器 | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | 快速的无锁多生产者多消费者队列 | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
 
@@ -195,12 +195,12 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Box2D | `box2d` | 二维刚体物理 | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
-| Jolt Physics |  | 多线程三维刚体物理 | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m/blob/mwrap-5.6.0/src/jolt.cppm) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
-| Manifold |  | 稳健的网格布尔运算 | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m/blob/mwrap-3.5.5.1/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
-| meshoptimizer |  | 面向 GPU 渲染的网格优化 | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m/blob/mwrap-1.3.1/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
-| cgltf |  | 单文件 glTF 2.0 读写 | [`import mcpplibs.mwrap.cgltf;`](https://github.com/mcpplibs/cgltf-m/blob/mwrap-1.15/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
-| Recast & Detour |  | 导航网格与寻路 | [`import mcpplibs.mwrap.recastnavigation;`](https://github.com/mcpplibs/recastnavigation-m/blob/mwrap-1.6.0.2/src/recastnavigation.cppm) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
-| Animation Compression Library |  | 动画片段压缩 | [`import mcpplibs.mwrap.acl;`](https://github.com/mcpplibs/acl-m/blob/mwrap-2.1.0/src/acl.cppm) | [2.1.0](https://github.com/nfrechette/acl) |
+| Jolt Physics |  | 多线程三维刚体物理 | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
+| Manifold |  | 稳健的网格布尔运算 | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m) | [3.5.5](https://github.com/elalish/manifold) |
+| meshoptimizer |  | 面向 GPU 渲染的网格优化 | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m) | [1.3](https://github.com/zeux/meshoptimizer) |
+| cgltf |  | 单文件 glTF 2.0 读写 | [`import mcpplibs.mwrap.cgltf;`](https://github.com/mcpplibs/cgltf-m) | [1.15](https://github.com/jkuhlmann/cgltf) |
+| Recast & Detour |  | 导航网格与寻路 | [`import mcpplibs.mwrap.recastnavigation;`](https://github.com/mcpplibs/recastnavigation-m) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
+| Animation Compression Library |  | 动画片段压缩 | [`import mcpplibs.mwrap.acl;`](https://github.com/mcpplibs/acl-m) | [2.1.0](https://github.com/nfrechette/acl) |
 
 </details>
 
@@ -209,9 +209,9 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
-| SDL 3 |  | 跨平台的窗口、输入、音频与图形 | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m/blob/mwrap-3.4.18.1/src/sdl3.cppm) | [3.4.18](https://github.com/libsdl-org/SDL) |
+| SDL 3 |  | 跨平台的窗口、输入、音频与图形 | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
 | Dear ImGui | `imgui` | 即时模式 GUI | [`import mcpplibs.mwrap.imgui;`](modules/imgui/src/imgui.cppm) | [1.92.8](https://github.com/ocornut/imgui) |
-| Slint | `slint` | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m/blob/mwrap-1.19.0.3/src/slint.cppm) | [1.19.0](https://github.com/slint-ui/slint) |
+| Slint | `slint` | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 | AccessKit | `accesskit` | 跨平台 UI 无障碍 | [`import mcpplibs.mwrap.accesskit;`](modules/accesskit/src/accesskit.cppm) | [0.23.1](https://github.com/AccessKit/accesskit-c) |
 | godot-cpp | `godot_cpp` | Godot GDExtension 的 C++ 绑定 | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
 
@@ -222,8 +222,8 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
-| ONNX Runtime |  | ONNX 模型推理 | [`import mcpplibs.mwrap.onnxruntime;`](https://github.com/mcpplibs/onnxruntime-m/blob/mwrap-1.25.1.1/src/onnxruntime.cppm) | [1.25.1](https://github.com/microsoft/onnxruntime) |
-| llama.cpp | `llamacpp` | C/C++ 大语言模型推理 | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m/blob/mwrap-b10069.2/src/llamacpp.cppm) | [b10069](https://github.com/ggml-org/llama.cpp) |
+| ONNX Runtime |  | ONNX 模型推理 | [`import mcpplibs.mwrap.onnxruntime;`](https://github.com/mcpplibs/onnxruntime-m) | [1.25.1](https://github.com/microsoft/onnxruntime) |
+| llama.cpp | `llamacpp` | C/C++ 大语言模型推理 | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m) | [b10069](https://github.com/ggml-org/llama.cpp) |
 
 </details>
 
@@ -231,13 +231,13 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## 贡献
 
-先从自己的仓库开始：`<owner>/<lib>-m`（包 `<owner>.mwrap.<lib>`），可以直接提交到 mcpp-index。库通过一个 issue 和一个关闭它的 PR 加入集合；
+先从自己的仓库开始：`<owner>/<lib>-m`（包 `<owner>.mwrap.<lib>`；skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建），可以直接提交到 mcpp-index。库通过一个 issue 和一个关闭它的 PR 加入集合；
 PR 作者至少人工审核一次并留言确认，无论内容是谁写的。库要[知名且合适](docs/zh/collection.md)：上游 1000+ star，或自己的 `-m` 仓库
 100+ star 且上游只有头文件（上游已有模块的直接进 mcpp-index）。三种加入方式，各有工具：
 
 - 新写内置封装，mcpp-index 里已有 `compat.<lib>`：`python3 tools/new_lib.py builtin <lib> ...`
 - 已有封装，组织的或个人的 `<owner>.mwrap.<lib>`：`python3 tools/migrate_repo.py <lib> ...`
-- 复杂的封装，放在 `mcpplibs/<lib>-m`：`python3 tools/new_lib.py standalone <lib>`
+- 复杂的封装保持独立仓库，只列出：在 `catalog.toml` 里加条目，运行 `python3 tools/gen_readme.py`
 
 提 PR 之前：`python3 tools/test_module.py <lib>`、`python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py`、
 `python3 tools/check_repo.py`。CI 只测试改动涉及的库。步骤见 [docs/zh/contributing.md](docs/zh/contributing.md)。也可以直接给 agent 这段提示词：

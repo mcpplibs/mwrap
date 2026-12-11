@@ -38,10 +38,10 @@ templates are `templates/<lib>` and `templates/<lib>-<name>`:
 
 ## Two kinds of library
 
-| Kind | Where the wrapper is | What the feature does |
+| Kind | Where the wrapper is | In the collection |
 |---|---|---|
-| builtin | this repository: `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>*` | compiles the units of `modules/<lib>/src` over `compat.<lib>` |
-| standalone | a repository of its own under the organization, `mcpplibs/<lib>-m`, package `mcpplibs.mwrap.<lib>` | depends on that package at one version |
+| builtin | this repository: `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>*` | a feature: compiles the units of `modules/<lib>/src` over `compat.<lib>` |
+| standalone | a repository of its own, `mcpplibs/<lib>-m` (package `mcpplibs.mwrap.<lib>`) or a developer's `<owner>/<lib>-m` | listed (README tables, the sheet); only slint and llamacpp are features, from before this rule |
 
 A library is built in unless its wrapper is complex. Complex means any of: vendored upstream
 sources, a `build.mcpp` (generation, adaptation), patches or a port layer, build-time tools or
@@ -50,40 +50,41 @@ collection's CI. opencv-m and ffmpeg-m are the typical standalone wrappers. A st
 package version follows upstream (the specification's rule); a built-in library's upstream version
 is a pin in `upstreams/<lib>/upstream.toml`, moved by a collection release.
 
-To a consumer the two are the same: a feature and a module name.
+A built-in library is a feature and a module name. A standalone library is its own package, which ships its own sheet (`mcpp info <package> --agent-skill-doc`).
 
 ## How a library joins
 
-A developer starts with a repository of their own, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, with the specification's
-layout and README. It is maintained independently and may be submitted to mcpp-index as it is. The collection is for the
-libraries below.
+A developer starts with a repository of their own, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, with the specification's layout,
+README, sheet and CI ([the skill `mwrap-new-wrapper`](../.agents/skills/mwrap-new-wrapper/SKILL.md) does it with an AI). It is
+maintained independently and may be submitted to mcpp-index as it is. The collection is for the libraries below. Stars are a
+reference for the reviewers, never a check.
 
 - **Not complex** (module units and macro mappings over `compat.<lib>`): written here (`tools/new_lib.py builtin`), or an
   existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`, moved in (`tools/migrate_repo.py`: the module
   names become `mcpplibs.mwrap.<lib>`, the collection maintains it from then on, the original repository and its packages are
   not touched).
 - **Complex** (any of: vendored sources, `build.mcpp`, patches or a port layer, build-time tools or plugins, dependencies
-  that differ by target, a matrix that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default. The
-  collection does not have to build it in: it may offer a re-export module `mcpplibs.mwrap.<lib>` (an `export import` of the
-  package's root module) behind a feature that depends on the package. The tools wire a `mcpplibs/<lib>-m` package as a feature
-  (`tools/new_lib.py standalone`); they do not write a re-export of someone else's package yet.
+  that differ by target, a matrix that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained
+  there. The collection only **lists** it (the README tables, the sheet): no built-in copy, no feature, no re-export, so no
+  version crosses repositories. Each such repository ships a sheet (`docs/skill.md`), and `mcpp info <package> --agent-skill-doc`
+  prints it. Two features, slint and llamacpp, were wired before this rule and stay; no new one is.
 
-What a library has to be:
-
-- **Known.** The upstream repository has 1000 or more stars, or the equal standing of an old, well-known infrastructure
-  project that is not on GitHub (packaged by Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the
-  developer's own `-m` repository has 100 or more stars and the upstream ships headers only, with no module support today.
-- **No modules upstream.** An upstream that already ships C++ modules is added to mcpp-index directly, as `fmtlib.fmt` and
-  `nlohmann.json` are, and does not go through mwrap.
-- **Infrastructure**: a library other libraries and programs use as a part (compression, hashing and cryptography, parsing and
-  serialization, databases, networking, text and encodings, image and audio codecs, memory and concurrency, mathematics and
-  geometry, scripting, system), not an application.
-- **Maintained**, under a license compatible with the Apache-2.0 wrapper.
+Known: the upstream has about 1000 stars, or the standing of an older infrastructure project that is not on GitHub (packaged by
+Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the developer's own `-m` repository has about 100 stars
+and the upstream ships headers only, with no module support today. An upstream that already ships C++ modules is added to
+mcpp-index directly, as `fmtlib.fmt` and `nlohmann.json` are, and does not go through mwrap. It is infrastructure (compression,
+hashing and cryptography, parsing and serialization, databases, networking, text and encodings, image and audio codecs, memory and
+concurrency, mathematics and geometry, scripting, system), not an application; it is maintained, under a license compatible with
+the Apache-2.0 wrapper.
 
 How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews
-the whole content by hand at least once, whether a person or an AI produced it, runs the tests locally, and leaves a comment
-saying so; the pull request template lists what that comment confirms. With an agent, the agent prepares the pull request and
-tells the author what to review; the review and the comment are the author's.
+the whole content by hand at least once, whoever wrote it, runs the tests locally and leaves a comment saying so; the pull request
+template lists what that comment confirms. With an agent, the agent prepares the pull request and tells the author what to review;
+the review and the comment are the author's.
+
+A manifest that names the collection and a `mcpplibs.mwrap.<lib>` package of a listed library in one table quotes one of the two
+keys (`"mcpplibs.mwrap" = { ... }`), as TOML cannot hold a value and a table under the same name; otherwise the keys stay
+unquoted.
 
 ## The simple official repositories moved in
 
@@ -110,15 +111,14 @@ The sheet, the READMEs' prompts and the contribution prompt are English in both 
 ## Versions
 
 The collection has its own version, unrelated to any upstream version. Each version locks one list:
-the upstream pin of every built-in library and the package version of every standalone one.
+the upstream pin of every built-in library (and the package version of slint and llamacpp, the two standalone features).
 `catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
 next one. The version is a calendar version written as mcpp's is, `YYYY.M.D.N`: the day of the release and its
 number that day, without zero padding (`2026.12.12.1`, then `2026.12.12.2` for a second release that day).
 Releases keep a fixed cadence and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
-A program that needs another upstream version of a standalone library depends on its package
-instead of the collection.
+A standalone library's version is its own repository's; the collection does not lock it.
 
 ## States
 

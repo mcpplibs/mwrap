@@ -32,42 +32,42 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 ## 两类库
 
-| 类别 | 封装在哪里 | feature 做什么 |
+| 类别 | 封装在哪里 | 在集合里 |
 |---|---|---|
-| 内置 | 本仓库：`modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>*` | 编译 `modules/<lib>/src` 的模块单元，实现是 `compat.<lib>` |
-| 独立仓库 | 组织下自己的仓库 `mcpplibs/<lib>-m`，包 `mcpplibs.mwrap.<lib>` | 依赖该包的某个版本 |
+| 内置 | 本仓库：`modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>*` | 一个 feature：编译 `modules/<lib>/src` 的模块单元，实现是 `compat.<lib>` |
+| 独立仓库 | 自己的仓库，`mcpplibs/<lib>-m`（包 `mcpplibs.mwrap.<lib>`）或开发者的 `<owner>/<lib>-m` | 只列出（README 表格、sheet）；只有 slint 和 llamacpp 是 feature，是这条规则之前接的 |
 
 除非封装复杂，库都内置。复杂指以下任一种：vendor 了上游源码、有 `build.mcpp`（生成、适配）、有补丁或 port 层、
 需要构建期工具或插件、依赖随目标平台不同，或者规模和 feature 矩阵大到会主导集合的 CI。opencv-m 和 ffmpeg-m 是
 典型的独立仓库。独立仓库的包版本跟随上游（规范的规则）；内置库的上游版本锁定在 `upstreams/<lib>/upstream.toml`，
 随集合发版变动。
 
-对使用者两类没有区别：都是一个 feature 加一个模块名。
+内置库是一个 feature 加一个模块名；独立仓库的库是它自己的包，自带 sheet（`mcpp info <包> --agent-skill-doc`）。
 
 ## 库怎样加入
 
-开发者先从自己的仓库开始：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`，按规范的仓库布局与 README 规范。它独立维护，也可以直接提交到
-mcpp-index。集合收下面这些库。
+开发者先从自己的仓库开始：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`，按规范的仓库布局、README、sheet 与 CI
+（[skill `mwrap-new-wrapper`](../../.agents/skills/mwrap-new-wrapper/SKILL.md) 可以让 AI 完成）。它独立维护，也可以直接提交到 mcpp-index。
+集合收下面这些库。star 数只是评审的参考，从不做检查。
 
 - **不复杂的**（`compat.<lib>` 之上的模块单元和宏映射）：在本仓库写成内置库（`tools/new_lib.py builtin`），或把已有的封装，
   无论是组织的还是个人的 `<owner>.mwrap.<lib>`，迁进来（`tools/migrate_repo.py`：模块名改为 `mcpplibs.mwrap.<lib>`，此后由集合维护，
   原仓库和它已发布的包不动）。
 - **复杂的**（vendor 了上游源码、有 `build.mcpp`、有补丁或 port 层、需要构建期工具或插件、依赖随目标平台不同，或者矩阵大到会主导
-  CI，任一种）：默认保持独立仓库 `mcpplibs/<lib>-m`。集合不必内置它，可以提供一个 `mcpplibs.mwrap.<lib>` 的重导出模块
-  （对包的根模块 `export import`），放在依赖该包的 feature 后面。工具目前能把 `mcpplibs/<lib>-m` 的包接成 feature
-  （`tools/new_lib.py standalone`），还不会为别人的包写重导出模块。
+  CI，任一种）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护。集合只**列出**它（README 表格、sheet）：不内置、不接成 feature、
+  不重导出，所以没有版本跨仓库。每个这样的仓库提供自己的 sheet（`docs/skill.md`），用 `mcpp info <包> --agent-skill-doc` 查看。
+  slint 和 llamacpp 两个 feature 是这条规则之前接的，保留；不再新增。
 
-库要满足：
+知名：上游约 1000 star，或有等量的知名度（不在 GitHub 上的老牌基础设施项目：被 Debian、vcpkg、Conan、Homebrew 收录，是知名项目的依赖）；
+或者开发者自己维护的 `-m` 仓库约 100 star，而上游当前只有头文件、不支持模块。上游已经提供 C++ 模块的，直接添加到 mcpp-index
+（像索引里的 `fmtlib.fmt`、`nlohmann.json`），不走 mwrap。是基础设施（压缩、哈希与加密、解析与序列化、数据库、网络、文本与编码、
+图像与音频编解码、内存与并发、数学与几何、脚本、系统），不是应用；仍在维护，许可证与 Apache-2.0 的封装兼容。
 
-- **知名。**上游仓库有 1000 个以上 star，或有等量的知名度（不在 GitHub 上的老牌基础设施项目：被 Debian、vcpkg、Conan、Homebrew 收录，
-  是知名项目的依赖）；或者开发者自己维护的 `-m` 仓库达到 100 个以上 star，而上游当前只有头文件、不支持模块。
-- **上游没有模块。**上游已经提供 C++ 模块的，直接添加到 mcpp-index（像索引里的 `fmtlib.fmt`、`nlohmann.json`），不走 mwrap。
-- **基础设施**：被其它库和程序当零件用（压缩、哈希与加密、解析与序列化、数据库、网络、文本与编码、图像与音频编解码、内存与并发、
-  数学与几何、脚本、系统），不是应用。
-- **仍在维护**，许可证与 Apache-2.0 的封装兼容。
+怎样添加：先开 issue（"添加库"表单），再提关闭它的 PR，一个 PR 一个库。作者至少人工审核一次全部内容，无论谁写的，在本地运行测试，
+并留言说明；PR 模板列出这条留言要确认的事项。用 agent 时，agent 负责准备 PR 并告诉作者要审核什么，审核和留言是作者的事。
 
-怎样添加：先开 issue（"添加库"表单），再提关闭它的 PR，一个 PR 一个库。PR 作者至少人工审核一次全部内容，无论是人写的还是 AI 写的，
-在本地运行测试，并留言说明；PR 模板列出这条留言要确认的事项。用 agent 时，agent 负责准备 PR 并告诉作者要审核什么，审核和留言是作者的事。
+同一个清单里既有集合、又有被列出的库的 `mcpplibs.mwrap.<lib>` 包时，两个键里要有一个加引号（`"mcpplibs.mwrap" = { ... }`），
+因为 TOML 不能让同一个名字既是值又是表；其余情况都不加引号。
 
 ## 简单的官方仓库已迁入
 
@@ -88,13 +88,13 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 
 ## 版本
 
-集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本和每个独立仓库的包版本。
+集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本（以及 slint 和 llamacpp 两个独立仓库 feature 的包版本）。
 某个发布 tag 处的 `catalog.toml` 就是这份名单。两次发布之间收录的库随下一次发布。版本号与 mcpp 一样是日历版本
 `YYYY.M.D.N`：发布当天的日期加当天的序号，不补零（`2026.12.12.1`，同一天第二次发布是 `2026.12.12.2`）。
 固定节奏，发版前冻结，每个库在 Linux、macOS、Windows 上通过。提议：冻结时不通过的库保持上一版的锁定；
 安全修复可以不等周期。
 
-需要独立仓库的库的其它上游版本的程序，直接依赖它的包，不经集合。
+独立仓库的库的版本是它自己仓库的，集合不锁定。
 
 ## 状态
 

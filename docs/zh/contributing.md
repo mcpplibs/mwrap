@@ -2,11 +2,15 @@
 
 [English](../contributing.md)
 
-先开 issue（"添加库"表单）；还没有自己的仓库的话先建一个：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`，可以直接提交到 mcpp-index。
-集合收[知名且合适](collection.md#库怎样加入)的库（上游 1000+ star，或自己的 `-m` 仓库 100+ star 且上游只有头文件；上游已有模块的直接进
-mcpp-index）。PR 关闭这个 issue，PR 作者至少人工审核一次、在本地运行测试并留言确认，无论内容是谁写的。再确定加入方式：mcpp-index 里已有 `compat.<lib>`、封装只是
-模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂、放在
-`mcpplibs/<lib>-m` 的，作为**独立仓库库**接入。
+还没有自己的仓库的话先建一个：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`
+（[skill `mwrap-new-wrapper`](../../.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建），可以直接提交到 mcpp-index。要把库加入集合，
+先开 issue（"添加库"表单），再提一个关闭它的 PR。库要[知名且合适](collection.md#库怎样加入)；star 是参考，不是检查，上游已有模块的
+直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：mcpp-index 里已有
+`compat.<lib>`、封装只是模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
+保持独立仓库，集合**只列出**。
+
+工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
+以及 C 预处理器（`$CC`，或 `cc`）。
 
 ## 用 Agent
 
@@ -18,9 +22,6 @@ Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mw
 whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
-
-工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
-以及 C 预处理器（`$CC`，或 `cc`）。
 
 ## 内置库
 
@@ -74,18 +75,12 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 运行 `python3 tools/test_module.py <lib>`，并处理工具提示的问题：测试引用了 `tests/` 以外的文件时（如 box2d 的示例场景），
 要把文件放到测试旁边。原仓库的 examples/、conformance/ 留在原处。PR 合入后归档原仓库，已发布的包不动。
 
-## 独立仓库库
+## 复杂的库：只列出
 
-名单列出了全部独立仓库封装；把其中一个变成 feature 只要一条命令：
-
-```sh
-python3 tools/new_lib.py standalone md4c
-```
-
-它写出测试工程和 feature，feature 依赖名单所列版本的包；版本不是数字的（如 llama.cpp 的 `b10069.2`）改用 git 锁定发布 tag，
-因为 mcpp 在 `--strict` 下拒绝不是版本范围的版本字符串。把占位测试换成一段简短的使用代码，证明 feature 带来了这个库
-（参考 `modules/slint/tests`），然后运行。新的独立仓库先按规范建成 `mcpplibs/<lib>-m`，并另加 `--title`、`--category`、
-`--version`、`--upstream`。
+先按规范建仓库（`mcpplibs/<lib>-m`，或自己的 `<owner>/<lib>-m`；用上面的 skill），带上它的 sheet `docs/skill.md`。然后在
+`catalog.toml` 里加它的条目（`kind = "standalone"`、`package`、`repo`、`title`、`category`、`summary`、`summary_zh`、`homepage`、
+`upstream`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet 就会列出它。它不内置、不接成 feature、不重导出，所以没有
+版本跨仓库。slint 和 llamacpp 是这条规则之前接成 feature 的（`tools/new_lib.py standalone`），保留；不再新增。
 
 ## CI 检查的规则
 

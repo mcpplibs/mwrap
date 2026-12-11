@@ -153,13 +153,19 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
         if entry.get("kind") == "builtin" and not entry.get("maintainers"):
             error(f"{where}: maintainers is missing (who answers for the wrapper)")
         if entry.get("kind") == "standalone":
-            for key in ("package", "version", "repo"):
+            for key in ("package", "repo"):
                 if not entry.get(key):
                     error(f"{where}: {key} is missing")
-            # A standalone wrapper of the collection is the organization's: mcpplibs/<...>-m.
-            if not re.fullmatch(r"mcpplibs/[A-Za-z0-9._-]+-m", entry.get("repo", "")):
-                error(f"{where}: a standalone library is a repository mcpplibs/<...>-m, not {entry.get('repo')!r}")
-            if entry.get("package") != f"mcpplibs.mwrap.{name}":
+            # A standalone wrapper is listed, never built in: the organization's (mcpplibs/<...>-m, package
+            # mcpplibs.mwrap.<lib>) or a developer's own (<owner>/<...>-m, package <owner>.mwrap.<lib>), the
+            # same binding the index lints. The version is only read for the features wired before (check_pin).
+            repo = entry.get("repo", "")
+            owner = repo.split("/")[0].lower()
+            if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+-m", repo):
+                error(f"{where}: a standalone library is a repository <owner>/<...>-m, not {repo!r}")
+            elif entry.get("package") != f"{owner}.mwrap.{name}" and owner != "mcpplibs":
+                error(f"{where}: package must be {owner}.mwrap.{name}")
+            elif owner == "mcpplibs" and entry.get("package") != f"mcpplibs.mwrap.{name}":
                 error(f"{where}: package must be mcpplibs.mwrap.{name}")
     return libraries
 

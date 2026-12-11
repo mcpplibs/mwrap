@@ -2,15 +2,17 @@
 
 [简体中文](zh/contributing.md)
 
-Start with an issue (the add-a-library form), and a repository of your own if you have none: `<owner>/<lib>-m`, package
-`<owner>.mwrap.<lib>`, may go to mcpp-index as it is. The collection takes a library that is [known and fits](collection.md#how-a-library-joins)
-(1000+ stars upstream, or your own `-m` repository at 100+ stars over a headers-only upstream; an upstream with modules goes to
-mcpp-index). The pull request closes the issue, and its author reviews it by hand at least once, runs the tests locally and says
-so in a comment, whoever or whatever wrote it. Then pick
-the way in: **a new built-in library** when `compat.<lib>` exists in mcpp-index and the wrapper is
-only module units and macro mappings; **an existing wrapper**, the organization's or a personal
-one, brought in from its repository; **a standalone library** when the wrapper is complex and lives
-in `mcpplibs/<lib>-m`.
+Start with a repository of your own if you have none: `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`
+([the skill `mwrap-new-wrapper`](../.agents/skills/mwrap-new-wrapper/SKILL.md) creates one with an AI); it may go to mcpp-index as
+it is. To bring a library into the collection, open an issue (the add-a-library form), then one pull request that closes it. The
+library [has to be known and fit](collection.md#how-a-library-joins); stars are a reference, not a check, and an upstream that
+ships modules goes to mcpp-index. The pull request's author reviews it by hand at least once, whoever wrote it, runs the tests
+locally and says so in a comment. Then pick the way in: **a new built-in library** when `compat.<lib>` exists in mcpp-index and
+the wrapper is only module units and macro mappings; **an existing wrapper**, the organization's or a personal one, brought in
+from its repository; **a complex library**, which stays a repository of its own and is only listed.
+
+The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
+same), and a C preprocessor (`$CC`, or `cc`).
 
 ## With an Agent
 
@@ -89,20 +91,13 @@ what the tool reports: a test that includes a file outside `tests/` (box2d's exa
 it beside the test. examples/ and conformance/ of the repository stay there. Once the pull request
 is merged, the old repository is archived; its published packages are not touched.
 
-## A standalone library
+## A complex library: listed only
 
-The catalog lists every standalone wrapper; making one a feature is one command:
-
-```sh
-python3 tools/new_lib.py standalone md4c
-```
-
-It writes the test project and the feature, which depends on the package at the version the
-catalog lists; a version that is not numeric (llama.cpp's `b10069.2`) is pinned by the release
-tag instead, since mcpp `--strict` refuses a version string that is not a range. Replace the
-placeholder test with a short use of the library that shows the feature brings it
-(`modules/slint/tests`), and run it. A new standalone wrapper is created as `mcpplibs/<lib>-m`
-under the specification first, and takes `--title`, `--category`, `--version` and `--upstream`.
+Create the repository under the specification first (`mcpplibs/<lib>-m`, or your own `<owner>/<lib>-m`; the skill above),
+with its sheet, `docs/skill.md`. Then add its entry to `catalog.toml` (`kind = "standalone"`, `package`, `repo`, `title`,
+`category`, `summary`, `summary_zh`, `homepage`, `upstream`) and run `python3 tools/gen_readme.py`: the README tables and the
+sheet list it. It is not built in, wired as a feature or re-exported, so no version crosses repositories. slint and llamacpp
+were wired as features before this rule (`tools/new_lib.py standalone`) and stay; no new one is.
 
 ## Rules that CI holds you to
 

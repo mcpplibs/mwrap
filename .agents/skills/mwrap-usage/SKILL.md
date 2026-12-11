@@ -1,6 +1,6 @@
 ---
 name: mwrap-usage
-description: Use when a program needs an established C or C++ library as a C++23 module (zlib, zstd, lz4, cJSON, SQLite, Lua, libpng, Dear ImGui, ...) through the mwrap collection, mcpplibs.mwrap - turn on its feature and import it.
+description: Use when a program needs a well-known C or C++ library as a C++23 module (zlib, zstd, lz4, cJSON, SQLite, Lua, libpng, Dear ImGui, ...) through the mwrap collection, mcpplibs.mwrap - turn on its feature and import it.
 ---
 
 # mwrap usage

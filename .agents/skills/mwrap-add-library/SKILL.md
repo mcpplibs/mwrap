@@ -15,8 +15,8 @@ checks an agent has to make and the traps already met.
   standing, or the developer's own `-m` repository at 100+ stars over a headers-only upstream), not an application or
   framework, no C++ modules upstream (an upstream with modules goes to mcpp-index directly). If it fails, stop and say so;
   encourage a repository of the developer's own first, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, which may go to mcpp-index.
-- A complex wrapper stays standalone (`mcpplibs/<lib>-m`); the collection may offer a re-export module `mcpplibs.mwrap.<lib>`
-  instead of building it in (the tools do not write one for another owner's package yet).
+- A complex wrapper stays a repository of its own (`mcpplibs/<lib>-m`, or the developer's `<owner>/<lib>-m`) with its own sheet; the
+  collection only lists it: a `catalog.toml` entry, no feature, no re-export, no pinned version. Stars are a reference, not a check.
 - An issue first (the add-a-library form), then one pull request that closes it. You prepare the pull request; the author reviews
   it by hand at least once, runs the tests locally and leaves the comment the template asks for. Say so to the user, list what
   to review, and do not write that comment for them or claim it was made.
@@ -30,12 +30,13 @@ checks an agent has to make and the traps already met.
     is brought in with `tools/migrate_repo.py` at its release tag, not rewritten.
   - **standalone**: the wrapper is complex (vendored sources, `build.mcpp`, patches or a port layer,
     build-time tools or plugins, target-dependent dependencies, a very large surface) and lives in
-    `mcpplibs/<lib>-m`; opencv-m and ffmpeg-m are the type. The collection's feature only depends on it.
+    `mcpplibs/<lib>-m`; opencv-m and ffmpeg-m are the type. The collection only lists it (a `catalog.toml` entry).
 - The name is the upstream's short name, a module segment `[a-z][a-z0-9_]*`, and is never reused.
 
 ## 2. Scaffold
 
-`python3 tools/new_lib.py <kind> <lib> …` (options in its `--help` and in docs/contributing.md).
+`python3 tools/new_lib.py builtin <lib> …` (options in its `--help` and in docs/contributing.md); a complex library is listed, not
+scaffolded: add its `catalog.toml` entry and run `python3 tools/gen_readme.py`.
 Run it from the repository root. With the xlings toolchain as `cc`, the preprocessor may lack a
 sysroot; set `CC=/usr/bin/gcc` (or any system C compiler) for `new_lib.py` and `surface.py`.
 
