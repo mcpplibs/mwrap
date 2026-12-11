@@ -9,9 +9,9 @@
 
 [English](README.md) · **简体中文** · [规范](spec/zh/mwrap.md) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-封装把库自己的头文件放进 C++23 模块：`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`，上游的名字全部不变，
-所以库自己的文档仍然适用。一行依赖、每个库一个 feature、默认一个都不开；`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
-大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）有自己的仓库，同样是 feature。
+每个库是同一个包的一个 feature。开启后，`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`：封装把库自己的头文件放进 C++23 模块，
+上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
+大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库，在这里列出。
 
 ## 快速开始
 

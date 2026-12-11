@@ -9,12 +9,11 @@
 
 **English** · [简体中文](README.zh.md) · [Specification](spec/mwrap.md) · [Design](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-A wrapper puts a library's own headers behind a C++23 module: `import mcpplibs.mwrap.zlib;` replaces
-`#include <zlib.h>`, and every upstream name stays, so the library's own documentation still applies.
-One dependency line, one feature per library, none on by default; `import mcpplibs.mwrap;` brings in
-every library whose feature is on. Most wrappers are built into this repository and tested with GCC and
-Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) lives in a repository of its own and
-is a feature all the same.
+Each library is one feature of one package. Turn it on and `import mcpplibs.mwrap.zlib;` replaces `#include <zlib.h>`: the
+wrapper puts the library's own headers behind a C++23 module, and every upstream name stays, so the library's own documentation
+still applies. Nothing is on by default, and `import mcpplibs.mwrap;` brings in every library whose feature is on. Most wrappers
+are built into this repository and tested with GCC and Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) stays
+a repository of its own and is listed here.
 
 ## Quick start
 
