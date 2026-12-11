@@ -2,7 +2,11 @@
 
 [简体中文](zh/contributing.md)
 
-Check the library against [what is admitted](collection.md#how-a-library-joins) first. Then pick
+Start with an issue (the add-a-library form), and a repository of your own if you have none: `<owner>/<lib>-m`, package
+`<owner>.mwrap.<lib>`, may go to mcpp-index as it is. The collection takes a library that is [known and fits](collection.md#how-a-library-joins)
+(1000+ stars upstream, or your own `-m` repository at 100+ stars over a headers-only upstream; an upstream with modules goes to
+mcpp-index). The pull request closes the issue, and its author reviews it by hand at least once, runs the tests locally and says
+so in a comment, whoever or whatever wrote it. Then pick
 the way in: **a new built-in library** when `compat.<lib>` exists in mcpp-index and the wrapper is
 only module units and macro mappings; **an existing wrapper**, the organization's or a personal
 one, brought in from its repository; **a standalone library** when the wrapper is complex and lives

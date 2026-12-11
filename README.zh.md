@@ -231,7 +231,9 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## 贡献
 
-一个 PR 加一个库。它必须是成熟的基础设施库（不是应用，自身没有 C++ module）：[收录范围](docs/zh/collection.md)。三种加入方式，各有工具：
+先从自己的仓库开始：`<owner>/<lib>-m`（包 `<owner>.mwrap.<lib>`），可以直接提交到 mcpp-index。库通过一个 issue 和一个关闭它的 PR 加入集合；
+PR 作者至少人工审核一次并留言确认，无论内容是谁写的。库要[知名且合适](docs/zh/collection.md)：上游 1000+ star，或自己的 `-m` 仓库
+100+ star 且上游只有头文件（上游已有模块的直接进 mcpp-index）。三种加入方式，各有工具：
 
 - 新写内置封装，mcpp-index 里已有 `compat.<lib>`：`python3 tools/new_lib.py builtin <lib> ...`
 - 已有封装，组织的或个人的 `<owner>.mwrap.<lib>`：`python3 tools/migrate_repo.py <lib> ...`

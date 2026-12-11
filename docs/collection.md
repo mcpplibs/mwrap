@@ -54,32 +54,36 @@ To a consumer the two are the same: a feature and a module name.
 
 ## How a library joins
 
-- **A new wrapper** is written here, built in (`tools/new_lib.py builtin`), or, when it is complex,
-  as a new repository `mcpplibs/<lib>-m` that the collection wires in as a standalone feature.
-- **An existing wrapper**, the organization's own or a personal `<owner>.mwrap.<lib>`, joins by
-  bringing its implementation here (`tools/migrate_repo.py`): its units, tests, templates and upstream
-  documents move into the repository, its module names become `mcpplibs.mwrap.<lib>`, and the
-  collection maintains it from then on. A complex one moves to a repository under mcpplibs instead.
-  The collection does not depend on a personal repository.
-- The original repository and its published packages are not changed by joining: a personal
-  wrapper may go on as it was under the specification.
+A developer starts with a repository of their own, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, with the specification's
+layout and README. It is maintained independently and may be submitted to mcpp-index as it is. The collection is for the
+libraries below.
 
-The upstream, for every library:
+- **Not complex** (module units and macro mappings over `compat.<lib>`): written here (`tools/new_lib.py builtin`), or an
+  existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`, moved in (`tools/migrate_repo.py`: the module
+  names become `mcpplibs.mwrap.<lib>`, the collection maintains it from then on, the original repository and its packages are
+  not touched).
+- **Complex** (any of: vendored sources, `build.mcpp`, patches or a port layer, build-time tools or plugins, dependencies
+  that differ by target, a matrix that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default. The
+  collection does not have to build it in: it may offer a re-export module `mcpplibs.mwrap.<lib>` (an `export import` of the
+  package's root module) behind a feature that depends on the package. The tools wire a `mcpplibs/<lib>-m` package as a feature
+  (`tools/new_lib.py standalone`); they do not write a re-export of someone else's package yet.
 
-- is an established library: not created recently (*proposed:* at least three years since its
-  first stable release, counted over the project's whole lineage), widely used (many stars, or the
-  equivalent standing: packaged by Debian, vcpkg, Conan or Homebrew, a dependency of well-known
-  projects);
-- is infrastructure: a library other libraries and programs use as a part (compression, hashing
-  and cryptography, parsing and serialization, databases, networking, text and encodings, image
-  and audio codecs, memory and concurrency, mathematics and geometry, scripting, system), not an
-  application;
-- is maintained, under a license compatible with the Apache-2.0 wrapper, and does not ship C++
-  modules of its own.
+What a library has to be:
 
-A new library does not need the collection: it ships modules in its own repository under its own
-name, as `fmtlib.fmt` and `nlohmann.json` do in the index. For an existing personal wrapper, its
-stars are a reference for the reviewers, not a rule.
+- **Known.** The upstream repository has 1000 or more stars, or the equal standing of an old, well-known infrastructure
+  project that is not on GitHub (packaged by Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the
+  developer's own `-m` repository has 100 or more stars and the upstream ships headers only, with no module support today.
+- **No modules upstream.** An upstream that already ships C++ modules is added to mcpp-index directly, as `fmtlib.fmt` and
+  `nlohmann.json` are, and does not go through mwrap.
+- **Infrastructure**: a library other libraries and programs use as a part (compression, hashing and cryptography, parsing and
+  serialization, databases, networking, text and encodings, image and audio codecs, memory and concurrency, mathematics and
+  geometry, scripting, system), not an application.
+- **Maintained**, under a license compatible with the Apache-2.0 wrapper.
+
+How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews
+the whole content by hand at least once, whether a person or an AI produced it, runs the tests locally, and leaves a comment
+saying so; the pull request template lists what that comment confirms. With an agent, the agent prepares the pull request and
+tells the author what to review; the review and the comment are the author's.
 
 ## The simple official repositories moved in
 

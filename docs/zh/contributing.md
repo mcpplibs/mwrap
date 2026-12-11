@@ -2,7 +2,9 @@
 
 [English](../contributing.md)
 
-先对照[收录条件](collection.md#库怎样加入)确认库合格，再确定加入方式：mcpp-index 里已有 `compat.<lib>`、封装只是
+先开 issue（"添加库"表单）；还没有自己的仓库的话先建一个：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`，可以直接提交到 mcpp-index。
+集合收[知名且合适](collection.md#库怎样加入)的库（上游 1000+ star，或自己的 `-m` 仓库 100+ star 且上游只有头文件；上游已有模块的直接进
+mcpp-index）。PR 关闭这个 issue，PR 作者至少人工审核一次、在本地运行测试并留言确认，无论内容是谁写的。再确定加入方式：mcpp-index 里已有 `compat.<lib>`、封装只是
 模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂、放在
 `mcpplibs/<lib>-m` 的，作为**独立仓库库**接入。
 

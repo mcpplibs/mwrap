@@ -11,9 +11,15 @@ checks an agent has to make and the traps already met.
 
 ## 1. Decide before writing anything
 
-- Admission (docs/collection.md, "What is admitted"): an established infrastructure library, not a
-  new one, not an application or framework, no C++ modules of its own. If it fails, stop and say
-  so; a new library belongs in its own repository with native modules.
+- Admission (docs/collection.md, "How a library joins"): a known infrastructure library (upstream 1000+ stars or equal
+  standing, or the developer's own `-m` repository at 100+ stars over a headers-only upstream), not an application or
+  framework, no C++ modules upstream (an upstream with modules goes to mcpp-index directly). If it fails, stop and say so;
+  encourage a repository of the developer's own first, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, which may go to mcpp-index.
+- A complex wrapper stays standalone (`mcpplibs/<lib>-m`); the collection may offer a re-export module `mcpplibs.mwrap.<lib>`
+  instead of building it in (the tools do not write one for another owner's package yet).
+- An issue first (the add-a-library form), then one pull request that closes it. You prepare the pull request; the author reviews
+  it by hand at least once, runs the tests locally and leaves the comment the template asks for. Say so to the user, list what
+  to review, and do not write that comment for them or claim it was made.
 - Kind (only two; the collection depends on no personal repository):
   - **builtin**, the default: `compat.<lib>` exists in mcpp-index (`pkgs/c/compat.<lib>.lua`) and
     the wrapper is module units and macro mappings. Read the descriptor: version, archive URL,

@@ -91,9 +91,10 @@ In repositories of their own, not features yet (depend on the package `mcpplibs.
 
 ## Add a library to the collection
 
-Read `.agents/skills/mwrap-add-library/SKILL.md` in the repository (https://github.com/mcpplibs/mwrap)
-and `docs/contributing.md`. First check that the library is admitted (an established infrastructure
-library, no C++ modules of its own); stop and say so when it is not.
+Read `.agents/skills/mwrap-add-library/SKILL.md` in the repository (https://github.com/mcpplibs/mwrap) and `docs/contributing.md`.
+Check first that the library is known (upstream 1000+ stars, or the user's own `-m` repository at 100+ stars over a headers-only
+upstream) and has no C++ modules upstream (then it goes to mcpp-index); otherwise stop and say so, and suggest a repository of
+the user's own, `<owner>/<lib>-m`. An issue first, then one pull request: the user reviews it by hand and leaves the comment.
 
 ## Related
 

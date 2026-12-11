@@ -236,8 +236,11 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
 
 ## Contributing
 
-One library per pull request. It has to be an established infrastructure library (not an application, no C++
-modules of its own): [what is admitted](docs/collection.md#how-a-library-joins). Three ways in, each with its tool:
+Start with a repository of your own, `<owner>/<lib>-m` (package `<owner>.mwrap.<lib>`), which may go to mcpp-index as it is.
+A library joins the collection through an issue and one pull request that closes it; the author reviews it by hand at least
+once and says so in a comment, whoever wrote it. It has to be [known and fit](docs/collection.md#how-a-library-joins): 1000+
+stars upstream, or your own `-m` repository at 100+ stars over a headers-only upstream (an upstream with modules goes to
+mcpp-index). Three ways in, each with its tool:
 
 - a new built-in wrapper, when `compat.<lib>` exists in mcpp-index: `python3 tools/new_lib.py builtin <lib> ...`
 - an existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`: `python3 tools/migrate_repo.py <lib> ...`
