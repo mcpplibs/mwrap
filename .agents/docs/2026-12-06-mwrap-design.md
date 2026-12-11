@@ -434,6 +434,13 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
 17. **开窗口的模板**：imgui 的 window、docking 模板在没有显示器的 CI 机器上无法运行。`tools/template_tests.toml` 声明它们，
     Linux 上用 `xvfb-run` 加 `--smoke-test` 运行（与 imgui-m 原来的做法相同），其它平台只构建。
 
+18. **给 agent 的 sheet**：`[package] agent_skill_doc = "docs/skill.md"`（mcpp 2026.12.6.1 起）。一个包只有一份 sheet，所以集合的
+    sheet 是入口而不是每库一页：依赖写法、模块与宏的命名规则、feature 列表（`gen_readme.py` 从名单和清单写出，`--check` 防漂移）、
+    各库页面与 template 的位置。`.xlings.json` 因此升到 mcpp 2026.12.9.1，`check_repo.py` 检查 sheet 存在、有 front matter、
+    不超过 120 行、锁定的 mcpp 认识这个键；`mcpp build --strict` 已在 2026.12.9.1 上通过。README 的快速开始与贡献各有一条折叠的
+    agent 提示词，提示词与术语在中英文 README 里都用英文；规范增加"Agent sheet"和"Agent 提示词"两节，需与 mcpp-index 同步。
+    尚未验证：包发布后 `mcpp info mcpplibs.mwrap --agent-skill-doc` 的实际输出，以及 payload 是否含 `modules/<lib>/README.md`。
+
 【待验证】：
 
 1. 总入口锁定的版本与使用者直接依赖同一个独立包时，解析器如何合并。

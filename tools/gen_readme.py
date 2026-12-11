@@ -2,6 +2,7 @@
 """Write the library tables of README.md and README.zh.md from catalog.toml.
 
     gen_readme.py            rewrite the block between the `libraries` markers
+                             (and the `features` block of docs/skill.md)
     gen_readme.py --check    fail when a README is not what the catalog says
 
 The block is a short table of the featured libraries, open, then one folded table per
@@ -22,6 +23,9 @@ from mwrap_repo import ROOT, load_toml  # noqa: E402
 
 BEGIN = "<!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->"
 END = "<!-- libraries:end -->"
+SKILL = "docs/skill.md"
+SKILL_BEGIN = "<!-- features:begin (tools/gen_readme.py writes this block from catalog.toml and mcpp.toml) -->"
+SKILL_END = "<!-- features:end -->"
 TEXT = {
     "en": {
         "file": "README.md",
@@ -85,6 +89,27 @@ def block(catalog: dict, language: str, features: set[str]) -> str:
     return "\n".join(lines)
 
 
+def skill_block(catalog: dict, features: set[str]) -> str:
+    """For an agent: the features by category, and the libraries that are not features yet."""
+    libraries = catalog.get("library", [])
+    lines = [SKILL_BEGIN, "", "Turn on by name, `features = [\"<feature>\", ...]`:", ""]
+    for category in catalog.get("category", []):
+        names = [e["name"] for e in libraries if e["category"] == category["id"] and e["name"] in features]
+        if names:
+            lines.append(f"- {category['en']}: " + ", ".join(f"`{n}`" for n in names))
+    # a sub-feature belongs to its library: cjson-utils, libwebp-demux, imgui-docking, ...
+    names = {e["name"] for e in libraries}
+    subs = sorted(f for f in features if f not in names)
+    if subs:
+        lines.append("- Sub-features: " + ", ".join(f"`{n}`" for n in subs))
+    waiting = [e["name"] for e in libraries if e["name"] not in features]
+    if waiting:
+        lines += ["", "In repositories of their own, not features yet (depend on the package "
+                  "`mcpplibs.mwrap.<lib>`): " + ", ".join(f"`{n}`" for n in waiting) + "."]
+    lines += ["", SKILL_END]
+    return "\n".join(lines)
+
+
 def main() -> int:
     check = sys.argv[1:] == ["--check"]
     catalog = load_toml(ROOT / "catalog.toml")
@@ -103,6 +128,17 @@ def main() -> int:
             stale.append(text["file"])
             if not check:
                 path.write_text(wanted, encoding="utf-8")
+    path = ROOT / SKILL
+    current = path.read_text(encoding="utf-8")
+    if SKILL_BEGIN not in current or SKILL_END not in current:
+        print(f"{SKILL}: the features markers are missing", file=sys.stderr)
+        return 1
+    before, rest = current.split(SKILL_BEGIN, 1)
+    wanted = before + skill_block(catalog, features) + rest.split(SKILL_END, 1)[1]
+    if wanted != current:
+        stale.append(SKILL)
+        if not check:
+            path.write_text(wanted, encoding="utf-8")
     if check and stale:
         print(f"not what catalog.toml says: {' '.join(stale)} (run tools/gen_readme.py)", file=sys.stderr)
         return 1

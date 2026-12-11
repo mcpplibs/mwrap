@@ -84,6 +84,15 @@ Each built-in library records `migrated-from = "<repo>@<tag>"`. After the move:
   name together: two modules of one name are refused. A program moves from the old package to the
   collection's feature in one step.
 
+## For agents
+
+The collection answers `mcpp info mcpplibs.mwrap --agent-skill-doc` with [skill.md](skill.md) (`[package]
+agent_skill_doc`, mcpp 2026.12.6.1 and later). A package has one sheet, so it is the way in, not a page per
+library: how to turn a feature on, what a wrapper looks like, the feature list (written by
+`tools/gen_readme.py` from the catalog and the manifest), and where a library's page
+(`modules/<lib>/README.md`), tests and templates are. A standalone library's own sheet is its repository's.
+The sheet, the READMEs' prompts and the contribution prompt are English in both languages.
+
 ## Versions
 
 The collection has its own version, unrelated to any upstream version. Each version locks one list:

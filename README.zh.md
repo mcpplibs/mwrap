@@ -9,9 +9,10 @@
 
 [English](README.md) · **简体中文** · [规范](spec/zh/mwrap.md) · [设计方案](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-## 使用
+mwrap 把成熟的 C 和 C++ 库封装为 C++23 模块。每个库是同一个包的一个 feature：`import mcpplibs.mwrap.zlib;`
+替代 `#include <zlib.h>`，上游的名字不变。默认一个库都不开。
 
-依赖集合，用 feature 打开要用的库，每个库一个 feature：
+## 快速开始
 
 ```toml
 [dependencies]
@@ -24,33 +25,51 @@ import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
 ```
 
-每个库都有可以直接起步的模板（`templates/<lib>*`）：
+<details open>
+<summary>用 Agent</summary>
+
+mcpp 会打印集合自己写给 agent 的 sheet（`[package] agent_skill_doc`，需要 mcpp 2026.12.6.1 或更新）：
+怎么开 feature、封装是什么样子、每个库的页面、测试和 template 在哪里。
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
+https://github.com/mcpplibs/mwrap) and follow it: add the zlib and cJSON features
+of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
+and report what you did.
+```
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
+https://github.com/mcpplibs/mwrap), then compare the compression libraries of the
+collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
+and its tests.
+```
+
+</details>
+
+<details>
+<summary>Template</summary>
+
+每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@0.1.0:zlib
+mcpp new app --template mcpplibs.mwrap@0.1.0            # the default template
+mcpp new app --template mcpplibs.mwrap@0.1.0:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@0.1.0
 ```
 
-大多数库内置在本仓库。复杂的库（opencv、ffmpeg、boost 等）有自己的仓库 `mcpplibs/<lib>-m`；它同样是一个 feature，
-也可以单独使用、自己选择版本，此时依赖它的包：
+</details>
 
-```toml
-[dependencies]
-mcpplibs.mwrap.opencv = "5.0.0.1"
-```
+<details>
+<summary>尚未发布 · 独立仓库的库 · 旧包</summary>
 
-两种方式的模块名都是 `mcpplibs.mwrap.<lib>`。封装保持上游原有的名字，只是把 `#include` 换成 `import`。同一份清单里
-同时写集合和这样的包时，给其中一个键加引号，因为 TOML 不能让同一个名字既是值又是表（其它情况下键都不加引号）：
+- 集合发布之前，用仓库依赖：
+  `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`。
+- 复杂的库（opencv、ffmpeg、boost 等）有自己的仓库 `mcpplibs/<lib>-m`，接入后同样是 feature；在此之前，或想自己选版本，
+  依赖它的包 `mcpplibs.mwrap.opencv = "5.0.0.1"`，并给旁边的集合键加引号（`"mcpplibs.mwrap" = { ... }`）。
+- 原来有独立仓库的内置库（zlib-m、lua-m 等）已迁入这里，已发布的包仍可安装；同一个库，程序用旧包或用 feature，二选一。
 
-```toml
-[dependencies]
-"mcpplibs.mwrap"      = { version = "0.1.0", features = ["zlib"] }
-mcpplibs.mwrap.opencv = "5.0.0.1"
-```
-
-> 集合尚未发布。在此之前，按仓库依赖它：
-> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`。
-> 原先有独立仓库的内置库（zlib-m、lua-m 等）已迁到这里；它们已发布的包仍可安装，但同一个库，一个程序要么用这样的旧包，
-> 要么用集合的 feature，不能两者都用。
+</details>
 
 ## 库
 
@@ -219,12 +238,24 @@ mcpplibs.mwrap.opencv = "5.0.0.1"
 
 ## 贡献
 
-一个 PR 加一个库：[docs/zh/contributing.md](docs/zh/contributing.md) 是新写内置封装（`tools/new_lib.py`）、从原仓库迁入已有
-封装（`tools/migrate_repo.py`，个人的 `<owner>.mwrap.<lib>` 也这样加入）和接入复杂的独立仓库库的流程。收录哪些库、集合如何定版本：[docs/zh/collection.md](docs/zh/collection.md)。
-CI 只测试改动涉及的库，手动触发时测试全部。
+一个 PR 加一个库。先确认它在[收录范围](docs/zh/collection.md)内（成熟的基础设施库，不是应用，自身没有 C++ module），
+再按 [docs/zh/contributing.md](docs/zh/contributing.md)：新写内置封装、迁入已有封装，或接入 `mcpplibs/<lib>-m` 里的复杂封装。
+CI 只测试改动涉及的库。
 
-- [mwrap 规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md)
-- [维护者](docs/maintainers.md) · [加库 skill](.agents/skills/mwrap-add-library/SKILL.md)
+<details open>
+<summary>用 Agent</summary>
+
+```text
+Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
+whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
+GCC and Clang, and prepare the pull request; if not, say why and stop.
+```
+
+</details>
+
+[规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md) ·
+[集合规则](docs/zh/collection.md) · [维护者](docs/maintainers.md) ·
+[加库 skill](.agents/skills/mwrap-add-library/SKILL.md) · [写给 agent 的 sheet](docs/skill.md)
 
 ## License
 

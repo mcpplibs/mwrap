@@ -11,6 +11,8 @@
 - a standalone library is a repository mcpplibs/<...>-m, and its feature pins the package version
   the catalog lists (or that version's release tag);
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
+- the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
+  the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
 - the catalog names known categories and kinds, and each library once.
 """
 
@@ -45,6 +47,40 @@ def check_version(manifest: dict) -> None:
     found = re.search(r'version_string\[\]\s*=\s*"([^"]*)"', source)
     if not found or found.group(1) != version:
         error(f"src/mwrap.cppm: version_string is not \"{version}\"")
+
+
+MIN_MCPP_FOR_SHEET = (2026, 12, 6, 1)
+SHEET_LINES = 120
+
+
+def check_agent_sheet(manifest: dict) -> None:
+    named = manifest["package"].get("agent_skill_doc")
+    if not named:
+        error("mcpp.toml: [package] agent_skill_doc is missing (the collection's sheet for agents)")
+        return
+    path = ROOT / named
+    if not path.is_file():
+        error(f"mcpp.toml: agent_skill_doc {named!r} is not a file")
+        return
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if len(lines) > SHEET_LINES:
+        error(f"{named}: {len(lines)} lines, a sheet is printed whole and stays under {SHEET_LINES}")
+    if not (lines[:1] == ["---"] and any(l.startswith("name: ") for l in lines[:6])
+            and any(l.startswith("description: ") for l in lines[:6])):
+        error(f"{named}: the front matter (name, description) is missing")
+    pinned = load_toml_json(ROOT / ".xlings.json").get("workspace", {}).get("xim:mcpp", "")
+    try:
+        version = tuple(int(part) for part in pinned.split("."))
+    except ValueError:
+        error(f".xlings.json: xim:mcpp {pinned!r} is not a version")
+        return
+    if version < MIN_MCPP_FOR_SHEET:
+        error(f".xlings.json: xim:mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
+
+
+def load_toml_json(path: Path) -> dict:
+    import json
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def check_catalog(catalog: dict) -> dict[str, dict]:
@@ -241,6 +277,7 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
 def main() -> int:
     manifest = load_toml(ROOT / "mcpp.toml")
     check_version(manifest)
+    check_agent_sheet(manifest)
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
     for message in errors:

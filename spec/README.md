@@ -4,7 +4,7 @@
 
 | Document | Contents |
 |---|---|
-| [mwrap.md](mwrap.md) | Names and ownership, repository layout, versions, public interfaces and macros, features, templates, verification |
+| [mwrap.md](mwrap.md) | Names and ownership, repository layout, versions, public interfaces and macros, features, agent sheet, templates, verification |
 | [mwrap-readme.md](mwrap-readme.md) | README layout of a wrapper |
 | [mwrap-licensing.md](mwrap-licensing.md) | Licensing of a wrapper and its upstream |
 
@@ -24,7 +24,7 @@ locked list, what is admitted) are not written as specification yet; the proposa
 
 | 文档 | 内容 |
 |---|---|
-| [zh/mwrap.md](zh/mwrap.md) | 命名与归属、仓库布局、版本、公共接口与宏、feature、模板、验证 |
+| [zh/mwrap.md](zh/mwrap.md) | 命名与归属、仓库布局、版本、公共接口与宏、feature、agent sheet、模板、验证 |
 | [zh/mwrap-readme.md](zh/mwrap-readme.md) | 封装仓库的 README 规范 |
 | [zh/mwrap-licensing.md](zh/mwrap-licensing.md) | 封装与上游的许可规范 |
 

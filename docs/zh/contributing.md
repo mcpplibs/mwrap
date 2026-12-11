@@ -6,6 +6,17 @@
 模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂、放在
 `mcpplibs/<lib>-m` 的，作为**独立仓库库**接入。
 
+## 用 Agent
+
+下面的流程，加上 agent 必须做的检查和已经踩过的坑，就是[加库 skill](../../.agents/skills/mwrap-add-library/SKILL.md)。
+可以直接给 agent 这段提示词（提示词和术语统一用英文）：
+
+```text
+Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
+whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
+GCC and Clang, and prepare the pull request; if not, say why and stop.
+```
+
 工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
 以及 C 预处理器（`$CC`，或 `cc`）。
 
@@ -38,7 +49,8 @@
    ```
 
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`）。
-5. 运行 `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`，然后提 PR。CI 只跑记录检查、导出审计
+5. 运行 `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
+   以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
 
 ## 迁入已有的封装
@@ -78,5 +90,7 @@ python3 tools/new_lib.py standalone md4c
   （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库。
 - `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
-- `tools/gen_readme.py --check`：README 表格就是名单的内容。
+- `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
+- `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
+  且 `.xlings.json` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台：测试工程、嵌套测试工程、该库的模板。

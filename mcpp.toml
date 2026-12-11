@@ -8,6 +8,8 @@ description = "mwrap: C++ module wrappers for established C and C++ infrastructu
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
 repo        = "https://github.com/mcpplibs/mwrap"
+# What `mcpp info mcpplibs.mwrap --agent-skill-doc` prints: the collection for an agent, so printed whole.
+agent_skill_doc = "docs/skill.md"
 platforms   = ["linux", "macos", "windows"]
 
 [targets.mwrap]

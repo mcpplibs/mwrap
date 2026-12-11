@@ -66,6 +66,13 @@ star 数是评审的参考，不是硬性规则。
 - 一个程序不能同时链接集合的 `mcpplibs.mwrap.<lib>` 和同名的旧包：同名的两个模块会被拒绝。程序从旧包换到集合的
   feature 要一步换完。
 
+## 给 agent 用
+
+集合以 [skill.md](../skill.md) 回答 `mcpp info mcpplibs.mwrap --agent-skill-doc`（`[package] agent_skill_doc`，
+mcpp 2026.12.6.1 及以后）。一个包只有一份 sheet，所以它是入口，而不是每个库一页：怎么开 feature、封装是什么样子、
+feature 列表（由 `tools/gen_readme.py` 按名单和清单写出），以及各库的页面（`modules/<lib>/README.md`）、测试和
+template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet、README 里的提示词和贡献提示词在两种语言里都用英文。
+
 ## 版本
 
 集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本和每个独立仓库的包版本。

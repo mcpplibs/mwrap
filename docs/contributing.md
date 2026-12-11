@@ -8,6 +8,17 @@ only module units and macro mappings; **an existing wrapper**, the organization'
 one, brought in from its repository; **a standalone library** when the wrapper is complex and lives
 in `mcpplibs/<lib>-m`.
 
+## With an Agent
+
+The procedure below, with the checks an agent has to make and the traps already met, is
+[the add-a-library skill](../.agents/skills/mwrap-add-library/SKILL.md). Give an agent this:
+
+```text
+Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
+whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
+GCC and Clang, and prepare the pull request; if not, say why and stop.
+```
+
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the
 repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc`).
 
@@ -47,7 +58,8 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
 
 4. Write `modules/<lib>/README.md` (feature, modules, macros, one example) and a template,
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]`).
-5. `python3 tools/check_repo.py` and `python3 tools/gen_readme.py`, then open the pull request.
+5. `python3 tools/check_repo.py` and `python3 tools/gen_readme.py` (it writes the README tables of both languages
+   and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
    CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
    and Windows, and nothing else.
 
@@ -95,5 +107,7 @@ under the specification first, and takes `--title`, `--category`, `--version` an
 - `tools/surface.py check --all`: every public name of the headers of every library that has a
   `surface.toml` is exported, mapped, kept as a macro or skipped with a reason; nothing is exported
   that the headers do not declare. A new built-in library has one; a migrated one gets one.
-- `tools/gen_readme.py --check`: the README tables are what the catalog says.
+- `tools/gen_readme.py --check`: the README tables and the feature list of `docs/skill.md` are what the catalog and the manifest say.
+- `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
+  lines, and the mcpp pinned in `.xlings.json` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates.

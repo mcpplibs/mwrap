@@ -9,9 +9,11 @@
 
 **English** · [简体中文](README.zh.md) · [Specification](spec/mwrap.md) · [Design](.agents/docs/2026-12-06-mwrap-design.md) · [mcpp](https://github.com/mcpp-community/mcpp) · [Index](https://github.com/mcpplibs/mcpp-index)
 
-## Usage
+mwrap wraps established C and C++ libraries as C++23 modules. Each library is one feature of one
+package: `import mcpplibs.mwrap.zlib;` replaces `#include <zlib.h>`, and the upstream names stay.
+Nothing is on by default.
 
-Depend on the collection and turn on the libraries you use, one feature each:
+## Quick start
 
 ```toml
 [dependencies]
@@ -24,37 +26,53 @@ import mcpplibs.mwrap.lz4;
 import mcpplibs.mwrap.cjson;
 ```
 
-Each library has templates to start from (`templates/<lib>*`):
+<details open>
+<summary>With an Agent</summary>
+
+mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`, mcpp 2026.12.6.1 or later):
+how to turn a feature on, how a wrapper looks, where each library's page, tests and template are.
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
+https://github.com/mcpplibs/mwrap) and follow it: add the zlib and cJSON features
+of mcpplibs.mwrap to my project, write a program that compresses a JSON document, build and run it,
+and report what you did.
+```
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` (before it is published: read docs/skill.md of
+https://github.com/mcpplibs/mwrap), then compare the compression libraries of the
+collection (zlib, zstd, xz, lz4): API style, license, and a minimal example of each from its page
+and its tests.
+```
+
+</details>
+
+<details>
+<summary>Templates</summary>
+
+Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@0.1.0:zlib
+mcpp new app --template mcpplibs.mwrap@0.1.0            # the default template
+mcpp new app --template mcpplibs.mwrap@0.1.0:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@0.1.0
 ```
 
-Most libraries are built into this repository. A complex one (opencv, ffmpeg, boost, …) is a
-repository of its own, `mcpplibs/<lib>-m`; it is a feature all the same, and can also be used on
-its own, at a version you choose, by depending on its package:
+</details>
 
-```toml
-[dependencies]
-mcpplibs.mwrap.opencv = "5.0.0.1"
-```
+<details>
+<summary>Not published yet · libraries of their own · the old packages</summary>
 
-The module is `mcpplibs.mwrap.<lib>` either way, and a wrapper keeps the upstream names: only the
-`#include` becomes an `import`. A manifest that names both the collection and such a package writes
-one of the two keys quoted, as TOML cannot hold a value and a table under the same name (otherwise
-the keys stay unquoted):
+- Until the collection is published, depend on its repository:
+  `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
+- A complex library (opencv, ffmpeg, boost, ...) is a repository of its own, `mcpplibs/<lib>-m`. Once wired in it
+  is a feature too; before that, or at a version you choose, depend on its package,
+  `mcpplibs.mwrap.opencv = "5.0.0.1"`, and quote the collection's key beside it (`"mcpplibs.mwrap" = { ... }`).
+- The built-in libraries that had repositories of their own (zlib-m, lua-m, ...) moved here; their published
+  packages stay installable, but a program uses the package or the feature of a library, not both.
 
-```toml
-[dependencies]
-"mcpplibs.mwrap"      = { version = "0.1.0", features = ["zlib"] }
-mcpplibs.mwrap.opencv = "5.0.0.1"
-```
-
-> The collection is not published yet. Until it is, depend on it by its repository,
-> `mcpplibs.mwrap = { git = "https://github.com/mcpplibs/mwrap.git", features = [...] }`.
-> The built-in libraries that had repositories of their own (zlib-m, lua-m, …) moved here; their
-> published packages stay installable, but a program uses either such a package or the
-> collection's feature for a library, not both.
+</details>
 
 ## Libraries
 
@@ -223,15 +241,25 @@ mcpplibs.mwrap.opencv = "5.0.0.1"
 
 ## Contributing
 
-A library is added in one pull request: [docs/contributing.md](docs/contributing.md) is the procedure
-for a new built-in wrapper (`tools/new_lib.py`), an existing wrapper brought in from its repository
-(`tools/migrate_repo.py`, also how a personal `<owner>.mwrap.<lib>` joins) and a complex standalone
-one. Which libraries
-are admitted, and how the collection is versioned: [docs/collection.md](docs/collection.md).
-CI tests only the libraries a change touches; a manual run tests all of them.
+One library per pull request. Check that it is [admitted](docs/collection.md#how-a-library-joins) (an established
+infrastructure library, not an application, no C++ modules of its own), then follow
+[docs/contributing.md](docs/contributing.md): a new built-in wrapper, an existing wrapper brought in, or a
+complex one in `mcpplibs/<lib>-m`. CI tests only the libraries a change touches.
 
-- [mwrap specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md)
-- [Maintainers](docs/maintainers.md) · [the add-a-library skill](.agents/skills/mwrap-add-library/SKILL.md)
+<details open>
+<summary>With an Agent</summary>
+
+```text
+Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mwrap, then check
+whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
+GCC and Clang, and prepare the pull request; if not, say why and stop.
+```
+
+</details>
+
+[Specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md) ·
+[Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) ·
+[Skill](.agents/skills/mwrap-add-library/SKILL.md) · [Sheet for agents](docs/skill.md)
 
 ## License
 
