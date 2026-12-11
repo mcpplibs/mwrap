@@ -7,4 +7,4 @@ kind = "bin"
 main = "src/main.cpp"
 
 [dependencies]
-{{self.name}} = { version = "{{self.version}}", features = ["cjson", "lz4"] }
+mcpplibs.mwrap = { version = "{{self.version}}", features = ["cjson", "lz4"] }

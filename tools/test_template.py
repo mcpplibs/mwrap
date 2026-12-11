@@ -3,8 +3,9 @@
 
     test_template.py [<template> ...]      default: every directory under templates/
 
-The rendering substitutes {{project.name}}, {{self.name}} (the selector mcpplibs.mwrap) and
-{{self.version}}. The rendered manifest must name the collection by its unquoted key, at this
+The rendering substitutes {{project.name}} and {{self.version}}; the manifest writes its dependency key out,
+`mcpplibs.mwrap` (mcpp renders {{self.name}} bare, `mwrap`, for a package of the default namespace, while `mcpp add`
+writes the prefix). The rendered manifest must name the collection by its unquoted key, at this
 version; its features are kept and the version is replaced by `path = <this checkout>`. The
 project is rendered under target/templates/ (the mcpp of .xlings.json is a project-scoped shim
 that runs only inside this repository), built with --strict and run; tools/template_tests.toml

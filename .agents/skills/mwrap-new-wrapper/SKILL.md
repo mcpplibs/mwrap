@@ -47,7 +47,8 @@ copy of the same implementation.
   its features; one program using the real module names; the macro rules; the features. Check it with `mcpp info <package> --agent-skill-doc`
   (mcpp 2026.12.6.1 and later).
 - `templates/<name>/template.toml` and a skeleton that builds and runs with no GPU, camera, desktop or download; write
-  `{{self.name}} = { version = "{{self.version}}", features = [...] }` as an unquoted dotted key.
+  `{{self.name}} = { version = "{{self.version}}", features = [...] }` as an unquoted dotted key. (The collection's own
+  templates write the prefix out, `mcpplibs.mwrap = { ... }`: mcpp renders `{{self.name}}` bare for a package of the default namespace.)
 - `tests/`: a real contract of the library through the module (a round trip, a parse, a query), the macros, and an installed-package
   consumer. Keep the local test load under 80% of the machine.
 

@@ -1,4 +1,4 @@
-// {{project.name}} — generated from {{self.name}}@{{self.version}}:docking
+// {{project.name}} — generated from mcpplibs.mwrap@{{self.version}}:docking
 import std;
 import mcpplibs.mwrap.imgui.core;
 import mcpplibs.mwrap.imgui.app;

@@ -12,7 +12,7 @@ becomes an `import`. No library is on by default.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.12.2", features = ["zlib", "cjson"] }
 ```
 
 ```cpp
@@ -55,8 +55,8 @@ which libraries it would not touch, and ask what the user wants to know or do be
 ```
 mcpp search mwrap                                   # the packages of the collection and the standalone ones
 mcpp info mcpplibs.mwrap --fetch                    # features, versions, license
-mcpp new demo --template mcpplibs.mwrap@2026.12.12.1:zlib # a runnable project for the library
-mcpp new --list-templates mcpplibs.mwrap@2026.12.12.1
+mcpp new demo --template mcpplibs.mwrap@2026.12.12.2:zlib # a runnable project for the library
+mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 ```
 
 A library's page is `modules/<lib>/README.md` in the package (features, modules, macros, one example);

@@ -206,7 +206,7 @@ def main() -> int:
         value = load_toml_text("x = " + match.group(1).replace("{{self.version}}", "V"))["x"]
         wanted = [lib] + [f"{lib}-{f}" for f in (value.get("features", []) if isinstance(value, dict) else [])]
         text = text.replace(match.group(0),
-                            f'{{{{self.name}}}} = {{ version = "{{{{self.version}}}}", features = {toml_value(wanted)} }}')
+                            f'mcpplibs.mwrap = {{ version = "{{{{self.version}}}}", features = {toml_value(wanted)} }}')
         manifest_in.write_text(text, encoding="utf-8")
         written_templates.append(name)
 

@@ -51,7 +51,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
-4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`）。
+4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
    `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计

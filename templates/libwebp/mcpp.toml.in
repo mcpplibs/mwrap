@@ -7,4 +7,4 @@ kind = "bin"
 main = "src/main.cpp"
 
 [dependencies]
-{{self.name}} = { version = "{{self.version}}", features = ["libwebp", "libwebp-demux", "libwebp-mux"] }
+mcpplibs.mwrap = { version = "{{self.version}}", features = ["libwebp", "libwebp-demux", "libwebp-mux"] }
