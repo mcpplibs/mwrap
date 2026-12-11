@@ -20,15 +20,11 @@ mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"]
 
 `import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm`，由
 `tools/gen_umbrella.py` 按 `mcpp.toml` 写出；mcpp 为每个开启的 feature 定义 `MCPP_FEATURE_<NAME>`）。同时开多个
-feature 时，建议改为明确导入要用的模块，让不同库的名字互不干扰；`tests/all-features` 把内置库一次全开并导入总模块，
-没有放进去的在其中列出并写明原因（目前：`xxhash` 与 `lz4`、`zstd` 同用时，后两者把自带的旧 `xxhash.h` 放进 include 路径，已在 mcpp-index#1017 修复；
-`imgui`，见下）。
-
-Linux 上用到 `imgui` 的可执行程序会被 mcpp 2026.11.27.1 及以后拒绝（运行时闭包检查）：`libX11.so.6`（以及 Xext、xcb、
-Xau、Xdmcp）从 `compat.x11`（`compat.glfw` 构建、mcpp 部署在程序旁的那份）链接，却从 `xim:libX11` 加载，因为
-`compat.glx-runtime` 的 GL farm（它用 `xim:graphics` 栈补齐自己成员的依赖）在 `DT_RPATH` 中排在 `$ORIGIN` 之前。链接读取的文件
-不是加载器加载的文件。它与同时开启的其他库无关。修复在 mcpp（mcpp#1073：包发布的运行时搜索目录排在 `$ORIGIN` 之后，
-SubOS 视图已经如此）；在有这个修复的版本发布之前，`tests/all-features` 不含 `imgui`。
+feature 时，建议改为明确导入要用的模块，让不同库的名字互不干扰；`tests/all-features` 把所有内置库一次全开并导入总模块（GCC 与 Clang，CI 四个平台）；没有放进去的会在其中列出并写明原因，
+目前一个也没有。它发现的两个冲突都已在上游修复：`xxhash` 与 `lz4`、`zstd` 同开时后两者把自带的 `xxhash.h` 放进了 include
+路径（mcpp-index#1017），以及 Linux 上链接 glfw 或 GL 运行时的可执行程序，例如 `imgui` 和 `slint`（`compat.glx-runtime`
+的 GL farm 在 `DT_RPATH` 中排在 `$ORIGIN` 之前，加载器给出的 `libX11.so.6` 与链接读取的不是同一个文件；mcpp 2026.12.12.1，
+mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和

@@ -23,17 +23,12 @@ mcpplibs.mwrap = { version = "2026.12.12.1", features = ["zlib", "lz4", "cjson"]
 `import mcpplibs.mwrap;` is the umbrella: the module re-exports the module of every feature that is on
 (`src/mwrap.cppm`, written by `tools/gen_umbrella.py` from `mcpp.toml`; mcpp defines `MCPP_FEATURE_<NAME>`
 for each active feature). With several features on, import the modules you use instead, so that the names of
-different libraries stay apart; `tests/all-features` turns the built-in libraries on at once and imports the
-umbrella, and what it leaves out is listed there with the reason (today: `xxhash` beside `lz4` or `libarchive`,
-which put their own `xxhash.h` on the include path, fixed in mcpp-index#1017; `imgui`, below).
-
-An executable that uses `imgui` on Linux is refused by mcpp 2026.11.27.1 and later (the runtime closure check):
-`libX11.so.6` (and Xext, xcb, Xau, Xdmcp) is linked from `compat.x11`, which `compat.glfw` builds and mcpp deploys
-beside the program, and loaded from `xim:libX11`, because the GL farm of `compat.glx-runtime` (it closes its members'
-needs from the `xim:graphics` stack) is ahead of `$ORIGIN` in `DT_RPATH`. The file the link read is not the file the
-loader loads. It does not depend on the other libraries that are on. The fix is in mcpp (mcpp#1073: a package's
-run-time search directories follow `$ORIGIN`, as the SubOS view already does); until a release has it, `tests/all-features`
-leaves `imgui` out.
+different libraries stay apart; `tests/all-features` turns every built-in library on at once and imports the umbrella (GCC and Clang, CI on four
+legs); a library left out of it is listed there with its reason, and none is today. Two clashes it found are fixed
+upstream: `xxhash` beside `lz4` or `zstd` (their own `xxhash.h` was on the include path; mcpp-index#1017) and every
+executable that links glfw or the GL runtime on Linux, such as `imgui` and `slint` (the GL farm of
+`compat.glx-runtime` was ahead of `$ORIGIN` in `DT_RPATH`, so the loader answered with another `libX11.so.6` than the
+one the link read; mcpp 2026.12.12.1, mcpp#1073). The collection's `[package] mcpp` is therefore `>=2026.12.12.1`.
 
 The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream

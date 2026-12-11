@@ -1,15 +1,6 @@
 # Every built-in library of the collection on at once, imported through the umbrella module
 # (`import mcpplibs.mwrap;`), to find names and headers that clash. A consumer, by path.
-#
-# Left out, each for a reason found by this test (tools/check_repo.py holds the list to the manifest):
-#   xxhash   compat.lz4 and compat.zstd put their own, older xxhash.h on the include path, so with lz4
-#            or zstd on the xxhash module does not build; fixed in mcpp-index#1017 - drop xxhash from
-#            this list (and from ALL_FEATURES_EXCLUDED) when it is merged
-#   imgui    (and its sub-features) mcpp 2026.11.27.1 and later refuse an executable that links glfw
-#            ([runtime-closure]): compat.glx-runtime's farm carries libX11.so.6 from xim:libX11 and sits ahead
-#            of $ORIGIN in DT_RPATH, so the loader answers with it instead of the compat.x11 the link read;
-#            alone or beside others, so it is not a clash between libraries. Fixed in mcpp#1073 - drop the
-#            imgui entries from this list (and from ALL_FEATURES_EXCLUDED) once a release has it
+# Nothing is left out: xxhash beside lz4 and zstd needed mcpp-index#1017, imgui needed mcpp 2026.12.12.1.
 [package]
 name    = "all-features"
 version = "0.0.0"
@@ -21,8 +12,9 @@ main = "src/main.cpp"
 [dependencies]
 mcpplibs.mwrap = { path = "../..", features = [
     "cjson", "cjson-utils", "lz4", "utf8proc", "zlib", "zstd", "xz", "libarchive",
-    "mbedtls", "freetype", "harfbuzz", "fribidi", "sheenbidi", "libpng", "libwebp", "libwebp-demux",
-    "libwebp-mux", "wuffs", "libvpx", "opus", "miniaudio", "dr_libs", "lua", "quickjs_ng",
-    "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "accesskit", "godot_cpp",
-    "libc", "abseil", "sqlite3"
+    "mbedtls", "xxhash", "freetype", "harfbuzz", "fribidi", "sheenbidi", "libpng", "libwebp",
+    "libwebp-demux", "libwebp-mux", "wuffs", "libvpx", "opus", "miniaudio", "dr_libs", "lua",
+    "quickjs_ng", "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "imgui",
+    "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
+    "sqlite3"
 ] }
