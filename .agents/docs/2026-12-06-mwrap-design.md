@@ -448,12 +448,17 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
     都不是总模块造成的：(a) `xxhash` 与 `lz4`、`zstd`（及带入 lz4 的 `libarchive`）同开时，`#include <xxhash.h>` 找到它们 include
     目录里自带的旧版（compat.lz4 暴露 `lib/`，compat.zstd 暴露 `lib/common`），xxhash 的宏模块无法编译；compat.lz4 还把自带 xxhash.c
     按原名编译，与 compat.xxhash 链接时重复定义。已在 mcpp-index#1017 修复（lz4 只暴露五个公共头的转发、XXH_NAMESPACE=LZ4_，
-    zstd 用 private_include_dirs）；合入前测试里排除 xxhash，合入后删掉排除项。(b) 用到 `imgui` 的可执行程序在 Linux 上被
-    mcpp 2026.11.27.1 起的运行时闭包检查拒绝：`libX11.so.6` 等从 `compat.x11`（compat.glfw 源码构建）链接，却从 `xim:libX11`
-    （compat.glx-runtime 的 `xim:graphics` 栈）加载，进程里有两份 X11 客户端库。与其他库无关，单开 imgui 也如此；逐个换 mcpp 版本
-    验证：2026.11.22.1、11.26.1 在扫描阶段就拒绝条件导入（"import statement inside conditional preprocessor block"），11.27.1、
-    12.6.1、12.9.1 都在闭包检查处失败。原先 PR 的 CI 锁定 2026.11.23.1 时未被这个检查拦住。修复在 mcpp-index 的依赖图（X11 栈只留一个
-    提供者），尚未处理。总模块要求 mcpp 2026.11.27.1 起，sheet 要求 2026.12.6.1 起，`mcpp.toml` 的 `[package] mcpp = ">=2026.12.6.1"`
+    zstd 用 private_include_dirs）；合入前测试里排除 xxhash，合入后删掉排除项。(b) 用到 `imgui` 的可执行程序在 Linux 上被 mcpp 2026.11.27.1 起的运行时闭包检查拒绝：`libX11.so.6` 等从 `compat.x11`
+    （compat.glfw 链接、mcpp 部署在 `bin/`）链接，却从 `xim:libX11` 加载。根因：`compat.glx-runtime` 的 GL farm 自 2026.09.10
+    起用 `xim:graphics` 补齐成员所需的 soname（含 `libX11.so.6`），而 mcpp 把包发布的运行时搜索目录渲染进 `$ldflags`，
+    排在每单元的 `$ORIGIN` 之前，`DT_RPATH` 是 `glibc : gcc : <glx farm> : $ORIGIN : <subos>/lib`，加载器先在 farm 里找到
+    xim 的那份。这正是 mcpp 的 link_line 为 SubOS farm 修过的问题，包 farm 留在了前面。与其他库无关，单开 imgui 也如此。
+    逐个换 mcpp 版本验证：2026.11.22.1、11.26.1 在扫描阶段就拒绝条件导入（"import statement inside conditional preprocessor
+    block"），11.27.1、12.6.1、12.9.1 都在闭包检查处失败；原先 PR 的 CI 锁定 2026.11.23.1，没有这个检查。用补丁后的 mcpp
+    （包的运行时搜索目录改到 `$ORIGIN` 之后，mcpp#1073）验证：`DT_RPATH` 变为 `glibc : gcc : $ORIGIN : <glx farm> : <subos>/lib`，
+    imgui 单独构建、模块测试（4 个）和模板运行通过。这也是 imgui 在 PR1 的 Linux CI 上失败的原因，等 mcpp 发布含修复的版本后
+    再把 `.xlings.json` 升上去，并删掉 `tests/all-features` 里的 imgui 排除项。
+    总模块要求 mcpp 2026.11.27.1 起，sheet 要求 2026.12.6.1 起，`mcpp.toml` 的 `[package] mcpp = ">=2026.12.6.1"`
     写明下限。使用建议：同时开多个 feature 时明确导入要用的模块，不要用总模块。
 
 【待验证】：

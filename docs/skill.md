@@ -32,8 +32,8 @@ int main() {
   that imports both. Say so when you write code for a project that turns on more than one library.
 - Known, Linux: `xxhash` beside `lz4`, `libarchive` or `zstd` does not build until mcpp-index#1017 is merged
   (those packages put their own, older `xxhash.h` on the include path). An executable that uses `imgui` is
-  refused by mcpp (2026.11.27.1 and later) with "libX11.so.6 is linked from one file and loaded from another":
-  glfw's `compat.x11` copy is linked and the GL runtime loads `xim:libX11`; `docs/collection.md` has the detail.
+  refused by mcpp (2026.11.27.1 and later) with "libX11.so.6 is linked from one file and loaded from another"
+  until a release has mcpp#1073 (`DT_RPATH` puts the GL farm ahead of `$ORIGIN`); `docs/collection.md` has the detail.
 - The module is `mcpplibs.mwrap.<lib>`; the feature is `<lib>` (a sub-feature is `<lib>-<name>`,
   for example `cjson-utils`). "The features" below lists every one.
 - Macros: constants and computing macros are in `mcpplibs::mwrap::<lib>::macros`

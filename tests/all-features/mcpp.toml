@@ -5,9 +5,11 @@
 #   xxhash   compat.lz4 and compat.zstd put their own, older xxhash.h on the include path, so with lz4
 #            or zstd on the xxhash module does not build; fixed in mcpp-index#1017 - drop xxhash from
 #            this list (and from ALL_FEATURES_EXCLUDED) when it is merged
-#   imgui    (and its sub-features) an executable that links glfw is refused by mcpp's runtime closure
-#            check: libX11 and the libraries under it are linked from compat.x11 and loaded from xim:libX11;
-#            alone or beside others, so it is not a clash between libraries
+#   imgui    (and its sub-features) mcpp 2026.11.27.1 and later refuse an executable that links glfw
+#            ([runtime-closure]): compat.glx-runtime's farm carries libX11.so.6 from xim:libX11 and sits ahead
+#            of $ORIGIN in DT_RPATH, so the loader answers with it instead of the compat.x11 the link read;
+#            alone or beside others, so it is not a clash between libraries. Fixed in mcpp#1073 - drop the
+#            imgui entries from this list (and from ALL_FEATURES_EXCLUDED) once a release has it
 [package]
 name    = "all-features"
 version = "0.0.0"

@@ -98,7 +98,7 @@ README_LINES = 150
 # Features tests/all-features leaves out, and why (also stated in its mcpp.toml).
 ALL_FEATURES_EXCLUDED = {
     "xxhash": "compat.lz4 and compat.zstd shadow <xxhash.h> (mcpp-index#1017); drop this entry when it is merged",
-    "imgui": "an executable that links glfw fails mcpp's runtime closure check (two libX11 copies), alone or not",
+    "imgui": "mcpp 2026.11.27.1 and later refuse an executable that links glfw (DT_RPATH order; mcpp#1073); drop these when a release has the fix",
     "imgui-app": "imgui", "imgui-docking": "imgui", "imgui-viewports": "imgui", "imgui-docking-full": "imgui",
 }
 

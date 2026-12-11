@@ -28,10 +28,12 @@ umbrella, and what it leaves out is listed there with the reason (today: `xxhash
 which put their own `xxhash.h` on the include path, fixed in mcpp-index#1017; `imgui`, below).
 
 An executable that uses `imgui` on Linux is refused by mcpp 2026.11.27.1 and later (the runtime closure check):
-`libX11.so.6` (and Xext, xcb, Xau, Xdmcp) is linked from `compat.x11`, which `compat.glfw` builds from source, and
-loaded from `xim:libX11`, which the GL runtime (`compat.glx-runtime`, the `xim:graphics` stack) needs. Two copies of
-the X11 client library in one process is a real defect, so mcpp stops the build. It does not depend on the other
-libraries that are on; the fix is in the dependency graph of mcpp-index (one provider for the X11 stack).
+`libX11.so.6` (and Xext, xcb, Xau, Xdmcp) is linked from `compat.x11`, which `compat.glfw` builds and mcpp deploys
+beside the program, and loaded from `xim:libX11`, because the GL farm of `compat.glx-runtime` (it closes its members'
+needs from the `xim:graphics` stack) is ahead of `$ORIGIN` in `DT_RPATH`. The file the link read is not the file the
+loader loads. It does not depend on the other libraries that are on. The fix is in mcpp (mcpp#1073: a package's
+run-time search directories follow `$ORIGIN`, as the SubOS view already does); until a release has it, `tests/all-features`
+leaves `imgui` out.
 
 The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream

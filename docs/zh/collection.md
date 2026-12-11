@@ -25,9 +25,10 @@ feature 时，建议改为明确导入要用的模块，让不同库的名字互
 `imgui`，见下）。
 
 Linux 上用到 `imgui` 的可执行程序会被 mcpp 2026.11.27.1 及以后拒绝（运行时闭包检查）：`libX11.so.6`（以及 Xext、xcb、
-Xau、Xdmcp）从 `compat.x11`（`compat.glfw` 从源码构建的那份）链接，却从 `xim:libX11`（GL 运行时 `compat.glx-runtime`，
-即 `xim:graphics` 栈所需）加载。一个进程里有两份 X11 客户端库是真实的缺陷，所以 mcpp 停止构建。它与同时开启的其他库
-无关；修复在 mcpp-index 的依赖图里（X11 栈只留一个提供者）。
+Xau、Xdmcp）从 `compat.x11`（`compat.glfw` 构建、mcpp 部署在程序旁的那份）链接，却从 `xim:libX11` 加载，因为
+`compat.glx-runtime` 的 GL farm（它用 `xim:graphics` 栈补齐自己成员的依赖）在 `DT_RPATH` 中排在 `$ORIGIN` 之前。链接读取的文件
+不是加载器加载的文件。它与同时开启的其他库无关。修复在 mcpp（mcpp#1073：包发布的运行时搜索目录排在 `$ORIGIN` 之后，
+SubOS 视图已经如此）；在有这个修复的版本发布之前，`tests/all-features` 不含 `imgui`。
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
