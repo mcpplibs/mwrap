@@ -115,8 +115,16 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 固定节奏，发版前冻结，每个库在 Linux、macOS、Windows 上通过。提议：冻结时不通过的库保持上一版的锁定；
 安全修复可以不等周期。
 
-没有 tag 或 release 的上游（stb）固定到某个提交的归档，版本取该提交的日期 `YYYY.M.D`（同一天的第二个提交写 `YYYY.M.D.N`）。集合里没有任何描述符带
-`extensions.autoupdate`：版本钉死后，由人跟着集合一起手动升级。
+### 没有 tag 的上游
+
+没有 tag、release 或源码包的上游（stb）固定到某个提交，版本取该提交的日期 `YYYY.M.D`（同一天的第二个提交写 `YYYY.M.D.N`）。
+开发者不用自己打包，也不用为它提 PR：提一个[打包请求](https://github.com/mcpplibs/mwrap/issues/new?template=package-source.yml)即可。
+维护者把该提交打成 `<slug>-<version>.tar.gz`（单一顶层目录，与 xim 和 mcpp-index 的 CN 镜像用的格式一致），作为资产发布到本仓库的
+`upstream-sources` release，并在 issue 里回复它的 URL 和 SHA-256；GitHub 的提交归档是按需生成的，不保证字节不变，所以以这个包为准。
+在那之前，描述符可以先写上游自己的提交归档。
+
+描述符的 `url` 只能是：上游自己的归档、上面这个 release 资产，以及由维护者不定期添加（不是开发者）的 CN 镜像（gitcode `mcpp-res`）。
+不能指向 fork 或个人地址。集合里没有任何描述符带 `extensions.autoupdate`：版本钉死后，由人跟着集合一起手动升级。
 
 独立仓库的库的版本是它自己仓库的，集合不锁定。
 

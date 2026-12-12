@@ -99,9 +99,11 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
   `modules/<lib>/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
   清单里有和库自己的测试一样的 `[indices]`。
 
-本仓库写的描述符里：`url` 只写一个字符串，即上游的地址（不写 `{ GLOBAL, CN }` 表：CN 镜像，即 gitcode `mcpp-res`，由维护者之后按
-[mcpp-index 的 cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) 添加）；不写 `extensions.autoupdate`；
-上游没有 tag 时，用提交的归档，版本取提交日期（`YYYY.M.D`）。
+本仓库写的描述符里：`url` 只写一个字符串，即上游自己的归档（不写 `{ GLOBAL, CN }` 表：CN 镜像，即 gitcode `mcpp-res`，由维护者不定期按
+[mcpp-index 的 cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) 添加，开发者不用管）；不写 `extensions.autoupdate`。
+上游没有 tag、release 或源码包时，版本取某个提交的日期；不用自己打包，也不用为它提 PR：提一个
+[打包请求](https://github.com/mcpplibs/mwrap/issues/new?template=package-source.yml)，由维护者把 `<slug>-<version>.tar.gz` 发布到
+`upstream-sources` release（[原因和做法](collection.md#没有-tag-的上游)）。
 
 `python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
 （测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有

@@ -142,12 +142,23 @@ the upstream pin of every built-in library (and the package version of slint and
 `catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
 next one. The version is a calendar version written as mcpp's is, `YYYY.M.D.N`: the day of the release and its
 number that day, without zero padding (`2026.12.12.1`, then `2026.12.12.2` for a second release that day).
-An upstream with no tags or releases (stb) is pinned to a commit archive and versioned by the commit's date, `YYYY.M.D` (`YYYY.M.D.N`
-for a second commit that day). No descriptor of the collection has `extensions.autoupdate`: a pin moves by hand, with the collection.
 Releases keep a fixed cadence and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
 A standalone library's version is its own repository's; the collection does not lock it.
+
+### An upstream with no tag
+
+An upstream with no tag, no release or no source package (stb) is pinned to a commit and versioned by its date, `YYYY.M.D` (`YYYY.M.D.N`
+for a second commit that day). The developer does not pack it and opens no pull request for it: they open a
+[package request](https://github.com/mcpplibs/mwrap/issues/new?template=package-source.yml). A maintainer packs the commit as
+`<slug>-<version>.tar.gz` (one top directory, the form xim and the CN mirrors of mcpp-index use), publishes it as an asset of the release
+`upstream-sources` of this repository, and answers the issue with its URL and SHA-256; GitHub makes a commit archive when asked and does not
+promise that its bytes stay the same, so this one is the pin. Until then a descriptor may name the upstream's own commit archive.
+
+A descriptor's `url` is one of: the upstream's own archive, that release asset, and, added by a maintainer from time to time (not by the
+developer), the CN mirror (gitcode `mcpp-res`). Never a fork or a personal address. No descriptor of the collection has
+`extensions.autoupdate`: a pin moves by hand, with the collection.
 
 ## States
 

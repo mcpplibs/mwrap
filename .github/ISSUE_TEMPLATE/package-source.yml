@@ -1,0 +1,45 @@
+name: Package an upstream's source
+description: The upstream has no tag, no release or no source package; a maintainer packages it (no pull request needed)
+title: "source: <library> <version>"
+labels: ["upstream-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A wrapper's descriptor points at the upstream's own archive. When the upstream has no tag, no release or no source package,
+        a maintainer packs the commit as `<library>-<version>.tar.gz` and publishes it in the release `upstream-sources` of this
+        repository; you do not pack it or open a pull request for it. The maintainer answers here with its URL and SHA-256, now or
+        at the next batch. [How](https://github.com/mcpplibs/mwrap/blob/main/docs/collection.md#versions)
+  - type: input
+    id: library
+    attributes:
+      label: Library and upstream
+      placeholder: "stb, https://github.com/nothings/stb"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: The commit to pack
+      description: The full commit hash and its date; the version is the date, `YYYY.M.D`
+      placeholder: "21866938dc8288aec83f31bb02e655a0d3847cd7, 2026-12-11"
+    validations:
+      required: true
+  - type: input
+    id: issue
+    attributes:
+      label: The add-a-library issue or pull request that needs it, if any
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: "The agent that works on this with you, or `none`"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: "Its model id, or `none`"
+    validations:
+      required: true

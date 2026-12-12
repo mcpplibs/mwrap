@@ -19,6 +19,10 @@ The collection is kept up by its contributors; this page is the way in.
 |---|---|
 | [@Sunrisepeak](https://github.com/Sunrisepeak) | specification, tools, CI, admission, releases |
 
+The repository maintainer also does the periodic work that no developer is asked to do: answers the
+[package requests](https://github.com/mcpplibs/mwrap/labels/upstream-source) (packs the commit as `<slug>-<version>.tar.gz`, publishes it in the release
+`upstream-sources`, and replies with the URL and SHA-256), adds the CN mirrors of the descriptors, and reads the issue the weekly full run opens when it fails.
+
 A standalone library is maintained in its own repository, `mcpplibs/<lib>-m`, by that repository's maintainers; the rest of this
 page is about the built-in libraries.
 

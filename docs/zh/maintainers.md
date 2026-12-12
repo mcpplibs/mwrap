@@ -18,6 +18,9 @@
 |---|---|
 | [@Sunrisepeak](https://github.com/Sunrisepeak) | 规范、工具、CI、收录裁定、发布 |
 
+仓库维护者还做不要求开发者做的定期工作：处理[打包请求](https://github.com/mcpplibs/mwrap/labels/upstream-source)（把提交打成
+`<slug>-<version>.tar.gz`，发布到 `upstream-sources` release，并回复 URL 和 SHA-256）、给描述符添加 CN 镜像、查看每周全量运行失败时开出的 issue。
+
 独立仓库库由其仓库的维护者在 `mcpplibs/<lib>-m` 维护；本页其余部分讲内置库。
 
 ## 维护者的状态
