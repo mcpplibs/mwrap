@@ -73,7 +73,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Cryptography and hashing: `mbedtls`, `xxhash`
 - Text and fonts: `freetype`, `harfbuzz`, `fribidi`, `sheenbidi`, `utf8proc`
 - Images: `libpng`, `libwebp`, `wuffs`
-- Audio and video: `libvpx`, `opus`, `miniaudio`, `dr_libs`
+- Audio and video: `libvpx`, `opus`, `miniaudio`, `dr_libs`, `stb`
 - Scripting and language bindings: `lua`, `quickjs_ng`, `pocketpy`
 - Serialization and RPC: `cjson`
 - Databases: `sqlite3`

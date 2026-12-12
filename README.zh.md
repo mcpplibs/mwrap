@@ -72,7 +72,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 52 个库，12 个分类：内置 32 个，独立仓库 20 个（复杂的封装）；其中 34 个已是集合的 feature。模块名链接到其代码。
+共 53 个库，12 个分类：内置 33 个，独立仓库 20 个（复杂的封装）；其中 35 个已是集合的 feature。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 </details>
 
 <details>
-<summary>音频与视频 · 5</summary>
+<summary>音频与视频 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -145,6 +145,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 | Opus | `opus` | Opus 语音与音频编解码 | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | miniaudio | `miniaudio` | 单库实现音频播放、录制与解码 | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | dr_libs | `dr_libs` | WAV、FLAC、MP3 单文件解码器 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
+| stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 
 </details>
 

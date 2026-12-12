@@ -1,0 +1,74 @@
+// {{project.name}} — images and sound through import mcpplibs.mwrap.stb.
+//
+//   {{project.name}}               write noise.png (Perlin fractal noise, 128 x 128, grey), read it back
+//                                  with stb_image and check every pixel; also write noise.bmp and noise.tga
+//   {{project.name}} <file>...     describe image files (stb_image) and Ogg Vorbis files (stb_vorbis)
+//
+// One import gives stb_image, stb_image_write, stb_truetype, stb_rect_pack, stb_vorbis, stb_dxt and
+// stb_perlin with their upstream names; the constants are in mcpplibs::mwrap::stb::macros. Do not define
+// STB_IMAGE_IMPLEMENTATION or its relatives: the package has compiled them.
+import std;
+import mcpplibs.mwrap.stb;
+
+namespace {
+
+using Bytes = std::vector<unsigned char>;
+
+void collect(void* context, void* data, int size) {
+    auto* out = static_cast<Bytes*>(context);
+    const auto* p = static_cast<const unsigned char*>(data);
+    out->insert(out->end(), p, p + size);
+}
+
+int write_and_check() {
+    constexpr int size = 128;
+    Bytes grey(size * size);
+    for (int y = 0; y < size; ++y)
+        for (int x = 0; x < size; ++x) {
+            const float v = stb_perlin_fbm_noise3(x / 24.0f, y / 24.0f, 0.5f, 2.0f, 0.5f, 5);   // about -1 .. 1
+            grey[y * size + x] = static_cast<unsigned char>(std::clamp(128 + v * 160, 0.0f, 255.0f));
+        }
+    if (!stbi_write_png("noise.png", size, size, 1, grey.data(), size) ||
+        !stbi_write_bmp("noise.bmp", size, size, 1, grey.data()) ||
+        !stbi_write_tga("noise.tga", size, size, 1, grey.data())) {
+        std::println(std::cerr, "cannot write noise.png / .bmp / .tga here");
+        return 1;
+    }
+    int status = 0;
+    for (const char* path : {"noise.png", "noise.bmp", "noise.tga"}) {
+        int w = 0, h = 0, comp = 0;
+        stbi_uc* back = stbi_load(path, &w, &h, &comp, 1);   // asked as one grey channel
+        const bool same = back != nullptr && w == size && h == size && std::equal(grey.begin(), grey.end(), back);
+        std::println("{}: {} x {}, {} channel(s) in the file: {}", path, w, h, comp, same ? "every pixel identical" : "DIFFERENT");
+        if (back) stbi_image_free(back);
+        status |= same ? 0 : 1;
+    }
+    return status;
+}
+
+int describe(const std::string& path) {
+    int w = 0, h = 0, comp = 0;
+    if (stbi_info(path.c_str(), &w, &h, &comp)) {
+        std::println("{}: image, {} x {}, {} channel(s){}", path, w, h, comp, stbi_is_hdr(path.c_str()) ? ", HDR" : "");
+        return 0;
+    }
+    int channels = 0, rate = 0;
+    short* samples = nullptr;
+    const int frames = stb_vorbis_decode_filename(path.c_str(), &channels, &rate, &samples);
+    if (frames > 0) {
+        std::println("{}: Ogg Vorbis, {} ch, {} Hz, {:.2f} s", path, channels, rate, double(frames) / rate);
+        std::free(samples);   // stb_vorbis allocates with malloc
+        return 0;
+    }
+    std::println(std::cerr, "{}: not an image or an Ogg Vorbis file ({})", path, stbi_failure_reason());
+    return 1;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc < 2) return write_and_check();
+    int status = 0;
+    for (int i = 1; i < argc; ++i) status |= describe(argv[i]);
+    return status;
+}

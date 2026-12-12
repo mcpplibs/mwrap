@@ -129,6 +129,9 @@ export import mcpplibs.mwrap.abseil;
 #ifdef MCPP_FEATURE_SQLITE3
 export import mcpplibs.mwrap.sqlite3;
 #endif
+#ifdef MCPP_FEATURE_STB
+export import mcpplibs.mwrap.stb;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {
