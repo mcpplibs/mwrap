@@ -149,16 +149,11 @@ A standalone library's version is its own repository's; the collection does not 
 
 ### An upstream with no tag
 
-An upstream with no tag, no release or no source package (stb) is pinned to a commit and versioned by its date, `YYYY.M.D` (`YYYY.M.D.N`
-for a second commit that day). The developer does not pack it and opens no pull request for it: they open a
-[package request](https://github.com/mcpplibs/mwrap/issues/new?template=package-source.yml). A maintainer packs the commit as
-`<slug>-<version>.tar.gz` (one top directory, the form xim and the CN mirrors of mcpp-index use), publishes it as an asset of the release
-`upstream-sources` of this repository, and answers the issue with its URL and SHA-256; GitHub makes a commit archive when asked and does not
-promise that its bytes stay the same, so this one is the pin. Until then a descriptor may name the upstream's own commit archive.
-
-A descriptor's `url` is one of: the upstream's own archive, that release asset, and, added by a maintainer from time to time (not by the
-developer), the CN mirror (gitcode `mcpp-res`). Never a fork or a personal address. No descriptor of the collection has
-`extensions.autoupdate`: a pin moves by hand, with the collection.
+An upstream with no tag or release is pinned to a commit archive at the upstream's own address, and versioned by the commit's date,
+`YYYY.M.D` (`YYYY.M.D.N` for a second commit that day). A descriptor's `url` is one string, the upstream's own archive: never a fork or
+a personal address, and no `{ GLOBAL, CN }` table, because a maintainer adds the CN mirror (gitcode `mcpp-res`) from time to time and the
+developer does not. No descriptor has `extensions.autoupdate`: a pin moves by hand, with the collection. If an upstream offers no archive
+at all (rare), say so in the add-a-library issue and the repository maintainer decides.
 
 ## States
 

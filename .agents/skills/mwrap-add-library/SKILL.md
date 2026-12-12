@@ -61,12 +61,9 @@ in `owned.toml`; taking it over ends its update bot, so say so in the pull reque
 - **`url` is one string, the upstream's own archive.** No `{GLOBAL, CN}` table and no fork or personal address: a maintainer adds the CN
   mirror (gitcode `mcpp-res`) later, and a CN address that does not exist fails mcpp-index's reachability check.
 - **No `extensions.autoupdate`**, in any descriptor of this repository: the version moves with the collection's pins, by hand.
-- **Version.** The upstream's release. An upstream with no tag, no release or no source package (stb) is versioned by a commit's date,
-  `YYYY.M.D` (`.N` for a second commit that day). Do not pack it and do not open a pull request for it: open a **package request**
-  (`.github/ISSUE_TEMPLATE/package-source.yml`; `gh issue create -R mcpplibs/mwrap -l upstream-source`) with the full commit hash. A maintainer
-  publishes `<slug>-<version>.tar.gz` in the release `upstream-sources` and answers with the URL and SHA-256, which the descriptor then uses. Until
-  that answer, the descriptor may name the upstream's own commit archive (`.../archive/<sha>.tar.gz`) and the pull request stays a draft;
-  say in it that the package is requested.
+- **Version.** The upstream's release. An upstream with no tag or release (stb) is pinned to its commit archive
+  (`.../archive/<sha>.tar.gz`) and versioned by the commit's date, `YYYY.M.D` (`.N` for a second commit that day); say the commit in a
+  comment. An upstream that offers no archive at all: say so in the add-a-library issue; the repository maintainer decides.
 - A single-header library (`*_IMPLEMENTATION`) has one generated implementation TU per header in the descriptor; consumers must not
   define the macro again (a late link error). A header whose implementation half is in the same file (`stb_vorbis.c`) needs its
   header-only switch in the global fragment of both `.cppm` files and in `defines` of `surface.toml`.

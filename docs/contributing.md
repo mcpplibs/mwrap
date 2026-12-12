@@ -121,11 +121,10 @@ A built-in library runs on `compat.<lib>`. The descriptors the collection needs 
   `modules/<lib>/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
   descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
 
-In a descriptor written here: `url` is one string, the upstream's own archive (no `{ GLOBAL, CN }` table: a maintainer adds the CN mirror, gitcode
-`mcpp-res`, from time to time, as [mcpp-index's cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) says; the developer
-does not); no `extensions.autoupdate`. An upstream with no tag, no release or no source package is versioned by the date of a commit, and you do not pack
-it or open a pull request for it: open a [package request](https://github.com/mcpplibs/mwrap/issues/new?template=package-source.yml), and a
-maintainer publishes `<slug>-<version>.tar.gz` in the release `upstream-sources` ([why and how](collection.md#an-upstream-with-no-tag)).
+In a descriptor written here: `url` is one string, the upstream's own archive (no `{ GLOBAL, CN }` table: a maintainer adds the CN mirror,
+gitcode `mcpp-res`, from time to time, as [mcpp-index's cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) says);
+no `extensions.autoupdate`; an upstream with no tag or release is pinned to a commit archive and versioned by its date
+([details](collection.md#an-upstream-with-no-tag)).
 
 `python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
 descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
