@@ -53,7 +53,8 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    - 必须保持为宏的（循环、记号拼接、字符串化、条件编译），放进 `include/mwrap/<lib>/macros.hpp`，用上游原定义；
    - 声明辅助宏（`LZ4LIB_API`）、构建开关、内部名字，写进 `surface.toml` 的 `[skip]` 并注明原因。
 3. 在 `modules/<lib>/tests/` 写测试：经模块使用库的真实功能（往返、解析、查询），用 `static_assert`
-   检查宏常量，有宏头文件时测它。用 GCC 和 Clang 各跑一次：
+   检查宏常量，有宏头文件时测它。测试源码与工程的 `mcpp.toml` 放在一起，清单写 `[test] discover = ["*.cpp"]`
+   （`check_repo.py` 检查它：缺了它 mcpp 找不到任何测试，没有测试的工程会“通过”）。用 GCC 和 Clang 各跑一次：
 
    ```sh
    python3 tools/test_module.py <lib>

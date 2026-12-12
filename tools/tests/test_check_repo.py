@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
-from check_repo import maintainer_problems, workflow_jobs  # noqa: E402
+from check_repo import discover_problems, maintainer_problems, workflow_jobs  # noqa: E402
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -73,6 +73,18 @@ class Workflow(unittest.TestCase):
     def test_the_check_the_ruleset_names_is_a_job(self):
         names = {job.get("name") or key for key, job in workflow_jobs(ROOT / ".github" / "workflows" / "ci.yml").items()}
         self.assertIn("CI", names)
+
+
+class TestDiscovery(unittest.TestCase):
+    def test_the_sources_beside_the_manifest_are_found(self):
+        self.assertEqual(discover_problems({"test": {"discover": ["*.cpp"]}}), [])
+
+    def test_a_manifest_without_discover_finds_no_test(self):
+        self.assertEqual(len(discover_problems({})), 1)
+        self.assertEqual(len(discover_problems({"test": {}})), 1)
+
+    def test_another_pattern_is_not_the_layout(self):
+        self.assertEqual(len(discover_problems({"test": {"discover": ["tests/*.cpp"]}})), 1)
 
 
 if __name__ == "__main__":

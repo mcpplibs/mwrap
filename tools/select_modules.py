@@ -8,7 +8,8 @@ library, anything else in the manifest tests everything. A change to the core te
 collection's own template (templates/quickstart) tests the core package. A change to the shared machinery (src/, the pinned tools,
 the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml) tests everything.
 A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
-directly or through another descriptor, in their features or in their test projects. Documents test nothing, and neither do the
+directly or through another descriptor, in their features or in their test projects (none, when nobody does; everything,
+when the name is no descriptor). Documents test nothing, and neither do the
 templates of issues and pull requests, CODEOWNERS and the rulesets under .github/ (tools/check_repo.py holds those).
 The export audit runs for the libraries tested that have a surface.toml, and for all of them when tools/surface.py changes.
 
@@ -88,9 +89,14 @@ COMPAT = "mcpp/index/pkgs/compat/"
 
 
 def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
-    """The libraries that need `compat.<name>`, or None when none does (then a change tests everything)."""
+    """The libraries that need `compat.<name>`, directly or through another descriptor: a set, empty when nobody does (a
+    descriptor in the making; the records job parses it). None when `name` is no descriptor of mcpp/index (a deletion, a
+    stray file): that cannot be placed, and a change tests everything."""
     import compat_index
-    reached = compat_index.users(name, compat_index.owned())
+    descriptors = compat_index.owned()
+    if name not in descriptors:
+        return None
+    reached = compat_index.users(name, descriptors)
     needs: dict[str, set[str]] = {}
     manifest = tomllib.loads((ROOT / "mcpp.toml").read_text(encoding="utf-8"))
     for feature, table in manifest.get("feature-deps", {}).items():
@@ -100,8 +106,7 @@ def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
     for path in sorted((ROOT / "modules").glob("*/tests/**/mcpp.toml")):
         owner = path.relative_to(ROOT).parts[1]
         needs.setdefault(owner, set()).update(compat_index.manifest_compat(tomllib.loads(path.read_text(encoding="utf-8"))))
-    found = {library for library, names in needs.items() if names & reached}
-    return found or None
+    return {library for library, names in needs.items() if names & reached}
 
 
 def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None,

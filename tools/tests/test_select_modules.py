@@ -73,7 +73,12 @@ class Select(unittest.TestCase):
         self.assertEqual(select(["mcpp/index/pkgs/compat/zlib.lua"], MODULES, BASE, BASE, compat_users=users)["modules"],
                          ["cjson", "lz4"])
 
-    def test_a_compat_descriptor_nobody_needs_selects_everything(self):
+    def test_a_compat_descriptor_nobody_needs_selects_no_library(self):
+        users = {"ghost": set()}.get
+        self.assertEqual(select(["mcpp/index/pkgs/compat/ghost.lua"], MODULES, BASE, BASE, compat_users=users),
+                         {"core": False, "modules": [], "spec": False})
+
+    def test_a_compat_descriptor_that_cannot_be_placed_selects_everything(self):
         users = {}.get
         self.assertEqual(select(["mcpp/index/pkgs/compat/ghost.lua"], MODULES, BASE, BASE, compat_users=users)["modules"],
                          MODULES)
