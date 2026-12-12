@@ -175,6 +175,15 @@ def mtest_requirement(data: dict) -> object:
     return entry.get("version") if isinstance(entry, dict) else entry
 
 
+def discover_problems(data: dict) -> list[str]:
+    """A library's test project keeps its sources beside the manifest, so it says `[test] discover = ["*.cpp"]`: mcpp's default
+    looks in a `tests/` directory, finds nothing here, and a project with no test passes."""
+    discover = data.get("test", {}).get("discover") if isinstance(data.get("test"), dict) else None
+    if discover != ["*.cpp"]:
+        return [f'[test] discover must be ["*.cpp"] (the sources sit beside the manifest), not {discover!r}']
+    return []
+
+
 def check_tests() -> None:
     """The tests are mtest's (`UTest`, `expect`; docs/contributing.md, "Tests"): no GoogleTest, one mtest version."""
     for name in sorted(set(NOT_ON)):
@@ -184,6 +193,9 @@ def check_tests() -> None:
     for path in compat_index.manifests():
         data = load_toml(path)
         relative = path.relative_to(ROOT).as_posix()
+        if relative.startswith("modules/"):
+            for problem in discover_problems(data):
+                error(f"{relative}: {problem}")
         if "gtest" in compat_index.manifest_compat(data):
             error(f"{relative}: compat.gtest; the tests use mcpplibs.mtest")
         wanted = mtest_requirement(data)

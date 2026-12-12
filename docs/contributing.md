@@ -70,7 +70,8 @@ repository installs them; CI does the same), and, for the export audit, Clang fr
      `surface.toml`, with the reason.
 3. Write the tests in `modules/<lib>/tests/`, in [mtest](https://github.com/mcpp-community/mtest)'s way (below): a real
    contract of the library through the module (a round trip, a parse, a query), the macro constants with `static_assert`, the
-   macro header when there is one. Run them with GCC and Clang:
+   macro header when there is one. The sources sit beside the project's `mcpp.toml`, which says `[test] discover = ["*.cpp"]`
+   (`check_repo.py` holds it: without it mcpp finds no test, and a project with none passes). Run them with GCC and Clang:
 
    ```sh
    python3 tools/test_module.py <lib>
