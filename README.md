@@ -1,11 +1,11 @@
-# mwrap
-
 > [!TIP]
 > **The Thousand Libraries Plan · 千库计划: 1000+ well-known C and C++ libraries as C++23 modules.** Developers are welcome to
 > spend spare agent quota on it: when your weekly quota is about to reset and would go unused, give your agent
 > [the add-a-library skill](.agents/skills/mwrap-add-library/SKILL.md) and a well-known library that mcpp-index already packages as
 > `compat.<lib>`, and have it prepare the pull request by [the repository's rules](docs/contributing.md#the-thousand-libraries-plan).
 > One library per pull request, and you read all of it before you submit, whoever wrote it.
+
+# mwrap
 
 > `import mcpplibs.mwrap;` - C++23 module wrappers for well-known C and C++ libraries: zlib, SQLite, Lua, libpng, Dear ImGui and more.
 
