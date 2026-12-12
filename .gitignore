@@ -4,3 +4,5 @@ mcpp.lock
 .mcpp/
 .xlings/
 __pycache__/
+# mcpp writes it into a project-level index it reads (mcpp/index)
+.xlings-index-cache.json
