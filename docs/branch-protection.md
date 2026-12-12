@@ -28,7 +28,8 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on four legs (GCC and Clang on Linux, macOS, Windows), and its export audit when it has a `surface.toml` |
 | `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
 | `tests/`, `templates/quickstart/` | the core package |
-| `src/`, `.xlings.json`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
+| the generated block of `src/mwrap.cppm` (the umbrella: one entry for each feature) | the libraries whose entries changed, and the core, whose job builds the umbrella with every library on; a change outside the block is everything |
+| the rest of `src/`, `.xlings.json`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
 

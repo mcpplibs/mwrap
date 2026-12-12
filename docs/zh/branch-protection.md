@@ -27,7 +27,8 @@
 | `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库的测试和模板，四条腿（Linux 的 GCC 和 Clang、macOS、Windows）；有 `surface.toml` 时还有它的导出审计 |
 | `mcpp/index/pkgs/compat/<名>.lua` | 需要这个包的库（直接依赖，或通过别的描述符依赖；在 feature 里或测试工程里） |
 | `tests/`、`templates/quickstart/` | 核心包 |
-| `src/`、`.xlings.json`、`.github/workflows/`、`.github/actions/`、`mcpp/index/index.toml`、工作流运行的脚本 | 全部 |
+| `src/mwrap.cppm` 的生成块(伞模块:每个 feature 一项) | 条目有变化的库,以及 core(它的任务用全部库打开来构建伞模块);块以外的改动测试全部 |
+| `src/` 的其余部分、`.xlings.json`、`.github/workflows/`、`.github/actions/`、`mcpp/index/index.toml`、工作流运行的脚本 | 全部 |
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
 
