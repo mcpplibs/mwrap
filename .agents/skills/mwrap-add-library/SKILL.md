@@ -43,7 +43,9 @@ confirmation for them.
 ## 2. Scaffold
 
 `python3 tools/new_lib.py builtin <lib> ... --associate-maintainer <login>` (options: `--help`, docs/contributing.md), from the
-repository root. Our xlings `cc` has no sysroot: set `CC=/usr/bin/gcc` for a C library; the audit's tool is Clang (`CC=clang
+repository root. `--category` is an `id` of the `[[category]]` list of `catalog.toml`, chosen by what most of the library is
+(stb is `image`, not `media`); one that fits none gets a new `[[category]]` in the same pull request (the README shows a category once it
+has a library). Our xlings `cc` has no sysroot: set `CC=/usr/bin/gcc` for a C library; the audit's tool is Clang (`CC=clang
 CXX=clang++` in CI). Then read every draft; the scaffold is a start.
 
 ## 3. The compat descriptor

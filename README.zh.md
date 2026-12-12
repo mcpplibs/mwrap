@@ -122,7 +122,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 </details>
 
 <details>
-<summary>图像 · 6</summary>
+<summary>图像 · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -132,11 +132,12 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 | Wuffs | `wuffs` | 内存安全的图像与压缩数据解码器 | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
 | Basis Universal |  | 超压缩 GPU 纹理（KTX2、.basis） | [`import mcpplibs.mwrap.basis_universal;`](https://github.com/mcpplibs/basis-universal-m) | [2.50](https://github.com/BinomialLLC/basis_universal) |
 | OpenCV |  | 计算机视觉与图像处理 | [`import mcpplibs.mwrap.opencv;`](https://github.com/mcpplibs/opencv-m) | [5.0.0](https://github.com/opencv/opencv) |
+| stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 
 </details>
 
 <details>
-<summary>音频与视频 · 6</summary>
+<summary>音频与视频 · 5</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -145,7 +146,6 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 | Opus | `opus` | Opus 语音与音频编解码 | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | miniaudio | `miniaudio` | 单库实现音频播放、录制与解码 | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | dr_libs | `dr_libs` | WAV、FLAC、MP3 单文件解码器 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
-| stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 
 </details>
 

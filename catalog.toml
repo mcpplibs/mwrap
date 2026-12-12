@@ -44,6 +44,11 @@ en = "Text and fonts"
 zh = "文本与字体"
 
 [[category]]
+id = "parsing"
+en = "Parsing and data formats"
+zh = "解析与数据格式"
+
+[[category]]
 id = "image"
 en = "Images"
 zh = "图像"
@@ -52,6 +57,11 @@ zh = "图像"
 id = "media"
 en = "Audio and video"
 zh = "音频与视频"
+
+[[category]]
+id = "graphics"
+en = "3D graphics and GPU"
+zh = "3D 图形与 GPU"
 
 [[category]]
 id = "scripting"
@@ -64,6 +74,11 @@ en = "Serialization and RPC"
 zh = "序列化与 RPC"
 
 [[category]]
+id = "net"
+en = "Networking"
+zh = "网络"
+
+[[category]]
 id = "database"
 en = "Databases"
 zh = "数据库"
@@ -74,9 +89,24 @@ en = "Base libraries and runtime"
 zh = "基础库与运行时"
 
 [[category]]
+id = "memory"
+en = "Memory and concurrency"
+zh = "内存与并发"
+
+[[category]]
+id = "math"
+en = "Mathematics and numerics"
+zh = "数学与数值"
+
+[[category]]
 id = "geometry"
 en = "Geometry, physics and animation"
 zh = "几何、物理与动画"
+
+[[category]]
+id = "system"
+en = "System and devices"
+zh = "系统与设备"
 
 [[category]]
 id = "ui"
@@ -741,7 +771,7 @@ title                 = "stb"
 summary               = "Single-file image, font, Vorbis, DXT, rect-pack and noise libraries"
 summary_zh            = "单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声"
 homepage              = "https://github.com/nothings/stb"
-category              = "media"
+category              = "image"
 kind                  = "builtin"
 upstream              = "2026.12.11"
 associate-maintainers = ["Sunrisepeak"]

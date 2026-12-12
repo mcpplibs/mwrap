@@ -71,7 +71,10 @@ repository.
      --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
-   It writes `upstreams/<lib>/` (fill in each document's `source` URL), `modules/<lib>/surface.toml`,
+   `--category` is an `id` of the `[[category]]` list in `catalog.toml`, chosen by what most of the library is for; a library that fits
+   none gets a new `[[category]]` entry in the same pull request.
+
+   It writes `upstreams/<lib>/` (the `source` URL of each document, from a GitHub archive address; check it), `modules/<lib>/surface.toml`,
    a test project, the feature with its `compat.<lib>` dependency, the catalog entry (the
    documents are deployed by the root manifest's glob `upstreams/*/**`), and drafts of `src/<lib>.cppm` and `src/macros.cppm`.
 2. Review the drafts. `python3 tools/surface.py check <lib>` lists what is left:

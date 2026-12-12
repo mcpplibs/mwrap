@@ -72,8 +72,8 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Compression: `zlib`, `zstd`, `xz`, `libarchive`, `lz4`
 - Cryptography and hashing: `mbedtls`, `xxhash`
 - Text and fonts: `freetype`, `harfbuzz`, `fribidi`, `sheenbidi`, `utf8proc`
-- Images: `libpng`, `libwebp`, `wuffs`
-- Audio and video: `libvpx`, `opus`, `miniaudio`, `dr_libs`, `stb`
+- Images: `libpng`, `libwebp`, `wuffs`, `stb`
+- Audio and video: `libvpx`, `opus`, `miniaudio`, `dr_libs`
 - Scripting and language bindings: `lua`, `quickjs_ng`, `pocketpy`
 - Serialization and RPC: `cjson`
 - Databases: `sqlite3`

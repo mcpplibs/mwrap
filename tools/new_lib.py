@@ -209,7 +209,8 @@ def main() -> int:
         raise SystemExit(f"{lib}: already a library of the collection")
     categories = [c["id"] for c in catalog.get("category", [])]
     if not promoting and arguments.category not in categories:
-        raise SystemExit(f"--category must be one of {', '.join(categories)}")
+        raise SystemExit(f"--category must be one of {', '.join(categories)} (catalog.toml); a library that fits none: "
+                         "add a [[category]] there in the same pull request")
     needed = {"builtin": ("title", "compat_version", "source", "sha256", "license", "header", "prefix", "document"),
               "standalone": () if promoting else ("title", "version", "upstream")}
     missing = [name for name in needed[arguments.kind]

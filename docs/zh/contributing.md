@@ -58,7 +58,9 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
      --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
-   它写出 `upstreams/<lib>/`（每份文档的 `source` URL 需手填）、`modules/<lib>/surface.toml`、测试工程、
+   `--category` 取 `catalog.toml` 里 `[[category]]` 的某个 `id`，按这个库主要是做什么的来选；都不合适，就在同一个 PR 里给 `catalog.toml` 加一个新的 `[[category]]`。
+
+   它写出 `upstreams/<lib>/`（每份文档的 `source` URL 由 GitHub 归档地址生成，请核对）、`modules/<lib>/surface.toml`、测试工程、
    带 `compat.<lib>` 依赖的 feature、名单记录（文档由根清单的 glob `upstreams/*/**` 部署），以及 `src/<lib>.cppm`、`src/macros.cppm` 的草稿。
 2. 审草稿。`python3 tools/surface.py check <lib>` 列出剩下的名字：
    - 不是常量表达式的对象式宏，改为对应类型的 `inline const`；
