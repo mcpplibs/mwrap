@@ -66,8 +66,10 @@ def main() -> int:
         # The collection's compat packages come from this checkout, as in the library's own tests; the template itself
         # (templates/<lib>) does not carry this, a user's project resolves them from the published index.
         lines += ["", "[indices]", f"compat = {{ path = {json.dumps((ROOT / 'mcpp' / 'index').as_posix())} }}"]
-        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         how = special.get(name, {})
+        if how.get("graphics"):  # the GL run-time libraries: mcpp-community/mcpp#1081
+            lines += ["", "[xlings.workspace]", '"xim:graphics" = { linux = "" }']
+        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         run = [mcpp, "run", *(["--", *how["run-args"]] if how.get("run-args") else [])]
         if how.get("display"):
             if sys.platform.startswith("linux") and shutil.which("xvfb-run"):

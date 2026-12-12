@@ -193,13 +193,10 @@ jobs:
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
-      # Without --strict: with `compat` redirected to mcpp/index, mcpp reports the GL/X11 run-time libraries of glfw and glx-runtime
-      # (imgui is among the libraries) as degraded on a runner that has no libGL, and --strict makes that an error. The program is
-      # built and run all the same (tools/mwrap_repo.py, NOT_STRICT, says the same of imgui's own tests).
       - name: Build and run the program that imports the umbrella module
         working-directory: tests/all-features
         run: |
-          mcpp build
+          mcpp build --strict
           mcpp run
 
   spec:

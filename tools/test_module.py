@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import NOT_ON, NOT_STRICT, ROOT, feature_module, module_names  # noqa: E402
+from mwrap_repo import NOT_ON, ROOT, feature_module, module_names  # noqa: E402
 
 
 def main() -> int:
@@ -55,10 +55,7 @@ def main() -> int:
                 print(f"==> {name}: {directory.relative_to(ROOT)} is not run on {here}: {NOT_ON[name][here]}", flush=True)
                 continue
             print(f"==> {name}: {directory.relative_to(ROOT)}", flush=True)
-            strict = [] if name in NOT_STRICT else ["--strict"]
-            if strict == [] and directory == project:
-                print(f"    (without --strict: {NOT_STRICT[name]})", flush=True)
-            if subprocess.run([mcpp, "test", *strict, *extra], cwd=directory).returncode != 0:
+            if subprocess.run([mcpp, "test", "--strict", *extra], cwd=directory).returncode != 0:
                 failed.append(f"{name} ({directory.relative_to(ROOT)})")
         templates = [p.name for p in sorted((ROOT / "templates").glob("*"))
                      if p.is_dir() and (p.name == name or p.name.startswith(name + "-"))

@@ -259,9 +259,12 @@ mcpp/
 - **`pkgs/` 里只放描述符。** mcpp-index 的站点构建（xpkgindex）按 git 历史回放 `pkgs/`，把其中每个文件当作一个包；镜像的说明和
   `SYNC.toml` 因此放在 `tools/mwrap-compat/`，不放在 `pkgs/mwrap-compat/`。
 - **集合自己的包 `mcpplibs:mwrap` 在 `pkgs/mwrap/mwrap.lua`**（与它的封装同目录）；mcpp-index 的身份 lint 为它留了例外。
-- **GL/X11 的 `--strict` 例外。** compat 重定向到 `mcpp/index`（项目级索引）时，mcpp 在没有 libGL 的主机上把 glfw、glx-runtime 的
-  GL/X11 运行时库报为 degraded；从发布索引取同样的包则不报（对照：同一 runner 上的 main）。运行时行为不变，原因还在追查。
-  过渡办法：imgui 的测试工程和 `tests/all-features` 不带 `--strict`（`tools/mwrap_repo.py` 的 `NOT_STRICT` 与 CI 注释写明理由）。
+- **项目级索引与 xim 运行时依赖（mcpp-community/mcpp#1081）。** compat 重定向到 `mcpp/index` 时，来自该索引的包所依赖的
+  xim 包（glx-runtime → `xim:graphics` → libglvnd、mesa）被装进工程私有环境 `<project>/.mcpp/.xlings/subos/_/`，而产物的 RUNPATH
+  和 mcpp 的运行时校验只看机器的 `subos/default/lib`：libGL 两处都不在，`--strict` 下报 72 条 degradation，没有系统 GL 的机器上
+  窗口程序也加载不到它。同一个 `MCPP_HOME` 里别处先装过 `xim:graphics`，这个现象就消失，所以只在干净 runner 上出现。
+  办法：需要 GL 的工程（imgui 的测试工程、`tests/all-features`、imgui 的三个模板）在自己的工作区写
+  `[xlings.workspace] "xim:graphics" = { linux = "" }`，装到机器环境里；其他平台没有对应的键，什么也不声明。mcpp 修复后删掉。
 - **imgui 的测试工程不在 Windows 上运行**：mtest 的依赖图是 openkal，而 glfw 要求 kernel-abi 为 windows（`NOT_ON`）；imgui 模块
   仍由 `tests/all-features` 在 Windows 上构建并运行。
 - **mtest 的消息流不接受流操纵符**（`std::hex` 等）：用 `std::format` 写进消息。

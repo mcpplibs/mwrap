@@ -3,12 +3,19 @@
 #
 #   display   = true      it opens a window: on Linux it runs under xvfb-run (when present);
 #                         elsewhere it is built and not run
+#   graphics  = true      it needs the GL run-time libraries: the project names xim:graphics in its workspace, as the library's
+#                         own tests do (mcpp-community/mcpp#1081)
 #   run-args  = [...]     arguments for `mcpp run -- ...` (a smoke test that exits by itself)
 
 [imgui-window]
 display  = true
+graphics = true
 run-args = ["--smoke-test"]
 
 [imgui-docking]
 display  = true
+graphics = true
 run-args = ["--smoke-test"]
+
+[imgui]
+graphics = true
