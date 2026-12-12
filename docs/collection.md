@@ -74,7 +74,7 @@ Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the d
 and the upstream ships headers only, with no module support today. An upstream that already ships C++ modules is added to
 mcpp-index directly, as `fmtlib.fmt` and `nlohmann.json` are, and does not go through mwrap. It is infrastructure (compression,
 hashing and cryptography, parsing and serialization, databases, networking, text and encodings, image and audio codecs, memory and
-concurrency, mathematics and geometry, scripting, system), not an application; it is maintained, under a license compatible with
+concurrency, mathematics and geometry, scripting, system, machine learning and LLM inference, tokenizers and vector search, agent protocols), not an application; it is maintained, under a license compatible with
 the Apache-2.0 wrapper.
 
 How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews

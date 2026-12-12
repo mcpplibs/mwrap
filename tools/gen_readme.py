@@ -66,14 +66,24 @@ def row(entry: dict, text: dict, features: set[str]) -> str:
     return f"| {entry['title']} | {feature} | {entry[text['summary']]} | {mwrap} | {upstream} |"
 
 
+def alphabetical(entries: list[dict]) -> list[dict]:
+    """The rows of a table, by the title that is shown (the name for a tie)."""
+    return sorted(entries, key=lambda e: (e["title"].casefold(), e["name"]))
+
+
+def categories_in_order(catalog: dict) -> list[dict]:
+    """The categories, by their English title in both languages, so that the two READMEs list them alike."""
+    return sorted(catalog.get("category", []), key=lambda c: c["en"].casefold())
+
+
 def table(entries: list[dict], text: dict, features: set[str]) -> list[str]:
-    return [text["head"], "|---|---|---|---|---|", *(row(e, text, features) for e in entries)]
+    return [text["head"], "|---|---|---|---|---|", *(row(e, text, features) for e in alphabetical(entries))]
 
 
 def block(catalog: dict, language: str, features: set[str]) -> str:
     text = TEXT[language]
     libraries = catalog.get("library", [])
-    categories = [c for c in catalog.get("category", []) if any(e["category"] == c["id"] for e in libraries)]
+    categories = [c for c in categories_in_order(catalog) if any(e["category"] == c["id"] for e in libraries)]
     count = text["count"].format(libraries=len(libraries), categories=len(categories),
                                  builtin=sum(e["kind"] == "builtin" for e in libraries),
                                  standalone=sum(e["kind"] == "standalone" for e in libraries),
@@ -93,8 +103,8 @@ def skill_block(catalog: dict, features: set[str]) -> str:
     """For an agent: the features by category, and the libraries that are not features yet."""
     libraries = catalog.get("library", [])
     lines = [SKILL_BEGIN, "", "Turn on by name, `features = [\"<feature>\", ...]`:", ""]
-    for category in catalog.get("category", []):
-        names = [e["name"] for e in libraries if e["category"] == category["id"] and e["name"] in features]
+    for category in categories_in_order(catalog):
+        names = sorted(e["name"] for e in libraries if e["category"] == category["id"] and e["name"] in features)
         if names:
             lines.append(f"- {category['en']}: " + ", ".join(f"`{n}`" for n in names))
     # a sub-feature belongs to its library: cjson-utils, libwebp-demux, imgui-docking, ...

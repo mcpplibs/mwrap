@@ -42,5 +42,15 @@ class Scaffold(unittest.TestCase):
         self.assertIsNone(document_url("https://example.org/x.tar.gz", "README"))
 
 
+class ReadmeOrder(unittest.TestCase):
+    def test_rows_and_categories_are_alphabetical(self):
+        from gen_readme import alphabetical, categories_in_order
+        rows = [{"title": "zlib", "name": "zlib"}, {"title": "Basis Universal", "name": "basis_universal"},
+                {"title": "libpng", "name": "libpng"}]
+        self.assertEqual([e["name"] for e in alphabetical(rows)], ["basis_universal", "libpng", "zlib"])
+        categories = [{"id": "ui", "en": "GUI and platform"}, {"id": "image", "en": "Images"}, {"id": "agent", "en": "Agents and protocols"}]
+        self.assertEqual([c["id"] for c in categories_in_order({"category": categories})], ["agent", "ui", "image"])
+
+
 if __name__ == "__main__":
     unittest.main()
