@@ -734,3 +734,14 @@ package    = "mcpplibs.mwrap.llamacpp"
 version    = "b10069.2"
 upstream   = "b10069"
 repo       = "mcpplibs/llama.cpp-m"
+
+[[library]]
+name                  = "stb"
+title                 = "stb"
+summary               = "Single-file image, font, Vorbis, DXT, rect-pack and noise libraries"
+summary_zh            = "单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声"
+homepage              = "https://github.com/nothings/stb"
+category              = "media"
+kind                  = "builtin"
+upstream              = "2026.12.11"
+associate-maintainers = ["Sunrisepeak"]

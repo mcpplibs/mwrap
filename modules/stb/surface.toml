@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check stb).
+headers  = ["stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image_write.h", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_truetype.h", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_rect_pack.h", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_vorbis.c", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h", "stb-21866938dc8288aec83f31bb02e655a0d3847cd7/stb_perlin.h"]
+include  = ["stb-21866938dc8288aec83f31bb02e655a0d3847cd7"]
+prefixes = ["stbi_", "STBI_", "stbtt_", "STBTT_", "stbrp_", "STBRP_", "stb_vorbis", "STB_VORBIS", "VORBIS_", "stb_compress", "STB_DXT", "stb_perlin", "STBIW", "stbiw"]
+defines  = ["STB_VORBIS_HEADER_ONLY"]
+
+[skip]
+STBIWDEF = "declaration macro (extern, extern \"C\" or static under STB_IMAGE_WRITE_STATIC), not an interface"
+STBRP_DEF = "declaration macro (extern or static under STB_RECT_PACK_STATIC), not an interface"
+STBTT_DEF = "declaration macro (extern or static under STB_TRUETYPE_STATIC), not an interface"
+STBRP__MAXVAL = "internal limit of the packer (double underscore), not documented as interface"

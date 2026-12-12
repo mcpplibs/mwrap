@@ -1,0 +1,18 @@
+# Where modules/stb comes from. tools/check_repo.py checks the documents below.
+name     = "stb"
+version  = "2026.12.11"
+license  = "MIT OR Unlicense"
+source   = "https://github.com/nothings/stb/archive/21866938dc8288aec83f31bb02e655a0d3847cd7.tar.gz"
+sha256   = "53acae7521c3456309e5ca44a738819040e2c458b1a8e808d2950abbea5e146c"
+provider = "compat.stb@2026.12.11"
+note     = "Nothing of stb is vendored: the library is compat.stb 2026.12.11, built from the commit archive 21866938dc82 (nothings/stb has no tags or releases; the version is the commit date) through one generated implementation TU for each header. Its README and license (a choice of public domain or MIT) are retained here."
+
+[[document]]
+path   = "stb/LICENSE"
+source = "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/LICENSE"
+sha256 = "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7"
+
+[[document]]
+path   = "stb/README.md"
+source = "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/README.md"
+sha256 = "22cca8fc02bed069eadc2406035fdf4cd95414a794d6d2f85cc660c9172ea81e"

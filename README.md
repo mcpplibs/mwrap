@@ -76,7 +76,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-52 libraries in 12 categories: 32 built in, 20 in repositories of their own (the complex ones); 34 are features of the collection so far. A module links to its code.
+53 libraries in 12 categories: 33 built in, 20 in repositories of their own (the complex ones); 35 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 </details>
 
 <details>
-<summary>Audio and video · 5</summary>
+<summary>Audio and video · 6</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -149,6 +149,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 | Opus | `opus` | The Opus speech and audio codec | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | miniaudio | `miniaudio` | Audio playback, capture and decoding in one library | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | dr_libs | `dr_libs` | Single-file decoders for WAV, FLAC and MP3 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
+| stb | `stb` | Single-file image, font, Vorbis, DXT, rect-pack and noise libraries | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 
 </details>
 

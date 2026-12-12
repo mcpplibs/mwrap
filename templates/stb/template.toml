@@ -1,0 +1,3 @@
+[template]
+description  = "Images and noise with import mcpplibs.mwrap.stb: a Perlin-noise picture written as PNG, BMP and TGA with stb_image_write and read back sample-exact with stb_image, and any image or Ogg Vorbis file given described"
+post_message = "Run `mcpp run` (writes noise.png and reads it back), or `mcpp run -- photo.jpg song.ogg` to describe files of your own."
