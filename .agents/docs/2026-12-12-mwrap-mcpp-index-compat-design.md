@@ -7,128 +7,155 @@
 
 ## 1. 背景与问题
 
-内置库（`kind = "builtin"`）的实现来自 `compat.<lib>`：一个在 mcpp-index 里发布的传统实现包，mwrap 的
-`[feature-deps.<lib>]` 依赖它，封装只是模块单元和宏映射。今天新增一个内置库的前提是 `compat.<lib>` 已在 mcpp-index
+内置库（`kind = "builtin"`）的实现来自 `compat.<lib>`：mcpp-index 里的一个传统实现包，mwrap 的
+`[feature-deps.<lib>]` 依赖它，封装只是模块单元和宏映射。今天新增内置库的前提是 `compat.<lib>` 已在 mcpp-index
 发布，由此产生三个问题：
 
 1. **跨仓库等待**：库的作者要先在 mcpp-index 合并描述符，再回到 mwrap 提交封装，两边各自评审、各自 CI。
-2. **没有 `compat.<lib>` 就是死路**：库的准入判断在这里停止，计划中的大量新增（千库计划）会被 mcpp-index 的现有
-   `compat.*` 数量封顶（2026-12-12 为 213 个，其中不少是 boost 分部件、CUDA、系统库，并不适合封装）。
-3. **compat 描述符分散**：213 个 compat 描述符按名字首字母散在 `pkgs/<首字母>/` 下（212 个在 `pkgs/c/`，1 个在
-   `pkgs/e/`），而 mwrap 的描述符已经集中在 `pkgs/mwrap/`；从 mwrap 的库找到它的 compat 描述符没有规律可循。
+2. **没有 `compat.<lib>` 就是死路**：库的准入判断在这里停止，计划中的大量新增（千库计划）被 mcpp-index 现有
+   `compat.*` 的数量封顶（2026-12-12 为 213 个，其中不少是 boost 分部件、CUDA、系统库，并不适合封装）。
+3. **mwrap 实际依赖的只有一小部分**：集合依赖 36 个 compat 包（占 17%），其余约 177 个与 mwrap 无关；两类描述符
+   混在 `pkgs/<首字母>/` 下，看不出谁在维护什么。
 
 ## 2. 目标与非目标
 
 目标：
 
 - 新增内置库时，封装与它缺少的 `compat.<lib>` 描述符在**同一个 mwrap PR** 里提交、测试、评审。
-- 使用者看到的依赖始终是**公开的 `compat.<lib>`**；mwrap 的发布不要求使用者做任何配置。
-- 描述符的归属清楚：暂存在 mwrap，晋升之后归 mcpp-index，不出现两处各改一份。
-- compat 包自己的头文件测试跟着库的 CI 跑，晋升前后是同一份测试。
-- mcpp-index 里的 compat 描述符集中到 `pkgs/compat/`。
+- 使用者看到的依赖始终是**公开的 `compat.<lib>`**，发布 mwrap 不要求使用者做任何配置。
+- 描述符的归属清楚：mwrap 需要的那部分以 mwrap 为准，mcpp-index 里是它的镜像；问题和 PR 提到 mwrap。
+- mwrap 的测试测的是**仓库里的**描述符，且测试过的提交就是发布的提交。
+- 提交 mwrap 新版本到 mcpp-index 时，compat 一次目录复制随之同步。
 
 非目标：
 
-- 不改变包身份模型，不引入新的包格式，不要求使用者添加索引。
+- 不改变包身份模型，不引入新的命名空间，不要求使用者添加索引。
+- 不自动化向 mcpp-index 开 PR：由工具生成内容、skill 说明步骤、人来提交。
 - 不改变 mcpp 引擎；需要引擎支持的部分提出请求（第 9 节），不阻塞本方案。
-- 不收复杂 compat 包（vendored 源码、`build.mcpp`、补丁、再生成流水线）：它们对应的库仍是独立仓库。
+- 不收复杂 compat 包（vendored 源码、`build.mcpp`、补丁、再生成流水线）：对应的库仍是独立仓库。
 - 不在本文规定千库计划的候选清单与认领方式。
 
 ## 3. 现状与实测
 
-### 3.1 引擎行为（mcpp 2026.12.9.1，隔离的 `MCPP_HOME`）
+### 3.1 引擎行为（mcpp 2026.12.9.1）
 
 | # | 做法 | 结果 |
 |---|---|---|
-| E1 | 项目写 `[indices] compat = { path = "<只含一个描述符的目录>" }`，同时依赖 `compat.cjson` 与 `compat.zlib` | `compat.zlib` 解析失败（`no package found for exact selector`）：路径索引**遮住整个命名空间** |
-| E2 | `mcpp index add <名> <目录>`（home 级），目录里有 `pkgs/compat/<名>.lua` | 暂存的包与已发布的 `compat.zlib` **同时**解析成功：叠加，不遮挡 |
-| E3 | 同 E2，目录分别是「git 仓库的一个子目录」和「普通目录（无 git）」 | 两者都被接受并解析成功 |
-| E4 | 包 `a` 声明 `[indices]` 并依赖该索引的包；项目 `b` 以 `path` 依赖 `a` | 在 `a` 里解析成功；在 `b` 里 `no package found`：**依赖声明的 `[indices]` 不被读取**（与 mcpp 清单语义 §9.10「作用域 C」一致） |
-| E5 | 暂存索引里描述符放在 `pkgs/compat/` 而不是 `pkgs/c/` | 被正常识别 |
+| E1 | 项目 `[indices] compat = { path = "<只含一个描述符的目录>" }`，同时依赖 `compat.cjson` 与 `compat.zlib` | `compat.zlib` 解析失败：路径索引**遮住整个命名空间** |
+| E2 | `mcpp index add <名> <目录>`（home 级），目录里是**新的身份** | 与已发布的 `compat.*` 同时解析成功：叠加 |
+| E3 | 同 E2，目录是「git 仓库的子目录」或「普通目录（无 git）」 | 两者都被接受 |
+| E4 | 包 `a` 声明 `[indices]` 并依赖该索引的包；项目 `b` 以 `path` 依赖 `a` | 在 `a` 里成功，在 `b` 里 `no package found`：**依赖声明的 `[indices]` 不被读取**（mcpp 清单语义 §9.10「作用域 C」） |
+| E5 | 描述符放在 `pkgs/compat/` 而不是 `pkgs/c/` | 被正常识别 |
 | E6 | `mcpp xpkg parse <描述符>` | 按解析器的方式校验描述符，可在本地验证 |
+| E7 | home 级添加的索引里有**同一身份同一版本**（以 `compat.zlib@1.3.2` 测）：字节相同，或只改 `description` | 解析成功 |
+| E8 | 同 E7，但**只改构建配方**（`mcpp = { ... }`，故意写坏 `include_dirs`） | 构建成功：**静默使用默认索引的配方**，仓库里的改动没有被测到 |
+| E9 | 同 E7，但 `sha256` 不同 | `xlings: package 'compat:zlib@1.3.2' is ambiguous, candidates: ...` |
+| E10 | home 级添加的索引里有已发布身份的**新版本**（`1.3.9`） | 从添加的索引解析成功 |
+| E11 | 项目 `[indices] compat = { path = "<绝对路径>" }`，新版本只在该目录里，经由一个 `path` 依赖的 `[feature-deps]` 请求 | 解析成功；同一个故意写坏的配方使构建**失败**，即项目里的描述符被完整使用 |
 
-结论：在 mwrap 一侧暂存描述符、用 home 级 `mcpp index add` 叠加，今天就能工作；项目内的 `[indices]` 不能用来做
-这件事（E1），包也不能把索引带给使用者（E4）。后者已向 mcpp 提出请求（第 9 节）。
+> 注：`mcpp info` 只读默认索引，不能用来判断解析结果；E7–E9 用解析器和构建测得。
+
+结论：
+
+- home 级 `mcpp index add` 只适合**新身份**和**新版本**（E2、E10）；对已发布的同身份同版本，配方的差异被静默忽略（E8）、
+  下载信息的差异报歧义（E9）。**它测不到对已有描述符的修改。**
+- 项目级 `[indices]` 重定向会完整使用仓库里的描述符（E11），但遮挡整个命名空间（E1），所以仓库里的目录必须
+  包含图里需要的**全部** compat 包（第 6.1 节的闭合不变式）。
+- 包不能把索引带给使用者（E4），所以发布出去的依赖必须能在**已发布**的索引里解析。
 
 ### 3.2 mcpp-index
 
 - 描述符按声明的身份 `(namespace, name)` 被找到，文件名只是提示；已有按命名空间分的目录 `pkgs/mwrap/`（52 个）、
   `pkgs/mcpp/`，客户端本来就扫描全部一级子目录。`index.toml` 的 `min_mcpp` 为 `2026.9.18.3`。
-- 脚本和 lint 基本使用 `pkgs/*/*.lua` 一层通配，不依赖首字母目录。写死 `pkgs/c/compat.*` 路径的只有少数几处：
-  `.github/workflows/validate.yml`（读取 `compat.ffmpeg` 描述符的步骤和注释）、`tools/compat-ffmpeg/gen_config.sh`
-  的默认输出、`tests/test_select_members.py` 的夹具，以及 `docs/` 中的描述符布局说明（`repository-and-schema.md`、
-  `descriptor-examples.md`、`package-types.md`、`openkal-compat.md` 及中文版）。
-- 每个包配一个「消费者测试」的约定存在（`tests/examples/<成员>/`，约 288 个成员），但不是机械强制的：
-  `tests/select_members.py` 对「没有成员触达的描述符」只发警告。
-- `pkgs/m/mwrap.lua` 带 `extensions.autoupdate`：标签出现后由机器人开 PR 增加新版本。
-- 描述符以 CC0 发布。
+- 213 个 compat 描述符：212 个在 `pkgs/c/`，1 个在 `pkgs/e/`；其中 110 个带 `extensions.autoupdate`（机器人每天开版本
+  PR），198 个有 CN 镜像表，约 2.1MB；最大的两个（ffmpeg、gmp）由 `tools/` 下的再生成流水线生成。约 288 个测试成员里
+  231 个引用 compat，多数用 `[indices] compat = { path = "<仓库根>" }` 指向检出的整个仓库。
+- 脚本和 lint 基本使用 `pkgs/*/*.lua` 一层通配；写死 `pkgs/c/compat.*` 路径的只有少数几处：`validate.yml` 里读取
+  `compat.ffmpeg` 的步骤和注释、`tools/compat-ffmpeg/gen_config.sh` 的默认输出、`tests/test_select_members.py` 的夹具，
+  以及 `docs/` 中的描述符布局说明。
+- 每个包配一个「消费者测试」的约定存在，但不是机械强制的（`select_members.py` 对没有成员触达的描述符只发提示）。
+- `pkgs/m/mwrap.lua` 带 `extensions.autoupdate`：标签出现后机器人开 PR 增加新版本。描述符以 CC0 发布。
 
 ### 3.3 mwrap
 
-- `tools/select_modules.py` 把 `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>*/`
-  映射到该库；`tools/test_module.py` 依次运行 `modules/<lib>/tests` 与嵌套工程 `modules/<lib>/tests/tests/<名>/mcpp.toml`。
-- 状态 `candidate`：在本仓库测试、尚未收录，发布时拒绝（`docs/collection.md`）。
-- 规范 `spec/mwrap*.md` 与 mcpp-index 的 `docs/mwrap*.md` 逐字节相同，`tools/check_spec_sync.py` 对 mcpp-index
-  main 比较。集合自身的规则不在规范里，写在本目录的设计方案和 `docs/` 中。
+- 集合依赖 36 个 compat 包：abseil、accesskit、box2d、cjson、concurrentqueue、dr_libs、freetype、fribidi、glfw、
+  godot-cpp、harfbuzz、imgui、libarchive、libpng、libvpx、libwebm、libwebp、lua、lz4、mbedtls、mimalloc、miniaudio、ogg、
+  opengl、opus、opusfile、pocketpy、quickjs-ng、sheenbidi、sqlite3、utf8proc、wuffs、xxhash、xz、zlib、zstd。
+- `tools/select_modules.py` 把 `modules/<lib>/` 等映射到该库；`tools/test_module.py` 依次运行 `modules/<lib>/tests` 与
+  嵌套工程 `modules/<lib>/tests/tests/<名>/mcpp.toml`；`tools/test_template.py` 把模板渲染到临时目录并改写清单后构建。
+- 规范 `spec/mwrap*.md` 与 mcpp-index 的 `docs/mwrap*.md` 逐字节相同；集合自身的规则不在规范里，写在本目录和 `docs/`。
 
 ## 4. 方案总览
 
 ```text
- mwrap 仓库                                           mcpp-index 仓库
- ──────────                                           ──────────────
- 库 PR：封装 + 缺少的 compat 描述符
-   mcpp/index/pkgs/compat/<名>.lua   ── 暂存 ──┐
-   modules/<库>/tests/tests/compat/            │  CI：mcpp index add 叠加暂存索引
-   status = candidate                          │      封装测试 + compat 头文件测试
-                                               ▼
-                                   晋升 PR（只含描述符）──────────▶ pkgs/compat/<名>.lua
-                                               │                       （此后归 mcpp-index）
- 后续 PR：删除暂存副本，库转为 certified ◀───────┘ 合并之后
- 发布冻结：每个 compat.* 依赖都已在已发布索引里（门禁）
+ mwrap 仓库                                            mcpp-index 仓库
+ ──────────                                            ──────────────
+ mcpp/index/pkgs/compat/<名>.lua  ← 以此为准            pkgs/compat/<名>.lua        mcpp-index 自己维护（约 177 个）
+   │                                                    pkgs/mwrap-compat/<名>.lua   mwrap 的镜像（先 36 个及依赖闭包）
+   │ 测试：每个测试工程                                   pkgs/mwrap-compat/SYNC.toml    来源版本与目录哈希
+   │   [indices] compat = { path = ".../mcpp/index" }     pkgs/m/mwrap.lua              mwrap 版本（无自动更新）
+   │
+   └── 提交 mwrap 新版本到 mcpp-index 的那个 PR：mwrap.lua 新版本 + 目录复制 + SYNC.toml
 ```
 
-要点：**暂存而不是发布**；**只新增、不覆盖**；**compat 先于 mwrap 发布**；**测试留在 mwrap**。
+要点：**身份只有一个 `compat.<lib>`**；**按所有权分目录，不分命名空间**；**测试走项目级重定向，不改写任何东西**；
+**同步是随 mwrap 版本的一次目录复制**。
 
 ## 5. 已确定的决定
 
-1. 依赖使用公开命名空间 `compat`，名字是 `compat.<lib>`；不引入内部命名空间。
-2. 暂存索引放在仓库的 `mcpp/index/`，布局照搬 mcpp-index；`mcpp/` 同时是以后放构建插件等 mcpp 相关内容的目录。
-3. 暂存集合只含 mcpp-index 里**尚不存在**的描述符；晋升之后从 mwrap 删除；已发布描述符的任何修改（含新版本）
-   都在 mcpp-index 进行，mwrap 的工具不覆盖它。
-4. 依赖暂存描述符的库必须是 `candidate`；晋升完成后才能 `certified`。
+1. 依赖使用公开命名空间 `compat`，名字是 `compat.<lib>`；不加内部前缀，不拆出 `mwrap.compat` 之类的命名空间。
+2. mwrap 需要的 compat 描述符以 mwrap 为准，存放在 `mcpp/index/`（布局照搬 mcpp-index）；`mcpp/` 同时是以后放构建
+   插件等 mcpp 相关内容的目录。
+3. mcpp-index 里 compat 按所有权分两个扁平目录：`pkgs/compat/` 与 `pkgs/mwrap-compat/`；命名空间都是 `compat`，
+   文件名 `<名>.lua`。初始的 mwrap 部分是第 3.3 节的 36 个加它们的依赖闭包；其余留在 `pkgs/compat/`。
+4. mwrap 的所有测试工程都用项目级 `[indices] compat = { path = ... }` 指向 `mcpp/index`；模板测试由工具注入，
+   面向使用者的模板不带。
 5. compat 包的头文件测试放在 mwrap，是库的嵌套测试工程（第 6.3 节）；mcpp-index 对这类包不要求再写消费者测试。
-6. mcpp-index 里的全部 compat 描述符（213 个，含 `pkgs/e/` 的 1 个）迁入 `pkgs/compat/`，文件名为 `<名>.lua`
-   （与 `pkgs/mwrap/` 一致）。
-7. 描述符模式不复制进 mwrap 的文档：用链接指向 mcpp 与 mcpp-index 的权威文档，并用 `mcpp xpkg parse` 校验。
-8. 引擎侧的需求提为 mcpp 的 issue（第 9 节），不阻塞本方案。
+6. 同步不自动化：每次把 mwrap 新版本提交到 mcpp-index 时，由工具生成 PR 内容、skill 说明步骤、人来提交；
+   同一个 PR 同时更新 `pkgs/m/mwrap.lua` 与 `pkgs/mwrap-compat/`，并去掉 `mwrap.lua` 的 `extensions.autoupdate`。
+7. mcpp-index 里的镜像目录受保护：lint 发现被手改就失败；compat 问题和 PR 到 mwrap 仓库。
+8. 描述符模式不复制进 mwrap 的文档：链接到 mcpp 与 mcpp-index 的权威文档，并用 `mcpp xpkg parse` 校验。
+9. 引擎侧的需求提为 mcpp 的 issue（第 9 节），不阻塞本方案。
+
+被比较并放弃的做法：
+
+| 做法 | 放弃的原因 |
+|---|---|
+| 暂存后晋升，所有权归 mcpp-index | 有状态机和逐库的跨仓库 PR；新增库仍要等另一个仓库合并 |
+| mwrap 内部用带前缀的命名空间，提交 mcpp-index 时去掉前缀 | 使用者拿到的是标签的压缩包，其中 `mcpp.toml` 的依赖键也要改写，发布的提交与测试过的提交不同；改写点多（清单、锁文件、模板、文档）且错误只在使用者构建时出现 |
+| 命名空间拆分（`mwrap.compat` 与 `compat`） | 同一个库有两个身份，别的依赖拉 `compat.zlib`、mwrap 拉另一个，同一程序会链接两份实现；规范（`spec/mwrap.md`）要求在进入依赖图之前避免重复实现 |
+| home 级 `mcpp index add` 测试仓库内描述符 | 对已发布的同身份同版本不可靠（E8、E9）|
+| 包自带索引 | 引擎不支持（E4）|
 
 ## 6. 设计
 
 ### 6.1 归属与不变式
 
-- 一个 compat 描述符在任一时刻**只有一个归属**：暂存期归 mwrap，晋升之后归 mcpp-index。
-- 不变式 I1：暂存集合与已发布集合不相交（E2 的叠加只证明不同名时可并存；同一身份出现在两个索引里时的行为
-  【待验证】，按规范设计应报歧义，不依赖它）。
-- 不变式 I2：库的 `[feature-deps]` 里的每个 `compat.<名>`，要么在暂存集合里，要么已发布；在暂存集合里的，库必须是 `candidate`。
-- 需要已发布 compat 包的**新版本**（例如库要升级上游）：在 mcpp-index 里添加版本（它已有自动更新流程），mwrap 的
-  PR 等它合并。这是唯一仍要「先等另一个仓库」的情形，只发生在版本变化时；暂存同名描述符违反 I1，不允许。
+- **I1 闭合**：mwrap 的任何工程（库的测试、嵌套工程、模板、`tests/all-features`）在重定向后解析出的每个 compat 包，
+  包括 compat 描述符之间的传递依赖，都在 `mcpp/index` 里。重定向遮挡整个命名空间（E1），所以这是必要条件。
+  `tools/check_repo.py` 检查它（【提议】依赖关系取自 `mcpp xpkg parse` 或描述符的 `deps` 字段）。
+- **I2 唯一归属**：一个 compat 包要么在 `pkgs/compat/`，要么在 `pkgs/mwrap-compat/`，不同时在两处。
+- **I3 只新增**：同步只新增和更新镜像里的文件；描述符里已有的版本不删除；删除一个描述符需显式标志并单独评审。
+- 依赖一个**尚未归 mwrap 的**compat 包（包括它的新版本）：先把该包转给 mwrap（在 mcpp-index 里把文件从
+  `pkgs/compat/` 移到 `pkgs/mwrap-compat/`，同时去掉它的 `extensions.autoupdate`），再在 mwrap 的 `mcpp/index` 里
+  取同一份开始修改。这样 mwrap 不会依赖一个自己看不见的版本。
 
-### 6.2 mwrap 一侧的暂存索引 `mcpp/index/`
+### 6.2 mwrap 一侧的 `mcpp/index/`
 
 ```text
 mcpp/
   index/
     index.toml                      # 版本契约，同 mcpp-index：[index] min_mcpp
-    README.md                       # 这是暂存区，不是发布位置；规则见本文
-    pkgs/compat/<名>.lua            # 与晋升后在 mcpp-index 的内容逐字节相同
+    README.md                       # 说明：这里是 compat 描述符的源头；问题和 PR 提到本仓库；规则见本文
+    pkgs/compat/<名>.lua            # 与同步后在 mcpp-index 的 pkgs/mwrap-compat/<名>.lua 逐字节相同
   plugins/                          # 【提议】以后放构建插件，本方案不涉及
 ```
 
-- 描述符文件头写 CC0 声明（与 mcpp-index 的许可一致，避免晋升时的许可歧义）；`mcpp/index/README.md` 说明这一点。
+- 描述符保留 CC0 声明（与 mcpp-index 的许可一致）。
 - `mcpp/` 与 mcpp 的机器状态目录 `.mcpp/` 只差一个点，README 里注明两者不同；目录内不使用 `xpkgs/` 命名
-  （在 mcpp 的术语里它是已安装载荷的目录，不是描述符目录）。
-- 描述符写法遵循 mcpp-index 的模式：身份 `(namespace = "compat", name = "<名>")`、`xpm` 下载与 sha256、`mcpp` 段。
-  规范来源见第 6.8 节的链接；本仓库不复制。
+  （在 mcpp 的术语里它是已安装载荷的目录）。
+- 描述符写法遵循 mcpp-index 的模式；规范来源见第 6.8 节的链接，本仓库不复制。
+- 同步进 mcpp-index 的描述符里不保留 `extensions.autoupdate`：更新由 mwrap 一侧的「移动锁定版本」流程负责。
 
 ### 6.3 compat 包的头文件测试
 
@@ -136,118 +163,122 @@ mcpp/
 
 - **位置**：`modules/<库>/tests/tests/compat/`，一个嵌套测试工程：`mcpp.toml` **只依赖** `compat.<库>`（不依赖
   `mcpplibs.mwrap`），`tests/*.cpp` 用 `#include` 直接调用上游函数并断言。
-- **为什么放这里**，比较过的三处：
-
-  | 位置 | 评价 |
-  |---|---|
-  | `modules/<库>/tests/tests/compat/` | **采用**。`tools/test_module.py` 已经按 `tests/tests/*/mcpp.toml` 运行嵌套工程；`select_modules.py` 已把 `modules/<库>/` 映射到该库的 CI；晋升之后暂存文件被删除，测试仍在，且解析路径从暂存索引变成已发布索引，测试本身不变 |
-  | `mcpp/index/tests/` | 随暂存区一起消失，晋升之后测试就没有了；还要新增选择规则与 job |
-  | 顶层 `tests/compat/` | 顶层 `tests/` 在 `select_modules.py` 里只触发核心，不触发该库的 CI |
-
-- **何时要求**：依赖暂存描述符的库必须有；其余库可选（已发布的 compat 包在 mcpp-index 里通常已有消费者测试）。
-  `tools/check_repo.py` 检查前一种情形。
-- **mcpp-index 一侧**：这类包的测试在 mwrap，因此晋升 PR 不带 `tests/examples` 成员；在描述符里记录出处
-  （【提议】`extensions = { tested_by = { repo = "mcpplibs/mwrap", path = "modules/<库>/tests/tests/compat" } }`；
-  【待验证】解析器与 lint 是否接受该键，不接受则用头部注释代替）。mcpp-index 的贡献文档写明这条途径。
+- **为什么放这里**：`tools/test_module.py` 已经按 `tests/tests/*/mcpp.toml` 运行嵌套工程；`select_modules.py` 已把
+  `modules/<库>/` 映射到该库的 CI；测试不随目录移动而消失。比较过的另外两处：`mcpp/index/tests/`（要新增选择规则与
+  job）、顶层 `tests/compat/`（顶层 `tests/` 在 `select_modules.py` 里只触发核心，不触发该库的 CI）。
+- **何时要求**：新增的 compat 描述符必须有；已有的 36 个可选，逐步补。`tools/check_repo.py` 检查前一种情形。
+- **mcpp-index 一侧**：镜像里的包由 mwrap 承担测试，不要求 `tests/examples` 成员；mcpp-index 的 `pkgs/mwrap-compat/README.md`
+  与贡献文档写明这一点。
 
 ### 6.4 CI 与本地运行
 
-- 一个小工具（【提议】`tools/compat_index.py`）负责：`register`（把 `mcpp/index` 以 `mcpp index add staged <目录>`
-  加入当前 home，幂等）与 `unregister`（`mcpp index remove staged`）。E3 说明目录不需要是 git 仓库。
-- CI：核心、库、umbrella 三类 job 在安装工具之后、运行测试之前执行 `register`（放进 `setup-xlings` 动作的一个可选输入，
-  暂存目录有描述符时才执行）。runner 是一次性的，不需要清理。
-- 本地：`tools/test_module.py` 与 `tools/test_template.py` 在运行前 `register`、结束后 `unregister`（`finally`），
-  避免暂存索引长期留在开发者的 home 里。隔离的 `MCPP_HOME` 需要重新安装工具链，成本高，不作为默认。
-- 选择：`select_modules.py` 把 `mcpp/index/pkgs/compat/<名>.lua` 映射到 `[feature-deps]` 里依赖 `compat.<名>` 的库；
-  映射不到的、以及 `mcpp/index/index.toml`、`tools/compat_index.py` 的改动，选择全部。
+- 每个测试工程的 `mcpp.toml` 带 `[indices] compat = { path = "<相对路径>" }`，路径锚定在该清单所在目录
+  （库的测试工程 `../../../mcpp/index`，嵌套工程 `../../../../../mcpp/index`，`tests/all-features` `../../mcpp/index`）。
+  `tools/new_lib.py` 生成它，`tools/check_repo.py` 检查它存在且指向 `mcpp/index`。
+- `tools/test_template.py` 渲染模板后改写清单时追加 `[indices] compat = { path = "<mcpp/index 的绝对路径>" }`
+  （路径用 `as_posix()` 写成 TOML 字符串；绝对路径已验证有效，E11）。`templates/` 里的文件不带这一项。
+- 不需要 `mcpp index add`，不改开发者的 home，CI 里不需要新增注册步骤。
+- 选择：`select_modules.py` 把 `mcpp/index/pkgs/compat/<名>.lua` 映射到解析闭包含该包的库（依赖关系同 I1 的计算）；
+  映射不到的、以及 `mcpp/index/index.toml` 与注入工具的改动，选择全部。
 - 导出审计不变：它读上游归档头文件，与描述符来源无关。
 
-### 6.5 晋升流程
+### 6.5 提交 mwrap 新版本到 mcpp-index
 
-1. **库 PR（mwrap）**：封装、暂存描述符、compat 头文件测试、`status = "candidate"`。CI 通过。
-2. **晋升 PR（mcpp-index）**：由工具（【提议】`tools/compat_index.py promote <库>`）生成：把
-   `mcpp/index/pkgs/compat/<名>.lua` 原样放到 `pkgs/compat/<名>.lua`，加出处记录，先用 `mcpp xpkg parse` 校验；
-   工具**拒绝**覆盖已存在的描述符。该 PR 按 mcpp-index 自己的规则评审与测试。
-3. **收尾 PR（mwrap）**：晋升 PR 合并之后，删除暂存副本，库改为 `certified`；这是机械改动，可由同一个工具生成。
-4. **发布**：先于 mwrap 的发布完成第 2 步。`pkgs/m/mwrap.lua` 的自动更新机器人在标签之后开 PR，只要
-   compat 先已发布，它与本流程不冲突；因此**不把 compat 描述符与 mwrap 版本做成同一个 mcpp-index PR**。
+1. mwrap 打标签、发布。
+2. 同步工具（【提议】`tools/compat_index.py sync --index <mcpp-index 检出>`）在 mcpp-index 的检出里：
+   - 把 `mcpp/index/pkgs/compat/` 复制到 `pkgs/mwrap-compat/`：新增和修改的文件写入；某个名字已在 `pkgs/compat/`
+     时拒绝（I2，需先按第 6.1 节转给 mwrap）；拒绝删除（I3）；
+   - 更新 `pkgs/mwrap-compat/SYNC.toml`：来源仓库、mwrap 版本、目录哈希；
+   - 更新 `pkgs/m/mwrap.lua`：新版本、下载地址、sha256；删除 `extensions.autoupdate`；
+   - 对复制的文件运行 `mcpp xpkg parse` 与 mcpp-index 的 lint（有检出时）。
+3. 人读 diff，提交一个 PR；mcpp-index 评审与测试。
+4. skill `mwrap-add-library`（或新增的发布 skill）写明这一流程；不自动开 PR。
 
-### 6.6 发布门禁
+同一个 PR 里同时有 mwrap 版本与它的 compat，没有「版本可装但依赖缺失」的窗口。
 
-发布冻结时（需要联网，放在发布脚本，不放 PR 的 CI）：在**不含暂存索引的干净 home** 里，`mcpp.toml` 中每个
-`compat.<名>` 依赖都能以要求的版本解析。有一个解析不到，对应的库保持 `candidate`，本次发布拒绝它。
+### 6.6 发布前的检查
 
-### 6.7 mcpp-index 一侧：迁入 `pkgs/compat/`
+发布脚本在**不含重定向的干净 home** 里（只有已发布索引）确认：`mcpp/index` 的每个描述符与已发布镜像一致或是同步的
+新增；`mcpp.toml` 里每个 `compat.<名>` 依赖，在「已发布索引 + 本次要同步的内容」里能以要求的版本解析。
+需要联网，放在发布脚本，不放 PR 的 CI。
 
-- 范围：全部 213 个 `namespace = "compat"` 的描述符，一次提交里 `git mv`，文件名 `<名>.lua`，内容不变。
-  只迁一部分会让 compat 同时存在于两处，不采用。
-- 同一个 PR 更新写死的路径：`validate.yml` 里读取 `compat.ffmpeg` 描述符的步骤和注释、
-  `tools/compat-ffmpeg/gen_config.sh` 的默认输出、`tests/test_select_members.py` 的夹具、`docs/` 里的布局说明
-  （「`<x>` 是首字母」一类的描述改为「compat 在 `pkgs/compat/`」）。历史计划文档（`.agents/docs`、`docs/superpowers`）
-  是历史记录，不改。
-- 新增 lint：`namespace = "compat"` 的描述符必须在 `pkgs/compat/` 下，且该目录下只能是 compat（与 mwrap 的
-  身份 lint 同构）。
-- 约 288 个测试成员的 `[indices] compat = { path = "../../.." }` 指向仓库根，不受影响。
-- CI 代价：213 个描述符变化，按依赖图选成员，基本等于全量运行一次；这是一次性的。
-- 回退：纯重命名，`git revert` 即可。
-- 兼容：`pkgs/mwrap/`、`pkgs/mcpp/` 已证明客户端接受命名空间目录；在 `min_mcpp` 对应的最低版本上
-  【待验证】，迁移 PR 里用最低支持版本跑一次解析。
-- 顺序：迁移 PR **先于**本文第 6.5 节的晋升（晋升的目标路径是 `pkgs/compat/`）。
+### 6.7 mcpp-index 一侧的改动
+
+- **目录整理**（一次提交，纯重命名）：212 个在 `pkgs/c/`、1 个在 `pkgs/e/` 的 compat 描述符，按所有权移入
+  `pkgs/compat/`（约 177 个）与 `pkgs/mwrap-compat/`（第 3.3 节的 36 个加依赖闭包），文件名改为 `<名>.lua`，内容不变。
+  mwrap-compat 部分同时删除 `extensions.autoupdate`。
+- **同一个 PR 更新写死的路径**：`validate.yml` 里读取 `compat.ffmpeg` 的步骤与注释、`tools/compat-ffmpeg/gen_config.sh`
+  的默认输出、`tests/test_select_members.py` 的夹具、`docs/` 里的布局说明（「`<x>` 是首字母」一类的描述）。历史计划文档
+  （`.agents/docs`、`docs/superpowers`）不改。
+- **新增 lint**：
+  - `namespace = "compat"` 的描述符必须在 `pkgs/compat/` 或 `pkgs/mwrap-compat/`，且这两个目录下只能是 compat（I2 的检查）；
+  - `pkgs/mwrap-compat/` 的内容必须与 `SYNC.toml` 记录的目录哈希一致，被手改就失败，错误信息指向 mwrap 仓库；
+  - `pkgs/mwrap-compat/` 里不得有 `extensions.autoupdate`。
+- **两个 README**：`pkgs/mwrap-compat/README.md` 说明「由 mcpplibs/mwrap 同步，勿直接编辑；compat 的问题与 PR 提到 mwrap」；
+  `pkgs/compat/README.md` 说明哪些包归 mwrap、怎样转给 mwrap（第 6.1 节）。
+- **工具**：`tools/compat-ffmpeg`、`tools/gmp` 的再生成流水线随各自的包保留在 mcpp-index，除非该包转给 mwrap（转时一并迁走）。
+- CI 代价：213 个描述符的路径变化，按依赖图选成员，基本等于全量运行一次；一次性。
+- 兼容：`pkgs/mwrap/`、`pkgs/mcpp/` 已证明客户端接受命名空间目录；在 `min_mcpp` 对应的最低版本上【待验证】。
+- 顺序：这一步先于 mwrap 一侧的实现。
 
 ### 6.8 规范、文档与 skill
 
 - **规范（`spec/`，与 mcpp-index `docs/mwrap*.md` 字节镜像）**：本方案的规则属于集合自身的规则，写在本设计方案和
-  `docs/` 中，**不进规范**，因此不触发镜像的联动修改。若以后要把暂存规则写进规范，需两个仓库同时改。
-- `docs/collection.md`：新增「compat 描述符」一节（归属、不变式、状态与晋升）；准入里「`compat.<lib>` 已存在」
-  改为「已存在，或随库暂存」。
-- `docs/contributing.md`（及中文）：内置库的步骤里加「没有 `compat.<lib>` 时」：暂存、头文件测试、`candidate`、晋升。
+  `docs/` 中，**不进规范**，因此不触发镜像的联动修改。
+- `docs/collection.md`：新增「compat 描述符」一节（归属、不变式 I1–I3、同步）；准入里「`compat.<lib>` 已存在」
+  改为「已存在，或随库在 `mcpp/index` 里提交」。
+- `docs/contributing.md`（及中文）：内置库的步骤里加「没有 `compat.<lib>` 时」：写描述符、头文件测试、测试工程里的
+  `[indices]`；加「提交 mwrap 新版本到 mcpp-index」。
 - `docs/branch-protection.md`（及中文）：CI 触发表加 `mcpp/index/` 一行。
-- skill `mwrap-add-library`：把「没有 `compat.<lib>` 就停止」改为暂存流程；描述符编写只放链接（mcpp-index 的
-  `docs/repository-and-schema.md`、`docs/descriptor-examples.md`、其添加包的 skill，mcpp 的
+- skill `mwrap-add-library`：把「没有 `compat.<lib>` 就停止」改为写描述符的流程；描述符编写只放链接
+  （mcpp-index 的 `docs/repository-and-schema.md`、`docs/descriptor-examples.md`、其添加包的 skill，mcpp 的
   `docs/specs/package-identity.md`）和验证命令 `mcpp xpkg parse`。
 - 千库计划的说明（README 提示框、`docs/contributing.md`）：「mcpp-index 已有 `compat.<lib>`」的限定放宽为
-  「已有，或按暂存流程随库提交」；不适合的仍然拒收：复杂 compat 包、boost 分部件、系统库。
-- mcpp-index 的贡献文档：说明来自 mwrap 的 compat 包由 mwrap 承担测试，描述符里的出处记录是什么。
+  「已有，或按流程随库提交」；不适合的仍然拒收：复杂 compat 包、boost 分部件、系统库。
 
 ### 6.9 对千库计划的影响
 
 - 解除「必须先有 `compat.<lib>`」这一最大的前置限制：agent 可以在一个 PR 里交付封装、描述符与两类测试。
-- 每个缺 compat 的库仍然是两个仓库的两次评审（库 PR、晋升 PR）；评审容量与同时开放的 PR 数量需要限制，
-  这是计划本身要定的，不在本文范围。
-- compat 描述符的质量由 mcpp-index 的评审与 lint 兜底；mwrap 一侧至少保证 `mcpp xpkg parse` 通过且头文件测试通过。
+- 评审仍是一次（mwrap 的 PR）；mcpp-index 一侧只在提交 mwrap 新版本时做一次集中评审。
+- compat 描述符的质量在 mwrap 一侧至少由 `mcpp xpkg parse`、闭合检查和头文件测试兜底；mcpp-index 的 lint
+  在同步时再检查一次。
 
 ## 7. 风险与缓解
 
 | 风险 | 缓解 |
 |---|---|
-| 暂存与已发布同名，造成歧义 | I1；`check_repo.py` 检查暂存集合与（联网时）已发布集合；晋升工具拒绝覆盖 |
-| 暂存描述符长期不晋升 | 库保持 `candidate`，发布拒绝；门禁（6.6）兜底 |
-| 本地 `mcpp index add` 污染开发者的 home | 工具在 `finally` 里 `unregister`；文档注明 |
-| 迁入 `pkgs/compat/` 的 CI 代价大、路径遗漏 | 一次性；列出的写死路径一并更新；新 lint 防回退；纯重命名可回退 |
-| `tested_by` 键不被解析器或 lint 接受 | 退回头部注释；提前用 `mcpp xpkg parse` 与 lint 验证 |
-| 引擎行为变化（叠加语义、`mcpp index add` 对目录的支持） | 第 3.1 节实测记录；已向 mcpp 提出请求（第 9 节）；CI 里有一个暂存描述符的冒烟测试 |
-| 描述符许可歧义 | 暂存文件带 CC0 声明 |
-| 暂存描述符的下载地址来自 PR，CI 会下载并编译它 | `pull_request` 事件对来自 fork 的 PR 没有机密；描述符只允许上游官方发布地址并带 sha256；评审核对地址与摘要；晋升时 mcpp-index 的 lint 再校验一次 |
+| 镜像被直接改动，下次同步被覆盖 | `SYNC.toml` 的目录哈希 lint；README 指向 mwrap；紧急修复也走 mwrap 并做一次计划外同步 |
+| mwrap 发布节奏约束 compat 的更新 | 转给 mwrap 的只是 mwrap 依赖的部分；其余仍由 mcpp-index 自己的机器人和流程更新；计划外的同步是允许的 |
+| 转入镜像的包失去自动更新机器人 | 版本更新走 mwrap 的「移动锁定版本」流程；这是转入的代价，逐包决定是否值得转 |
+| 重定向遮挡整个命名空间，漏了一个依赖就解析失败 | I1 的闭合检查；`check_repo.py` 在 PR 阶段就报 |
+| 同步时才发现 mcpp-index 的 lint 失败 | 同步工具在有检出时本地先跑 lint；`mcpp xpkg parse` 在 mwrap 的 PR 阶段就跑 |
+| 每个测试工程的 `[indices]` 路径写错 | `new_lib.py` 生成，`check_repo.py` 检查；模板测试由工具注入 |
+| 暂存描述符的下载地址来自 PR，CI 会下载并编译它 | `pull_request` 事件对来自 fork 的 PR 没有机密；描述符只允许上游官方发布地址并带 sha256；评审核对地址与摘要；同步时 mcpp-index 的 lint 再校验 |
+| 描述符许可歧义 | 保留 CC0 声明 |
+| 同时进行的转入与 mcpp-index 的机器人更新冲突 | 转入时在 mcpp-index 一侧先去掉该文件的 `extensions.autoupdate`，且确认没有待合并的更新 PR |
 | 并行 PR 在共享的生成文件上冲突（`mcpp.toml`、`catalog.toml`、README 表格、`src/mwrap.cppm`） | 本文不解决；约定 rebase 后重新运行 `gen_*` 工具，不手工合并生成块 |
 
 ## 8. 分期
 
-1. **mcpp-index**：迁入 `pkgs/compat/`、新 lint、路径与文档更新、贡献文档里的出处说明。
-2. **mwrap（第一部分）**：`mcpp/index/` 暂存区、`tools/compat_index.py`（`register`、`unregister`、`check`）、CI 的
-   `register` 步骤、`select_modules.py` 映射、`check_repo.py` 的不变式与测试要求、文档与 skill、一个冒烟用的暂存描述符测试。
-3. **mwrap（第二部分）**：`promote` 子命令与收尾 PR 的生成、发布门禁（6.6）接入发布脚本。
-4. **mcpp（独立）**：叠加索引与包自带索引的请求，落地之后用它们替换 home 级的 `mcpp index add`，依赖键不变。
+1. **mcpp-index**：第 6.7 节：目录整理、路径与文档更新、新 lint、两个 README、初始的 `SYNC.toml`、`mwrap.lua` 去掉自动更新。
+2. **mwrap（实现）**：`mcpp/index/`（初始内容是第 3.3 节 36 个及闭包的描述符）、`tools/compat_index.py`（`check`：解析、闭合、
+   唯一归属；`sync`）、每个测试工程的 `[indices]`、`test_template.py` 的注入、`new_lib.py`、`check_repo.py`、
+   `select_modules.py`、文档与 skill、compat 头文件测试的第一批。
+3. **第一次同步**：随下一个 mwrap 版本，按第 6.5 节提交到 mcpp-index。
+4. **mcpp（独立）**：#1080 的请求落地之后，用「本地优先」的叠加条目取代每个工程里的整命名空间重定向，
+   闭合不变式 I1 随之放宽；依赖键与目录布局不变。
 
 ## 9. 向 mcpp 提出的请求
 
-mcpp-community/mcpp#1080：（A）项目级的叠加索引条目，语义是叠加而不是遮挡，同一身份两处出现时拒绝；
-（B）包自带索引，只用于解析该包自己的依赖，在 `mcpp.lock` 里记录，带清单下限。落地后，暂存索引可以随项目声明
-而不必修改 home；本方案的依赖键与目录布局不需要变化。
+mcpp-community/mcpp#1080：（A）项目级的叠加索引条目；（B）包自带索引；补充的评论（实测 E7–E11）说明本方案需要
+**本地优先**：路径索引里的身份与版本优先于默认索引，其余仍来自默认索引，由项目显式声明。落地后，mwrap 不必再让
+`mcpp/index` 包含图里的全部 compat 包。
 
 ## 10. 待验证与待决
 
-- 【待验证】`tested_by` 一类的 `extensions` 键是否被 mcpp-index 的解析与 lint 接受。
-- 【待验证】在仓库锁定的 mcpp 2026.12.12.1 与 `min_mcpp` 的最低版本上复测 E2、E3、E5；`mcpp index add` 在 macOS、Windows 上的行为。
-- 【待决】晋升 PR 由工具自动开，还是工具只生成文件、由人开 PR。
-- 【待决】`mcpp/index/README.md` 与 `docs/collection.md` 的措辞边界（哪些写在设计方案，哪些写在面向贡献者的文档）。
-- 【待决】对已发布 compat 包「需要新版本」的情形，mwrap 的 PR 在等待期间用什么状态（`candidate`，或 PR 保持 draft）。
+- 【待验证】在仓库锁定的 mcpp 2026.12.12.1 与 `min_mcpp` 的最低版本上复测 E1、E8、E11，以及 `pkgs/mwrap-compat/` 的识别。
+- 【待验证】`[indices]` 重定向在 macOS、Windows 上的行为，及 Windows 绝对路径写法。
+- 【待验证】闭合检查取依赖关系的办法：`mcpp xpkg parse` 的输出是否包含 `deps`，否则解析描述符的 `deps` 字段。
+- 【待决】紧急修复：只走 mwrap 加计划外同步，还是允许 mcpp-index 临时直接改并回灌。
+- 【待决】转入 mwrap 的下一批包：按什么标准逐包扩大（有 mwrap 依赖、机器人与镜像的处理已定）。
+- 【待决】`mcpp/index/README.md` 与 `docs/collection.md` 的措辞边界。
