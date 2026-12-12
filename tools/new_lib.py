@@ -129,6 +129,13 @@ def surface_toml(lib: str, arguments: argparse.Namespace, inline_upstream: bool)
     write(ROOT / "modules" / lib / "surface.toml", text)
 
 
+def document_url(source: str, file: str) -> str | None:
+    """The page of a file of the archive on GitHub, from the archive's address (`.../archive/<ref>.tar.gz`,
+    `.../archive/refs/tags/<tag>.tar.gz`); None for another host, which the author writes by hand."""
+    found = re.fullmatch(r"https://github\.com/([^/]+/[^/]+)/archive/(?:refs/tags/)?([^/]+?)\.(?:tar\.gz|zip)", source)
+    return f"https://github.com/{found.group(1)}/blob/{found.group(2)}/{file}" if found else None
+
+
 def builtin(lib: str, arguments: argparse.Namespace) -> None:
     archive = surface.fetch(arguments.source, arguments.sha256)
     record = [f"# Where modules/{lib} comes from. tools/check_repo.py checks the documents below.",
@@ -137,12 +144,13 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
               f'sha256   = "{arguments.sha256}"', f'provider = "compat.{lib}@{arguments.compat_version}"']
     for document in arguments.document:
         inside = Path(document)
-        kept = Path(*inside.parts[1:])  # without the archive's top directory
+        kept = Path(lib, *inside.parts[1:])  # upstreams/<lib>/<lib>/<file>, without the archive's top directory
         target = ROOT / "upstreams" / lib / kept
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(archive / inside, target)
+        url = document_url(arguments.source, Path(*inside.parts[1:]).as_posix())
         record += ["", "[[document]]", f'path   = "{kept.as_posix()}"',
-                   f'source = "TODO: the URL of {kept.as_posix()} at the release tag"',
+                   f'source = "{url or "TODO: the URL of " + kept.as_posix() + " at the release tag"}"',
                    f'sha256 = "{hashlib.sha256(target.read_bytes()).hexdigest()}"']
     write(ROOT / "upstreams" / lib / "upstream.toml", "\n".join(record) + "\n")
     surface_toml(lib, arguments, inline_upstream=False)
@@ -201,7 +209,8 @@ def main() -> int:
         raise SystemExit(f"{lib}: already a library of the collection")
     categories = [c["id"] for c in catalog.get("category", [])]
     if not promoting and arguments.category not in categories:
-        raise SystemExit(f"--category must be one of {', '.join(categories)}")
+        raise SystemExit(f"--category must be one of {', '.join(categories)} (catalog.toml); a library that fits none: "
+                         "add a [[category]] there in the same pull request")
     needed = {"builtin": ("title", "compat_version", "source", "sha256", "license", "header", "prefix", "document"),
               "standalone": () if promoting else ("title", "version", "upstream")}
     missing = [name for name in needed[arguments.kind]

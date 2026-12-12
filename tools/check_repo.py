@@ -152,6 +152,26 @@ def check_review(catalog: dict) -> None:
             error(f".github/rulesets/main.json requires the check {context!r}, which no job of ci.yml reports")
 
 
+def check_github_yaml() -> None:
+    """The issue forms and the workflows parse (GitHub refuses a form it cannot read, and says so only when someone opens it).
+    Uses PyYAML when the interpreter has it; the rest of this file reads workflows without a YAML library, so without it
+    this check is skipped."""
+    try:
+        import yaml
+    except ImportError:
+        return
+    for path in sorted((ROOT / ".github").glob("ISSUE_TEMPLATE/*.yml")) + sorted((ROOT / ".github").glob("workflows/*.yml")):
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as problem:
+            mark = getattr(problem, "problem_mark", None)
+            where = f" at line {mark.line + 1}" if mark else ""
+            error(f"{path.relative_to(ROOT)} does not parse{where}: {getattr(problem, 'problem', None) or problem}")
+            continue
+        if path.parent.name == "ISSUE_TEMPLATE" and not (isinstance(data, dict) and {"name", "description", "body"} <= data.keys()):
+            error(f"{path.relative_to(ROOT)} is not an issue form (name, description and body)")
+
+
 def workflow_jobs(path: Path) -> dict:
     """The jobs of a workflow, read without a YAML library: each job is a two-space key under `jobs:` and its
     `name:` the first line below it that says so."""
@@ -449,6 +469,7 @@ def main() -> int:
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
     check_review(load_toml(ROOT / "catalog.toml"))
+    check_github_yaml()
     check_tests()
     import compat_index
     for problem in compat_index.check(parse=True):

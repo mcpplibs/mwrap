@@ -74,7 +74,7 @@ Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the d
 and the upstream ships headers only, with no module support today. An upstream that already ships C++ modules is added to
 mcpp-index directly, as `fmtlib.fmt` and `nlohmann.json` are, and does not go through mwrap. It is infrastructure (compression,
 hashing and cryptography, parsing and serialization, databases, networking, text and encodings, image and audio codecs, memory and
-concurrency, mathematics and geometry, scripting, system), not an application; it is maintained, under a license compatible with
+concurrency, mathematics and geometry, scripting, system, machine learning and LLM infrastructure, tokenizers and vector search, agent protocols), not an application; it is maintained, under a license compatible with
 the Apache-2.0 wrapper.
 
 How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews
@@ -86,6 +86,11 @@ maintainer is by [application](maintainers.md#applying).
 A manifest that names the collection and a `mcpplibs.mwrap.<lib>` package of a listed library in one table quotes one of the two
 keys (`"mcpplibs.mwrap" = { ... }`), as TOML cannot hold a value and a table under the same name; otherwise the keys stay
 unquoted.
+
+An upstream's own contribution policy (some refuse contributions made with an AI) binds what is sent to that upstream; it does not
+bind a wrapper, which keeps the upstream's licence and notices and does not change its code, and it is no part of the admission.
+mwrap welcomes an agent and a person working together on issues and pull requests, and asks that a person confirms and accepts the
+result ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
 
 ## The simple official repositories moved in
 
@@ -141,6 +146,14 @@ Releases keep a fixed cadence and a freeze in which every library passes on Linu
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
 A standalone library's version is its own repository's; the collection does not lock it.
+
+### An upstream with no tag
+
+An upstream with no tag or release is pinned to a commit archive at the upstream's own address, and versioned by the commit's date,
+`YYYY.M.D` (`YYYY.M.D.N` for a second commit that day). A descriptor's `url` is one string, the upstream's own archive: never a fork or
+a personal address, and no `{ GLOBAL, CN }` table, because a maintainer adds the CN mirror (gitcode `mcpp-res`) from time to time and the
+developer does not. No descriptor has `extensions.autoupdate`: a pin moves by hand, with the collection. If an upstream offers no archive
+at all (rare), say so in the add-a-library issue and the repository maintainer decides.
 
 ## States
 

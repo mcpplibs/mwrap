@@ -1,0 +1,56 @@
+"""python3 -m unittest discover -s tools/tests"""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from mwrap_repo import has_sources, module_names  # noqa: E402
+from new_lib import document_url  # noqa: E402
+
+
+class Modules(unittest.TestCase):
+    def test_a_directory_of_build_leftovers_is_not_a_library(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "modules" / "real" / "src").mkdir(parents=True)
+            (root / "modules" / "real" / "src" / "real.cppm").write_text("x")
+            (root / "modules" / "gone" / "tests" / "target").mkdir(parents=True)
+            (root / "modules" / "gone" / "tests" / "target" / "obj.o").write_text("x")
+            (root / "modules" / "gone" / "tests" / ".mcpp").mkdir()
+            (root / "modules" / "gone" / "tests" / "mcpp.lock").write_text("x")
+            self.assertEqual(module_names(root), ["real"])
+            self.assertFalse(has_sources(root / "modules" / "gone"))
+
+    def test_a_test_project_alone_is_a_library_in_the_making(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "modules" / "new" / "tests").mkdir(parents=True)
+            (root / "modules" / "new" / "tests" / "mcpp.toml").write_text("x")
+            self.assertEqual(module_names(root), ["new"])
+
+
+class Scaffold(unittest.TestCase):
+    def test_a_document_url_from_a_github_archive(self):
+        self.assertEqual(document_url("https://github.com/nothings/stb/archive/2186693.tar.gz", "LICENSE"),
+                         "https://github.com/nothings/stb/blob/2186693/LICENSE")
+        self.assertEqual(document_url("https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz", "README"),
+                         "https://github.com/madler/zlib/blob/v1.3.2/README")
+
+    def test_another_host_is_left_to_the_author(self):
+        self.assertIsNone(document_url("https://example.org/x.tar.gz", "README"))
+
+
+class ReadmeOrder(unittest.TestCase):
+    def test_rows_and_categories_are_alphabetical(self):
+        from gen_readme import alphabetical, categories_in_order
+        rows = [{"title": "zlib", "name": "zlib"}, {"title": "Basis Universal", "name": "basis_universal"},
+                {"title": "libpng", "name": "libpng"}]
+        self.assertEqual([e["name"] for e in alphabetical(rows)], ["basis_universal", "libpng", "zlib"])
+        categories = [{"id": "ui", "en": "GUI and platform"}, {"id": "image", "en": "Images"}, {"id": "agent", "en": "Agents and protocols"}]
+        self.assertEqual([c["id"] for c in categories_in_order({"category": categories})], ["agent", "ui", "image"])
+
+
+if __name__ == "__main__":
+    unittest.main()

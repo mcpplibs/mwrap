@@ -1,0 +1,75 @@
+name: Add a library
+description: Propose a library for the mwrap collection (one issue, then one pull request that closes it)
+title: "add: <library>"
+labels: ["add-library"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue for one library; then one pull request that closes it. The rules are in
+        [the collection](https://github.com/mcpplibs/mwrap/blob/main/docs/collection.md#how-a-library-joins) and the way in is
+        [contributing](https://github.com/mcpplibs/mwrap/blob/main/docs/contributing.md). An agent may work on it with you: it
+        prepares the pull request, you confirm it.
+  - type: input
+    id: library
+    attributes:
+      label: Library and upstream
+      description: "Name, upstream URL and the version or commit to pin (an upstream without tags: a commit, versioned by its date)"
+      placeholder: "stb, https://github.com/nothings/stb, commit 21866938dc82 (2026-12-11)"
+    validations:
+      required: true
+  - type: textarea
+    id: known
+    attributes:
+      label: Known
+      description: "Upstream stars (about 1000+), or the standing of an older infrastructure project that is not on GitHub; or your own `-m` repository (link, stars; about 100+) over an upstream that ships headers only"
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: C++ modules upstream
+      description: An upstream that already ships C++ modules goes to mcpp-index directly
+      options:
+        - None today
+        - It has them (this is not for mwrap)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: "Complex means vendored sources, `build.mcpp`, patches, build-time tools or target-dependent dependencies"
+      options:
+        - Not complex (built in, over a compat.<lib> package)
+        - Complex (a repository of its own, only listed here)
+    validations:
+      required: true
+  - type: input
+    id: own
+    attributes:
+      label: Your own wrapper, if any
+      description: "`<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, in mcpp-index or not"
+  - type: input
+    id: submitter
+    attributes:
+      label: Submitter and associate maintainer
+      description: "Your GitHub login. The submitter is the library's associate maintainer after it is added; say so here if someone else should be, or nobody."
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: "The agent that works on this with you, or `none`"
+      placeholder: "Claude Code, Codex, none ..."
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: "Its model id, or `none`"
+      placeholder: "claude-sonnet-5-5, none ..."
+    validations:
+      required: true

@@ -19,6 +19,8 @@ The collection is kept up by its contributors; this page is the way in.
 |---|---|
 | [@Sunrisepeak](https://github.com/Sunrisepeak) | specification, tools, CI, admission, releases |
 
+The repository maintainer also does the periodic work no developer is asked to do: adds the CN mirrors of the descriptors, and reads the issue the weekly full run opens when it fails.
+
 A standalone library is maintained in its own repository, `mcpplibs/<lib>-m`, by that repository's maintainers; the rest of this
 page is about the built-in libraries.
 

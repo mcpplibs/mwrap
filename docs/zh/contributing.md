@@ -24,13 +24,26 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 
 ### 千库计划
 
-[千库计划](../../README.zh.md)欢迎用 agent 的闲置额度来加库：周额度快要重置、用不完的时候，让 agent 按上面的 skill，
-把一个知名的 C 或 C++ 库封装成模块；mcpp-index 里没有它的 `compat.<lib>` 时，描述符写在同一个 PR 里。每个库的做法和别的库一样，规则不变：
+[千库计划](../../README.zh.md)欢迎用 agent 的闲置额度来加库：周额度快要重置、用不完的时候，给 agent 上面的 skill，再给一个、几个或不给库名：
+让它自己找活时，先取打开着、还没有 PR 的[加库 issue](https://github.com/mcpplibs/mwrap/labels/add-library)（先核对 issue 要的库符合规则），
+没有了才自己找知名库。每个库的规则和别的库一样；mcpp-index 里没有它的 `compat.<lib>` 时，描述符写在同一个 PR 里：
 
 - 先看 `catalog.toml`、打开的 issue 和 PR，避免两个 agent 写同一个库；一个库一个 issue、一个 PR。
-- skill 的收录判断说"不收"，就停下，不提交。
-- 提交之前，作者本人把全部内容读一遍，并在本地用 GCC 和 Clang 跑过测试；无论谁写的，这是 [PR 模板](../../.github/pull_request_template.md)要作者确认的。
+- 一次加多个库就是多个 PR，一个接一个：每个都从 `origin/main` 起，CI 绿了再做下一个；最后 agent 给你一张 PR 清单，
+  写明每个的状态（draft、CI）和要读什么。
+- 收录判断说"不收"，agent 就停下，并在 issue 上说明原因。
 - 规则不适用的地方，写在 PR 的 Deviations 一节，不要悄悄绕过。
+
+### 谁做的，谁验收
+
+mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并验收结果**。上游自己的贡献政策（有些上游拒绝用 AI 做的贡献）约束的是向那个上游提交的内容，
+不约束封装：封装保留上游的许可证和声明、不改上游代码；这类政策不带进本仓库。
+
+- 用 agent 做的 PR 是 **draft**，描述里写 `Agent:` 和 `Model:`（模板里有这两行，issue 表单也会问）。机器人据此或据 agent 的提交署名打上 `ai`；
+  `human` 是纯人工，`ai-and-human` 是人审过并接受的。标签是透明度，不是门槛。
+- 作者读完全部内容、看过 CI，把 PR 从 draft 点成 "Ready for review"，或评论 `/reviewed`，就是确认。机器人记下提交和 CI 状态，`ai` 变成 `ai-and-human`；
+  然后由 code owner 审（见[审阅与 CI](branch-protection.md)）。
+- 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 macOS 和 Windows 上再跑一遍。
 
 ## 内置库
 
@@ -45,7 +58,9 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
      --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
-   它写出 `upstreams/<lib>/`（每份文档的 `source` URL 需手填）、`modules/<lib>/surface.toml`、测试工程、
+   `--category` 取 `catalog.toml` 里 `[[category]]` 的某个 `id`，按这个库主要是做什么的来选；都不合适，就在同一个 PR 里给 `catalog.toml` 加一个新的 `[[category]]`。
+
+   它写出 `upstreams/<lib>/`（每份文档的 `source` URL 由 GitHub 归档地址生成，请核对）、`modules/<lib>/surface.toml`、测试工程、
    带 `compat.<lib>` 依赖的 feature、名单记录（文档由根清单的 glob `upstreams/*/**` 部署），以及 `src/<lib>.cppm`、`src/macros.cppm` 的草稿。
 2. 审草稿。`python3 tools/surface.py check <lib>` 列出剩下的名字：
    - 不是常量表达式的对象式宏，改为对应类型的 `inline const`；
@@ -85,6 +100,10 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
   `mcpp xpkg parse mcpp/index/pkgs/compat/<名>.lua` 检查，并补上它的头文件测试：嵌套工程
   `modules/<lib>/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
   清单里有和库自己的测试一样的 `[indices]`。
+
+本仓库写的描述符里：`url` 只写一个字符串，即上游自己的归档（不写 `{ GLOBAL, CN }` 表：CN 镜像，即 gitcode `mcpp-res`，由维护者不定期按
+[mcpp-index 的 cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) 添加）；不写 `extensions.autoupdate`；
+没有 tag 或 release 的上游，固定到提交归档，版本取提交日期（[详情](collection.md#没有-tag-的上游)）。
 
 `python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
 （测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有
@@ -202,3 +221,4 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `.xlings.json` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台：测试工程、嵌套测试工程、该库的模板。
+- 每周一对 `main` 做一次全量运行（`ci.yml`）；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue。

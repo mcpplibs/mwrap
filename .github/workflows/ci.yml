@@ -5,7 +5,8 @@ name: CI
 # one (tools/select_modules.py decides). Documents, the templates of issues and pull
 # requests, CODEOWNERS and the rulesets test nothing beyond the records job. A manual
 # run tests everything, or the libraries it names; a fork runs it the same way
-# (docs/branch-protection.md).
+# (docs/branch-protection.md). Every Monday the whole collection is tested on `main` (the schedule below),
+# and a failure opens or updates an issue, so a library that broke on its own is found without a pull request.
 # The workflow always starts, whatever a change touches: the check that branch protection
 # names, `CI`, is reported by its last job, which a path filter on the workflow would leave out.
 
@@ -14,6 +15,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:
     inputs:
       modules:
@@ -64,6 +67,7 @@ jobs:
         run: |
           case "$GITHUB_EVENT_NAME" in
             workflow_dispatch) python3 tools/select_modules.py --modules "$MODULES" ;;
+            schedule)          python3 tools/select_modules.py --modules all ;;
             # The checkout is the merge commit: its first parent is the base.
             pull_request)      python3 tools/select_modules.py --base 'HEAD^1' ;;
             *)                 python3 tools/select_modules.py --base "$BEFORE" ;;
@@ -229,3 +233,31 @@ jobs:
           case " $RESULTS " in
             *" failure "*|*" cancelled "*) exit 1 ;;
           esac
+
+  # The Monday run is the only one nobody is waiting for: say so when it fails (one open issue, updated each week).
+  weekly-report:
+    name: weekly run report
+    needs: [done]
+    if: always() && github.event_name == 'schedule' && needs.done.result != 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create weekly-run --repo "$GITHUB_REPOSITORY" --color d93f0b \
+            --description "The weekly full run of main failed" 2>/dev/null || true
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label weekly-run --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "The weekly full run failed again: $RUN_URL"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label weekly-run \
+              --title "The weekly full run of main failed" \
+              --body "The full run of every library on every leg failed: $RUN_URL
+
+          Open the failed jobs, find the library, and fix it in a pull request of its own. This issue stays open until a weekly run passes."
+          fi
