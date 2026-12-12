@@ -16,10 +16,12 @@
 //   - each `static const` object of the headers equals, byte for byte and in
 //     type, the module's constant of the same name.
 #include <mwrap/box2d/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.box2d;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::box2d::macros;
 namespace b = mcpplibs::mwrap::box2d;
@@ -141,21 +143,21 @@ static_assert(std::is_same_v<decltype(b::b2Mat22_zero), const ::b2Mat22>);
 static_assert(std::is_same_v<decltype(b::b2Pos_zero), const ::b2Pos>);
 static_assert(std::is_same_v<decltype(b::b2WorldTransform_identity), const ::b2WorldTransform>);
 
-TEST(StaticConstants, SameBytes) {
-    EXPECT_EQ(std::memcmp(&b::b2_emptySimplexCache, &::b2_emptySimplexCache, sizeof(::b2SimplexCache)), 0) << "b2_emptySimplexCache";
-    EXPECT_EQ(std::memcmp(&b::b2_nullWorldId, &::b2_nullWorldId, sizeof(::b2WorldId)), 0) << "b2_nullWorldId";
-    EXPECT_EQ(std::memcmp(&b::b2_nullBodyId, &::b2_nullBodyId, sizeof(::b2BodyId)), 0) << "b2_nullBodyId";
-    EXPECT_EQ(std::memcmp(&b::b2_nullShapeId, &::b2_nullShapeId, sizeof(::b2ShapeId)), 0) << "b2_nullShapeId";
-    EXPECT_EQ(std::memcmp(&b::b2_nullChainId, &::b2_nullChainId, sizeof(::b2ChainId)), 0) << "b2_nullChainId";
-    EXPECT_EQ(std::memcmp(&b::b2_nullJointId, &::b2_nullJointId, sizeof(::b2JointId)), 0) << "b2_nullJointId";
-    EXPECT_EQ(std::memcmp(&b::b2_nullContactId, &::b2_nullContactId, sizeof(::b2ContactId)), 0) << "b2_nullContactId";
-    EXPECT_EQ(std::memcmp(&b::b2Vec2_zero, &::b2Vec2_zero, sizeof(::b2Vec2)), 0) << "b2Vec2_zero";
-    EXPECT_EQ(std::memcmp(&b::b2Rot_identity, &::b2Rot_identity, sizeof(::b2Rot)), 0) << "b2Rot_identity";
-    EXPECT_EQ(std::memcmp(&b::b2Transform_identity, &::b2Transform_identity, sizeof(::b2Transform)), 0) << "b2Transform_identity";
-    EXPECT_EQ(std::memcmp(&b::b2Mat22_zero, &::b2Mat22_zero, sizeof(::b2Mat22)), 0) << "b2Mat22_zero";
-    EXPECT_EQ(std::memcmp(&b::b2Pos_zero, &::b2Pos_zero, sizeof(::b2Pos)), 0) << "b2Pos_zero";
-    EXPECT_EQ(std::memcmp(&b::b2WorldTransform_identity, &::b2WorldTransform_identity, sizeof(::b2WorldTransform)), 0) << "b2WorldTransform_identity";
-}
+UTest static_constants_same_bytes{"same bytes", tag{"static constants"}, [] {
+    expect(eq(std::memcmp(&b::b2_emptySimplexCache, &::b2_emptySimplexCache, sizeof(::b2SimplexCache)), 0)) << "b2_emptySimplexCache";
+    expect(eq(std::memcmp(&b::b2_nullWorldId, &::b2_nullWorldId, sizeof(::b2WorldId)), 0)) << "b2_nullWorldId";
+    expect(eq(std::memcmp(&b::b2_nullBodyId, &::b2_nullBodyId, sizeof(::b2BodyId)), 0)) << "b2_nullBodyId";
+    expect(eq(std::memcmp(&b::b2_nullShapeId, &::b2_nullShapeId, sizeof(::b2ShapeId)), 0)) << "b2_nullShapeId";
+    expect(eq(std::memcmp(&b::b2_nullChainId, &::b2_nullChainId, sizeof(::b2ChainId)), 0)) << "b2_nullChainId";
+    expect(eq(std::memcmp(&b::b2_nullJointId, &::b2_nullJointId, sizeof(::b2JointId)), 0)) << "b2_nullJointId";
+    expect(eq(std::memcmp(&b::b2_nullContactId, &::b2_nullContactId, sizeof(::b2ContactId)), 0)) << "b2_nullContactId";
+    expect(eq(std::memcmp(&b::b2Vec2_zero, &::b2Vec2_zero, sizeof(::b2Vec2)), 0)) << "b2Vec2_zero";
+    expect(eq(std::memcmp(&b::b2Rot_identity, &::b2Rot_identity, sizeof(::b2Rot)), 0)) << "b2Rot_identity";
+    expect(eq(std::memcmp(&b::b2Transform_identity, &::b2Transform_identity, sizeof(::b2Transform)), 0)) << "b2Transform_identity";
+    expect(eq(std::memcmp(&b::b2Mat22_zero, &::b2Mat22_zero, sizeof(::b2Mat22)), 0)) << "b2Mat22_zero";
+    expect(eq(std::memcmp(&b::b2Pos_zero, &::b2Pos_zero, sizeof(::b2Pos)), 0)) << "b2Pos_zero";
+    expect(eq(std::memcmp(&b::b2WorldTransform_identity, &::b2WorldTransform_identity, sizeof(::b2WorldTransform)), 0)) << "b2WorldTransform_identity";
+}};
 
 namespace {
 
@@ -206,60 +208,60 @@ struct LengthUnits {
 }  // namespace
 
 // ── values that read b2_lengthUnitsPerMeter ─────────────────────────────────
-TEST(LengthUnitValues, FollowTheLengthUnit) {
+UTest length_unit_values_follow_the_length_unit{"follow the length unit", tag{"length unit values"}, [] {
     auto check = [] {
         auto raw_B2_HUGE = B2_HUGE;
 #pragma push_macro("B2_HUGE")
 #undef B2_HUGE
         static_assert(std::is_same_v<decltype(m::B2_HUGE()), decltype(raw_B2_HUGE)>);
-        EXPECT_EQ(m::B2_HUGE(), raw_B2_HUGE) << "B2_HUGE";
+        expect(eq(m::B2_HUGE(), raw_B2_HUGE)) << "B2_HUGE";
 #pragma pop_macro("B2_HUGE")
         auto raw_B2_LINEAR_SLOP = B2_LINEAR_SLOP;
 #pragma push_macro("B2_LINEAR_SLOP")
 #undef B2_LINEAR_SLOP
         static_assert(std::is_same_v<decltype(m::B2_LINEAR_SLOP()), decltype(raw_B2_LINEAR_SLOP)>);
-        EXPECT_EQ(m::B2_LINEAR_SLOP(), raw_B2_LINEAR_SLOP) << "B2_LINEAR_SLOP";
+        expect(eq(m::B2_LINEAR_SLOP(), raw_B2_LINEAR_SLOP)) << "B2_LINEAR_SLOP";
 #pragma pop_macro("B2_LINEAR_SLOP")
         auto raw_B2_SPECULATIVE_DISTANCE = B2_SPECULATIVE_DISTANCE;
 #pragma push_macro("B2_SPECULATIVE_DISTANCE")
 #undef B2_SPECULATIVE_DISTANCE
         static_assert(std::is_same_v<decltype(m::B2_SPECULATIVE_DISTANCE()), decltype(raw_B2_SPECULATIVE_DISTANCE)>);
-        EXPECT_EQ(m::B2_SPECULATIVE_DISTANCE(), raw_B2_SPECULATIVE_DISTANCE) << "B2_SPECULATIVE_DISTANCE";
+        expect(eq(m::B2_SPECULATIVE_DISTANCE(), raw_B2_SPECULATIVE_DISTANCE)) << "B2_SPECULATIVE_DISTANCE";
 #pragma pop_macro("B2_SPECULATIVE_DISTANCE")
         auto raw_B2_CONTACT_RECYCLE_DISTANCE = B2_CONTACT_RECYCLE_DISTANCE;
 #pragma push_macro("B2_CONTACT_RECYCLE_DISTANCE")
 #undef B2_CONTACT_RECYCLE_DISTANCE
         static_assert(std::is_same_v<decltype(m::B2_CONTACT_RECYCLE_DISTANCE()), decltype(raw_B2_CONTACT_RECYCLE_DISTANCE)>);
-        EXPECT_EQ(m::B2_CONTACT_RECYCLE_DISTANCE(), raw_B2_CONTACT_RECYCLE_DISTANCE) << "B2_CONTACT_RECYCLE_DISTANCE";
+        expect(eq(m::B2_CONTACT_RECYCLE_DISTANCE(), raw_B2_CONTACT_RECYCLE_DISTANCE)) << "B2_CONTACT_RECYCLE_DISTANCE";
 #pragma pop_macro("B2_CONTACT_RECYCLE_DISTANCE")
         auto raw_B2_MAX_AABB_MARGIN = B2_MAX_AABB_MARGIN;
 #pragma push_macro("B2_MAX_AABB_MARGIN")
 #undef B2_MAX_AABB_MARGIN
         static_assert(std::is_same_v<decltype(m::B2_MAX_AABB_MARGIN()), decltype(raw_B2_MAX_AABB_MARGIN)>);
-        EXPECT_EQ(m::B2_MAX_AABB_MARGIN(), raw_B2_MAX_AABB_MARGIN) << "B2_MAX_AABB_MARGIN";
+        expect(eq(m::B2_MAX_AABB_MARGIN(), raw_B2_MAX_AABB_MARGIN)) << "B2_MAX_AABB_MARGIN";
 #pragma pop_macro("B2_MAX_AABB_MARGIN")
     };
     check();
     LengthUnits pixels(32.0f);
     check();
-}
+}};
 
 // ── computation macros ──────────────────────────────────────────────────────
-TEST(MacroFunctions, B2_IS_NULL) {
+UTest macro_functions_b2_is_null{"b2 is null", tag{"macro functions"}, [] {
     unary([](auto id) {
         static_assert(std::is_same_v<decltype(B2_IS_NULL(id)), decltype((m::B2_IS_NULL)(id))>);
-        EXPECT_EQ(B2_IS_NULL(id), (m::B2_IS_NULL)(id));
+        expect(eq(B2_IS_NULL(id), (m::B2_IS_NULL)(id)));
     });
-}
-TEST(MacroFunctions, B2_IS_NON_NULL) {
+}};
+UTest macro_functions_b2_is_non_null{"b2 is non null", tag{"macro functions"}, [] {
     unary([](auto id) {
         static_assert(std::is_same_v<decltype(B2_IS_NON_NULL(id)), decltype((m::B2_IS_NON_NULL)(id))>);
-        EXPECT_EQ(B2_IS_NON_NULL(id), (m::B2_IS_NON_NULL)(id));
+        expect(eq(B2_IS_NON_NULL(id), (m::B2_IS_NON_NULL)(id)));
     });
-}
-TEST(MacroFunctions, B2_ID_EQUALS) {
+}};
+UTest macro_functions_b2_id_equals{"b2 id equals", tag{"macro functions"}, [] {
     binary([](auto id1, auto id2) {
         static_assert(std::is_same_v<decltype(B2_ID_EQUALS(id1, id2)), decltype((m::B2_ID_EQUALS)(id1, id2))>);
-        EXPECT_EQ(B2_ID_EQUALS(id1, id2), (m::B2_ID_EQUALS)(id1, id2));
+        expect(eq(B2_ID_EQUALS(id1, id2), (m::B2_ID_EQUALS)(id1, id2)));
     });
-}
+}};

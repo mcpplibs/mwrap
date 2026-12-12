@@ -13,7 +13,6 @@ adopted = [
     "glfw",
     "glx-runtime",
     "godot-cpp",
-    "gtest",
     "harfbuzz",
     "imgui",
     "khrplatform",

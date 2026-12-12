@@ -7,7 +7,7 @@ version = "0.0.0"
 mcpplibs.mwrap = { path = "../../..", features = ["libwebp"] }
 
 [dev-dependencies]
-compat.gtest = "1.15.2"
+mcpplibs.mtest = "0.11.6"
 
 [test]
 # Not the nested projects' sources: each is a test project of its own.

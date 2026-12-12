@@ -5,10 +5,12 @@
 // While a header's macro is defined it expands even inside a qualified name,
 // so `macros::PNG_COLOR_TYPE_RGB` is only reachable with the macro set aside.
 #include <mwrap/libpng/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.libpng;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 constexpr int raw_rgb = PNG_COLOR_TYPE_RGB;
@@ -222,11 +224,11 @@ int read_header_or_fail(png_structp png, png_infop info) {
 }
 }  // namespace
 
-TEST(HeaderMix, SameEntitiesAndValues) {
+UTest header_mix_same_entities_and_values{"same entities and values", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::png_create_read_struct), png_structp (*)(png_const_charp, png_voidp, png_error_ptr, png_error_ptr)>);
     static_assert(std::is_same_v<png_image, ::png_image> && std::is_same_v<png_struct, ::png_struct_def>);
     // The library's version, read through the header's macro and the module's constant.
-    EXPECT_STREQ(png_libpng_ver, PNG_LIBPNG_VER_STRING);  // the header's: a call
+    expect(eq(std::string_view{png_libpng_ver}, std::string_view{PNG_LIBPNG_VER_STRING}));  // the header's: a call
     // The error path in its macro form: a truncated signature, png_error, longjmp.
     const png_byte not_png[] = {137, 'P', 'N', 'G', 13, 10, 26, 10, 0, 0, 0, 13, 'I', 'H', 'D', 'R', 0};
     png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
@@ -239,27 +241,27 @@ TEST(HeaderMix, SameEntitiesAndValues) {
         s->p += n;
         s->n -= n;
     });
-    EXPECT_EQ(read_header_or_fail(png, info), 1);
+    expect(eq(read_header_or_fail(png, info), 1));
     png_destroy_read_struct(&png, &info, nullptr);
-}
+}};
 
-TEST(HeaderMix, EveryFunctionLikeMacroAgreesWithItsMapping) {
+UTest header_mix_every_function_like_macro_agrees_with_its_mapping{"every function like macro agrees with its mapping", tag{"header mix"}, [] {
     std::mt19937 random(1643);
     const png_uint_32 formats[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0x10, 0x13, 0x20, 0x23, 0x33, 0x3b, 0x40, 0x41, 0x7f};
     for (png_uint_32 f : formats) {
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_SAMPLE_CHANNELS(f), by_module::w_PNG_IMAGE_SAMPLE_CHANNELS(f)) << "PNG_IMAGE_SAMPLE_CHANNELS " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_SAMPLE_CHANNELS(f), by_module::w_PNG_IMAGE_SAMPLE_CHANNELS(f))) << "PNG_IMAGE_SAMPLE_CHANNELS " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_SAMPLE_CHANNELS(f)), decltype(by_module::w_PNG_IMAGE_SAMPLE_CHANNELS(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f), by_module::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f)) << "PNG_IMAGE_SAMPLE_COMPONENT_SIZE " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f), by_module::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f))) << "PNG_IMAGE_SAMPLE_COMPONENT_SIZE " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f)), decltype(by_module::w_PNG_IMAGE_SAMPLE_COMPONENT_SIZE(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_SAMPLE_SIZE(f), by_module::w_PNG_IMAGE_SAMPLE_SIZE(f)) << "PNG_IMAGE_SAMPLE_SIZE " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_SAMPLE_SIZE(f), by_module::w_PNG_IMAGE_SAMPLE_SIZE(f))) << "PNG_IMAGE_SAMPLE_SIZE " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_SAMPLE_SIZE(f)), decltype(by_module::w_PNG_IMAGE_SAMPLE_SIZE(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f), by_module::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f)) << "PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f), by_module::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f))) << "PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f)), decltype(by_module::w_PNG_IMAGE_MAXIMUM_COLORMAP_COMPONENTS(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_PIXEL_CHANNELS(f), by_module::w_PNG_IMAGE_PIXEL_CHANNELS(f)) << "PNG_IMAGE_PIXEL_CHANNELS " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_PIXEL_CHANNELS(f), by_module::w_PNG_IMAGE_PIXEL_CHANNELS(f))) << "PNG_IMAGE_PIXEL_CHANNELS " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_PIXEL_CHANNELS(f)), decltype(by_module::w_PNG_IMAGE_PIXEL_CHANNELS(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f), by_module::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f)) << "PNG_IMAGE_PIXEL_COMPONENT_SIZE " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f), by_module::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f))) << "PNG_IMAGE_PIXEL_COMPONENT_SIZE " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f)), decltype(by_module::w_PNG_IMAGE_PIXEL_COMPONENT_SIZE(f))>);
-        EXPECT_EQ(by_macro::w_PNG_IMAGE_PIXEL_SIZE(f), by_module::w_PNG_IMAGE_PIXEL_SIZE(f)) << "PNG_IMAGE_PIXEL_SIZE " << f;
+        expect(eq(by_macro::w_PNG_IMAGE_PIXEL_SIZE(f), by_module::w_PNG_IMAGE_PIXEL_SIZE(f))) << "PNG_IMAGE_PIXEL_SIZE " << f;
         static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_PIXEL_SIZE(f)), decltype(by_module::w_PNG_IMAGE_PIXEL_SIZE(f))>);
         for (int n = 0; n < 50; ++n) {
             png_image i{};
@@ -268,51 +270,51 @@ TEST(HeaderMix, EveryFunctionLikeMacroAgreesWithItsMapping) {
             i.height = random() % 5000;
             i.colormap_entries = random() % 257;
             i.warning_or_error = random() % 4;
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_ROW_STRIDE(i), by_module::w_PNG_IMAGE_ROW_STRIDE(i)) << "PNG_IMAGE_ROW_STRIDE";
+            expect(eq(by_macro::w_PNG_IMAGE_ROW_STRIDE(i), by_module::w_PNG_IMAGE_ROW_STRIDE(i))) << "PNG_IMAGE_ROW_STRIDE";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_ROW_STRIDE(i)), decltype(by_module::w_PNG_IMAGE_ROW_STRIDE(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_SIZE(i), by_module::w_PNG_IMAGE_SIZE(i)) << "PNG_IMAGE_SIZE";
+            expect(eq(by_macro::w_PNG_IMAGE_SIZE(i), by_module::w_PNG_IMAGE_SIZE(i))) << "PNG_IMAGE_SIZE";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_SIZE(i)), decltype(by_module::w_PNG_IMAGE_SIZE(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_COLORMAP_SIZE(i), by_module::w_PNG_IMAGE_COLORMAP_SIZE(i)) << "PNG_IMAGE_COLORMAP_SIZE";
+            expect(eq(by_macro::w_PNG_IMAGE_COLORMAP_SIZE(i), by_module::w_PNG_IMAGE_COLORMAP_SIZE(i))) << "PNG_IMAGE_COLORMAP_SIZE";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_COLORMAP_SIZE(i)), decltype(by_module::w_PNG_IMAGE_COLORMAP_SIZE(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_DATA_SIZE(i), by_module::w_PNG_IMAGE_DATA_SIZE(i)) << "PNG_IMAGE_DATA_SIZE";
+            expect(eq(by_macro::w_PNG_IMAGE_DATA_SIZE(i), by_module::w_PNG_IMAGE_DATA_SIZE(i))) << "PNG_IMAGE_DATA_SIZE";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_DATA_SIZE(i)), decltype(by_module::w_PNG_IMAGE_DATA_SIZE(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i), by_module::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i)) << "PNG_IMAGE_COMPRESSED_SIZE_MAX";
+            expect(eq(by_macro::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i), by_module::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i))) << "PNG_IMAGE_COMPRESSED_SIZE_MAX";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i)), decltype(by_module::w_PNG_IMAGE_COMPRESSED_SIZE_MAX(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_PNG_SIZE_MAX(i), by_module::w_PNG_IMAGE_PNG_SIZE_MAX(i)) << "PNG_IMAGE_PNG_SIZE_MAX";
+            expect(eq(by_macro::w_PNG_IMAGE_PNG_SIZE_MAX(i), by_module::w_PNG_IMAGE_PNG_SIZE_MAX(i))) << "PNG_IMAGE_PNG_SIZE_MAX";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_PNG_SIZE_MAX(i)), decltype(by_module::w_PNG_IMAGE_PNG_SIZE_MAX(i))>);
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_FAILED(i), by_module::w_PNG_IMAGE_FAILED(i)) << "PNG_IMAGE_FAILED";
+            expect(eq(by_macro::w_PNG_IMAGE_FAILED(i), by_module::w_PNG_IMAGE_FAILED(i))) << "PNG_IMAGE_FAILED";
             static_assert(std::is_same_v<decltype(by_macro::w_PNG_IMAGE_FAILED(i)), decltype(by_module::w_PNG_IMAGE_FAILED(i))>);
             const png_uint_32 stride = random() % 100000;
-            EXPECT_EQ(by_macro::w_PNG_IMAGE_BUFFER_SIZE(i, stride), by_module::w_PNG_IMAGE_BUFFER_SIZE(i, stride));
+            expect(eq(by_macro::w_PNG_IMAGE_BUFFER_SIZE(i, stride), by_module::w_PNG_IMAGE_BUFFER_SIZE(i, stride)));
             const png_alloc_size_t b = random();
-            EXPECT_EQ(by_macro::w_PNG_ZLIB_MAX_SIZE(b), by_module::w_PNG_ZLIB_MAX_SIZE(b));
+            expect(eq(by_macro::w_PNG_ZLIB_MAX_SIZE(b), by_module::w_PNG_ZLIB_MAX_SIZE(b)));
         }
     }
     for (int p = 0; p < PNG_INTERLACE_ADAM7_PASSES; ++p) {
-        EXPECT_EQ(by_macro::w_PNG_PASS_START_ROW(p), by_module::w_PNG_PASS_START_ROW(p)) << "PNG_PASS_START_ROW " << p;
-        EXPECT_EQ(by_macro::w_PNG_PASS_START_COL(p), by_module::w_PNG_PASS_START_COL(p)) << "PNG_PASS_START_COL " << p;
-        EXPECT_EQ(by_macro::w_PNG_PASS_ROW_OFFSET(p), by_module::w_PNG_PASS_ROW_OFFSET(p)) << "PNG_PASS_ROW_OFFSET " << p;
-        EXPECT_EQ(by_macro::w_PNG_PASS_COL_OFFSET(p), by_module::w_PNG_PASS_COL_OFFSET(p)) << "PNG_PASS_COL_OFFSET " << p;
-        EXPECT_EQ(by_macro::w_PNG_PASS_ROW_SHIFT(p), by_module::w_PNG_PASS_ROW_SHIFT(p)) << "PNG_PASS_ROW_SHIFT " << p;
-        EXPECT_EQ(by_macro::w_PNG_PASS_COL_SHIFT(p), by_module::w_PNG_PASS_COL_SHIFT(p)) << "PNG_PASS_COL_SHIFT " << p;
+        expect(eq(by_macro::w_PNG_PASS_START_ROW(p), by_module::w_PNG_PASS_START_ROW(p))) << "PNG_PASS_START_ROW " << p;
+        expect(eq(by_macro::w_PNG_PASS_START_COL(p), by_module::w_PNG_PASS_START_COL(p))) << "PNG_PASS_START_COL " << p;
+        expect(eq(by_macro::w_PNG_PASS_ROW_OFFSET(p), by_module::w_PNG_PASS_ROW_OFFSET(p))) << "PNG_PASS_ROW_OFFSET " << p;
+        expect(eq(by_macro::w_PNG_PASS_COL_OFFSET(p), by_module::w_PNG_PASS_COL_OFFSET(p))) << "PNG_PASS_COL_OFFSET " << p;
+        expect(eq(by_macro::w_PNG_PASS_ROW_SHIFT(p), by_module::w_PNG_PASS_ROW_SHIFT(p))) << "PNG_PASS_ROW_SHIFT " << p;
+        expect(eq(by_macro::w_PNG_PASS_COL_SHIFT(p), by_module::w_PNG_PASS_COL_SHIFT(p))) << "PNG_PASS_COL_SHIFT " << p;
         for (png_uint_32 a = 0; a < 70; ++a) {
-            EXPECT_EQ(by_macro::w_PNG_PASS_ROWS(a, p), by_module::w_PNG_PASS_ROWS(a, p)) << "PNG_PASS_ROWS " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_PASS_COLS(a, p), by_module::w_PNG_PASS_COLS(a, p)) << "PNG_PASS_COLS " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_ROW_FROM_PASS_ROW(a, p), by_module::w_PNG_ROW_FROM_PASS_ROW(a, p)) << "PNG_ROW_FROM_PASS_ROW " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_COL_FROM_PASS_COL(a, p), by_module::w_PNG_COL_FROM_PASS_COL(a, p)) << "PNG_COL_FROM_PASS_COL " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_ROW_IN_INTERLACE_PASS(a, p), by_module::w_PNG_ROW_IN_INTERLACE_PASS(a, p)) << "PNG_ROW_IN_INTERLACE_PASS " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_COL_IN_INTERLACE_PASS(a, p), by_module::w_PNG_COL_IN_INTERLACE_PASS(a, p)) << "PNG_COL_IN_INTERLACE_PASS " << a << " " << p;
-            EXPECT_EQ(by_macro::w_PNG_PASS_MASK(a, p), by_module::w_PNG_PASS_MASK(a, p)) << "PNG_PASS_MASK " << a << " " << p;
+            expect(eq(by_macro::w_PNG_PASS_ROWS(a, p), by_module::w_PNG_PASS_ROWS(a, p))) << "PNG_PASS_ROWS " << a << " " << p;
+            expect(eq(by_macro::w_PNG_PASS_COLS(a, p), by_module::w_PNG_PASS_COLS(a, p))) << "PNG_PASS_COLS " << a << " " << p;
+            expect(eq(by_macro::w_PNG_ROW_FROM_PASS_ROW(a, p), by_module::w_PNG_ROW_FROM_PASS_ROW(a, p))) << "PNG_ROW_FROM_PASS_ROW " << a << " " << p;
+            expect(eq(by_macro::w_PNG_COL_FROM_PASS_COL(a, p), by_module::w_PNG_COL_FROM_PASS_COL(a, p))) << "PNG_COL_FROM_PASS_COL " << a << " " << p;
+            expect(eq(by_macro::w_PNG_ROW_IN_INTERLACE_PASS(a, p), by_module::w_PNG_ROW_IN_INTERLACE_PASS(a, p))) << "PNG_ROW_IN_INTERLACE_PASS " << a << " " << p;
+            expect(eq(by_macro::w_PNG_COL_IN_INTERLACE_PASS(a, p), by_module::w_PNG_COL_IN_INTERLACE_PASS(a, p))) << "PNG_COL_IN_INTERLACE_PASS " << a << " " << p;
+            expect(eq(by_macro::w_PNG_PASS_MASK(a, p), by_module::w_PNG_PASS_MASK(a, p))) << "PNG_PASS_MASK " << a << " " << p;
         }
     }
     for (int n = 0; n < 2000; ++n) {
         png_byte b[4];
         for (auto& x : b) x = static_cast<png_byte>(random());
-        EXPECT_EQ(by_macro::w_PNG_get_uint_32(b), by_module::w_PNG_get_uint_32(b));
-        EXPECT_EQ(by_macro::w_PNG_get_uint_16(b), by_module::w_PNG_get_uint_16(b));
-        EXPECT_EQ(by_macro::w_PNG_get_int_32(b), by_module::w_PNG_get_int_32(b));
-        EXPECT_EQ(by_macro::w_png_composite(b[0], b[1], b[2]), by_module::w_png_composite(b[0], b[1], b[2]));
+        expect(eq(by_macro::w_PNG_get_uint_32(b), by_module::w_PNG_get_uint_32(b)));
+        expect(eq(by_macro::w_PNG_get_uint_16(b), by_module::w_PNG_get_uint_16(b)));
+        expect(eq(by_macro::w_PNG_get_int_32(b), by_module::w_PNG_get_int_32(b)));
+        expect(eq(by_macro::w_png_composite(b[0], b[1], b[2]), by_module::w_png_composite(b[0], b[1], b[2])));
         const auto f16 = static_cast<png_uint_16>(random()), a16 = static_cast<png_uint_16>(random()), g16 = static_cast<png_uint_16>(random());
-        EXPECT_EQ(by_macro::w_png_composite_16(f16, a16, g16), by_module::w_png_composite_16(f16, a16, g16));
+        expect(eq(by_macro::w_png_composite_16(f16, a16, g16), by_module::w_png_composite_16(f16, a16, g16)));
     }
-}
+}};

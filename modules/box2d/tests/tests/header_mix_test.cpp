@@ -4,10 +4,12 @@
 // declaration specifiers on declarations of one's own, the initializers, the
 // assertions — and the headers' static constants sit beside the module's.
 #include <mwrap/box2d/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.box2d;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 // Declarations of one's own in Box2D's style.
 B2_API int mwrap_box2d_test_entry(int value);
@@ -19,23 +21,23 @@ struct B2_ALIGN_AS(16) Aligned {
     float value;
 };
 
-TEST(HeaderMix, SameEntities) {
+UTest header_mix_same_entities{"same entities", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::b2CreateWorld), decltype(&b2CreateWorld)>);
     static_assert(std::is_same_v<::b2BodyId, b2BodyId> && sizeof(b2BodyId) == 8);
     static_assert(alignof(Aligned) == 16);
-    EXPECT_EQ(&::b2World_Step, &b2World_Step);
-    EXPECT_EQ(&::b2_lengthUnitsPerMeter, &b2_lengthUnitsPerMeter);
-    EXPECT_EQ(::b2MakeRot(0.0f).c, 1.0f);   // the header's inline function, the module's export
-    EXPECT_EQ(b2_dynamicBody, 2);            // the header's enumerator
-    EXPECT_EQ(mwrap_box2d_test_entry(41), 42);
-    EXPECT_EQ(mwrap_box2d_twice(b2Vec2{1.0f, 2.0f}), (b2Vec2{2.0f, 4.0f}));
-}
+    expect(eq(&::b2World_Step, &b2World_Step));
+    expect(eq(&::b2_lengthUnitsPerMeter, &b2_lengthUnitsPerMeter));
+    expect(eq(::b2MakeRot(0.0f).c, 1.0f));   // the header's inline function, the module's export
+    expect(eq(b2_dynamicBody, 2));            // the header's enumerator
+    expect(eq(mwrap_box2d_test_entry(41), 42));
+    expect(eq(mwrap_box2d_twice(b2Vec2{1.0f, 2.0f}), (b2Vec2{2.0f, 4.0f})));
+}};
 
-TEST(HeaderMix, InitializersAndAssertions) {
+UTest header_mix_initializers_and_assertions{"initializers and assertions", tag{"header mix"}, [] {
     b2BodyId none = B2_NULL_ID;
     b2SimplexCache cache = B2_ZERO_INIT;
-    EXPECT_TRUE(B2_IS_NULL(none));
-    EXPECT_EQ(cache.count, 0);
+    expect(B2_IS_NULL(none));
+    expect(eq(cache.count, 0));
     B2_ASSERT(B2_IS_NULL(none));     // holds: nothing is reported
     B2_VALIDATE(cache.count == 0);
     static int reported = 0;
@@ -45,12 +47,12 @@ TEST(HeaderMix, InitializersAndAssertions) {
     });
 #if !defined(NDEBUG) || defined(B2_ENABLE_ASSERT)
     B2_ASSERT(!B2_IS_NULL(none));    // fails: reported through the callback, with its file and line
-    EXPECT_EQ(reported, 1);
-    EXPECT_EQ(&::b2InternalAssert, &b2InternalAssert);
+    expect(eq(reported, 1));
+    expect(eq(&::b2InternalAssert, &b2InternalAssert));
 #endif
-}
+}};
 
-TEST(HeaderMix, ConstantsBesideTheModules) {
+UTest header_mix_constants_beside_the_modules{"constants beside the modules", tag{"header mix"}, [] {
     namespace m = mcpplibs::mwrap::box2d::macros;
     namespace b = mcpplibs::mwrap::box2d;
     // An object-like macro expands even in a qualified name: set it aside to
@@ -61,8 +63,8 @@ TEST(HeaderMix, ConstantsBesideTheModules) {
     static_assert(m::B2_MAX_POLYGON_VERTICES == raw);
 #pragma pop_macro("B2_MAX_POLYGON_VERTICES")
     // A function-like macro is not expanded when its name is followed by `)`.
-    EXPECT_EQ(B2_ID_EQUALS(b2_nullBodyId, b::b2_nullBodyId), (m::B2_ID_EQUALS)(b2_nullBodyId, b::b2_nullBodyId));
+    expect(eq(B2_ID_EQUALS(b2_nullBodyId, b::b2_nullBodyId), (m::B2_ID_EQUALS)(b2_nullBodyId, b::b2_nullBodyId)));
     // The header's static constant and the module's: one value, two entities.
-    EXPECT_EQ(::b2Rot_identity.c, b::b2Rot_identity.c);
-    EXPECT_NE(static_cast<const void*>(&::b2Rot_identity), static_cast<const void*>(&b::b2Rot_identity));
-}
+    expect(eq(::b2Rot_identity.c, b::b2Rot_identity.c));
+    expect(ne(static_cast<const void*>(&::b2Rot_identity), static_cast<const void*>(&b::b2Rot_identity)));
+}};

@@ -4,10 +4,12 @@
 // together without a symbol in common — and both decode the fixtures to the
 // very same samples.
 #include <miniaudio.h>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.dr_libs;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 std::vector<unsigned char> slurp(const char* name) {
@@ -32,34 +34,34 @@ std::vector<T> through_miniaudio(const std::vector<unsigned char>& bytes, ma_for
 }
 }  // namespace
 
-TEST(Miniaudio, Versions) {
+UTest miniaudio_versions{"versions", tag{"miniaudio"}, [] {
     // miniaudio declares its ma_dr_* copies inside its implementation only;
     // the versions it embeds are recorded in docs/usage.md.
-    EXPECT_STREQ(ma_version_string(), "0.11.25");
-    EXPECT_STREQ(drflac_version_string(), "0.13.3");
-}
+    expect(eq(std::string_view{ma_version_string()}, "0.11.25"));
+    expect(eq(std::string_view{drflac_version_string()}, "0.13.3"));
+}};
 
-TEST(Miniaudio, FlacSameSamples) {
+UTest miniaudio_flac_same_samples{"flac same samples", tag{"miniaudio"}, [] {
     const auto bytes = slurp("tone.flac");
     unsigned channels = 0, rate = 0;
     drflac_uint64 frames = 0;
     drflac_int16* dr = drflac_open_memory_and_read_pcm_frames_s16(bytes.data(), bytes.size(), &channels, &rate, &frames, nullptr);
-    ASSERT_NE(dr, nullptr);
+    expect(fatal(ne(dr, nullptr)));
     const auto ma = through_miniaudio<ma_int16>(bytes, ma_format_s16, 2, 44100);
-    ASSERT_EQ(ma.size(), std::size_t(frames) * 2);
-    EXPECT_TRUE(std::equal(ma.begin(), ma.end(), dr));
+    expect(fatal(eq(ma.size(), std::size_t(frames) * 2)));
+    expect(std::equal(ma.begin(), ma.end(), dr));
     drflac_free(dr, nullptr);
-}
+}};
 
-TEST(Miniaudio, Mp3SameSamples) {
+UTest miniaudio_mp3_same_samples{"mp3 same samples", tag{"miniaudio"}, [] {
     const auto bytes = slurp("tone.mp3");
     drmp3_config config{};
     drmp3_uint64 frames = 0;
     float* dr = drmp3_open_memory_and_read_pcm_frames_f32(bytes.data(), bytes.size(), &config, &frames, nullptr);
-    ASSERT_NE(dr, nullptr);
-    EXPECT_EQ(frames, 4410u);
+    expect(fatal(ne(dr, nullptr)));
+    expect(eq(frames, 4410u));
     const auto ma = through_miniaudio<float>(bytes, ma_format_f32, 1, 22050);
-    ASSERT_EQ(ma.size(), std::size_t(frames));
-    EXPECT_TRUE(std::equal(ma.begin(), ma.end(), dr));
+    expect(fatal(eq(ma.size(), std::size_t(frames))));
+    expect(std::equal(ma.begin(), ma.end(), dr));
     drmp3_free(dr, nullptr);
-}
+}};

@@ -241,9 +241,11 @@ constexpr bool absl_uses_std_variant = false;
 #undef ABSL_USES_STD_STRING_VIEW
 #undef ABSL_USES_STD_VARIANT
 
-#include <gtest/gtest.h>
 
 import mcpplibs.mwrap.abseil.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::abseil::macros;
 
@@ -316,4 +318,4 @@ static_assert(macros::ABSL_LTS_RELEASE_VERSION == 20250512 && macros::ABSL_LTS_R
 static_assert(macros::ABSL_OPTION_USE_INLINE_NAMESPACE == 1 && macros::ABSL_IS_LITTLE_ENDIAN != macros::ABSL_IS_BIG_ENDIAN);
 static_assert(macros::ABSL_HAVE_STD_OPTIONAL && macros::ABSL_USES_STD_OPTIONAL && macros::ABSL_USES_STD_STRING_VIEW);
 
-TEST(Macros, MappedAsTheHeadersDefineThem) { EXPECT_EQ(41, 41); }
+UTest macros_mapped_as_the_headers_define_them{"mapped as the headers define them", tag{"macros"}, [] { expect(eq(41, 41)); }};

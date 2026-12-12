@@ -14,10 +14,12 @@
 //     so `(m::NAME)(args)` calls the function beside the macro `NAME(args)`;
 //     a macro that assigns to its argument leaves the same value in it.
 #include <mwrap/fribidi/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.fribidi;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::fribidi::macros;
 
@@ -958,361 +960,361 @@ void ternary(F check) {
 }  // namespace
 
 // ── computation macros ──────────────────────────────────────────────────────
-TEST(MacroFunctions, FRIBIDI_TEST_BITS) {
+UTest macro_functions_fribidi_test_bits{"fribidi test bits", tag{"macro functions"}, [] {
     binary([](auto x, auto mask) {
         static_assert(std::is_same_v<decltype(FRIBIDI_TEST_BITS(x, mask)), decltype((m::FRIBIDI_TEST_BITS)(x, mask))>);
-        EXPECT_EQ(FRIBIDI_TEST_BITS(x, mask), (m::FRIBIDI_TEST_BITS)(x, mask));
+        expect(eq(FRIBIDI_TEST_BITS(x, mask), (m::FRIBIDI_TEST_BITS)(x, mask)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_INCLUDE_BITS) {
+}};
+UTest macro_functions_fribidi_include_bits{"fribidi include bits", tag{"macro functions"}, [] {
     binary([](auto x, auto mask) {
         static_assert(std::is_same_v<decltype(FRIBIDI_INCLUDE_BITS(x, mask)), decltype((m::FRIBIDI_INCLUDE_BITS)(x, mask))>);
-        EXPECT_EQ(FRIBIDI_INCLUDE_BITS(x, mask), (m::FRIBIDI_INCLUDE_BITS)(x, mask));
+        expect(eq(FRIBIDI_INCLUDE_BITS(x, mask), (m::FRIBIDI_INCLUDE_BITS)(x, mask)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_EXCLUDE_BITS) {
+}};
+UTest macro_functions_fribidi_exclude_bits{"fribidi exclude bits", tag{"macro functions"}, [] {
     binary([](auto x, auto mask) {
         static_assert(std::is_same_v<decltype(FRIBIDI_EXCLUDE_BITS(x, mask)), decltype((m::FRIBIDI_EXCLUDE_BITS)(x, mask))>);
-        EXPECT_EQ(FRIBIDI_EXCLUDE_BITS(x, mask), (m::FRIBIDI_EXCLUDE_BITS)(x, mask));
+        expect(eq(FRIBIDI_EXCLUDE_BITS(x, mask), (m::FRIBIDI_EXCLUDE_BITS)(x, mask)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_SET_BITS) {
+}};
+UTest macro_functions_fribidi_set_bits{"fribidi set bits", tag{"macro functions"}, [] {
     binary([](auto x, auto mask) {
         auto a = x, b = x;
         static_assert(std::is_same_v<decltype(FRIBIDI_SET_BITS(a, mask)), decltype((m::FRIBIDI_SET_BITS)(b, mask))>);
         decltype(auto) raw = FRIBIDI_SET_BITS(a, mask);
         decltype(auto) mapped = (m::FRIBIDI_SET_BITS)(b, mask);
-        EXPECT_EQ(raw, mapped);
-        EXPECT_EQ(a, b);
-        EXPECT_EQ(&raw, &a);  // the macro's lvalue: the argument itself
-        EXPECT_EQ(&mapped, &b);
+        expect(eq(raw, mapped));
+        expect(eq(a, b));
+        expect(eq(&raw, &a));  // the macro's lvalue: the argument itself
+        expect(eq(&mapped, &b));
     });
-}
-TEST(MacroFunctions, FRIBIDI_UNSET_BITS) {
+}};
+UTest macro_functions_fribidi_unset_bits{"fribidi unset bits", tag{"macro functions"}, [] {
     binary([](auto x, auto mask) {
         auto a = x, b = x;
         static_assert(std::is_same_v<decltype(FRIBIDI_UNSET_BITS(a, mask)), decltype((m::FRIBIDI_UNSET_BITS)(b, mask))>);
         decltype(auto) raw = FRIBIDI_UNSET_BITS(a, mask);
         decltype(auto) mapped = (m::FRIBIDI_UNSET_BITS)(b, mask);
-        EXPECT_EQ(raw, mapped);
-        EXPECT_EQ(a, b);
-        EXPECT_EQ(&raw, &a);  // the macro's lvalue: the argument itself
-        EXPECT_EQ(&mapped, &b);
+        expect(eq(raw, mapped));
+        expect(eq(a, b));
+        expect(eq(&raw, &a));  // the macro's lvalue: the argument itself
+        expect(eq(&mapped, &b));
     });
-}
-TEST(MacroFunctions, FRIBIDI_ADJUST_BITS) {
+}};
+UTest macro_functions_fribidi_adjust_bits{"fribidi adjust bits", tag{"macro functions"}, [] {
     ternary([](auto x, auto mask, auto cond) {
         auto a = x, b = x;
         static_assert(std::is_same_v<decltype(FRIBIDI_ADJUST_BITS(a, mask, cond)), decltype((m::FRIBIDI_ADJUST_BITS)(b, mask, cond))>);
         decltype(auto) raw = FRIBIDI_ADJUST_BITS(a, mask, cond);
         decltype(auto) mapped = (m::FRIBIDI_ADJUST_BITS)(b, mask, cond);
-        EXPECT_EQ(raw, mapped);
-        EXPECT_EQ(a, b);
-        EXPECT_EQ(&raw, &a);  // the macro's lvalue: the argument itself
-        EXPECT_EQ(&mapped, &b);
+        expect(eq(raw, mapped));
+        expect(eq(a, b));
+        expect(eq(&raw, &a));  // the macro's lvalue: the argument itself
+        expect(eq(&mapped, &b));
     });
-}
-TEST(MacroFunctions, FRIBIDI_ADJUST_AND_TEST_BITS) {
+}};
+UTest macro_functions_fribidi_adjust_and_test_bits{"fribidi adjust and test bits", tag{"macro functions"}, [] {
     ternary([](auto x, auto mask, auto cond) {
         auto a = x, b = x;
         static_assert(std::is_same_v<decltype(FRIBIDI_ADJUST_AND_TEST_BITS(a, mask, cond)), decltype((m::FRIBIDI_ADJUST_AND_TEST_BITS)(b, mask, cond))>);
         decltype(auto) raw = FRIBIDI_ADJUST_AND_TEST_BITS(a, mask, cond);
         decltype(auto) mapped = (m::FRIBIDI_ADJUST_AND_TEST_BITS)(b, mask, cond);
-        EXPECT_EQ(raw, mapped);
-        EXPECT_EQ(a, b);
+        expect(eq(raw, mapped));
+        expect(eq(a, b));
     });
-}
-TEST(MacroFunctions, FRIBIDI_LEVEL_IS_RTL) {
+}};
+UTest macro_functions_fribidi_level_is_rtl{"fribidi level is rtl", tag{"macro functions"}, [] {
     unary([](auto lev) {
         static_assert(std::is_same_v<decltype(FRIBIDI_LEVEL_IS_RTL(lev)), decltype((m::FRIBIDI_LEVEL_IS_RTL)(lev))>);
-        EXPECT_EQ(FRIBIDI_LEVEL_IS_RTL(lev), (m::FRIBIDI_LEVEL_IS_RTL)(lev));
+        expect(eq(FRIBIDI_LEVEL_IS_RTL(lev), (m::FRIBIDI_LEVEL_IS_RTL)(lev)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_LEVEL_TO_DIR) {
+}};
+UTest macro_functions_fribidi_level_to_dir{"fribidi level to dir", tag{"macro functions"}, [] {
     unary([](auto lev) {
         static_assert(std::is_same_v<decltype(FRIBIDI_LEVEL_TO_DIR(lev)), decltype((m::FRIBIDI_LEVEL_TO_DIR)(lev))>);
-        EXPECT_EQ(FRIBIDI_LEVEL_TO_DIR(lev), (m::FRIBIDI_LEVEL_TO_DIR)(lev));
+        expect(eq(FRIBIDI_LEVEL_TO_DIR(lev), (m::FRIBIDI_LEVEL_TO_DIR)(lev)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_DIR_TO_LEVEL) {
+}};
+UTest macro_functions_fribidi_dir_to_level{"fribidi dir to level", tag{"macro functions"}, [] {
     unary([](auto dir) {
         static_assert(std::is_same_v<decltype(FRIBIDI_DIR_TO_LEVEL(dir)), decltype((m::FRIBIDI_DIR_TO_LEVEL)(dir))>);
-        EXPECT_EQ(FRIBIDI_DIR_TO_LEVEL(dir), (m::FRIBIDI_DIR_TO_LEVEL)(dir));
+        expect(eq(FRIBIDI_DIR_TO_LEVEL(dir), (m::FRIBIDI_DIR_TO_LEVEL)(dir)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_RTL) {
+}};
+UTest macro_functions_fribidi_is_rtl{"fribidi is rtl", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_RTL(p)), decltype((m::FRIBIDI_IS_RTL)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_RTL(p), (m::FRIBIDI_IS_RTL)(p));
+        expect(eq(FRIBIDI_IS_RTL(p), (m::FRIBIDI_IS_RTL)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_ARABIC) {
+}};
+UTest macro_functions_fribidi_is_arabic{"fribidi is arabic", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_ARABIC(p)), decltype((m::FRIBIDI_IS_ARABIC)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_ARABIC(p), (m::FRIBIDI_IS_ARABIC)(p));
+        expect(eq(FRIBIDI_IS_ARABIC(p), (m::FRIBIDI_IS_ARABIC)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_STRONG) {
+}};
+UTest macro_functions_fribidi_is_strong{"fribidi is strong", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_STRONG(p)), decltype((m::FRIBIDI_IS_STRONG)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_STRONG(p), (m::FRIBIDI_IS_STRONG)(p));
+        expect(eq(FRIBIDI_IS_STRONG(p), (m::FRIBIDI_IS_STRONG)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_WEAK) {
+}};
+UTest macro_functions_fribidi_is_weak{"fribidi is weak", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_WEAK(p)), decltype((m::FRIBIDI_IS_WEAK)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_WEAK(p), (m::FRIBIDI_IS_WEAK)(p));
+        expect(eq(FRIBIDI_IS_WEAK(p), (m::FRIBIDI_IS_WEAK)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_NEUTRAL) {
+}};
+UTest macro_functions_fribidi_is_neutral{"fribidi is neutral", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_NEUTRAL(p)), decltype((m::FRIBIDI_IS_NEUTRAL)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_NEUTRAL(p), (m::FRIBIDI_IS_NEUTRAL)(p));
+        expect(eq(FRIBIDI_IS_NEUTRAL(p), (m::FRIBIDI_IS_NEUTRAL)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_SENTINEL) {
+}};
+UTest macro_functions_fribidi_is_sentinel{"fribidi is sentinel", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_SENTINEL(p)), decltype((m::FRIBIDI_IS_SENTINEL)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_SENTINEL(p), (m::FRIBIDI_IS_SENTINEL)(p));
+        expect(eq(FRIBIDI_IS_SENTINEL(p), (m::FRIBIDI_IS_SENTINEL)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_LETTER) {
+}};
+UTest macro_functions_fribidi_is_letter{"fribidi is letter", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_LETTER(p)), decltype((m::FRIBIDI_IS_LETTER)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_LETTER(p), (m::FRIBIDI_IS_LETTER)(p));
+        expect(eq(FRIBIDI_IS_LETTER(p), (m::FRIBIDI_IS_LETTER)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_NUMBER) {
+}};
+UTest macro_functions_fribidi_is_number{"fribidi is number", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_NUMBER(p)), decltype((m::FRIBIDI_IS_NUMBER)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_NUMBER(p), (m::FRIBIDI_IS_NUMBER)(p));
+        expect(eq(FRIBIDI_IS_NUMBER(p), (m::FRIBIDI_IS_NUMBER)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR) {
+}};
+UTest macro_functions_fribidi_is_number_separator_or_terminator{"fribidi is number separator or terminator", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR(p)), decltype((m::FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR(p), (m::FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR)(p));
+        expect(eq(FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR(p), (m::FRIBIDI_IS_NUMBER_SEPARATOR_OR_TERMINATOR)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_SPACE) {
+}};
+UTest macro_functions_fribidi_is_space{"fribidi is space", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_SPACE(p)), decltype((m::FRIBIDI_IS_SPACE)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_SPACE(p), (m::FRIBIDI_IS_SPACE)(p));
+        expect(eq(FRIBIDI_IS_SPACE(p), (m::FRIBIDI_IS_SPACE)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT) {
+}};
+UTest macro_functions_fribidi_is_explicit{"fribidi is explicit", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT(p)), decltype((m::FRIBIDI_IS_EXPLICIT)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT(p), (m::FRIBIDI_IS_EXPLICIT)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT(p), (m::FRIBIDI_IS_EXPLICIT)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_ISOLATE) {
+}};
+UTest macro_functions_fribidi_is_isolate{"fribidi is isolate", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_ISOLATE(p)), decltype((m::FRIBIDI_IS_ISOLATE)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_ISOLATE(p), (m::FRIBIDI_IS_ISOLATE)(p));
+        expect(eq(FRIBIDI_IS_ISOLATE(p), (m::FRIBIDI_IS_ISOLATE)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_SEPARATOR) {
+}};
+UTest macro_functions_fribidi_is_separator{"fribidi is separator", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_SEPARATOR(p)), decltype((m::FRIBIDI_IS_SEPARATOR)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_SEPARATOR(p), (m::FRIBIDI_IS_SEPARATOR)(p));
+        expect(eq(FRIBIDI_IS_SEPARATOR(p), (m::FRIBIDI_IS_SEPARATOR)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_OVERRIDE) {
+}};
+UTest macro_functions_fribidi_is_override{"fribidi is override", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_OVERRIDE(p)), decltype((m::FRIBIDI_IS_OVERRIDE)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_OVERRIDE(p), (m::FRIBIDI_IS_OVERRIDE)(p));
+        expect(eq(FRIBIDI_IS_OVERRIDE(p), (m::FRIBIDI_IS_OVERRIDE)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_LTR_LETTER) {
+}};
+UTest macro_functions_fribidi_is_ltr_letter{"fribidi is ltr letter", tag{"macro functions"}, [] {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wparentheses"
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_LTR_LETTER(p)), decltype((m::FRIBIDI_IS_LTR_LETTER)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_LTR_LETTER(p), (m::FRIBIDI_IS_LTR_LETTER)(p));
+        expect(eq(FRIBIDI_IS_LTR_LETTER(p), (m::FRIBIDI_IS_LTR_LETTER)(p)));
     });
 #pragma GCC diagnostic pop
-}
-TEST(MacroFunctions, FRIBIDI_IS_RTL_LETTER) {
+}};
+UTest macro_functions_fribidi_is_rtl_letter{"fribidi is rtl letter", tag{"macro functions"}, [] {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wparentheses"
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_RTL_LETTER(p)), decltype((m::FRIBIDI_IS_RTL_LETTER)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_RTL_LETTER(p), (m::FRIBIDI_IS_RTL_LETTER)(p));
+        expect(eq(FRIBIDI_IS_RTL_LETTER(p), (m::FRIBIDI_IS_RTL_LETTER)(p)));
     });
 #pragma GCC diagnostic pop
-}
-TEST(MacroFunctions, FRIBIDI_IS_ES_OR_CS) {
+}};
+UTest macro_functions_fribidi_is_es_or_cs{"fribidi is es or cs", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_ES_OR_CS(p)), decltype((m::FRIBIDI_IS_ES_OR_CS)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_ES_OR_CS(p), (m::FRIBIDI_IS_ES_OR_CS)(p));
+        expect(eq(FRIBIDI_IS_ES_OR_CS(p), (m::FRIBIDI_IS_ES_OR_CS)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT_OR_BN) {
+}};
+UTest macro_functions_fribidi_is_explicit_or_bn{"fribidi is explicit or bn", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT_OR_BN(p)), decltype((m::FRIBIDI_IS_EXPLICIT_OR_BN)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT_OR_BN(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT_OR_BN(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM) {
+}};
+UTest macro_functions_fribidi_is_explicit_or_bn_or_nsm{"fribidi is explicit or bn or nsm", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM(p)), decltype((m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_NSM)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM) {
+}};
+UTest macro_functions_fribidi_is_explicit_or_isolate_or_bn_or_nsm{"fribidi is explicit or isolate or bn or nsm", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM(p)), decltype((m::FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM(p), (m::FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM(p), (m::FRIBIDI_IS_EXPLICIT_OR_ISOLATE_OR_BN_OR_NSM)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS) {
+}};
+UTest macro_functions_fribidi_is_explicit_or_bn_or_ws{"fribidi is explicit or bn or ws", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS(p)), decltype((m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS(p), (m::FRIBIDI_IS_EXPLICIT_OR_BN_OR_WS)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS) {
+}};
+UTest macro_functions_fribidi_is_explicit_or_separator_or_bn_or_ws{"fribidi is explicit or separator or bn or ws", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS(p)), decltype((m::FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS(p), (m::FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS)(p));
+        expect(eq(FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS(p), (m::FRIBIDI_IS_EXPLICIT_OR_SEPARATOR_OR_BN_OR_WS)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_PRIVATE) {
+}};
+UTest macro_functions_fribidi_is_private{"fribidi is private", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_PRIVATE(p)), decltype((m::FRIBIDI_IS_PRIVATE)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_PRIVATE(p), (m::FRIBIDI_IS_PRIVATE)(p));
+        expect(eq(FRIBIDI_IS_PRIVATE(p), (m::FRIBIDI_IS_PRIVATE)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_CHANGE_NUMBER_TO_RTL) {
+}};
+UTest macro_functions_fribidi_change_number_to_rtl{"fribidi change number to rtl", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_CHANGE_NUMBER_TO_RTL(p)), decltype((m::FRIBIDI_CHANGE_NUMBER_TO_RTL)(p))>);
-        EXPECT_EQ(FRIBIDI_CHANGE_NUMBER_TO_RTL(p), (m::FRIBIDI_CHANGE_NUMBER_TO_RTL)(p));
+        expect(eq(FRIBIDI_CHANGE_NUMBER_TO_RTL(p), (m::FRIBIDI_CHANGE_NUMBER_TO_RTL)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR) {
+}};
+UTest macro_functions_fribidi_explicit_to_override_dir{"fribidi explicit to override dir", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR(p)), decltype((m::FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR)(p))>);
-        EXPECT_EQ(FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR(p), (m::FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR)(p));
+        expect(eq(FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR(p), (m::FRIBIDI_EXPLICIT_TO_OVERRIDE_DIR)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_WEAK_PARAGRAPH) {
+}};
+UTest macro_functions_fribidi_weak_paragraph{"fribidi weak paragraph", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_WEAK_PARAGRAPH(p)), decltype((m::FRIBIDI_WEAK_PARAGRAPH)(p))>);
-        EXPECT_EQ(FRIBIDI_WEAK_PARAGRAPH(p), (m::FRIBIDI_WEAK_PARAGRAPH)(p));
+        expect(eq(FRIBIDI_WEAK_PARAGRAPH(p), (m::FRIBIDI_WEAK_PARAGRAPH)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_U) {
+}};
+UTest macro_functions_fribidi_is_joining_type_u{"fribidi is joining type u", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_U(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_U)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_U(p), (m::FRIBIDI_IS_JOINING_TYPE_U)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_U(p), (m::FRIBIDI_IS_JOINING_TYPE_U)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_R) {
+}};
+UTest macro_functions_fribidi_is_joining_type_r{"fribidi is joining type r", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_R(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_R)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_R(p), (m::FRIBIDI_IS_JOINING_TYPE_R)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_R(p), (m::FRIBIDI_IS_JOINING_TYPE_R)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_D) {
+}};
+UTest macro_functions_fribidi_is_joining_type_d{"fribidi is joining type d", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_D(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_D)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_D(p), (m::FRIBIDI_IS_JOINING_TYPE_D)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_D(p), (m::FRIBIDI_IS_JOINING_TYPE_D)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_C) {
+}};
+UTest macro_functions_fribidi_is_joining_type_c{"fribidi is joining type c", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_C(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_C)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_C(p), (m::FRIBIDI_IS_JOINING_TYPE_C)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_C(p), (m::FRIBIDI_IS_JOINING_TYPE_C)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_L) {
+}};
+UTest macro_functions_fribidi_is_joining_type_l{"fribidi is joining type l", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_L(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_L)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_L(p), (m::FRIBIDI_IS_JOINING_TYPE_L)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_L(p), (m::FRIBIDI_IS_JOINING_TYPE_L)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_T) {
+}};
+UTest macro_functions_fribidi_is_joining_type_t{"fribidi is joining type t", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_T(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_T)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_T(p), (m::FRIBIDI_IS_JOINING_TYPE_T)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_T(p), (m::FRIBIDI_IS_JOINING_TYPE_T)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_G) {
+}};
+UTest macro_functions_fribidi_is_joining_type_g{"fribidi is joining type g", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_G(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_G)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_G(p), (m::FRIBIDI_IS_JOINING_TYPE_G)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_G(p), (m::FRIBIDI_IS_JOINING_TYPE_G)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_RC) {
+}};
+UTest macro_functions_fribidi_is_joining_type_rc{"fribidi is joining type rc", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_RC(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_RC)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_RC(p), (m::FRIBIDI_IS_JOINING_TYPE_RC)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_RC(p), (m::FRIBIDI_IS_JOINING_TYPE_RC)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOINING_TYPE_LC) {
+}};
+UTest macro_functions_fribidi_is_joining_type_lc{"fribidi is joining type lc", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOINING_TYPE_LC(p)), decltype((m::FRIBIDI_IS_JOINING_TYPE_LC)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOINING_TYPE_LC(p), (m::FRIBIDI_IS_JOINING_TYPE_LC)(p));
+        expect(eq(FRIBIDI_IS_JOINING_TYPE_LC(p), (m::FRIBIDI_IS_JOINING_TYPE_LC)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_JOINS_RIGHT) {
+}};
+UTest macro_functions_fribidi_joins_right{"fribidi joins right", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_JOINS_RIGHT(p)), decltype((m::FRIBIDI_JOINS_RIGHT)(p))>);
-        EXPECT_EQ(FRIBIDI_JOINS_RIGHT(p), (m::FRIBIDI_JOINS_RIGHT)(p));
+        expect(eq(FRIBIDI_JOINS_RIGHT(p), (m::FRIBIDI_JOINS_RIGHT)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_JOINS_LEFT) {
+}};
+UTest macro_functions_fribidi_joins_left{"fribidi joins left", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_JOINS_LEFT(p)), decltype((m::FRIBIDI_JOINS_LEFT)(p))>);
-        EXPECT_EQ(FRIBIDI_JOINS_LEFT(p), (m::FRIBIDI_JOINS_LEFT)(p));
+        expect(eq(FRIBIDI_JOINS_LEFT(p), (m::FRIBIDI_JOINS_LEFT)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_ARAB_SHAPES) {
+}};
+UTest macro_functions_fribidi_arab_shapes{"fribidi arab shapes", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_ARAB_SHAPES(p)), decltype((m::FRIBIDI_ARAB_SHAPES)(p))>);
-        EXPECT_EQ(FRIBIDI_ARAB_SHAPES(p), (m::FRIBIDI_ARAB_SHAPES)(p));
+        expect(eq(FRIBIDI_ARAB_SHAPES(p), (m::FRIBIDI_ARAB_SHAPES)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOIN_SKIPPED) {
+}};
+UTest macro_functions_fribidi_is_join_skipped{"fribidi is join skipped", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOIN_SKIPPED(p)), decltype((m::FRIBIDI_IS_JOIN_SKIPPED)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOIN_SKIPPED(p), (m::FRIBIDI_IS_JOIN_SKIPPED)(p));
+        expect(eq(FRIBIDI_IS_JOIN_SKIPPED(p), (m::FRIBIDI_IS_JOIN_SKIPPED)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_JOIN_BASE_SHAPES) {
+}};
+UTest macro_functions_fribidi_is_join_base_shapes{"fribidi is join base shapes", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_JOIN_BASE_SHAPES(p)), decltype((m::FRIBIDI_IS_JOIN_BASE_SHAPES)(p))>);
-        EXPECT_EQ(FRIBIDI_IS_JOIN_BASE_SHAPES(p), (m::FRIBIDI_IS_JOIN_BASE_SHAPES)(p));
+        expect(eq(FRIBIDI_IS_JOIN_BASE_SHAPES(p), (m::FRIBIDI_IS_JOIN_BASE_SHAPES)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_JOINS_PRECEDING_MASK) {
+}};
+UTest macro_functions_fribidi_joins_preceding_mask{"fribidi joins preceding mask", tag{"macro functions"}, [] {
     unary([](auto level) {
         static_assert(std::is_same_v<decltype(FRIBIDI_JOINS_PRECEDING_MASK(level)), decltype((m::FRIBIDI_JOINS_PRECEDING_MASK)(level))>);
-        EXPECT_EQ(FRIBIDI_JOINS_PRECEDING_MASK(level), (m::FRIBIDI_JOINS_PRECEDING_MASK)(level));
+        expect(eq(FRIBIDI_JOINS_PRECEDING_MASK(level), (m::FRIBIDI_JOINS_PRECEDING_MASK)(level)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_JOINS_FOLLOWING_MASK) {
+}};
+UTest macro_functions_fribidi_joins_following_mask{"fribidi joins following mask", tag{"macro functions"}, [] {
     unary([](auto level) {
         static_assert(std::is_same_v<decltype(FRIBIDI_JOINS_FOLLOWING_MASK(level)), decltype((m::FRIBIDI_JOINS_FOLLOWING_MASK)(level))>);
-        EXPECT_EQ(FRIBIDI_JOINS_FOLLOWING_MASK(level), (m::FRIBIDI_JOINS_FOLLOWING_MASK)(level));
+        expect(eq(FRIBIDI_JOINS_FOLLOWING_MASK(level), (m::FRIBIDI_JOINS_FOLLOWING_MASK)(level)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_JOIN_SHAPE) {
+}};
+UTest macro_functions_fribidi_join_shape{"fribidi join shape", tag{"macro functions"}, [] {
     unary([](auto p) {
         static_assert(std::is_same_v<decltype(FRIBIDI_JOIN_SHAPE(p)), decltype((m::FRIBIDI_JOIN_SHAPE)(p))>);
-        EXPECT_EQ(FRIBIDI_JOIN_SHAPE(p), (m::FRIBIDI_JOIN_SHAPE)(p));
+        expect(eq(FRIBIDI_JOIN_SHAPE(p), (m::FRIBIDI_JOIN_SHAPE)(p)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_IS_BRACKET_OPEN) {
+}};
+UTest macro_functions_fribidi_is_bracket_open{"fribidi is bracket open", tag{"macro functions"}, [] {
     unary([](auto bt) {
         static_assert(std::is_same_v<decltype(FRIBIDI_IS_BRACKET_OPEN(bt)), decltype((m::FRIBIDI_IS_BRACKET_OPEN)(bt))>);
-        EXPECT_EQ(FRIBIDI_IS_BRACKET_OPEN(bt), (m::FRIBIDI_IS_BRACKET_OPEN)(bt));
+        expect(eq(FRIBIDI_IS_BRACKET_OPEN(bt), (m::FRIBIDI_IS_BRACKET_OPEN)(bt)));
     });
-}
-TEST(MacroFunctions, FRIBIDI_BRACKET_ID) {
+}};
+UTest macro_functions_fribidi_bracket_id{"fribidi bracket id", tag{"macro functions"}, [] {
     unary([](auto bt) {
         static_assert(std::is_same_v<decltype(FRIBIDI_BRACKET_ID(bt)), decltype((m::FRIBIDI_BRACKET_ID)(bt))>);
-        EXPECT_EQ(FRIBIDI_BRACKET_ID(bt), (m::FRIBIDI_BRACKET_ID)(bt));
+        expect(eq(FRIBIDI_BRACKET_ID(bt), (m::FRIBIDI_BRACKET_ID)(bt)));
     });
-}
+}};

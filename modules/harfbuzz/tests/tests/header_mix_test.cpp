@@ -6,10 +6,12 @@
 // a qualified name, so `macros::HB_TAG_NONE` is only reachable with the macro
 // set aside.
 #include <mwrap/harfbuzz/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.harfbuzz;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 #if !HB_VERSION_ATLEAST(14, 0, 0)
 #error "the side header is HarfBuzz 14's"
@@ -37,20 +39,20 @@ static_assert(mcpplibs::mwrap::harfbuzz::macros::HB_TAG('a', 'b', 'c', 'd') == 0
 #pragma pop_macro("HB_TAG_NONE")
 #pragma pop_macro("HB_OT_TAG_GSUB")
 
-TEST(HeaderMix, SameEntitiesAndValues) {
+UTest header_mix_same_entities_and_values{"same entities and values", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::hb_buffer_create), hb_buffer_t* (*)()>);
     static_assert(std::is_same_v<hb_glyph_info_t, ::hb_glyph_info_t>);
     static_assert(std::is_same_v<decltype(HB_SCRIPT_ARABIC), hb_script_t>);
     // HB_UNTAG: four arguments of a call.
     const std::string tag = std::format("{:c}{:c}{:c}{:c}", HB_UNTAG(HB_TAG('k', 'e', 'r', 'n')));
-    EXPECT_EQ(tag, "kern");
+    expect(eq(tag, "kern"));
     // The header's macro over the function of the same name, and the function.
     const hb_color_t c = HB_COLOR(1, 2, 3, 4);
-    EXPECT_EQ(hb_color_get_red(c), 3);
-    EXPECT_EQ((hb_color_get_red)(c), 3);
+    expect(eq(hb_color_get_red(c), 3));
+    expect(eq((hb_color_get_red)(c), 3));
     hb_buffer_t* buffer = hb_buffer_create();
     hb_buffer_add_utf8(buffer, "a", -1, 0, -1);
     hb_segment_properties_t props = HB_SEGMENT_PROPERTIES_DEFAULT;  // the header's initialiser
-    EXPECT_EQ(props.direction, HB_DIRECTION_INVALID);
+    expect(eq(props.direction, HB_DIRECTION_INVALID));
     hb_buffer_destroy(buffer);
-}
+}};

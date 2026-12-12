@@ -5,10 +5,12 @@
 // x86_64 (GCC, LLVM), Linux arm64, macOS arm64, Windows x86_64 and
 // wasm32-emscripten, in the dev and release profiles. A failure prints the
 // hash this target produced.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.libwebp;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::libwebp;
 
@@ -68,7 +70,7 @@ struct Case {
 
 }  // namespace
 
-TEST(Determinism, EncodedBytesArePinned) {
+UTest determinism_encoded_bytes_are_pinned{"encoded bytes are pinned", tag{"determinism"}, [] {
     const Case cases[] = {
         {"lossy q50 m0", 0, 50, 0, 0x3fbae7dbd35518e5ull},
         {"lossy q75 m4", 0, 75, 4, 0x22522721157d9dd9ull},
@@ -79,35 +81,35 @@ TEST(Determinism, EncodedBytesArePinned) {
     };
     for (const auto& c : cases) {
         WebPConfig config;
-        ASSERT_TRUE(WebPConfigInit(&config));
+        expect(fatal(WebPConfigInit(&config)));
         if (c.lossless) {
-            ASSERT_TRUE(WebPConfigLosslessPreset(&config, c.method));
+            expect(fatal(WebPConfigLosslessPreset(&config, c.method)));
         } else {
             config.quality = c.quality;
             config.method = c.method;
         }
         const auto file = encode(config);
-        ASSERT_FALSE(file.empty()) << c.name;
+        expect(fatal(!(file.empty()))) << c.name;
         const auto hash = fnv1a(file);
         std::println("{}: {} bytes, fnv1a 0x{:016x}", c.name, file.size(), hash);
-        EXPECT_EQ(hash, c.expected) << c.name << ": 0x" << std::hex << hash;
+        expect(eq(hash, c.expected)) << c.name << ": 0x" << std::hex << hash;
     }
-}
+}};
 
-TEST(Determinism, DecodedPixelsArePinned) {
+UTest determinism_decoded_pixels_are_pinned{"decoded pixels are pinned", tag{"determinism"}, [] {
     WebPConfig config;
-    ASSERT_TRUE(WebPConfigInit(&config));
+    expect(fatal(WebPConfigInit(&config)));
     const auto file = encode(config);
-    ASSERT_FALSE(file.empty());
+    expect(fatal(!(file.empty())));
     for (const int fancy : {1, 0}) {
         WebPDecoderConfig dc;
-        ASSERT_TRUE(WebPInitDecoderConfig(&dc));
+        expect(fatal(WebPInitDecoderConfig(&dc)));
         dc.output.colorspace = MODE_RGBA;
         dc.options.no_fancy_upsampling = !fancy;
-        ASSERT_EQ(WebPDecode(file.data(), file.size(), &dc), VP8_STATUS_OK);
+        expect(fatal(eq(WebPDecode(file.data(), file.size(), &dc), VP8_STATUS_OK)));
         const auto hash = fnv1a({dc.output.u.RGBA.rgba, dc.output.u.RGBA.size});
         std::println("decoded, fancy upsampling {}: fnv1a 0x{:016x}", fancy, hash);
-        EXPECT_EQ(hash, fancy ? 0xf4122fabaf7ed9abull : 0x9662fda975cec432ull) << "fancy " << fancy << ": 0x" << std::hex << hash;
+        expect(eq(hash, fancy ? 0xf4122fabaf7ed9abull : 0x9662fda975cec432ull)) << "fancy " << fancy << ": 0x" << std::hex << hash;
         WebPFreeDecBuffer(&dc.output);
     }
-}
+}};

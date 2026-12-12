@@ -1,9 +1,11 @@
-#include <gtest/gtest.h>
 
 import mcpplibs.mwrap.imgui.core;
 import mcpplibs.mwrap.imgui.backend;
 import mcpplibs.mwrap.imgui.backend.headless;
 import mcpplibs.mwrap.imgui.backend.glfw_opengl3;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace B = ImGui::Backend;
 
@@ -59,18 +61,18 @@ int run_frames(int frames) {
 // too (not executed here — CI is headless).
 template int run_frames<B::GlfwOpenGL3>(int);
 
-TEST(BackendSwapTest, HeadlessRunsTheSameLoop) {
-    EXPECT_EQ(run_frames<B::Headless>(3), 3);
-}
+UTest backend_swap_test_headless_runs_the_same_loop{"headless runs the same loop", tag{"backend swap test"}, [] {
+    expect(eq(run_frames<B::Headless>(3), 3));
+}};
 
-TEST(BackendSwapTest, HeadlessWindowLifecycle) {
+UTest backend_swap_test_headless_window_lifecycle{"headless window lifecycle", tag{"backend swap test"}, [] {
     auto* w = B::Headless::CreateWindow(64, 32, "x");
-    ASSERT_NE(w, nullptr);
-    EXPECT_FALSE(B::Headless::WindowShouldClose(w));
+    expect(fatal(ne(w, nullptr)));
+    expect(!(B::Headless::WindowShouldClose(w)));
     B::Headless::SetWindowShouldClose(w, true);
-    EXPECT_TRUE(B::Headless::WindowShouldClose(w));
+    expect(B::Headless::WindowShouldClose(w));
     const auto fb = B::Headless::FramebufferSize(w);
-    EXPECT_EQ(fb.width, 64);
-    EXPECT_EQ(fb.height, 32);
+    expect(eq(fb.width, 64));
+    expect(eq(fb.height, 32));
     B::Headless::DestroyWindow(w);
-}
+}};

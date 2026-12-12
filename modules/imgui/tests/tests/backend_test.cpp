@@ -1,10 +1,12 @@
-#include <gtest/gtest.h>
 
 import mcpplibs.mwrap.imgui.core;
 import mcpplibs.mwrap.imgui.backend;
 import mcpplibs.mwrap.imgui.backend.platform.glfw;
 import mcpplibs.mwrap.imgui.backend.renderer.opengl3;
 import mcpplibs.mwrap.imgui.backend.glfw_opengl3;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace Backend = ImGui::Backend;
 
@@ -12,18 +14,18 @@ namespace Backend = ImGui::Backend;
 // backend must pass the same assertion.
 static_assert(Backend::BackendApi<Backend::GlfwOpenGL3>);
 
-TEST(ImGuiBackendContractTest, ProvidesCrossPlatformDefaults) {
+UTest im_gui_backend_contract_test_provides_cross_platform_defaults{"provides cross platform defaults", tag{"im gui backend contract test"}, [] {
     Backend::GlConfig config = Backend::RecommendedGlConfig();
-    EXPECT_GE(config.major, 3);
-    EXPECT_TRUE(config.coreProfile);
-    EXPECT_NE(config.glsl, nullptr);
+    expect(ge(config.major, 3));
+    expect(config.coreProfile);
+    expect(ne(config.glsl, nullptr));
 #if defined(__APPLE__)
-    EXPECT_TRUE(config.forwardCompat);
-    EXPECT_GE(config.minor, 2);
+    expect(config.forwardCompat);
+    expect(ge(config.minor, 2));
 #endif
-}
+}};
 
-TEST(ImGuiGlfwPlatformModuleTest, ExposesPlatformApi) {
+UTest im_gui_glfw_platform_module_test_exposes_platform_api{"exposes platform api", tag{"im gui glfw platform module test"}, [] {
     Backend::GlfwPlatform::Window* window = nullptr;
     Backend::GlfwPlatform::Monitor* monitor = nullptr;
 
@@ -34,17 +36,17 @@ TEST(ImGuiGlfwPlatformModuleTest, ExposesPlatformApi) {
     auto applyGlConfig = &Backend::GlfwPlatform::ApplyGlConfig;
     auto lastError = &Backend::GlfwPlatform::LastError;
 
-    EXPECT_EQ(window, nullptr);
-    EXPECT_EQ(monitor, nullptr);
-    EXPECT_NE(initForOpenGL, nullptr);
-    EXPECT_NE(shutdown, nullptr);
-    EXPECT_NE(newFrame, nullptr);
-    EXPECT_NE(framebufferSize, nullptr);
-    EXPECT_NE(applyGlConfig, nullptr);
-    EXPECT_NE(lastError, nullptr);
-}
+    expect(eq(window, nullptr));
+    expect(eq(monitor, nullptr));
+    expect(ne(initForOpenGL, nullptr));
+    expect(ne(shutdown, nullptr));
+    expect(ne(newFrame, nullptr));
+    expect(ne(framebufferSize, nullptr));
+    expect(ne(applyGlConfig, nullptr));
+    expect(ne(lastError, nullptr));
+}};
 
-TEST(ImGuiOpenGL3RendererModuleTest, ExposesRendererApi) {
+UTest im_gui_open_gl3_renderer_module_test_exposes_renderer_api{"exposes renderer api", tag{"im gui open gl3 renderer module test"}, [] {
     auto init = &Backend::OpenGL3Renderer::Init;
     auto shutdown = &Backend::OpenGL3Renderer::Shutdown;
     auto newFrame = &Backend::OpenGL3Renderer::NewFrame;
@@ -53,16 +55,16 @@ TEST(ImGuiOpenGL3RendererModuleTest, ExposesRendererApi) {
     auto clearColorBuffer = &Backend::OpenGL3Renderer::ClearColorBuffer;
     auto renderDrawData = &Backend::OpenGL3Renderer::RenderDrawData;
 
-    EXPECT_NE(init, nullptr);
-    EXPECT_NE(shutdown, nullptr);
-    EXPECT_NE(newFrame, nullptr);
-    EXPECT_NE(viewport, nullptr);
-    EXPECT_NE(clearColor, nullptr);
-    EXPECT_NE(clearColorBuffer, nullptr);
-    EXPECT_NE(renderDrawData, nullptr);
-}
+    expect(ne(init, nullptr));
+    expect(ne(shutdown, nullptr));
+    expect(ne(newFrame, nullptr));
+    expect(ne(viewport, nullptr));
+    expect(ne(clearColor, nullptr));
+    expect(ne(clearColorBuffer, nullptr));
+    expect(ne(renderDrawData, nullptr));
+}};
 
-TEST(ImGuiGlfwOpenGL3BackendModuleTest, ExposesUnifiedApi) {
+UTest im_gui_glfw_open_gl3_backend_module_test_exposes_unified_api{"exposes unified api", tag{"im gui glfw open gl3 backend module test"}, [] {
     auto initGlfw = &Backend::GlfwOpenGL3::InitGlfw;
     auto terminateGlfw = &Backend::GlfwOpenGL3::TerminateGlfw;
     auto createWindow = &Backend::GlfwOpenGL3::CreateWindow;
@@ -79,19 +81,19 @@ TEST(ImGuiGlfwOpenGL3BackendModuleTest, ExposesUnifiedApi) {
     auto swapBuffers = &Backend::GlfwOpenGL3::SwapBuffers;
     auto lastError = &Backend::GlfwOpenGL3::LastError;
 
-    EXPECT_NE(initGlfw, nullptr);
-    EXPECT_NE(terminateGlfw, nullptr);
-    EXPECT_NE(createWindow, nullptr);
-    EXPECT_NE(destroyWindow, nullptr);
-    EXPECT_NE(makeContextCurrent, nullptr);
-    EXPECT_NE(framebufferSize, nullptr);
-    EXPECT_NE(init, nullptr);
-    EXPECT_NE(shutdown, nullptr);
-    EXPECT_NE(newFrame, nullptr);
-    EXPECT_NE(viewport, nullptr);
-    EXPECT_NE(clearColor, nullptr);
-    EXPECT_NE(clearColorBuffer, nullptr);
-    EXPECT_NE(renderDrawData, nullptr);
-    EXPECT_NE(swapBuffers, nullptr);
-    EXPECT_NE(lastError, nullptr);
-}
+    expect(ne(initGlfw, nullptr));
+    expect(ne(terminateGlfw, nullptr));
+    expect(ne(createWindow, nullptr));
+    expect(ne(destroyWindow, nullptr));
+    expect(ne(makeContextCurrent, nullptr));
+    expect(ne(framebufferSize, nullptr));
+    expect(ne(init, nullptr));
+    expect(ne(shutdown, nullptr));
+    expect(ne(newFrame, nullptr));
+    expect(ne(viewport, nullptr));
+    expect(ne(clearColor, nullptr));
+    expect(ne(clearColorBuffer, nullptr));
+    expect(ne(renderDrawData, nullptr));
+    expect(ne(swapBuffers, nullptr));
+    expect(ne(lastError, nullptr));
+}};

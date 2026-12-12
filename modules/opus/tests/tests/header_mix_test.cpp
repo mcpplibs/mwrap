@@ -6,10 +6,12 @@
 // OPUS_RESTRICT and OPUS_INLINE on declarations of one's own, OPUS_GNUC_PREREQ
 // in #if, the OPUS_HAVE_OPUS_PROJECTION_H feature test.
 #include <mwrap/opus/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.opus;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::opus::macros;
 
@@ -31,20 +33,20 @@ static OPUS_INLINE int mwrap_opus_inline(int x) { return x + 1; }
 #error "OPUS_GNUC_PREREQ is 0 without __GNUC__"
 #endif
 
-TEST(HeaderMix, SameEntities) {
+UTest header_mix_same_entities{"same entities", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::opus_encoder_create), decltype(&opus_encoder_create)>);
     static_assert(std::is_same_v<::opus_int32, std::int32_t> && std::is_same_v<::opus_uint16, std::uint16_t>);
     static_assert(std::is_same_v<::ogg_int64_t, std::int64_t>);
-    EXPECT_EQ(&::opus_decode_float, &opus_decode_float);
-    EXPECT_EQ(&::op_open_memory, &op_open_memory);
-    EXPECT_EQ(&::ogg_stream_init, &ogg_stream_init);
-    EXPECT_STREQ(opus_get_version_string(), "libopus 1.6.1");
+    expect(eq(&::opus_decode_float, &opus_decode_float));
+    expect(eq(&::op_open_memory, &op_open_memory));
+    expect(eq(&::ogg_stream_init, &ogg_stream_init));
+    expect(eq(std::string_view{opus_get_version_string()}, "libopus 1.6.1"));
     const opus_int16 pcm[2] = {3, 21};
-    EXPECT_EQ(mwrap_opus_twice(pcm, 2), 42);
-    EXPECT_EQ(mwrap_opus_inline(41), 42);
-}
+    expect(eq(mwrap_opus_twice(pcm, 2), 42));
+    expect(eq(mwrap_opus_inline(41), 42));
+}};
 
-TEST(HeaderMix, TypeMacrosBesideTheAliases) {
+UTest header_mix_type_macros_beside_the_aliases{"type macros beside the aliases", tag{"header mix"}, [] {
     // opus_int8 / opus_int64 … are macros or <stdint.h> typedefs, the same
     // choice here as in the modules (both see <stdint.h> first).
     using raw_int64 = opus_int64;
@@ -61,34 +63,34 @@ TEST(HeaderMix, TypeMacrosBesideTheAliases) {
 #pragma pop_macro("opus_int")
 #pragma pop_macro("opus_uint8")
 #pragma pop_macro("opus_int64")
-}
+}};
 
-TEST(HeaderMix, CtlMacrosBesideTheMappings) {
+UTest header_mix_ctl_macros_beside_the_mappings{"ctl macros beside the mappings", tag{"header mix"}, [] {
     int err = 0;
     OpusEncoder* enc = opus_encoder_create(48000, 1, OPUS_APPLICATION_AUDIO, &err);
-    ASSERT_EQ(err, OPUS_OK);
+    expect(fatal(eq(err, OPUS_OK)));
     // The header's comma list, to the variadic function.
-    EXPECT_EQ(opus_encoder_ctl(enc, OPUS_SET_BITRATE(48000)), OPUS_OK);
+    expect(eq(opus_encoder_ctl(enc, OPUS_SET_BITRATE(48000)), OPUS_OK));
     opus_int32 bitrate = 0;
     // The mapped request, to the overload (found by argument-dependent lookup).
-    EXPECT_EQ(opus_encoder_ctl(enc, (m::OPUS_GET_BITRATE)(&bitrate)), OPUS_OK);
-    EXPECT_EQ(bitrate, 48000);
-    EXPECT_EQ(opus_encoder_ctl(enc, (m::OPUS_SET_COMPLEXITY)(2)), OPUS_OK);
+    expect(eq(opus_encoder_ctl(enc, (m::OPUS_GET_BITRATE)(&bitrate)), OPUS_OK));
+    expect(eq(bitrate, 48000));
+    expect(eq(opus_encoder_ctl(enc, (m::OPUS_SET_COMPLEXITY)(2)), OPUS_OK));
     opus_int32 complexity = 0;
-    EXPECT_EQ(opus_encoder_ctl(enc, OPUS_GET_COMPLEXITY(&complexity)), OPUS_OK);
-    EXPECT_EQ(complexity, 2);
+    expect(eq(opus_encoder_ctl(enc, OPUS_GET_COMPLEXITY(&complexity)), OPUS_OK));
+    expect(eq(complexity, 2));
     // An object-like macro expands even in a qualified name: set it aside to
     // name the constant.
     constexpr auto raw = OPUS_RESET_STATE;
 #pragma push_macro("OPUS_RESET_STATE")
 #undef OPUS_RESET_STATE
     static_assert(m::OPUS_RESET_STATE == raw);
-    EXPECT_EQ(opus_encoder_ctl(enc, m::OPUS_RESET_STATE), OPUS_OK);
+    expect(eq(opus_encoder_ctl(enc, m::OPUS_RESET_STATE), OPUS_OK));
 #pragma pop_macro("OPUS_RESET_STATE")
     opus_encoder_destroy(enc);
-}
+}};
 
-TEST(HeaderMix, OpusfileConstants) {
+UTest header_mix_opusfile_constants{"opusfile constants", tag{"header mix"}, [] {
     namespace m = mcpplibs::mwrap::opus::macros;
     // A function-like macro is not expanded when its name is followed by `)`;
     // an object-like one is everywhere, so compare through push_macro.
@@ -102,6 +104,6 @@ TEST(HeaderMix, OpusfileConstants) {
 #pragma pop_macro("OP_EOF")
     int error = 0;
     const unsigned char nothing[1] = {0};
-    EXPECT_EQ(op_open_memory(nothing, 1, &error), nullptr);
-    EXPECT_EQ(error, OP_ENOTFORMAT);
-}
+    expect(eq(op_open_memory(nothing, 1, &error), nullptr));
+    expect(eq(error, OP_ENOTFORMAT));
+}};

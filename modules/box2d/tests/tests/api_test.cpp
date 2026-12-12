@@ -6,10 +6,12 @@
 // inline math and id functions, the C++ vector operators, the length unit,
 // the allocator and log hooks, and a custom task system. Only the module is
 // imported; no Box2D header is included.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.box2d;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::box2d;  // b2_nullBodyId, b2Vec2_zero, b2Rot_identity …
 namespace m = mcpplibs::mwrap::box2d::macros;
@@ -49,38 +51,38 @@ struct World {
 
 }  // namespace
 
-TEST(Api, Version) {
+UTest api_version{"version", tag{"api"}, [] {
     b2Version v = b2GetVersion();
-    EXPECT_EQ(v.major, m::B2_VERSION_MAJOR);
-    EXPECT_EQ(v.minor, m::B2_VERSION_MINOR);
-    EXPECT_EQ(v.revision, m::B2_VERSION_REVISION);
-    EXPECT_EQ(v.major * 100 + v.minor * 10 + v.revision, 320);
-    EXPECT_FALSE(b2IsDoublePrecision());  // compat.box2d: single precision
+    expect(eq(v.major, m::B2_VERSION_MAJOR));
+    expect(eq(v.minor, m::B2_VERSION_MINOR));
+    expect(eq(v.revision, m::B2_VERSION_REVISION));
+    expect(eq(v.major * 100 + v.minor * 10 + v.revision, 320));
+    expect(!(b2IsDoublePrecision()));  // compat.box2d: single precision
     static_assert(std::is_same_v<b2Pos, b2Vec2> && std::is_same_v<b2WorldTransform, b2Transform>);
-}
+}};
 
-TEST(Api, WorldDefinition) {
+UTest api_world_definition{"world definition", tag{"api"}, [] {
     b2WorldDef def = b2DefaultWorldDef();
-    EXPECT_EQ(def.gravity.y, -10.0f);
-    EXPECT_TRUE(def.enableSleep);
+    expect(eq(def.gravity.y, -10.0f));
+    expect(def.enableSleep);
     def.gravity = {0.0f, -9.8f};
     World world(def);
-    EXPECT_TRUE(b2World_IsValid(world.id));
-    EXPECT_EQ(b2World_GetGravity(world.id), (b2Vec2{0.0f, -9.8f}));
+    expect(b2World_IsValid(world.id));
+    expect(eq(b2World_GetGravity(world.id), (b2Vec2{0.0f, -9.8f})));
     b2World_SetGravity(world.id, b2Vec2{0.0f, -20.0f});
-    EXPECT_EQ(b2World_GetGravity(world.id).y, -20.0f);
+    expect(eq(b2World_GetGravity(world.id).y, -20.0f));
     int data = 7;
     b2World_SetUserData(world.id, &data);
-    EXPECT_EQ(b2World_GetUserData(world.id), &data);
-}
+    expect(eq(b2World_GetUserData(world.id), &data));
+}};
 
-TEST(Api, FallRestSleep) {
+UTest api_fall_rest_sleep{"fall rest sleep", tag{"api"}, [] {
     World world;
     b2BodyId body = world.box({0.0f, 4.0f}, 0.5f, true);
-    EXPECT_TRUE(b2Body_IsValid(body));
-    EXPECT_EQ(b2Body_GetType(body), b2_dynamicBody);
+    expect(b2Body_IsValid(body));
+    expect(eq(b2Body_GetType(body), b2_dynamicBody));
     b2MassData mass = b2Body_GetMassData(body);
-    EXPECT_NEAR(mass.mass, 1.0f, 1e-5f);  // a 1x1 box of the default density 1
+    expect(near(mass.mass, 1.0f, 1e-5f));  // a 1x1 box of the default density 1
 
     int begins = 0, moves = 0;
     for (int i = 0; i < 240; ++i) {
@@ -88,32 +90,32 @@ TEST(Api, FallRestSleep) {
         b2ContactEvents contacts = b2World_GetContactEvents(world.id);
         begins += contacts.beginCount;
         if (contacts.beginCount > 0) {
-            EXPECT_TRUE(b2Shape_IsValid(contacts.beginEvents[0].shapeIdA) && b2Shape_IsValid(contacts.beginEvents[0].shapeIdB));
+            expect(b2Shape_IsValid(contacts.beginEvents[0].shapeIdA) && b2Shape_IsValid(contacts.beginEvents[0].shapeIdB));
         }
         moves += b2World_GetBodyEvents(world.id).moveCount;
     }
-    EXPECT_GE(begins, 1);
-    EXPECT_GT(moves, 0);
-    EXPECT_NEAR(b2Body_GetPosition(body).y, 0.5f, 0.01f);
-    EXPECT_FALSE(b2Body_IsAwake(body));
+    expect(ge(begins, 1));
+    expect(gt(moves, 0));
+    expect(near(b2Body_GetPosition(body).y, 0.5f, 0.01f));
+    expect(!(b2Body_IsAwake(body)));
     b2Body_ApplyLinearImpulseToCenter(body, b2Vec2{0.0f, 5.0f}, true);
-    EXPECT_TRUE(b2Body_IsAwake(body));
-    EXPECT_GT(b2Body_GetLinearVelocity(body).y, 4.0f);
-}
+    expect(b2Body_IsAwake(body));
+    expect(gt(b2Body_GetLinearVelocity(body).y, 4.0f));
+}};
 
-TEST(Api, NullIds) {
+UTest api_null_ids{"null ids", tag{"api"}, [] {
     b2BodyId none = b2_nullBodyId;
-    EXPECT_TRUE(m::B2_IS_NULL(none));
-    EXPECT_FALSE(b2Body_IsValid(none));
+    expect(m::B2_IS_NULL(none));
+    expect(!(b2Body_IsValid(none)));
     World world;
-    EXPECT_TRUE(m::B2_IS_NON_NULL(world.ground));
-    EXPECT_FALSE(m::B2_ID_EQUALS(world.ground, b2_nullBodyId));
-    EXPECT_TRUE(m::B2_ID_EQUALS(world.ground, b2LoadBodyId(b2StoreBodyId(world.ground))));
-    EXPECT_EQ(b2StoreWorldId(b2LoadWorldId(b2StoreWorldId(world.id))), b2StoreWorldId(world.id));
-    EXPECT_TRUE(m::B2_IS_NULL(b2_nullWorldId) && m::B2_IS_NULL(b2_nullShapeId) && m::B2_IS_NULL(b2_nullJointId));
-}
+    expect(m::B2_IS_NON_NULL(world.ground));
+    expect(!(m::B2_ID_EQUALS(world.ground, b2_nullBodyId)));
+    expect(m::B2_ID_EQUALS(world.ground, b2LoadBodyId(b2StoreBodyId(world.ground))));
+    expect(eq(b2StoreWorldId(b2LoadWorldId(b2StoreWorldId(world.id))), b2StoreWorldId(world.id)));
+    expect(m::B2_IS_NULL(b2_nullWorldId) && m::B2_IS_NULL(b2_nullShapeId) && m::B2_IS_NULL(b2_nullJointId));
+}};
 
-TEST(Api, ShapesAndQueries) {
+UTest api_shapes_and_queries{"shapes and queries", tag{"api"}, [] {
     World world;
     b2BodyId body = world.box({0.0f, 0.5f});
     b2BodyDef def = b2DefaultBodyDef();
@@ -122,18 +124,18 @@ TEST(Api, ShapesAndQueries) {
     b2Circle circle = {{0.0f, 0.0f}, 0.5f};
     b2ShapeDef shapeDef = b2DefaultShapeDef();
     b2ShapeId circleShape = b2CreateCircleShape(ball, &shapeDef, &circle);
-    EXPECT_EQ(b2Shape_GetType(circleShape), b2_circleShape);
+    expect(eq(b2Shape_GetType(circleShape), b2_circleShape));
     b2Capsule capsule = {{-1.0f, 0.0f}, {1.0f, 0.0f}, 0.25f};
     b2ShapeId capsuleShape = b2CreateCapsuleShape(ball, &shapeDef, &capsule);
-    EXPECT_EQ(b2Shape_GetType(capsuleShape), b2_capsuleShape);
-    EXPECT_EQ(b2Body_GetShapeCount(ball), 2);
+    expect(eq(b2Shape_GetType(capsuleShape), b2_capsuleShape));
+    expect(eq(b2Body_GetShapeCount(ball), 2));
 
     // The closest hit straight down from above the box is its top face.
     b2RayResult hit = b2World_CastRayClosest(world.id, b2Vec2{0.0f, 10.0f}, b2Vec2{0.0f, -20.0f}, b2DefaultQueryFilter());
-    ASSERT_TRUE(hit.hit);
-    EXPECT_TRUE(m::B2_ID_EQUALS(b2Shape_GetBody(hit.shapeId), body));
-    EXPECT_NEAR(hit.point.y, 1.0f, 1e-4f);
-    EXPECT_EQ(hit.normal, (b2Vec2{0.0f, 1.0f}));
+    expect(fatal(hit.hit));
+    expect(m::B2_ID_EQUALS(b2Shape_GetBody(hit.shapeId), body));
+    expect(near(hit.point.y, 1.0f, 1e-4f));
+    expect(eq(hit.normal, (b2Vec2{0.0f, 1.0f})));
 
     // Every shape a ray crosses, through the callback.
     struct Hits { int count = 0; } hits;
@@ -142,7 +144,7 @@ TEST(Api, ShapesAndQueries) {
         return 1.0f;  // keep going
     };
     b2World_CastRay(world.id, b2Vec2{-10.0f, 2.0f}, b2Vec2{20.0f, 0.0f}, b2DefaultQueryFilter(), collect, &hits);
-    EXPECT_EQ(hits.count, 2);  // the circle and the capsule at y = 2
+    expect(eq(hits.count, 2));  // the circle and the capsule at y = 2
 
     // An AABB overlap around the ball finds its two shapes.
     int overlaps = 0;
@@ -152,10 +154,10 @@ TEST(Api, ShapesAndQueries) {
     };
     b2AABB box = {{4.0f, 1.5f}, {6.0f, 2.5f}};
     b2World_OverlapAABB(world.id, b2Pos_zero, box, b2DefaultQueryFilter(), count, &overlaps);
-    EXPECT_EQ(overlaps, 2);
-}
+    expect(eq(overlaps, 2));
+}};
 
-TEST(Api, Chain) {
+UTest api_chain{"chain", tag{"api"}, [] {
     World world;
     b2Vec2 points[] = {{-5.0f, 0.0f}, {0.0f, 1.0f}, {5.0f, 0.0f}, {0.0f, -1.0f}};
     b2SurfaceMaterial material = b2DefaultSurfaceMaterial();
@@ -166,13 +168,13 @@ TEST(Api, Chain) {
     def.materialCount = 1;
     def.isLoop = true;
     b2ChainId chain = b2CreateChain(world.ground, &def);
-    EXPECT_TRUE(b2Chain_IsValid(chain));
-    EXPECT_EQ(b2Chain_GetSegmentCount(chain), 4);
+    expect(b2Chain_IsValid(chain));
+    expect(eq(b2Chain_GetSegmentCount(chain), 4));
     b2DestroyChain(chain);
-    EXPECT_FALSE(b2Chain_IsValid(chain));
-}
+    expect(!(b2Chain_IsValid(chain)));
+}};
 
-TEST(Api, RevoluteJoint) {
+UTest api_revolute_joint{"revolute joint", tag{"api"}, [] {
     World world;
     b2BodyId a = world.box({0.0f, 5.0f});
     b2BodyDef def = b2DefaultBodyDef();
@@ -184,16 +186,16 @@ TEST(Api, RevoluteJoint) {
     joint.base.localFrameA.p = {0.0f, 0.0f};
     joint.base.localFrameB.p = {0.0f, 3.0f};
     b2JointId id = b2CreateRevoluteJoint(world.id, &joint);
-    EXPECT_TRUE(b2Joint_IsValid(id));
-    EXPECT_EQ(b2Joint_GetType(id), b2_revoluteJoint);
+    expect(b2Joint_IsValid(id));
+    expect(eq(b2Joint_GetType(id), b2_revoluteJoint));
     world.step(60);
     // Hanging from the anchor: 3 m below it.
-    EXPECT_NEAR(b2Body_GetPosition(a).y, 5.0f, 0.05f);
+    expect(near(b2Body_GetPosition(a).y, 5.0f, 0.05f));
     b2DestroyJoint(id);
-    EXPECT_FALSE(b2Joint_IsValid(id));
-}
+    expect(!(b2Joint_IsValid(id)));
+}};
 
-TEST(Api, SensorEvents) {
+UTest api_sensor_events{"sensor events", tag{"api"}, [] {
     World world;
     b2BodyDef def = b2DefaultBodyDef();
     def.position = {0.0f, 2.0f};
@@ -218,10 +220,10 @@ TEST(Api, SensorEvents) {
         world.step(1);
         begins += b2World_GetSensorEvents(world.id).beginCount;
     }
-    EXPECT_EQ(begins, 1);
-}
+    expect(eq(begins, 1));
+}};
 
-TEST(Api, Callbacks) {
+UTest api_callbacks{"callbacks", tag{"api"}, [] {
     World world;
     world.box({0.0f, 0.5f});
     static int filtered = 0;
@@ -238,76 +240,76 @@ TEST(Api, Callbacks) {
     shapeDef.enableCustomFiltering = true;
     b2CreatePolygonShape(body, &shapeDef, &shape);
     world.step(60);
-    EXPECT_GT(filtered, 0);
-}
+    expect(gt(filtered, 0));
+}};
 
-TEST(Api, Geometry) {
+UTest api_geometry{"geometry", tag{"api"}, [] {
     b2Vec2 points[] = {{0, 0}, {1, 0}, {1, 1}, {0, 1}, {0.5f, 0.5f}};
     b2Hull hull = b2ComputeHull(points, 5);
-    EXPECT_EQ(hull.count, 4);
-    EXPECT_TRUE(b2ValidateHull(&hull));
+    expect(eq(hull.count, 4));
+    expect(b2ValidateHull(&hull));
     b2Polygon polygon = b2MakePolygon(&hull, 0.0f);
-    EXPECT_NEAR(b2ComputePolygonMass(&polygon, 2.0f).mass, 2.0f, 1e-5f);
-    EXPECT_LE(polygon.count, m::B2_MAX_POLYGON_VERTICES);
+    expect(near(b2ComputePolygonMass(&polygon, 2.0f).mass, 2.0f, 1e-5f));
+    expect(le(polygon.count, m::B2_MAX_POLYGON_VERTICES));
 
     // Two unit boxes, the second 0.9 above the first: overlapping by 0.1.
     b2Polygon a = b2MakeBox(0.5f, 0.5f);
     b2Transform xf = {{0.0f, 0.9f}, b2Rot_identity};
     b2LocalManifold manifold = b2CollidePolygons(&a, &a, xf);
-    EXPECT_EQ(manifold.pointCount, 2);
-    EXPECT_NEAR(manifold.normal.y, 1.0f, 1e-6f);
+    expect(eq(manifold.pointCount, 2));
+    expect(near(manifold.normal.y, 1.0f, 1e-6f));
 
     b2SegmentDistanceResult d = b2ComputeSegmentDistance({0, 0}, {1, 0}, {0, 2}, {1, 2});
-    EXPECT_NEAR(d.distanceSquared, 4.0f, 1e-6f);
+    expect(near(d.distanceSquared, 4.0f, 1e-6f));
 
     b2RayCastInput ray = {{-5.0f, 0.0f}, {10.0f, 0.0f}, 1.0f};
     b2CastOutput out = b2CastRayPolygon(&a, &ray);
-    EXPECT_TRUE(out.hit);
-    EXPECT_NEAR(out.fraction, 0.45f, 1e-6f);
-}
+    expect(out.hit);
+    expect(near(out.fraction, 0.45f, 1e-6f));
+}};
 
-TEST(Api, InlineMathAndOperators) {
+UTest api_inline_math_and_operators{"inline math and operators", tag{"api"}, [] {
     b2Vec2 a = {1.0f, 2.0f}, b = {3.0f, -1.0f};
-    EXPECT_EQ(b2Add(a, b), a + b);
-    EXPECT_EQ(b2Sub(a, b), a - b);
-    EXPECT_EQ(b2MulSV(2.0f, a), 2.0f * a);
-    EXPECT_EQ(b2Neg(a), -a);
-    EXPECT_EQ(b2Dot(a, b), 1.0f);
-    EXPECT_EQ(b2Cross(a, b), -7.0f);
+    expect(eq(b2Add(a, b), a + b));
+    expect(eq(b2Sub(a, b), a - b));
+    expect(eq(b2MulSV(2.0f, a), 2.0f * a));
+    expect(eq(b2Neg(a), -a));
+    expect(eq(b2Dot(a, b), 1.0f));
+    expect(eq(b2Cross(a, b), -7.0f));
     b2Vec2 c = a;
     c += b;
     c -= b;
     c *= 1.0f;
-    EXPECT_TRUE(c == a && !(c != a));
-    EXPECT_EQ(b2Length(b2Vec2{3.0f, 4.0f}), 5.0f);
-    EXPECT_EQ(b2MinInt(3, 4), 3);
-    EXPECT_EQ(b2ClampFloat(5.0f, 0.0f, 1.0f), 1.0f);
+    expect(c == a && !(c != a));
+    expect(eq(b2Length(b2Vec2{3.0f, 4.0f}), 5.0f));
+    expect(eq(b2MinInt(3, 4), 3));
+    expect(eq(b2ClampFloat(5.0f, 0.0f, 1.0f), 1.0f));
 
     // Box2D's own cosine and sine (the cross-platform deterministic ones).
     b2Rot q = b2MakeRot(0.5f * m::B2_PI);
-    EXPECT_NEAR(q.c, 0.0f, 1e-3f);
-    EXPECT_NEAR(q.s, 1.0f, 1e-3f);
-    EXPECT_TRUE(b2IsNormalizedRot(q));
+    expect(near(q.c, 0.0f, 1e-3f));
+    expect(near(q.s, 1.0f, 1e-3f));
+    expect(b2IsNormalizedRot(q));
     b2CosSin cs = b2ComputeCosSin(0.0f);
-    EXPECT_EQ(cs.cosine, 1.0f);
-    EXPECT_EQ(cs.sine, 0.0f);
-    EXPECT_NEAR(b2Atan2(1.0f, 1.0f), 0.25f * m::B2_PI, 1e-4f);
+    expect(eq(cs.cosine, 1.0f));
+    expect(eq(cs.sine, 0.0f));
+    expect(near(b2Atan2(1.0f, 1.0f), 0.25f * m::B2_PI, 1e-4f));
     b2Transform xf = {{1.0f, 0.0f}, b2MakeRot(0.0f)};
-    EXPECT_EQ(b2TransformPoint(xf, b2Vec2{1.0f, 1.0f}), (b2Vec2{2.0f, 1.0f}));
-    EXPECT_EQ(b2InvTransformPoint(xf, b2Vec2{2.0f, 1.0f}), (b2Vec2{1.0f, 1.0f}));
-    EXPECT_EQ(b2Transform_identity.q.c, 1.0f);
-    EXPECT_EQ(b2Vec2_zero, (b2Vec2{0.0f, 0.0f}));
-    EXPECT_TRUE(b2IsValidVec2(a) && b2IsValidFloat(1.0f) && !b2IsValidFloat(std::numeric_limits<float>::infinity()));
-}
+    expect(eq(b2TransformPoint(xf, b2Vec2{1.0f, 1.0f}), (b2Vec2{2.0f, 1.0f})));
+    expect(eq(b2InvTransformPoint(xf, b2Vec2{2.0f, 1.0f}), (b2Vec2{1.0f, 1.0f})));
+    expect(eq(b2Transform_identity.q.c, 1.0f));
+    expect(eq(b2Vec2_zero, (b2Vec2{0.0f, 0.0f})));
+    expect(b2IsValidVec2(a) && b2IsValidFloat(1.0f) && !b2IsValidFloat(std::numeric_limits<float>::infinity()));
+}};
 
-TEST(Api, LengthUnits) {
-    EXPECT_EQ(b2GetLengthUnitsPerMeter(), 1.0f);
-    EXPECT_EQ(m::B2_LINEAR_SLOP(), 0.005f);
+UTest api_length_units{"length units", tag{"api"}, [] {
+    expect(eq(b2GetLengthUnitsPerMeter(), 1.0f));
+    expect(eq(m::B2_LINEAR_SLOP(), 0.005f));
     b2SetLengthUnitsPerMeter(100.0f);
-    EXPECT_EQ(b2_lengthUnitsPerMeter, 100.0f);
-    EXPECT_EQ(m::B2_LINEAR_SLOP(), 0.5f);
+    expect(eq(b2_lengthUnitsPerMeter, 100.0f));
+    expect(eq(m::B2_LINEAR_SLOP(), 0.5f));
     b2SetLengthUnitsPerMeter(1.0f);
-}
+}};
 
 namespace {
 std::atomic<long> allocated{0};
@@ -323,19 +325,19 @@ void release(void* memory, std::size_t size) {
 }
 }  // namespace
 
-TEST(Api, Allocator) {
+UTest api_allocator{"allocator", tag{"api"}, [] {
     // b2SetAllocator reaches every allocation of a world made after it.
     b2SetAllocator(allocate, release);
     {
         World world;
         world.box({0.0f, 2.0f});
         world.step(10);
-        EXPECT_GT(allocated.load(), 0);
-        EXPECT_GT(b2GetByteCount(), 0u);
+        expect(gt(allocated.load(), 0));
+        expect(gt(b2GetByteCount(), 0u));
     }
-    EXPECT_EQ(allocated.load(), 0);
+    expect(eq(allocated.load(), 0));
     b2SetAllocator(nullptr, nullptr);
-}
+}};
 
 namespace {
 // A task system that runs every task at once, on the caller.
@@ -348,14 +350,14 @@ void* enqueue(b2TaskCallbackFcn* task, void* taskContext, void*) {
 void finish(void*, void*) {}
 }  // namespace
 
-TEST(Api, TaskCallbacks) {
+UTest api_task_callbacks{"task callbacks", tag{"api"}, [] {
     b2WorldDef def = b2DefaultWorldDef();
     def.workerCount = 4;
     def.enqueueTask = enqueue;
     def.finishTask = finish;
     World world(def);
-    EXPECT_EQ(b2World_GetWorkerCount(world.id), 4);
+    expect(eq(b2World_GetWorkerCount(world.id), 4));
     for (int i = 0; i < 10; ++i) world.box({0.0f, 1.0f + 1.5f * i});
     world.step(60);
-    EXPECT_GT(tasksRun, 0);
-}
+    expect(gt(tasksRun, 0));
+}};

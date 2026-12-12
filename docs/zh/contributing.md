@@ -89,6 +89,38 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 （测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有
 `extensions.autoupdate`。
 
+## 测试
+
+所有测试都用 mtest（`mcpplibs.mtest`，指南见
+[writing-tests.md](https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md)），不使用 GoogleTest：
+`tools/check_repo.py` 会拒绝它，每个测试清单的 `[dev-dependencies]` 里写同一个 mtest 版本（`tools/mwrap_repo.py`）。
+
+```cpp
+#include <mwrap/zlib/macros.hpp>          // 先 include，后 import
+import std;
+import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
+
+UTest round_trip{"a round trip", tag{"api"}, [] {
+    expect(fatal(eq(compress2(...), Z_OK))) << "compress2";   // fatal：失败时用例到此结束
+    expect(eq(restored, text));
+}};
+```
+
+- 文件里是对象，没有 `main`：一个行为一个 `UTest`，名字用词语（`"a round trip"`），分组放在 `tag{"api"}`
+  （`api`、`header mix`、`macros` 等），这样 `mcpp test` 按用例列出、选择和报告。用例里可以再声明用例
+  （主体里写 `"name"_test = [] { ... };`），它们周围的语句就是夹具：局部对象是准备，它的析构是收尾；只做一次的事
+  （`py_initialize`）用函数内的 `static`。
+- `expect(eq(a, b))`、`ne`、`lt`、`le`、`gt`、`ge`、`near(a, b, 容差)`、`contains`、`throws<E>`、`nothrow`；
+  条件用 `expect(cond)`；`expect(fatal(...))` 失败时结束用例；后面可以接 `<< "说明"`；`skip("原因")`、`fail("原因")`。
+  数字按值比较，不管有无符号。`const char*` 要按文本比较：`eq(std::string_view{a}, "text")`，不是 `eq(a, "text")`
+  （那是比较地址）。
+- 头文件测试（原始头文件和 import 在同一个翻译单元里）把所有 `#include` 放在第一个 `import` 之前；描述符的头文件测试
+  `modules/<lib>/tests/tests/compat/` 是同一类文件，只是 `#include <上游.h>`。
+- 还不是 mtest 写法的：旧的、在 `main` 里自己数失败再返回的测试。动到它们时改写；新测试不再这样写。
+
 ## 把 mwrap 新版本提交到 mcpp-index
 
 compat 描述符随它一起，在同一个 PR 里，由人来开：

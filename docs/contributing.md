@@ -68,9 +68,9 @@ repository installs them; CI does the same), and, for the export audit, Clang fr
      goes to `include/mwrap/<lib>/macros.hpp`, upstream's definition unchanged;
    - a declaration helper (`LZ4LIB_API`), a build switch or an internal name goes under `[skip]` in
      `surface.toml`, with the reason.
-3. Write the tests in `modules/<lib>/tests/tests/`: a real contract of the library through the
-   module (a round trip, a parse, a query), the macro constants with `static_assert`, the macro
-   header when there is one. Run them with GCC and Clang:
+3. Write the tests in `modules/<lib>/tests/tests/`, in [mtest](https://github.com/mcpp-community/mtest)'s way (below): a real
+   contract of the library through the module (a round trip, a parse, a query), the macro constants with `static_assert`, the
+   macro header when there is one. Run them with GCC and Clang:
 
    ```sh
    python3 tools/test_module.py <lib>
@@ -109,6 +109,42 @@ A built-in library runs on `compat.<lib>`. The descriptors the collection needs 
 `python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
 descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
 descriptor is `compat.<name>` in `<name>.lua`, starts with the licence line and has no `extensions.autoupdate`.
+
+## Tests
+
+Every test is mtest's (`mcpplibs.mtest`; the guide is
+[writing-tests.md](https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md)), and GoogleTest is not used:
+`tools/check_repo.py` refuses it, and one version of mtest (`tools/mwrap_repo.py`) is named in every test manifest, in
+`[dev-dependencies]`.
+
+```cpp
+#include <mwrap/zlib/macros.hpp>          // includes first, then the imports
+import std;
+import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
+
+UTest round_trip{"a round trip", tag{"api"}, [] {
+    std::vector<Bytef> packed(compressBound(text.size()));
+    ...
+    expect(fatal(eq(compress2(...), Z_OK))) << "compress2";   // fatal: the case ends here when it fails
+    expect(eq(restored, text));
+}};
+```
+
+- A file is objects, no `main`: one `UTest` for each behaviour, named in words (`"a round trip"`), with the group in a
+  `tag{"api"}` (`api`, `header mix`, `macros`, ...), so `mcpp test` lists, selects and reports by case. A case may declare cases
+  (`"name"_test = [] { ... };` inside a body), and the statements around them are its fixture: a local object is the set-up
+  and its destructor the tear-down; a thing that may be done once (`py_initialize`) is a function-local `static`.
+- `expect(eq(a, b))`, `ne`, `lt`, `le`, `gt`, `ge`, `near(a, b, tolerance)`, `contains`, `throws<E>`, `nothrow`;
+  `expect(cond)` for a condition; `expect(fatal(...))` ends the case when it fails; `<< "message"` after it;
+  `skip("why")`, `fail("why")`. Numbers compare by value whatever their signedness. A `const char*` is compared as text:
+  `eq(std::string_view{a}, "text")`, not `eq(a, "text")` (that compares addresses).
+- A header test (the raw header and the import in one translation unit) puts every `#include` before the first `import`;
+  a descriptor's header test, `modules/<lib>/tests/tests/compat/`, is the same kind of file over `#include <upstream.h>`.
+- Not yet in mtest's way: the older tests that count their own failures in a `main` and return it. They are rewritten as
+  they are touched; a new test is never written that way.
 
 ## Submitting a mwrap version to mcpp-index
 

@@ -103,9 +103,12 @@ repository or its index entries; archiving it is a separate step after the merge
 
 ## 5. Tests
 
-- `modules/<lib>/tests/tests/*.cpp`, one program each, returning the number of failures. Exercise a
-  real contract (a round trip, a parse, a query), `static_assert` the macro constants, include the
-  macro header before the imports when there is one.
+- `modules/<lib>/tests/tests/*.cpp` are mtest's (docs/contributing.md, "Tests"; guide
+  https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md): `import mcpplibs.mtest;`, one `UTest` object for
+  each behaviour (no `main`, no macros), `expect(eq(a, b))` and `expect(fatal(...))`, the group in a `tag{...}`. Never GoogleTest
+  (`check_repo.py` refuses it), never a hand-written `main` that counts failures. `[dev-dependencies] mcpplibs.mtest = "0.11.6"`
+  (the version of `tools/mwrap_repo.py`). Exercise a real contract (a round trip, a parse, a query), `static_assert` the macro
+  constants, and put every `#include`, the macro header among them, before the first `import`. `new_lib.py` writes the first file.
 - Standalone: a short use that proves the feature brings the package (`modules/slint/tests`).
 - A template per library, `templates/<lib>/`; `tools/test_module.py` renders and runs it.
 - `python3 tools/test_module.py <lib>` and `python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3`.

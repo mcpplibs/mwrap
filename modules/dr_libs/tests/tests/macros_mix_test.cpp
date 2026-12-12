@@ -8,10 +8,12 @@
 // defined it expands even inside `m::NAME`), each version string its macro's
 // characters.
 #include <mwrap/dr_libs/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.dr_libs;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::dr_libs::macros;
 
@@ -879,10 +881,10 @@ static_assert(std::string_view(m::DRMP3_VERSION_STRING) == raw_DRMP3_VERSION_STR
 #pragma pop_macro("DRMP3_VERSION_STRING")
 
 // The version strings are the linked library's own.
-TEST(Macros, VersionStringsAreTheLibrarys) {
-    EXPECT_EQ(std::string_view(drwav_version_string()), raw_DRWAV_VERSION_STRING);
-    EXPECT_EQ(std::string_view(drflac_version_string()), raw_DRFLAC_VERSION_STRING);
-    EXPECT_EQ(std::string_view(drmp3_version_string()), raw_DRMP3_VERSION_STRING);
-}
+UTest macros_version_strings_are_the_librarys{"version strings are the librarys", tag{"macros"}, [] {
+    expect(eq(std::string_view(drwav_version_string()), raw_DRWAV_VERSION_STRING));
+    expect(eq(std::string_view(drflac_version_string()), raw_DRFLAC_VERSION_STRING));
+    expect(eq(std::string_view(drmp3_version_string()), raw_DRMP3_VERSION_STRING));
+}};
 
-TEST(Macros, Count) { EXPECT_EQ(168 + 3, 171); }
+UTest macros_count{"count", tag{"macros"}, [] { expect(eq(168 + 3, 171)); }};

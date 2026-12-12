@@ -6,10 +6,12 @@
 // wuffs_aux, base's number, UTF-8 and base-16/64 functions — and the error
 // paths: a wrong WUFFS_VERSION, a bad checksum and a truncated image return
 // the very status-message objects the package exports.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.wuffs;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::wuffs;          // the static inline API, adapted
 using namespace mcpplibs::mwrap::wuffs::macros;  // WUFFS_VERSION, WUFFS_BASE__FOURCC__PNG …
@@ -130,155 +132,154 @@ std::pair<std::string, const char*> transform(Decoder& dec, const std::uint8_t* 
 
 // ── release identity ─────────────────────────────────────────────────────
 
-TEST(Release, Version) {
-    EXPECT_EQ(WUFFS_VERSION, 0x000030006ull);
-    EXPECT_EQ(WUFFS_VERSION_MAJOR, 0);
-    EXPECT_EQ(WUFFS_VERSION_MINOR, 3);
-    EXPECT_EQ(WUFFS_VERSION_PATCH, 6);
-    EXPECT_EQ(std::string_view(WUFFS_VERSION_STRING), "0.3.6+3407.20261020");
-}
+UTest release_version{"version", tag{"release"}, [] {
+    expect(eq(WUFFS_VERSION, 0x000030006ull));
+    expect(eq(WUFFS_VERSION_MAJOR, 0));
+    expect(eq(WUFFS_VERSION_MINOR, 3));
+    expect(eq(WUFFS_VERSION_PATCH, 6));
+    expect(eq(std::string_view(WUFFS_VERSION_STRING), "0.3.6+3407.20261020"));
+}};
 
 // ── images ───────────────────────────────────────────────────────────────
 
-TEST(Images, Png) {
+UTest images_png{"png", tag{"images"}, [] {
     Image img = decode(png_2x2, sizeof png_2x2);
-    ASSERT_EQ(img.error, "");
-    EXPECT_EQ(img.width, 2u);
-    EXPECT_EQ(img.height, 2u);
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{red, green, blue, white}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(eq(img.width, 2u));
+    expect(eq(img.height, 2u));
+    expect(eq(img.pixels, (std::vector<BGRA>{red, green, blue, white})));
+}};
 
-TEST(Images, Gif) {
+UTest images_gif{"gif", tag{"images"}, [] {
     Image img = decode(gif_1x1, sizeof gif_1x1);
-    ASSERT_EQ(img.error, "");
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{red}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(eq(img.pixels, (std::vector<BGRA>{red})));
+}};
 
-TEST(Images, Bmp) {
+UTest images_bmp{"bmp", tag{"images"}, [] {
     Image img = decode(bmp_2x1, sizeof bmp_2x1);
-    ASSERT_EQ(img.error, "");
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{blue, red}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(eq(img.pixels, (std::vector<BGRA>{blue, red})));
+}};
 
-TEST(Images, Tga) {
+UTest images_tga{"tga", tag{"images"}, [] {
     Image img = decode(tga_2x1, sizeof tga_2x1);
-    ASSERT_EQ(img.error, "");
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{green, white}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(eq(img.pixels, (std::vector<BGRA>{green, white})));
+}};
 
-TEST(Images, Wbmp) {
+UTest images_wbmp{"wbmp", tag{"images"}, [] {
     Image img = decode(wbmp_8x1, sizeof wbmp_8x1);
-    ASSERT_EQ(img.error, "");
-    ASSERT_EQ(img.width, 8u);
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{white, black, white, black, black, black, black, black}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(fatal(eq(img.width, 8u)));
+    expect(eq(img.pixels, (std::vector<BGRA>{white, black, white, black, black, black, black, black})));
+}};
 
-TEST(Images, Nie) {
+UTest images_nie{"nie", tag{"images"}, [] {
     Image img = decode(nie_1x1, sizeof nie_1x1);
-    ASSERT_EQ(img.error, "");
-    EXPECT_EQ(img.pixels, (std::vector<BGRA>{BGRA{10, 20, 30, 255}}));
-}
+    expect(fatal(eq(img.error, "")));
+    expect(eq(img.pixels, (std::vector<BGRA>{BGRA{10, 20, 30, 255}})));
+}};
 
-TEST(Images, TruncatedIsRefused) {
+UTest images_truncated_is_refused{"truncated is refused", tag{"images"}, [] {
     Image img = decode(png_2x2, 40);
-    EXPECT_EQ(img.error, "png: truncated input");
-}
+    expect(eq(img.error, "png: truncated input"));
+}};
 
 // The C API, as upstream's examples use it: the decoder by its alloc
 // function, configuration and frame through the image_decoder interface.
-TEST(Images, PngThroughTheCApi) {
+UTest images_png_through_the_c_api{"png through the c api", tag{"images"}, [] {
     std::unique_ptr<wuffs_base__image_decoder, decltype(&std::free)> dec(
         wuffs_png__decoder__alloc_as__wuffs_base__image_decoder(), &std::free);
-    ASSERT_NE(dec, nullptr);
-    EXPECT_EQ(wuffs_base__magic_number_guess_fourcc(slice(png_2x2, sizeof png_2x2), true), WUFFS_BASE__FOURCC__PNG);
+    expect(fatal(ne(dec, nullptr)));
+    expect(eq(wuffs_base__magic_number_guess_fourcc(slice(png_2x2, sizeof png_2x2), true), WUFFS_BASE__FOURCC__PNG));
 
     wuffs_base__io_buffer src = wuffs_base__ptr_u8__reader(const_cast<std::uint8_t*>(png_2x2), sizeof png_2x2, true);
     wuffs_base__image_config ic{};
     wuffs_base__status status = wuffs_base__image_decoder__decode_image_config(dec.get(), &ic, &src);
-    ASSERT_EQ(status.repr, nullptr) << wuffs_base__status__message(&status);
-    EXPECT_EQ(wuffs_base__pixel_config__width(&ic.pixcfg), 2u);
-    EXPECT_EQ(wuffs_base__pixel_config__height(&ic.pixcfg), 2u);
+    expect(fatal(eq(status.repr, nullptr))) << wuffs_base__status__message(&status);
+    expect(eq(wuffs_base__pixel_config__width(&ic.pixcfg), 2u));
+    expect(eq(wuffs_base__pixel_config__height(&ic.pixcfg), 2u));
 
     wuffs_base__pixel_config__set(&ic.pixcfg, WUFFS_BASE__PIXEL_FORMAT__BGRA_NONPREMUL,
                                   WUFFS_BASE__PIXEL_SUBSAMPLING__NONE, 2, 2);
     wuffs_base__pixel_format format = wuffs_base__pixel_config__pixel_format(&ic.pixcfg);
-    EXPECT_EQ(wuffs_base__pixel_format__bits_per_pixel(&format), 32u);
+    expect(eq(wuffs_base__pixel_format__bits_per_pixel(&format), 32u));
     std::array<std::uint8_t, 16> pixels{};
     wuffs_base__pixel_buffer pb{};
     status = wuffs_base__pixel_buffer__set_from_slice(&pb, &ic.pixcfg, slice(pixels.data(), pixels.size()));
-    ASSERT_EQ(status.repr, nullptr);
+    expect(fatal(eq(status.repr, nullptr)));
     std::vector<std::uint8_t> work(wuffs_base__image_decoder__workbuf_len(dec.get()).max_incl + 1);
     status = wuffs_base__image_decoder__decode_frame(dec.get(), &pb, &src, WUFFS_BASE__PIXEL_BLEND__SRC,
                                                      slice(work.data(), work.size() - 1), nullptr);
-    ASSERT_EQ(status.repr, nullptr) << wuffs_base__status__message(&status);
-    EXPECT_EQ((std::array<std::uint8_t, 4>{pixels[12], pixels[13], pixels[14], pixels[15]}), white);
-    EXPECT_EQ((std::array<std::uint8_t, 4>{pixels[0], pixels[1], pixels[2], pixels[3]}), red);
-}
+    expect(fatal(eq(status.repr, nullptr))) << wuffs_base__status__message(&status);
+    expect(eq((std::array<std::uint8_t, 4>{pixels[12], pixels[13], pixels[14], pixels[15]}), white));
+    expect(eq((std::array<std::uint8_t, 4>{pixels[0], pixels[1], pixels[2], pixels[3]}), red));
+}};
 
 // Wuffs accepts a caller built against the same major version and a minor
 // version no newer than the library's; a newer minor is refused.
-TEST(Images, WrongVersionIsRefused) {
+UTest images_wrong_version_is_refused{"wrong version is refused", tag{"images"}, [] {
     std::unique_ptr<wuffs_png__decoder, decltype(&std::free)> dec(
         static_cast<wuffs_png__decoder*>(std::malloc(sizeof__wuffs_png__decoder())), &std::free);
     wuffs_base__status status =
         wuffs_png__decoder__initialize(dec.get(), sizeof__wuffs_png__decoder(), WUFFS_VERSION + (1ull << 16), 0);
-    EXPECT_EQ(status.repr, wuffs_base__error__bad_wuffs_version);  // the exported object itself
-    EXPECT_STREQ(wuffs_base__status__message(&status), "base: bad wuffs version");
-}
+    expect(eq(status.repr, wuffs_base__error__bad_wuffs_version));  // the exported object itself
+    expect(eq(std::string_view{wuffs_base__status__message(&status)}, "base: bad wuffs version"));
+}};
 
 // ── compression ──────────────────────────────────────────────────────────
 
-TEST(Compression, Deflate) {
+UTest compression_deflate{"deflate", tag{"compression"}, [] {
     auto dec = wuffs_deflate__decoder::alloc();
     auto [out, status] = transform(*dec, deflate_text, sizeof deflate_text);
-    EXPECT_EQ(status, nullptr);
-    EXPECT_EQ(out, text);
-}
+    expect(eq(status, nullptr));
+    expect(eq(out, text));
+}};
 
-TEST(Compression, Zlib) {
+UTest compression_zlib{"zlib", tag{"compression"}, [] {
     auto dec = wuffs_zlib__decoder::alloc();
     auto [out, status] = transform(*dec, zlib_text, sizeof zlib_text);
-    EXPECT_EQ(status, nullptr);
-    EXPECT_EQ(out, text);
-}
+    expect(eq(status, nullptr));
+    expect(eq(out, text));
+}};
 
-TEST(Compression, ZlibBadChecksum) {
+UTest compression_zlib_bad_checksum{"zlib bad checksum", tag{"compression"}, [] {
     auto dec = wuffs_zlib__decoder::alloc();
     auto [out, status] = transform(*dec, zlib_text_bad_checksum, sizeof zlib_text_bad_checksum);
-    EXPECT_EQ(status, wuffs_zlib__error__bad_checksum);
-}
+    expect(eq(status, wuffs_zlib__error__bad_checksum));
+}};
 
-TEST(Compression, Gzip) {
+UTest compression_gzip{"gzip", tag{"compression"}, [] {
     auto dec = wuffs_gzip__decoder::alloc();
     auto [out, status] = transform(*dec, gzip_text, sizeof gzip_text);
-    EXPECT_EQ(status, nullptr);
-    EXPECT_EQ(out, text);
-}
+    expect(eq(status, nullptr));
+    expect(eq(out, text));
+}};
 
-TEST(Compression, Bzip2) {
+UTest compression_bzip2{"bzip2", tag{"compression"}, [] {
     auto dec = wuffs_bzip2__decoder::alloc();
     auto [out, status] = transform(*dec, bzip2_text, sizeof bzip2_text);
-    EXPECT_EQ(status, nullptr);
-    EXPECT_EQ(out, text);
-}
+    expect(eq(status, nullptr));
+    expect(eq(out, text));
+}};
 
-TEST(Compression, LzwConfigures) {
+UTest compression_lzw_configures{"lzw configures", tag{"compression"}, [] {
     auto dec = wuffs_lzw__decoder::alloc();
-    ASSERT_NE(dec, nullptr);
+    expect(fatal(ne(dec, nullptr)));
     dec->set_literal_width(8);
-    EXPECT_EQ(wuffs_lzw__decoder__workbuf_len(dec.get()).max_incl, 0u);
-}
+    expect(eq(wuffs_lzw__decoder__workbuf_len(dec.get()).max_incl, 0u));
+}};
 
 // ── hashes ───────────────────────────────────────────────────────────────
 
-TEST(Hashes, Crc32AndAdler32) {
+UTest hashes_crc32_and_adler32{"crc32 and adler32", tag{"hashes"}, [] {
     const std::string nine = "123456789", wiki = "Wikipedia";
     auto crc = wuffs_crc32__ieee_hasher::alloc();
-    EXPECT_EQ(crc->update_u32(slice(reinterpret_cast<const std::uint8_t*>(nine.data()), nine.size())), 0xCBF43926u);
+    expect(eq(crc->update_u32(slice(reinterpret_cast<const std::uint8_t*>(nine.data()), nine.size())), 0xCBF43926u));
     auto adler = wuffs_adler32__hasher::alloc();
-    EXPECT_EQ(wuffs_adler32__hasher__update_u32(adler.get(), slice(reinterpret_cast<const std::uint8_t*>(wiki.data()), wiki.size())),
-              0x11E60398u);
-}
+    expect(eq(wuffs_adler32__hasher__update_u32(adler.get(), slice(reinterpret_cast<const std::uint8_t*>(wiki.data()), wiki.size())), 0x11E60398u));
+}};
 
 // ── JSON and CBOR (wuffs_aux) ────────────────────────────────────────────
 
@@ -312,89 +313,89 @@ struct CborWalk : wuffs_aux::DecodeCborCallbacks {
 };
 }  // namespace
 
-TEST(Formats, Json) {
+UTest formats_json{"json", tag{"formats"}, [] {
     JsonWalk walk;
     const std::string doc = R"({"format":"png","sizes":[16,32.5],"alpha":true,"note":null})";
     wuffs_aux::sync_io::MemoryInput input(doc.data(), doc.size());
     wuffs_aux::DecodeJsonResult res = wuffs_aux::DecodeJson(walk, input);
-    EXPECT_EQ(res.error_message, "");
-    EXPECT_EQ(walk.seen, "[ \"format\" \"png\" \"sizes\" [ 16 32.5 ] \"alpha\" true \"note\" null ] ");
-}
+    expect(eq(res.error_message, ""));
+    expect(eq(walk.seen, "[ \"format\" \"png\" \"sizes\" [ 16 32.5 ] \"alpha\" true \"note\" null ] "));
+}};
 
-TEST(Formats, JsonPointerAndError) {
+UTest formats_json_pointer_and_error{"json pointer and error", tag{"formats"}, [] {
     JsonWalk walk;
     const std::string doc = R"({"a":{"b":[7,8]}})";
     wuffs_aux::sync_io::MemoryInput input(doc.data(), doc.size());
     auto res = wuffs_aux::DecodeJson(walk, input, wuffs_aux::DecodeJsonArgQuirks::DefaultValue(),
                                      wuffs_aux::DecodeJsonArgJsonPointer("/a/b/1"));
-    EXPECT_EQ(res.error_message, "");
-    EXPECT_EQ(walk.seen, "8 ");
+    expect(eq(res.error_message, ""));
+    expect(eq(walk.seen, "8 "));
 
     JsonWalk bad;
     const std::string broken = "[1,2";
     wuffs_aux::sync_io::MemoryInput input2(broken.data(), broken.size());
-    EXPECT_NE(wuffs_aux::DecodeJson(bad, input2).error_message, "");
-}
+    expect(ne(wuffs_aux::DecodeJson(bad, input2).error_message, ""));
+}};
 
-TEST(Formats, Cbor) {
+UTest formats_cbor{"cbor", tag{"formats"}, [] {
     CborWalk walk;
     wuffs_aux::sync_io::MemoryInput input(cbor_doc, sizeof cbor_doc);
     wuffs_aux::DecodeCborResult res = wuffs_aux::DecodeCbor(walk, input);
-    EXPECT_EQ(res.error_message, "");
-    EXPECT_EQ(walk.seen, "[ \"a\" 1 \"b\" [ true null ] ] ");
-}
+    expect(eq(res.error_message, ""));
+    expect(eq(walk.seen, "[ \"a\" 1 \"b\" [ true null ] ] "));
+}};
 
 // ── base ─────────────────────────────────────────────────────────────────
 
-TEST(Base, Numbers) {
+UTest base_numbers{"numbers", tag{"base"}, [] {
     const std::string i = "-12345", f = "6.25e2";
     wuffs_base__result_i64 ri = wuffs_base__parse_number_i64(slice(reinterpret_cast<const std::uint8_t*>(i.data()), i.size()),
                                                              WUFFS_BASE__PARSE_NUMBER_XXX__DEFAULT_OPTIONS);
-    EXPECT_EQ(ri.status.repr, nullptr);
-    EXPECT_EQ(ri.value, -12345);
+    expect(eq(ri.status.repr, nullptr));
+    expect(eq(ri.value, -12345));
     wuffs_base__result_f64 rf = wuffs_base__parse_number_f64(slice(reinterpret_cast<const std::uint8_t*>(f.data()), f.size()),
                                                              WUFFS_BASE__PARSE_NUMBER_XXX__DEFAULT_OPTIONS);
-    EXPECT_EQ(rf.value, 625.0);
+    expect(eq(rf.value, 625.0));
     std::array<std::uint8_t, 32> buf{};
     std::size_t n = wuffs_base__render_number_i64(slice(buf.data(), buf.size()), -42, WUFFS_BASE__RENDER_NUMBER_XXX__DEFAULT_OPTIONS);
-    EXPECT_EQ(std::string_view(reinterpret_cast<const char*>(buf.data()), n), "-42");
-}
+    expect(eq(std::string_view(reinterpret_cast<const char*>(buf.data()), n), "-42"));
+}};
 
-TEST(Base, Utf8) {
+UTest base_utf8{"utf8", tag{"base"}, [] {
     std::array<std::uint8_t, 4> buf{};
     std::size_t n = wuffs_base__utf_8__encode(slice(buf.data(), buf.size()), 0x1F600);
-    ASSERT_EQ(n, 4u);
+    expect(fatal(eq(n, 4u)));
     wuffs_base__utf_8__next__output next = wuffs_base__utf_8__next(buf.data(), n);
-    EXPECT_TRUE(next.is_valid());
-    EXPECT_EQ(next.code_point, 0x1F600u);
-    EXPECT_EQ(next.byte_length, 4u);
-}
+    expect(next.is_valid());
+    expect(eq(next.code_point, 0x1F600u));
+    expect(eq(next.byte_length, 4u));
+}};
 
-TEST(Base, Base64) {
+UTest base_base64{"base64", tag{"base"}, [] {
     const std::string in = "Wuffs";
     std::array<std::uint8_t, 32> out{};
     wuffs_base__transform__output o = wuffs_base__base_64__encode(
         slice(out.data(), out.size()), slice(reinterpret_cast<const std::uint8_t*>(in.data()), in.size()), true,
         WUFFS_BASE__BASE_64__DEFAULT_OPTIONS);
-    EXPECT_EQ(o.status.repr, nullptr);
-    EXPECT_EQ(std::string_view(reinterpret_cast<const char*>(out.data()), o.num_dst), "V3VmZnM");  // no padding by default
+    expect(eq(o.status.repr, nullptr));
+    expect(eq(std::string_view(reinterpret_cast<const char*>(out.data()), o.num_dst), "V3VmZnM"));  // no padding by default
     o = wuffs_base__base_64__encode(slice(out.data(), out.size()), slice(reinterpret_cast<const std::uint8_t*>(in.data()), in.size()),
                                     true, WUFFS_BASE__BASE_64__ENCODE_EMIT_PADDING);
-    EXPECT_EQ(std::string_view(reinterpret_cast<const char*>(out.data()), o.num_dst), "V3VmZnM=");
-}
+    expect(eq(std::string_view(reinterpret_cast<const char*>(out.data()), o.num_dst), "V3VmZnM="));
+}};
 
-TEST(Base, StatusAndSlices) {
+UTest base_status_and_slices{"status and slices", tag{"base"}, [] {
     wuffs_base__status ok = wuffs_base__make_status(nullptr);
-    EXPECT_TRUE(ok.is_ok());
+    expect(ok.is_ok());
     wuffs_base__status err = wuffs_base__make_status(wuffs_base__error__bad_argument);
-    EXPECT_TRUE(err.is_error());
-    EXPECT_STREQ(err.message(), "base: bad argument");
+    expect(err.is_error());
+    expect(eq(std::string_view{err.message()}, "base: bad argument"));
 
     std::array<std::uint8_t, 6> bytes{1, 2, 3, 4, 5, 6};
     wuffs_base__slice_u8 s = slice(bytes.data(), bytes.size());
     wuffs_base__slice_u8 mid = wuffs_base__slice_u8__subslice_ij(s, 2, 5);
-    EXPECT_EQ(mid.len, 3u);
-    EXPECT_EQ(mid.ptr[0], 3);
-    EXPECT_EQ(wuffs_base__peek_u32le__no_bounds_check(bytes.data()), 0x04030201u);
-    EXPECT_EQ(wuffs_base__load_u32le__no_bounds_check(bytes.data()), 0x04030201u);  // the macro alias
-}
+    expect(eq(mid.len, 3u));
+    expect(eq(mid.ptr[0], 3));
+    expect(eq(wuffs_base__peek_u32le__no_bounds_check(bytes.data()), 0x04030201u));
+    expect(eq(wuffs_base__load_u32le__no_bounds_check(bytes.data()), 0x04030201u));  // the macro alias
+}};

@@ -16,6 +16,7 @@
 - src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
   every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
+- the test projects use mtest (`mcpplibs.mtest`, at one version) and no GoogleTest;
 - mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
   test project of a built-in library redirects `compat` to it (tools/compat_index.py);
 - .github/CODEOWNERS is what the catalog's maintainers say (tools/gen_codeowners.py), and the repository maintainers
@@ -33,8 +34,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import (KINDS, MODULE_NAME, REPOSITORY_MAINTAINERS, STATUSES, ROOT, feature_module,  # noqa: E402
-                        load_toml, module_names)
+from mwrap_repo import (KINDS, MODULE_NAME, MTEST_VERSION, REPOSITORY_MAINTAINERS, STATUSES, ROOT,  # noqa: E402
+                        feature_module, load_toml, module_names)
 
 errors: list[str] = []
 
@@ -165,6 +166,31 @@ def workflow_jobs(path: Path) -> dict:
         elif inside and current and re.match(r"    name: ", line) and "name" not in jobs[current]:
             jobs[current]["name"] = line.split("name:", 1)[1].strip()
     return jobs
+
+
+def mtest_requirement(data: dict) -> object:
+    """What a manifest asks of mcpplibs.mtest in [dev-dependencies] (None when it does not), however TOML nested the key."""
+    table = data.get("dev-dependencies", {})
+    entry = table.get("mcpplibs.mtest", table.get("mcpplibs", {}).get("mtest") if isinstance(table.get("mcpplibs"), dict) else None)
+    return entry.get("version") if isinstance(entry, dict) else entry
+
+
+def check_tests() -> None:
+    """The tests are mtest's (`UTest`, `expect`; docs/contributing.md, "Tests"): no GoogleTest, one mtest version."""
+    import compat_index
+    for path in compat_index.manifests():
+        data = load_toml(path)
+        relative = path.relative_to(ROOT).as_posix()
+        if "gtest" in compat_index.manifest_compat(data):
+            error(f"{relative}: compat.gtest; the tests use mcpplibs.mtest")
+        wanted = mtest_requirement(data)
+        if wanted is not None and wanted != MTEST_VERSION:
+            error(f"{relative}: mcpplibs.mtest {wanted!r}, the collection's tests use {MTEST_VERSION!r} (tools/mwrap_repo.py)")
+    for path in sorted((ROOT / "modules").glob("*/tests/**/*.cpp")):
+        if "target" in path.relative_to(ROOT).parts:
+            continue
+        if re.search(r"\bgtest/|\bgmock/|\bTEST(_F|_P)?\(|\b(EXPECT|ASSERT)_[A-Z]+\(", path.read_text(encoding="utf-8", errors="ignore")):
+            error(f"{path.relative_to(ROOT).as_posix()}: GoogleTest; the tests use mcpplibs.mtest (UTest, expect)")
 
 
 def check_readmes() -> None:
@@ -408,6 +434,7 @@ def main() -> int:
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
     check_review(load_toml(ROOT / "catalog.toml"))
+    check_tests()
     import compat_index
     for problem in compat_index.check(parse=True):
         error(problem)

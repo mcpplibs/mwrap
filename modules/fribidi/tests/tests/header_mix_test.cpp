@@ -4,10 +4,12 @@
 // X-macro tables, the deprecation pragmas, the extern "C" brackets and
 // FRIBIDI_ENTRY on a declaration of one's own.
 #include <mwrap/fribidi/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.fribidi;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 // A declaration of one's own in FriBidi's style, inside its extern "C" brackets.
 FRIBIDI_BEGIN_DECLS
@@ -45,42 +47,42 @@ constexpr std::pair<FriBidiCharSet, const char*> char_sets[] = {
 
 }  // namespace
 
-TEST(HeaderMix, SameEntities) {
+UTest header_mix_same_entities{"same entities", tag{"header mix"}, [] {
     // One declaration each, whichever way it was introduced.
     static_assert(std::is_same_v<decltype(&::fribidi_log2vis), decltype(&fribidi_log2vis)>);
     static_assert(std::is_same_v<::FriBidiCharType, std::uint32_t> && std::is_same_v<::FriBidiLevel, signed char>);
-    EXPECT_EQ(&::fribidi_get_bidi_type, &fribidi_get_bidi_type);
-    EXPECT_EQ(&::fribidi_version_info, &fribidi_version_info);
-    EXPECT_EQ(::fribidi_get_bidi_type(0x05D0), static_cast<FriBidiCharType>(FRIBIDI_TYPE_RTL));
-    EXPECT_EQ(mwrap_fribidi_test_entry(41), 42);
-}
+    expect(eq(&::fribidi_get_bidi_type, &fribidi_get_bidi_type));
+    expect(eq(&::fribidi_version_info, &fribidi_version_info));
+    expect(eq(::fribidi_get_bidi_type(0x05D0), static_cast<FriBidiCharType>(FRIBIDI_TYPE_RTL)));
+    expect(eq(mwrap_fribidi_test_entry(41), 42));
+}};
 
-TEST(HeaderMix, XMacroTables) {
-    EXPECT_EQ(std::size(type_names), 23u);  // the 23 bidi types
+UTest header_mix_x_macro_tables{"x macro tables", tag{"header mix"}, [] {
+    expect(eq(std::size(type_names), 23u));  // the 23 bidi types
     for (const auto& t : type_names) {
-        EXPECT_STREQ(fribidi_get_bidi_type_name(t.type), t.name);
-        EXPECT_TRUE(t.symbol != 0);
+        expect(eq(std::string_view{fribidi_get_bidi_type_name(t.type)}, std::string_view{t.name}));
+        expect(t.symbol != 0);
     }
-    EXPECT_EQ(std::size(joining_symbols), 7u);
-    for (auto [type, symbol] : joining_symbols) EXPECT_STRNE(fribidi_get_joining_type_name(type), "?") << symbol;
-    EXPECT_EQ(std::size(char_sets), static_cast<std::size_t>(FRIBIDI_CHAR_SETS_NUM));
-    for (auto [set, identifier] : char_sets) EXPECT_EQ(fribidi_parse_charset(fribidi_char_set_name(set)), set) << identifier;
-}
+    expect(eq(std::size(joining_symbols), 7u));
+    for (auto [type, symbol] : joining_symbols) expect(ne(std::string_view{fribidi_get_joining_type_name(type)}, "?")) << symbol;
+    expect(eq(std::size(char_sets), static_cast<std::size_t>(FRIBIDI_CHAR_SETS_NUM)));
+    for (auto [set, identifier] : char_sets) expect(eq(fribidi_parse_charset(fribidi_char_set_name(set)), set)) << identifier;
+}};
 
-TEST(HeaderMix, DeprecatedBehindItsPragmas) {
+UTest header_mix_deprecated_behind_its_pragmas{"deprecated behind its pragmas", tag{"header mix"}, [] {
     FRIBIDI_BEGIN_IGNORE_DEPRECATIONS
-    EXPECT_EQ(fribidi_get_type(U'a'), fribidi_get_bidi_type(U'a'));
-    EXPECT_TRUE(fribidi_mirroring_status());
+    expect(eq(fribidi_get_type(U'a'), fribidi_get_bidi_type(U'a')));
+    expect(fribidi_mirroring_status());
     FRIBIDI_END_IGNORE_DEPRECATIONS
-}
+}};
 
-TEST(HeaderMix, MacrosBesideTheMappings) {
+UTest header_mix_macros_beside_the_mappings{"macros beside the mappings", tag{"header mix"}, [] {
     namespace m = mcpplibs::mwrap::fribidi::macros;
     // A function-like macro is not expanded when its name is followed by `)`:
     // here the macro and the function, side by side.
     for (FriBidiCharType t : {FRIBIDI_TYPE_LTR, FRIBIDI_TYPE_RTL, FRIBIDI_TYPE_AN, FRIBIDI_TYPE_PDI}) {
-        EXPECT_EQ(FRIBIDI_IS_RTL(t), (m::FRIBIDI_IS_RTL)(t));
-        EXPECT_EQ(FRIBIDI_DIR_TO_LEVEL(t), (m::FRIBIDI_DIR_TO_LEVEL)(t));
+        expect(eq(FRIBIDI_IS_RTL(t), (m::FRIBIDI_IS_RTL)(t)));
+        expect(eq(FRIBIDI_DIR_TO_LEVEL(t), (m::FRIBIDI_DIR_TO_LEVEL)(t)));
     }
     // An object-like macro expands even in a qualified name: set it aside to
     // name the constant.
@@ -91,5 +93,5 @@ TEST(HeaderMix, MacrosBesideTheMappings) {
 #pragma pop_macro("FRIBIDI_PAR_RTL")
     // fribidi-common.h declares the debug pair in C++ linkage: the header's
     // ::fribidi_set_debug cannot link; the adaptation calls the C function.
-    EXPECT_FALSE(mcpplibs::mwrap::fribidi::fribidi_set_debug(0));
-}
+    expect(!(mcpplibs::mwrap::fribidi::fribidi_set_debug(0)));
+}};

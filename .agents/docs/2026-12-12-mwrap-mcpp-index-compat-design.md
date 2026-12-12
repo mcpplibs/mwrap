@@ -170,7 +170,8 @@ mcpp/
 测试证明「描述符本身能构建、链接，头文件可用」，与模块封装的测试（证明 `import` 的契约）是两件事。
 
 - **位置**：`modules/<库>/tests/tests/compat/`，一个嵌套测试工程：`mcpp.toml` **只依赖** `compat.<库>`（不依赖
-  `mcpplibs.mwrap`），`tests/*.cpp` 用 `#include` 直接调用上游函数并断言。
+  `mcpplibs.mwrap`），`tests/*.cpp` 用 `#include` 直接调用上游函数，并按 mtest 的写法（`UTest`、`expect`，无 `main`）断言。
+  整个仓库的测试统一使用 mtest（`mcpplibs.mtest`，一个版本，`tools/mwrap_repo.py`），不使用 GoogleTest，`check_repo.py` 检查。
 - **为什么放这里**：`tools/test_module.py` 已经按 `tests/tests/*/mcpp.toml` 运行嵌套工程；`select_modules.py` 已把
   `modules/<库>/` 映射到该库的 CI；测试不随目录移动而消失。比较过的另外两处：`mcpp/index/tests/`（要新增选择规则与
   job）、顶层 `tests/compat/`（顶层 `tests/` 在 `select_modules.py` 里只触发核心，不触发该库的 CI）。
@@ -269,8 +270,8 @@ mcpp/
 ## 8. 分期（带实现状态）
 
 1. **mcpp-index（未提交）**：第 6.7 节：目录整理、路径与文档更新、新 lint、两个 README、初始的 `SYNC.toml`、`mwrap.lua` 去掉自动更新。
-2. **mwrap（已实现，在同一个 PR 里）**：`mcpp/index/`（初始内容是第 3.3 节的 36 个加测试用的 `gtest`，连同依赖闭包共 54 个描述符，
-   全部在 `owned.toml` 里，去掉了 `extensions.autoupdate`）、`tools/compat_index.py`（`check`：解析、闭合、唯一归属、测试工程的
+2. **mwrap（已实现，在同一个 PR 里）**：`mcpp/index/`（初始内容是第 3.3 节的 36 个连同依赖闭包共 53 个描述符，
+   全部在 `owned.toml` 里，去掉了 `extensions.autoupdate`；测试曾经用的 `compat.gtest` 随测试改用 mtest 而移除）、`tools/compat_index.py`（`check`：解析、闭合、唯一归属、测试工程的
    重定向、头文件测试；`adopt`；`sync`，含管理员 hotfix 的处理）、35 个测试工程的 `[indices]`、`test_template.py` 的注入、
    `new_lib.py`、`check_repo.py`、`select_modules.py`、文档与 skill。头文件测试（第 6.3 节）一个也还没写：现有描述符都是接管的，
    它们的头文件测试可选；新写的描述符才要求有。

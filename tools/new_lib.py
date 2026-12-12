@@ -45,7 +45,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import MODULE_NAME, ROOT, load_toml  # noqa: E402
+from mwrap_repo import MODULE_NAME, MTEST_VERSION, ROOT, load_toml  # noqa: E402
 import surface  # noqa: E402
 
 
@@ -69,11 +69,18 @@ version = "0.0.0"
 
 [dependencies]
 mcpplibs.mwrap = {{ path = "../../..", features = ["{lib}"] }}
-{redirect}""")
-    write(ROOT / "modules" / lib / "tests" / "tests" / f"{lib}_test.cpp", f"""// TODO: exercise a real contract of the library through the module (see modules/cjson/tests).
-import mcpplibs.mwrap.{lib};
 
-int main() {{ return 0; }}
+[dev-dependencies]
+mcpplibs.mtest = "{MTEST_VERSION}"
+{redirect}""")
+    write(ROOT / "modules" / lib / "tests" / "tests" / f"{lib}_test.cpp", f"""// TODO: exercise a real contract of the library through the module: mtest's cases, one `UTest` for each
+// behaviour (see modules/lua/tests, docs/contributing.md "Tests").
+import mcpplibs.mwrap.{lib};
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
+
+UTest first_contract{{"a first contract", [] {{ expect(false) << "write the test"; }}}};
 """)
 
 

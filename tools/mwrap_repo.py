@@ -13,6 +13,8 @@ KINDS = ("builtin", "standalone")
 # certified: in the collection's next version. candidate: tested in this repository, not yet
 # admitted (a release refuses it).
 STATUSES = ("certified", "candidate")
+# The test library of every test project: mtest (docs/contributing.md, "Tests"). GoogleTest is not used.
+MTEST_VERSION = "0.11.6"
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.
 REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 
