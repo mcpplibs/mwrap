@@ -115,6 +115,8 @@ library itself: its pull request counts as the first, and the library's maintena
 
 `python3 tools/check_repo.py` holds the catalog's lists: each is a list of GitHub logins, a person is in one list, a built-in
 library has a maintainer or an associate maintainer. `python3 tools/new_lib.py builtin ... --associate-maintainer <login>` writes the
-submitter into the entry. The activity of a person is read from the repository's history on GitHub by hand today.
+submitter into the entry. The activity of a person, and whether an application's links and conditions hold, is read with `gh` by
+[the skill `mwrap-maintainer-activity`](../.agents/skills/mwrap-maintainer-activity/SKILL.md): ask an agent to check an application
+issue, or to run the six-month check. It reads and reports; the decision is the repository maintainer's.
 
 How to add a library · 如何加库: [contributing.md](contributing.md) · [zh/contributing.md](zh/contributing.md).

@@ -99,6 +99,7 @@
 ## 工具
 
 `python3 tools/check_repo.py` 检查名单里的这几个列表：每个都是 GitHub 用户名的列表，一个人只在一个列表里，内置库至少有一个维护者或准维护者。
-`python3 tools/new_lib.py builtin ... --associate-maintainer <login>` 把提交者写进记录。一个人的活跃情况，目前由人到 GitHub 上查看仓库历史。
+`python3 tools/new_lib.py builtin ... --associate-maintainer <login>` 把提交者写进记录。一个人的活跃情况、申请里的链接和条件是否属实，由 [skill `mwrap-maintainer-activity`](../../.agents/skills/mwrap-maintainer-activity/SKILL.md)
+用 `gh` 查：让 agent 检查某个申请 issue，或做半年检查。它只读取并报告，裁定是仓库维护者的。
 
 如何加库：[contributing.md](contributing.md)。
