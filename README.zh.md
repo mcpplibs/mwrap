@@ -6,7 +6,7 @@
 
 # mwrap
 
-> `import mcpplibs.mwrap` — 从 `#include` 到 `import`：知名 C 和 C++ 库的 C++23 模块（zlib、SQLite、Lua、libpng、Dear ImGui 等）。
+> `import mcpplibs.mwrap;` - 知名 C 和 C++ 库的 C++23 模块封装：zlib、SQLite、Lua、libpng、Dear ImGui 等。
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
