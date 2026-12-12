@@ -6,7 +6,11 @@ tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
 library, anything else in the manifest tests everything. A change to the core tests or the
 collection's own template (templates/quickstart) tests the core package. A change to the shared machinery (src/, the pinned tools,
-the workflows, the scripts the workflow runs) tests everything. Documents test nothing.
+the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml) tests everything.
+A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
+directly or through another descriptor, in their features or in their test projects. Documents test nothing, and neither do the
+templates of issues and pull requests, CODEOWNERS and the rulesets under .github/ (tools/check_repo.py holds those).
+The export audit runs for the libraries tested that have a surface.toml, and for all of them when tools/surface.py changes.
 
     select_modules.py --base <rev>        the difference between <rev> and HEAD
     select_modules.py --modules all       everything (the manual full run)
@@ -29,9 +33,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change here can change the result of every library's tests.
-EVERYTHING = (".xlings.json", "src/", ".github/", "tools/test_module.py", "tools/test_template.py",
+EVERYTHING = (".xlings.json", "src/", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
               "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
 SPEC = ("spec/", "tools/check_spec_sync.py")
+AUDIT_TOOL = ("tools/surface.py",)
 # The manifest sections that belong to one library, keyed by feature name.
 PER_FEATURE = ("features", "feature-deps")
 
@@ -79,7 +84,28 @@ def manifest_changes(old_text: str | None, new_text: str | None, modules: list[s
     return touched
 
 
-def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None) -> dict:
+COMPAT = "mcpp/index/pkgs/compat/"
+
+
+def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
+    """The libraries that need `compat.<name>`, or None when none does (then a change tests everything)."""
+    import compat_index
+    reached = compat_index.users(name, compat_index.owned())
+    needs: dict[str, set[str]] = {}
+    manifest = tomllib.loads((ROOT / "mcpp.toml").read_text(encoding="utf-8"))
+    for feature, table in manifest.get("feature-deps", {}).items():
+        owner = feature_module(feature, modules)
+        if owner and isinstance(table, dict):
+            needs.setdefault(owner, set()).update(compat_index.manifest_compat(table))
+    for path in sorted((ROOT / "modules").glob("*/tests/**/mcpp.toml")):
+        owner = path.relative_to(ROOT).parts[1]
+        needs.setdefault(owner, set()).update(compat_index.manifest_compat(tomllib.loads(path.read_text(encoding="utf-8"))))
+    found = {library for library, names in needs.items() if names & reached}
+    return found or None
+
+
+def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None,
+           compat_users=None) -> dict:
     core = False
     spec = False
     everything = False
@@ -89,6 +115,12 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
             spec = True
         elif path.startswith(EVERYTHING):
             everything = True
+        elif path.startswith(COMPAT) and path.endswith(".lua"):
+            libraries = compat_users(Path(path).stem) if compat_users else None
+            if libraries is None:
+                everything = True
+            else:
+                chosen |= set(libraries)
         elif path == "mcpp.toml":
             touched = manifest_changes(old_manifest, new_manifest, modules)
             if touched is None:
@@ -121,6 +153,14 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
     return {"core": core, "modules": sorted(chosen), "spec": spec}
 
 
+def audit(selection: dict, changed: list[str] | None, audited: list[str]) -> list[str]:
+    """The libraries whose export audit runs: those tested that have a surface.toml; all of them when the tool
+    changed (changed is None for a manual run, which names the libraries and tests them only)."""
+    if changed is not None and any(path.startswith(AUDIT_TOOL) for path in changed):
+        return sorted(audited)
+    return sorted(set(selection["modules"]) & set(audited))
+
+
 def _git(*arguments: str) -> str | None:
     result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True)
     return result.stdout if result.returncode == 0 else None
@@ -134,6 +174,7 @@ def main() -> int:
     modules = module_names()
 
     if arguments.modules is not None:
+        changed_paths = None
         wanted = arguments.modules.replace(",", " ").split()
         if not wanted or wanted == ["all"]:
             selection = {"core": True, "modules": modules, "spec": True}
@@ -144,19 +185,23 @@ def main() -> int:
                 return 2
             selection = {"core": False, "modules": sorted(set(wanted)), "spec": False}
     else:
-        changed = _git("diff", "--name-only", arguments.base, "HEAD") if arguments.base else None
-        if changed is None:
+        diff = _git("diff", "--name-only", arguments.base, "HEAD") if arguments.base else None
+        changed_paths = diff.split() if diff is not None else None
+        if diff is None:
             # No usable base (a first push, a shallow clone): test everything.
             print("no usable base revision; selecting everything", file=sys.stderr)
             selection = {"core": True, "modules": modules, "spec": True}
         else:
             manifest = ROOT / "mcpp.toml"
             selection = select(
-                changed.split(), modules,
+                changed_paths, modules,
                 _git("show", f"{arguments.base}:mcpp.toml"),
                 manifest.read_text(encoding="utf-8") if manifest.is_file() else None,
+                compat_users=lambda name: compat_libraries(name, modules),
             )
 
+    with_audit = [m for m in modules if (ROOT / "modules" / m / "surface.toml").is_file()]
+    selection["audit"] = audit(selection, changed_paths, with_audit)
     print(json.dumps(selection))
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
@@ -164,6 +209,7 @@ def main() -> int:
             stream.write(f"core={'true' if selection['core'] else 'false'}\n")
             stream.write(f"spec={'true' if selection['spec'] else 'false'}\n")
             stream.write(f"modules={json.dumps(selection['modules'])}\n")
+            stream.write(f"audit={json.dumps(selection['audit'])}\n")
     return 0
 
 

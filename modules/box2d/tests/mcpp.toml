@@ -12,4 +12,12 @@ cxxflags = ["-ffp-contract=off"]
 mcpplibs.mwrap = { path = "../../..", features = ["box2d"] }
 
 [dev-dependencies]
-compat.gtest = "1.15.2"
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

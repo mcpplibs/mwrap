@@ -1,6 +1,13 @@
+> [!TIP]
+> **The Thousand Libraries Plan · 千库计划: 1000+ well-known C and C++ libraries as C++23 modules.** Developers are welcome to
+> spend spare agent quota on it: when your weekly quota is about to reset and would go unused, give your agent
+> [the add-a-library skill](.agents/skills/mwrap-add-library/SKILL.md) and a well-known library, and have it prepare the pull request
+> by [the repository's rules](docs/contributing.md#the-thousand-libraries-plan): the library's `compat.<lib>` package is written in the same pull request when mcpp-index has none.
+> One library per pull request, and you read all of it before you submit, whoever wrote it.
+
 # mwrap
 
-> `import mcpplibs.mwrap;` - C++23 module wrappers for well-known C and C++ libraries: zlib, SQLite, Lua, libpng, Dear ImGui and more.
+> `import mcpplibs.mwrap` — from `#include` to `import`: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more).
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -236,7 +243,7 @@ Start with a repository of your own, `<owner>/<lib>-m`: the skill [`mwrap-new-wr
 creates one with an AI, and it may go to mcpp-index as it is. A library joins the collection through an issue and one pull
 request that closes it, reviewed by hand by its author ([the rules](docs/collection.md#how-a-library-joins)). Three ways in:
 
-- a new built-in wrapper, when `compat.<lib>` exists in mcpp-index: `python3 tools/new_lib.py builtin <lib> ...`
+- a new built-in wrapper (its `compat.<lib>` package is in [mcpp/index](mcpp/index/README.md), or is written there with it): `python3 tools/new_lib.py builtin <lib> ...`
 - an existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`: `python3 tools/migrate_repo.py <lib> ...`
 - a complex wrapper stays a repository of its own and is only listed: a `catalog.toml` entry
 
@@ -249,7 +256,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
 [Specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md) ·
-[Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) ·
+[Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) · [Review and CI](docs/branch-protection.md) ·
 [Skill](.agents/skills/mwrap-add-library/SKILL.md) · [Sheet for agents](docs/skill.md)
 
 ## License

@@ -60,7 +60,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 ```
 
 A library's page is `modules/<lib>/README.md` in the package (features, modules, macros, one example);
-its tests in `modules/<lib>/tests/tests/` show the API in use. The export list is `modules/<lib>/src/<lib>.cppm`.
+its tests in `modules/<lib>/tests/` show the API in use. The export list is `modules/<lib>/src/<lib>.cppm`.
 The upstream's own documentation is the API reference: the names are the same.
 
 ## The features

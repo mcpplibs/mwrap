@@ -1,0 +1,20 @@
+# Animated WebP and the container through the modules: its own project, for
+# the demux and mux features.
+[package]
+name        = "libwebp-anim-tests"
+version     = "0.1.0"
+description = "mcpplibs.mwrap.libwebp with the demux and mux features: WebPAnimEncoder, WebPAnimDecoder, WebPDemux and WebPMux"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../../..", features = ["libwebp", "libwebp-demux", "libwebp-mux"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

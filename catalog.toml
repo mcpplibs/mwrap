@@ -14,7 +14,13 @@
 #   migrated-from  a built-in library that was a repository of its own: the <repo>@<tag> it came from
 #   status         certified (the default): in the collection's next version
 #                  candidate: tested here, not yet admitted; a release refuses it
-#   maintainers    who answers for a built-in library's wrapper
+#   maintainers    the confirmed maintainers of a built-in library's wrapper (an application was confirmed;
+#                  the repository maintainer for a library nobody has applied for)
+#   associate-maintainers
+#                  the submitter, from the day the library is added, until an application is confirmed
+#   inactive-maintainers
+#                  a maintainer or associate with no activity for six months: no review, no access, listed
+#                  so that coming back is a comment, not a new application (docs/maintainers.md)
 #
 # A library is a feature of the collection when mcpp.toml declares it (every built-in library
 # does; a standalone one once it is wired in); the others are listed so that the collection names

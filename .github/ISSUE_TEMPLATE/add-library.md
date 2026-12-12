@@ -12,4 +12,6 @@ labels: add-library
 - **Kind**: not complex (built in), or complex (vendored sources, `build.mcpp`, patches, build-time tools, target-dependent
   dependencies: a repository of its own, `mcpplibs/<lib>-m`, and a re-export module in the collection)
 - **Your own wrapper**, if any: `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, in mcpp-index or not
-- **Who maintains it** after it is added
+- **Submitter and associate maintainer**: your GitHub login. The submitter is the library's associate maintainer after it is added:
+  you answer its issues and move its upstream pin; becoming a maintainer is a later application
+  ([maintainers.md](https://github.com/mcpplibs/mwrap/blob/main/docs/maintainers.md)). Say so here if someone else should be the associate maintainer, or nobody

@@ -262,7 +262,7 @@ mwrap/
 
 | 类别 | 内容 |
 |---|---|
-| 内置 | `src/`（根模块 `src/<lib>.cppm` 及其它单元）、`tests/`（测试工程；数据与嵌套测试工程在 `tests/tests/` 下）、`README.md`、`surface.toml`（导出审计；迁入的库后续补） |
+| 内置 | `src/`（根模块 `src/<lib>.cppm` 及其它单元）、`tests/`（测试工程；测试源码、数据与嵌套测试工程都直接在 `tests/` 下，清单 `[test] discover = ["*.cpp"]`）、`README.md`、`surface.toml`（导出审计；迁入的库后续补） |
 | 独立仓库 | `tests/`、`README.md`（证明 feature 带来了这个库） |
 
 宏头文件不放在 `modules/<lib>/` 里，而在仓库根的 `include/`：feature 不能加 include 目录（feature 的表只接受
