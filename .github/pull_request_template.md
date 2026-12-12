@@ -9,3 +9,5 @@ Closes #<issue>
       `python3 tools/gen_readme.py`, `python3 tools/check_repo.py`.
 - [ ] The library fits [the rules](../docs/collection.md#how-a-library-joins): known, no C++ modules upstream, infrastructure.
 - [ ] One library in this pull request.
+- [ ] The catalog entry names the associate maintainer (`associate-maintainers`, you by default) or the maintainer who answers
+      for the library ([maintainers.md](../docs/maintainers.md)).

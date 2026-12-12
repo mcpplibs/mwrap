@@ -80,7 +80,8 @@ the Apache-2.0 wrapper.
 How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews
 the whole content by hand at least once, whoever wrote it, runs the tests locally and leaves a comment saying so; the pull request
 template lists what that comment confirms. With an agent, the agent prepares the pull request and tells the author what to review;
-the review and the comment are the author's.
+the review and the comment are the author's. The submitter of a built-in library is its associate maintainer; becoming a
+maintainer is by [application](maintainers.md#applying).
 
 A manifest that names the collection and a `mcpplibs.mwrap.<lib>` package of a listed library in one table quotes one of the two
 keys (`"mcpplibs.mwrap" = { ... }`), as TOML cannot hold a value and a table under the same name; otherwise the keys stay
@@ -134,7 +135,9 @@ before the decision.
 
 | Role | Answers for | Named in |
 |---|---|---|
-| repository maintainer | the specification, the tools, CI, admission, releases | [maintainers.md](maintainers.md) |
-| wrapper maintainer | one built-in library | `maintainers` of its catalog entry |
+| repository maintainer | the specification, the tools, CI, admission, releases; a library nobody else maintains | [maintainers.md](maintainers.md) |
+| submitter | one pull request, and the author's confirmation of it | the pull request |
+| associate maintainer | one built-in library, from the day it is added (the submitter by default) | `associate-maintainers` of its catalog entry |
+| maintainer | one built-in library, with review of its changes; by application | `maintainers` of its catalog entry |
 | standalone maintainers | one standalone repository | that repository |
 | upstream | the library itself | the catalog's title, version and homepage, and the upstream record; naming it implies no endorsement |

@@ -33,7 +33,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
      --source https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz \
      --sha256 34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae \
      --header yyjson-0.13.0/src/yyjson.h --prefix yyjson --prefix YYJSON \
-     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --maintainer <you>
+     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
    它写出 `upstreams/<lib>/`（每份文档的 `source` URL 需手填）、`modules/<lib>/surface.toml`、测试工程、
@@ -71,7 +71,7 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 
 它迁移模块单元、宏头文件、测试（连同测试数据和嵌套测试工程）、模板（改名为 `templates/<lib>[-<name>]`）和上游文档，
 写出 feature、子 feature `<lib>-<f>`、`[feature-deps.<lib>]`，并按 compat 描述符写上游记录
-（`migrated-from = "<repo>@<tag>"`）。然后补上或更新名单记录（`kind = "builtin"`、`migrated-from`、`maintainers`），
+（`migrated-from = "<repo>@<tag>"`）。然后补上或更新名单记录（`kind = "builtin"`、`migrated-from`、`maintainers`；封装的作者若不是仓库维护者，写进 `associate-maintainers`），
 运行 `python3 tools/test_module.py <lib>`，并处理工具提示的问题：测试引用了 `tests/` 以外的文件时（如 box2d 的示例场景），
 要把文件放到测试旁边。原仓库的 examples/、conformance/ 留在原处。PR 合入后归档原仓库，已发布的包不动。
 
@@ -82,10 +82,15 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 `upstream`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet 就会列出它。它不内置、不接成 feature、不重导出，所以没有
 版本跨仓库。slint 和 llamacpp 是这条规则之前接成 feature 的（`tools/new_lib.py standalone`），保留；不再新增。
 
+## 加入之后：维护者
+
+PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintainers`）：回复它的 issue、更新它的上游版本。成为**维护者**、
+负责评审该库的改动，要在有了维护它、以及撰文讲它的记录之后，通过申请 issue 提出；路径、条件和状态见 [maintainers.md](maintainers.md)。
+
 ## CI 检查的规则
 
 - `tools/check_repo.py`：目录、feature、名单记录、上游记录一致；独立仓库必须是 `mcpplibs/<...>-m`，锁定名单版本
-  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库。
+  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库；内置库至少有一个维护者或准维护者，每个都是 GitHub 用户名，且只在一个列表里。
 - `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。

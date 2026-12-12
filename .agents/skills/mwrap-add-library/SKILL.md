@@ -62,7 +62,8 @@ Loop on `python3 tools/surface.py check <lib>` until it passes:
 
 `tools/migrate_repo.py <lib> --clone <checkout at mwrap-<version>> --index <mcpp-index>` (and
 `--rename <owner>.mwrap=mcpplibs.mwrap` for a personal one). Then: the catalog entry becomes
-`kind = "builtin"` with `migrated-from` and `maintainers`; look for tests that include files outside
+`kind = "builtin"` with `migrated-from` and `maintainers` (the wrapper's author, if not the repository maintainer, is an
+`associate-maintainers`; `docs/maintainers.md`); look for tests that include files outside
 `tests/` (move them beside the test), features whose `MCPP_FEATURE_<F>` the tool renamed, nested test
 projects, and templates (each must ask for `features = ["<lib>", ...]`). Do not touch the old
 repository or its index entries; archiving it is a separate step after the merge.

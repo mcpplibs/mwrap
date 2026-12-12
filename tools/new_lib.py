@@ -3,7 +3,8 @@
 
     new_lib.py builtin <lib> --title T --category C --compat-version V --source URL --sha256 H
                        --license SPDX --header PATH [--header PATH ...] --prefix P [--prefix P ...]
-                       [--include DIR ...] --document PATH [--document PATH ...] [--maintainer M]
+                       [--include DIR ...] --document PATH [--document PATH ...]
+                       [--associate-maintainer LOGIN | --maintainer LOGIN]
                        [--candidate]
     new_lib.py standalone <lib> [--title T --category C --version V --upstream U]
                        (the options only for a wrapper the catalog does not list yet)
@@ -131,7 +132,8 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "builtin",
                  "upstream": arguments.upstream or arguments.compat_version,
                  "status": "candidate" if arguments.candidate else None,
-                 "maintainers": arguments.maintainer or None})
+                 "maintainers": arguments.maintainer or None,
+                 "associate-maintainers": arguments.associate_maintainer or None})
     surface.skeleton(lib, f"mcpplibs.mwrap.{lib}")
 
 
@@ -161,7 +163,7 @@ def main() -> int:
         parser.add_argument(option)
     parser.add_argument("--candidate", action="store_true",
                         help="builtin: tested here before the decision to admit it (status = candidate)")
-    for option in ("--header", "--include", "--prefix", "--document", "--maintainer"):
+    for option in ("--header", "--include", "--prefix", "--document", "--maintainer", "--associate-maintainer"):
         parser.add_argument(option, action="append", default=[])
     arguments = parser.parse_args()
     lib = arguments.lib

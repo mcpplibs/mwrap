@@ -16,7 +16,9 @@
 - src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
   every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
-- the catalog names known categories and kinds, and each library once.
+- the catalog names known categories and kinds, and each library once; a built-in library has a maintainer or an
+  associate maintainer, and the lists of GitHub logins (maintainers, associate-maintainers, inactive-maintainers)
+  name each person once.
 """
 
 from __future__ import annotations
@@ -128,6 +130,33 @@ def check_readmes() -> None:
             error(f"{name}: {shown} lines outside <details>, the limit is {README_LINES}")
 
 
+# A maintainer is in one state at a time (docs/maintainers.md): an associate maintainer (the submitter, until
+# confirmed), a maintainer (an application was confirmed), or inactive (no activity for six months).
+MAINTAINER_LISTS = ("maintainers", "associate-maintainers", "inactive-maintainers")
+GITHUB_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
+
+
+def maintainer_problems(entry: dict) -> list[str]:
+    """What is wrong with the maintainer lists of one catalog entry (empty when it is right)."""
+    problems: list[str] = []
+    states: dict[str, str] = {}
+    for key in MAINTAINER_LISTS:
+        logins = entry.get(key, [])
+        if not isinstance(logins, list) or not all(isinstance(login, str) for login in logins):
+            problems.append(f"{key} must be a list of GitHub logins")
+            continue
+        for login in logins:
+            if not GITHUB_LOGIN.fullmatch(login):
+                problems.append(f"{key}: {login!r} is not a GitHub login")
+            elif login.lower() in states:
+                problems.append(f"{login!r} is in {states[login.lower()]} and in {key}; a person is in one state")
+            else:
+                states[login.lower()] = key
+    if entry.get("kind") == "builtin" and not (entry.get("maintainers") or entry.get("associate-maintainers")):
+        problems.append("maintainers or associate-maintainers is missing (who answers for the wrapper)")
+    return problems
+
+
 def check_catalog(catalog: dict) -> dict[str, dict]:
     categories = [c.get("id") for c in catalog.get("category", [])]
     if len(set(categories)) != len(categories):
@@ -150,8 +179,8 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
                 error(f"{where}: {key} is missing")
         if entry.get("status", "certified") not in STATUSES:
             error(f"{where}: status must be one of {', '.join(STATUSES)}")
-        if entry.get("kind") == "builtin" and not entry.get("maintainers"):
-            error(f"{where}: maintainers is missing (who answers for the wrapper)")
+        for problem in maintainer_problems(entry):
+            error(f"{where}: {problem}")
         if entry.get("kind") == "standalone":
             for key in ("package", "repo"):
                 if not entry.get(key):

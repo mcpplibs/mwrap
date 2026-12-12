@@ -39,7 +39,7 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
      --source https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz \
      --sha256 34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae \
      --header yyjson-0.13.0/src/yyjson.h --prefix yyjson --prefix YYJSON \
-     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --maintainer <you>
+     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
    It writes `upstreams/<lib>/` (fill in each document's `source` URL), `modules/<lib>/surface.toml`,
@@ -87,7 +87,7 @@ It moves the units, the macro headers, the tests (with their data and nested tes
 templates (as `templates/<lib>[-<name>]`) and the upstream documents, writes the feature, its
 sub-features `<lib>-<f>` and `[feature-deps.<lib>]`, and the upstream record from the compat
 descriptors (`migrated-from = "<repo>@<tag>"`). Then add or update the catalog entry (`kind =
-"builtin"`, `migrated-from`, `maintainers`), run `python3 tools/test_module.py <lib>`, and check
+"builtin"`, `migrated-from`, `maintainers`, and the wrapper's author as `associate-maintainers` if they are not the repository maintainer), run `python3 tools/test_module.py <lib>`, and check
 what the tool reports: a test that includes a file outside `tests/` (box2d's example scenes) needs
 it beside the test. examples/ and conformance/ of the repository stay there. Once the pull request
 is merged, the old repository is archived; its published packages are not touched.
@@ -100,11 +100,19 @@ with its sheet, `docs/skill.md`. Then add its entry to `catalog.toml` (`kind = "
 sheet list it. It is not built in, wired as a feature or re-exported, so no version crosses repositories. slint and llamacpp
 were wired as features before this rule (`tools/new_lib.py standalone`) and stay; no new one is.
 
+## After it is added: the maintainer
+
+The pull request's author is the library's **associate maintainer** (`associate-maintainers` in its catalog entry): the one who
+answers its issues and moves its upstream pin. Becoming a **maintainer**, with review of the library's changes, is by an
+application issue once there is a record of maintaining it and of writing about it; the path, the conditions and the states are
+[maintainers.md](maintainers.md).
+
 ## Rules that CI holds you to
 
 - `tools/check_repo.py`: the directory, the feature, the catalog entry and the upstream record
   agree; a standalone library is `mcpplibs/<...>-m` and is pinned at the catalog's version (or its
-  `mwrap-<version>` tag); every upstream document is deployed; a template names its library.
+  `mwrap-<version>` tag); every upstream document is deployed; a template names its library; a built-in library has a maintainer or an
+  associate maintainer, each a GitHub login in one list only.
 - `tools/surface.py check --all`: every public name of the headers of every library that has a
   `surface.toml` is exported, mapped, kept as a macro or skipped with a reason; nothing is exported
   that the headers do not declare. A new built-in library has one; a migrated one gets one.
