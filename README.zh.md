@@ -251,6 +251,9 @@ whether <library> is admitted to the collection. If it is, add it as a built-in 
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
+Agent 准备 draft PR；你读完、看过 CI，把它点成 ready（或评论 `/reviewed`），就是确认
+（见[谁做的，谁验收](docs/zh/contributing.md#谁做的谁验收)）。
+
 [规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md) ·
 [集合规则](docs/zh/collection.md) · [维护者](docs/zh/maintainers.md) · [评审与 CI](docs/zh/branch-protection.md) ·
 [加库 skill](.agents/skills/mwrap-add-library/SKILL.md) · [写给 agent 的 sheet](docs/skill.md)

@@ -23,12 +23,27 @@ NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's gr
 REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 
 
+BUILD_OUTPUT = ("target", ".mcpp", ".xlings", "mcpp.lock")
+
+
+def has_sources(directory: Path) -> bool:
+    """Whether a directory holds anything but the output of a build (target/, .mcpp/, mcpp.lock): a library that was on
+    another branch leaves such a directory behind, and it is not a library of this one."""
+    if any((directory / name).exists() for name in ("src", "surface.toml", "README.md")):
+        return True  # the usual case, without walking a build tree
+    for path in directory.rglob("*"):
+        relative = path.relative_to(directory).parts
+        if path.is_file() and not any(part in BUILD_OUTPUT for part in relative):
+            return True
+    return False
+
+
 def module_names(root: Path = ROOT) -> list[str]:
     """The libraries that have a directory under modules/."""
     directory = root / "modules"
     if not directory.is_dir():
         return []
-    return sorted(p.name for p in directory.iterdir() if p.is_dir() and p.name[0] not in "._")
+    return sorted(p.name for p in directory.iterdir() if p.is_dir() and p.name[0] not in "._" and has_sources(p))
 
 
 def load_toml(path: Path) -> dict:

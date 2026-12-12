@@ -31,8 +31,17 @@
 | `src/` 的其余部分、`.xlings.json`、`.github/workflows/`、`.github/actions/`、`mcpp/index/index.toml`、工作流运行的脚本 | 全部 |
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
+| 每周一对 `main`（定时） | 全部；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue |
 
 导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
+
+## 谁做的：标签和评论
+
+[`authorship.yml`](../../.github/workflows/authorship.yml)（逻辑在 [`tools/authorship.py`](../../tools/authorship.py)）给每个 PR 和 issue 打上
+`ai`、`ai-and-human`、`human` 之一：依据描述里的 `Agent:`、`Model:` 两行，或 agent 的提交署名；并响应作者（或有写权限的人）的评论
+`/human`、`/ai`、`/ai-and-human`、`/reviewed`。作者把 PR 从 draft 点成 ready，与 `/reviewed` 同样算确认：机器人记下提交和 `CI` 的状态，
+`ai` 变成 `ai-and-human`。它在 `main` 上运行，从不运行 PR 的代码，也不拦任何事：标签是透明度
+（见[贡献](contributing.md#谁做的谁验收)）。
 
 ## 先在 fork 上试
 

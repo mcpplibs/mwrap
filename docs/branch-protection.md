@@ -32,8 +32,18 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | the rest of `src/`, `.xlings.json`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
+| every Monday, on `main` (a schedule) | everything; a failure opens or updates the issue labelled `weekly-run` |
 
 The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
+
+## Who made it: labels and comments
+
+[`authorship.yml`](../.github/workflows/authorship.yml) (logic in [`tools/authorship.py`](../tools/authorship.py)) puts one of the
+labels `ai`, `ai-and-human`, `human` on every pull request and issue, from the `Agent:` and `Model:` lines of its description or an
+agent's commit trailer, and answers the comments `/human`, `/ai`, `/ai-and-human` and `/reviewed` of the author (or of a person who
+can write to the repository). A pull request taken out of draft by its author is the same confirmation as `/reviewed`: the bot
+records the commit and the state of `CI`, and `ai` becomes `ai-and-human`. It runs from `main`, never runs a pull request's code,
+and blocks nothing: the labels are for transparency ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
 
 ## Try it on your fork first
 

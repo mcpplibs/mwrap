@@ -58,7 +58,3 @@ Templates: [`stb`](../../templates/stb) (`mcpp new app --template mcpplibs.mwrap
 Tests: [tests/](tests) (`python3 tools/test_module.py stb`); [tests/compat](tests/compat) is the descriptor's own header test.
 The TrueType test builds a two-glyph font in memory, so no third-party font file is shipped; the Vorbis test decodes
 [tests/data/tone.ogg](tests/data/README.md).
-
-Upstream's [CONTRIBUTING.md](https://github.com/nothings/stb/blob/master/CONTRIBUTING.md) does not accept code, issues or pull
-requests made with the help of AI. This wrapper is downstream of stb and sends nothing to it; do not report problems to
-nothings/stb on the strength of an AI's analysis.

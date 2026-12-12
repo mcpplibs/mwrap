@@ -256,6 +256,9 @@ whether <library> is admitted to the collection. If it is, add it as a built-in 
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
+An agent prepares a draft pull request; you read it, look at CI and take it out of draft (or comment `/reviewed`): that is the confirmation
+([who made it, and who accepts it](docs/contributing.md#who-made-it-and-who-accepts-it)).
+
 [Specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md) ·
 [Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) · [Review and CI](docs/branch-protection.md) ·
 [Skill](.agents/skills/mwrap-add-library/SKILL.md) · [Sheet for agents](docs/skill.md)

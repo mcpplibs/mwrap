@@ -29,19 +29,33 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ### The Thousand Libraries Plan
 
 [The plan](../README.md) welcomes spare agent quota: when your weekly quota is about to reset and would go unused, give an agent
-the skill above and a well-known C or C++ library. The rules are the same as for any library, and a `compat.<lib>` package that
-mcpp-index lacks is written in the same pull request:
+the skill above and a well-known C or C++ library, or several, or none: asked to find work, an agent takes the open
+[add-a-library issues](https://github.com/mcpplibs/mwrap/labels/add-library) that have no pull request first, after checking that
+what an issue asks for meets the rules, and only then looks for libraries itself. The rules are the same as for any library, and a
+`compat.<lib>` package that mcpp-index lacks is written in the same pull request:
 
 - Look at `catalog.toml` and the open issues and pull requests first, so that two agents do not write the same library; one issue
   and one pull request per library.
-- If the skill's admission check says no, stop and do not submit.
-- Before it is submitted, the author reads all of it and has run the tests locally with GCC and Clang, whoever wrote it: that is what
-  [the pull request template](../.github/pull_request_template.md) asks the author to confirm.
+- Several libraries are several pull requests, one after another, each from `origin/main` and each with CI green before the next
+  starts; at the end the agent gives you the list of the pull requests with their state (draft, CI) and what to read.
+- If the admission check says no, the agent stops and says why on the issue.
 - A rule that does not fit is a Deviation in the pull request, not something to work around quietly.
 
-The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the
-repository installs them; CI does the same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
-`cc` and `clang++`; CI sets them to `clang` and `clang++`).
+### Who made it, and who accepts it
+
+mwrap welcomes an agent and a person working together on issues and pull requests; what it asks is that **a person confirms and
+accepts the result**. An upstream's own contribution policy (some refuse contributions made with an AI) binds what is sent to that
+upstream, not a wrapper, which keeps the upstream's licence and notices and does not change its code; it is not carried into this
+repository.
+
+- A pull request made with an agent is a **draft**, with `Agent:` and `Model:` in its description (the template has the lines; an
+  issue form asks for them). The bot labels it from them, or from an agent's commit trailer: `ai`. `human` is for work written by
+  a person, `ai-and-human` for work a person reviewed and accepts. The labels are transparency, not a gate.
+- The author confirms by reading all of it, looking at CI, and taking the pull request out of draft ("Ready for review"), or by
+  commenting `/reviewed`. The bot records the commit and the state of CI, and `ai` becomes `ai-and-human`. A code owner then reviews
+  ([review and CI](branch-protection.md)).
+- To set the label by hand, the author (or a maintainer) comments `/human`, `/ai` or `/ai-and-human`; on an issue too. Tests run
+  before the pull request is opened, by the agent or the author; CI repeats them on macOS and Windows.
 
 ## A built-in library
 
@@ -106,6 +120,10 @@ A built-in library runs on `compat.<lib>`. The descriptors the collection needs 
   `mcpp xpkg parse mcpp/index/pkgs/compat/<name>.lua`, and add its header test: a nested project
   `modules/<lib>/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
   descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
+
+In a descriptor written here: `url` is one string, the upstream's (no `{ GLOBAL, CN }` table: a maintainer adds the CN mirror, gitcode
+`mcpp-res`, later, as [mcpp-index's cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) says); no
+`extensions.autoupdate`; and for an upstream with no tags, a commit archive versioned by the commit's date (`YYYY.M.D`).
 
 `python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
 descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
@@ -243,3 +261,4 @@ application issue once there is a record of maintaining it and of writing about 
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `.xlings.json` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates.
+- A full run of `main` every Monday (`ci.yml`); a failure opens or updates an issue labelled `weekly-run`.

@@ -87,6 +87,11 @@ A manifest that names the collection and a `mcpplibs.mwrap.<lib>` package of a l
 keys (`"mcpplibs.mwrap" = { ... }`), as TOML cannot hold a value and a table under the same name; otherwise the keys stay
 unquoted.
 
+An upstream's own contribution policy (some refuse contributions made with an AI) binds what is sent to that upstream; it does not
+bind a wrapper, which keeps the upstream's licence and notices and does not change its code, and it is no part of the admission.
+mwrap welcomes an agent and a person working together on issues and pull requests, and asks that a person confirms and accepts the
+result ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
+
 ## The simple official repositories moved in
 
 The organization's wrappers that are not complex were brought in at their release tags (28 of
@@ -137,6 +142,8 @@ the upstream pin of every built-in library (and the package version of slint and
 `catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
 next one. The version is a calendar version written as mcpp's is, `YYYY.M.D.N`: the day of the release and its
 number that day, without zero padding (`2026.12.12.1`, then `2026.12.12.2` for a second release that day).
+An upstream with no tags or releases (stb) is pinned to a commit archive and versioned by the commit's date, `YYYY.M.D` (`YYYY.M.D.N`
+for a second commit that day). No descriptor of the collection has `extensions.autoupdate`: a pin moves by hand, with the collection.
 Releases keep a fixed cadence and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
