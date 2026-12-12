@@ -4,7 +4,7 @@
 namespace   = "mcpplibs"
 name        = "mwrap"
 version     = "2026.12.12.2"
-description = "import mcpplibs.mwrap; - C++23 module wrappers for well-known C and C++ libraries: zlib, SQLite, Lua, libpng, Dear ImGui and more"
+description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
 repo        = "https://github.com/mcpplibs/mwrap"
