@@ -2,9 +2,11 @@
 // where compat.libarchive defines each one. Written by tools/generate.py.
 import std;
 import mcpplibs.mwrap.libarchive;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest libarchive_linked{"the libarchive linked", tag{"linked"}, [] {
     // volatile: an optimiser may not drop a reference, so each one reaches the link.
     const void* volatile functions[] = {
         reinterpret_cast<const void*>(&archive_bzlib_version),
@@ -464,5 +466,5 @@ int main()
     int missing = 0;
     for (const void* f : functions) missing += f == nullptr;
     std::println("453 functions linked, {} null", missing);
-    return missing != 0;
-}
+    expect(eq(missing, 0));
+}};

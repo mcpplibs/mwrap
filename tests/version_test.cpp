@@ -1,4 +1,7 @@
 import mcpplibs.mwrap;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace mwrap = mcpplibs::mwrap;
 
@@ -27,4 +30,8 @@ constexpr bool same(const char* text, int year, int month, int day, int build) {
 static_assert(same(mwrap::version_string, mwrap::version_year, mwrap::version_month, mwrap::version_day,
                    mwrap::version_build));
 
-int main() { return 0; }
+UTest version{"the version is year.month.day.build", tag{"version"}, [] {
+    expect(same(mwrap::version_string, mwrap::version_year, mwrap::version_month, mwrap::version_day, mwrap::version_build));
+    expect(ge(mwrap::version_year, 2026));
+    expect(ge(mwrap::version_build, 1));
+}};

@@ -9,6 +9,9 @@
 
 import std;
 import mcpplibs.mwrap.godot_cpp;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 
@@ -18,7 +21,7 @@ bool close(double a, double b) {
 
 } // namespace
 
-int main() {
+UTest godot_cpp_godot_cpp_module{"the godot_cpp godot cpp module", tag{"godot cpp module"}, [] {
     using namespace godot;
 
     // out-of-line definitions from compat.godot-cpp's src/variant/*.cpp
@@ -64,5 +67,5 @@ int main() {
                     gen_ok && tmpl_ok && hash_ok && attributed_types_ok;
     std::println("vec2={} vec3={} basis={} color={} aabb={} gen={} tmpl={}",
                  vec2_ok, vec3_ok, basis_ok, color_ok, aabb_ok, gen_ok, tmpl_ok);
-    return ok ? 0 : 1;
-}
+    expect(ok);
+}};

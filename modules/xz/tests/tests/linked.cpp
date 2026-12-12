@@ -2,9 +2,11 @@
 // where compat.xz defines each one. Written by tools/generate.py.
 import std;
 import mcpplibs.mwrap.xz;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest xz_linked{"the xz linked", tag{"linked"}, [] {
     // volatile: an optimiser may not drop a reference, so each one reaches the link.
     const void* volatile functions[] = {
         reinterpret_cast<const void*>(&lzma_alone_decoder),
@@ -132,5 +134,5 @@ int main()
         longest = std::max(longest, run);
     }
     std::println("110 functions linked, {} null, at most {} at one address", missing, longest);
-    return missing != 0 || longest > sorted.size() / 2;
-}
+    expect(!(missing != 0 || longest > sorted.size() / 2));
+}};

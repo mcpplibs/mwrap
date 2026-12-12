@@ -3,6 +3,9 @@
 // work in constant-initialised tables, array bounds and static_asserts.
 import std;
 import mcpplibs.mwrap.miniaudio.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::miniaudio::macros;
 
@@ -44,7 +47,7 @@ static_assert(std::is_class_v<ma_resource_manager_job> && std::is_class_v<ma_res
 static_assert(sizeof(ma_resource_manager_job_queue_config) > 0);
 static_assert(std::is_function_v<std::remove_reference_t<decltype(ma_resource_manager_job_queue_init)>>);
 
-int main() {
+UTest miniaudio_macros_test{"the miniaudio macros", tag{"macros"}, [] {
     name[0] = 0;
-    return listeners[0] + name[0];
-}
+    expect(!(listeners[0] + name[0]));
+}};

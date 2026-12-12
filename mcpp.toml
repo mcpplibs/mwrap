@@ -18,6 +18,10 @@ platforms   = ["linux", "macos", "windows"]
 [targets.mwrap]
 kind = "lib"
 
+[dev-dependencies]
+# The core package's own test (tests/version_test.cpp), and every test of the collection, are mtest's.
+mcpplibs.mtest = "0.11.6"
+
 [build]
 # The collection's own module (mcpplibs.mwrap). A library's units are added by
 # its feature, from modules/<lib>/src.

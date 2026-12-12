@@ -3,13 +3,15 @@
 #include <zlib.h>
 import std;
 import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest zlib_header_mix_test{"the zlib header mix", tag{"header mix"}, [] {
     z_stream s{};
     const bool init = ::deflateInit(&s, Z_BEST_SPEED) == Z_OK;  // the header's macro and constant
     const bool end = deflateEnd(&s) == Z_OK;                     // the module's function
     const bool same = &::crc32 == &crc32;
     std::println("{}", init && end && same ? "header and module agree" : "FAIL");
-    return init && end && same ? 0 : 1;
-}
+    expect(init && end && same);
+}};

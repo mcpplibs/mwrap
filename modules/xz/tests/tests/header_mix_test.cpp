@@ -9,13 +9,15 @@
 #include <lzma.h>
 import std;
 import mcpplibs.mwrap.xz;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest xz_header_mix_test{"the xz header mix", tag{"header mix"}, [] {
     lzma_stream s = LZMA_STREAM_INIT;                                 // the header's macro
     const bool init = ::lzma_easy_encoder(&s, LZMA_PRESET_DEFAULT, LZMA_CHECK_CRC64) == LZMA_OK;
     lzma_end(&s);                                                     // the module's
     const bool same = &::lzma_code == &lzma_code;
     std::println("{}", init && same ? "header and module agree" : "FAIL");
-    return init && same ? 0 : 1;
-}
+    expect(init && same);
+}};

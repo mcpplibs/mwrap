@@ -6,3 +6,6 @@ version = "0.0.0"
 
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["slint"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"

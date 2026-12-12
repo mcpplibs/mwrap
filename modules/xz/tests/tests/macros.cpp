@@ -142,6 +142,9 @@ inline constexpr auto value_LZMA_VLI_UNKNOWN = (LZMA_VLI_UNKNOWN);
 
 import std;
 import mcpplibs.mwrap.xz.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::xz::macros;
 
@@ -155,8 +158,7 @@ bool same(A a, B b)
         return a == b;
 }
 
-int main()
-{
+UTest xz_macros{"the xz macros", tag{"macros"}, [] {
     int differ = 0;
     if (!same(m::LZMA_BACKWARD_SIZE_MAX, header::value_LZMA_BACKWARD_SIZE_MAX)) { std::println("FAIL LZMA_BACKWARD_SIZE_MAX"); ++differ; }
     if (!same(m::LZMA_BACKWARD_SIZE_MIN, header::value_LZMA_BACKWARD_SIZE_MIN)) { std::println("FAIL LZMA_BACKWARD_SIZE_MIN"); ++differ; }
@@ -224,5 +226,5 @@ int main()
     if (!same(m::LZMA_VLI_MAX, header::value_LZMA_VLI_MAX)) { std::println("FAIL LZMA_VLI_MAX"); ++differ; }
     if (!same(m::LZMA_VLI_UNKNOWN, header::value_LZMA_VLI_UNKNOWN)) { std::println("FAIL LZMA_VLI_UNKNOWN"); ++differ; }
     std::println("65 constants and 0 types compared, {} differ", differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

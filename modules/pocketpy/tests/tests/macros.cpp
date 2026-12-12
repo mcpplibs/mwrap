@@ -3,6 +3,9 @@
 // same configuration as the interpreter reports it (pkpy.configmacros).
 import std;
 import mcpplibs.mwrap.pocketpy;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::pocketpy::macros;
 
@@ -21,9 +24,8 @@ static_assert(m::py_offset(nullptr, 0) == nullptr);
 static_assert(std::is_same_v<decltype(m::py_r0()), py_GlobalRef>);
 static_assert(std::is_same_v<decltype(m::TypeError("%d", 1)), bool>);
 
-int main() {
+UTest pocketpy_macros{"the pocketpy macros", tag{"macros"}, [] {
     py_initialize();
-    int failures = 0;
     for (auto [name, value] : {std::pair{"PK_ENABLE_OS", m::PK_ENABLE_OS}, {"PK_ENABLE_THREADS", m::PK_ENABLE_THREADS},
                                {"PK_ENABLE_DETERMINISM", m::PK_ENABLE_DETERMINISM},
                                {"PK_ENABLE_WATCHDOG", m::PK_ENABLE_WATCHDOG},
@@ -32,16 +34,15 @@ int main() {
         const std::string source = std::string("__import__('pkpy').configmacros['") + name + "']";
         const bool ok = py_eval(source.c_str(), nullptr) && py_toint(py_retval()) == value;
         std::println("{:<24} {:>6} {}", name, value, ok ? "ok" : "FAILED (the interpreter reports otherwise)");
-        failures += !ok;
+        expect(ok);
     }
     const bool platform = py_eval("__import__('sys').platform", nullptr) &&
                           std::string_view(py_tostr(py_retval())) == m::PY_SYS_PLATFORM_STRING;
     std::println("sys.platform == {:<12} {}", m::PY_SYS_PLATFORM_STRING, platform ? "ok" : "FAILED");
-    failures += !platform;
+    expect(platform);
     // PK_MALLOC / PK_FREE are the interpreter's allocator.
     void* p = m::PK_REALLOC(m::PK_MALLOC(8), 64);
-    failures += p == nullptr;
+    expect(ne(p, nullptr));
     m::PK_FREE(p);
     py_finalize();
-    return failures;
-}
+}};

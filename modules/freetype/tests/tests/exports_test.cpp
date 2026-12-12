@@ -5,6 +5,9 @@
 // function; the address of every function is taken, so each also links.
 import std;
 import mcpplibs.mwrap.freetype;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::freetype::macros;
 
@@ -1990,12 +1993,12 @@ static_assert(m::FT_LOAD_TARGET_(1) == 1 << 16 && m::FT_LOAD_TARGET_MODE(1 << 16
 static_assert(m::FT_MAKE_TAG('a', 'b', 'c', 'd') == 0x61626364u && m::FT_BOOL(2) == 1);
 static_assert(m::FT_ERROR_BASE(0x101) == 1 && m::FT_ERROR_MODULE(0x101) == 0x100u && m::FT_CURVE_TAG(5) == 1);
 
-int main() {
+UTest freetype_exports_test{"the freetype exports", tag{"exports"}, [] {
     std::size_t missing = 0;
     for (any_function f : functions)
         missing += f == nullptr;
     for (any_function f : mapped)
         missing += f == nullptr;
     std::println("357 types and tags, 209 enumerators, 1134 constants, 22 aliases, 218 functions and 28 mapped functions reachable; {} constants summed", std::size(constants));
-    return missing == 0 ? 0 : 1;
-}
+    expect(missing == 0);
+}};

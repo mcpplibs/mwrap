@@ -6,6 +6,9 @@ version = "0.0.0"
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["libc"] }
 
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
 [test]
 # Not the nested projects' sources: each is a test project of its own.
 discover = ["tests/*.cpp"]

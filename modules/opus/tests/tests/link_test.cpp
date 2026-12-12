@@ -6,10 +6,13 @@
 // that calls any of them links.
 import std;
 import mcpplibs.mwrap.opus;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using fn = void (*)();
 
-int main() {
+UTest opus_link_test{"the opus link", tag{"link"}, [] {
     const fn functions[] = {
         // codec (87)
         reinterpret_cast<fn>(&::opus_decode),
@@ -230,5 +233,5 @@ int main() {
     std::size_t defined = 0;
     for (fn f : functions) defined += f != nullptr;
     std::println("{} of {} functions defined", defined, std::size(functions));
-    return defined == std::size(functions) ? 0 : 1;
-}
+    expect(defined == std::size(functions));
+}};

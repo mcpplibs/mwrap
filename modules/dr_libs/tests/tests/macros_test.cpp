@@ -3,6 +3,9 @@
 // constant-initialised tables, case labels and static_asserts.
 import std;
 import mcpplibs.mwrap.dr_libs.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::dr_libs::macros;
 using namespace mcpplibs::mwrap::dr_libs::macros;
@@ -42,6 +45,6 @@ constexpr std::string_view name(int result) {
 }
 static_assert(name(DRWAV_INVALID_FILE) == "invalid file");
 
-int main() {
-    return macros::DRWAV_VERSION_MAJOR == 0 && macros::DRMP3_MAX_BITRESERVOIR_BYTES == 511 ? 0 : 1;
-}
+UTest dr_libs_macros_test{"the dr_libs macros", tag{"macros"}, [] {
+    expect(macros::DRWAV_VERSION_MAJOR == 0 && macros::DRMP3_MAX_BITRESERVOIR_BYTES == 511);
+}};

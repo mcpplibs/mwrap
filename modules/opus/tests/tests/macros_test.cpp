@@ -3,6 +3,9 @@
 // so they work in constant-initialised tables, case labels and static_asserts.
 import std;
 import mcpplibs.mwrap.opus.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::opus::macros;
 using namespace mcpplibs::mwrap::opus::macros;
@@ -47,6 +50,6 @@ constexpr const char* name(int error) {
 }
 static_assert(std::string_view(name(OP_EOF)) == "end of stream");
 
-int main() {
-    return macros::OPUS_APPLICATION_AUDIO == 2049 && macros::OP_HOLE == -3 ? 0 : 1;
-}
+UTest opus_macros_test{"the opus macros", tag{"macros"}, [] {
+    expect(macros::OPUS_APPLICATION_AUDIO == 2049 && macros::OP_HOLE == -3);
+}};

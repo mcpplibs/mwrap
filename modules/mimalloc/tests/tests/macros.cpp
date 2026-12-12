@@ -25,24 +25,18 @@ constexpr bool HAS_HEAP_STL_ALLOCATOR = (MI_HAS_HEAP_STL_ALLOCATOR) != 0;
 
 import std;
 import mcpplibs.mwrap.mimalloc.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::mimalloc::macros;
 
-int main()
-{
-    int failures = 0;
-    auto check = [&](bool ok, std::string_view what) {
-        std::println("{} {}", ok ? "ok  " : "FAIL", what);
-        if (!ok) ++failures;
-    };
-    check(m::MI_MALLOC_VERSION == header::MALLOC_VERSION && m::MI_MALLOC_VERSION == 30601, "MI_MALLOC_VERSION");
-    check(static_cast<long long>(m::MI_SMALL_WSIZE_MAX) == header::SMALL_WSIZE_MAX, "MI_SMALL_WSIZE_MAX");
-    check(static_cast<long long>(m::MI_SMALL_SIZE_MAX) == header::SMALL_SIZE_MAX, "MI_SMALL_SIZE_MAX");
-    check(m::MI_STAT_VERSION == header::STAT_VERSION, "MI_STAT_VERSION");
-    check(static_cast<long long>(m::MI_BIN_HUGE) == header::BIN_HUGE, "MI_BIN_HUGE");
-    check(static_cast<long long>(m::MI_PROFILE_SAMPLE_DATA_MAX_SIZE) == header::PROFILE_SAMPLE_DATA_MAX_SIZE,
-          "MI_PROFILE_SAMPLE_DATA_MAX_SIZE");
-    check(m::MI_HAS_HEAP_STL_ALLOCATOR == header::HAS_HEAP_STL_ALLOCATOR, "MI_HAS_HEAP_STL_ALLOCATOR");
-    std::println("-- failures: {} --", failures);
-    return failures != 0;
-}
+UTest mimalloc_macros{"the mimalloc macros", tag{"macros"}, [] {
+    expect(m::MI_MALLOC_VERSION == header::MALLOC_VERSION && m::MI_MALLOC_VERSION == 30601) << "MI_MALLOC_VERSION";
+    expect(static_cast<long long>(m::MI_SMALL_WSIZE_MAX) == header::SMALL_WSIZE_MAX) << "MI_SMALL_WSIZE_MAX";
+    expect(static_cast<long long>(m::MI_SMALL_SIZE_MAX) == header::SMALL_SIZE_MAX) << "MI_SMALL_SIZE_MAX";
+    expect(eq(m::MI_STAT_VERSION, header::STAT_VERSION)) << "MI_STAT_VERSION";
+    expect(static_cast<long long>(m::MI_BIN_HUGE) == header::BIN_HUGE) << "MI_BIN_HUGE";
+    expect(static_cast<long long>(m::MI_PROFILE_SAMPLE_DATA_MAX_SIZE) == header::PROFILE_SAMPLE_DATA_MAX_SIZE) << "MI_PROFILE_SAMPLE_DATA_MAX_SIZE";
+    expect(eq(m::MI_HAS_HEAP_STL_ALLOCATOR, header::HAS_HEAP_STL_ALLOCATOR)) << "MI_HAS_HEAP_STL_ALLOCATOR";
+}};

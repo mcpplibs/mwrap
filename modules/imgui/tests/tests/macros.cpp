@@ -1,3 +1,8 @@
 import mcpplibs.mwrap.imgui;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::imgui::macros;
-int main() { static_assert(macros::IMGUI_VERSION_NUM == 19280); return macros::IMGUI_VERSION[0] != '1'; }
+
+UTest imgui_macros{"the imgui macros", tag{"macros"}, [] { static_assert(macros::IMGUI_VERSION_NUM == 19280); expect(eq(macros::IMGUI_VERSION[0], '1')); 
+}};

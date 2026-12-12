@@ -4,6 +4,9 @@
 // and static_asserts.
 import std;
 import mcpplibs.mwrap.sheenbidi.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::sheenbidi::macros;
 using namespace mcpplibs::mwrap::sheenbidi::macros;
@@ -58,6 +61,6 @@ constexpr const char* name(std::uint8_t type) {
 }
 static_assert(std::string_view(name(SBBidiTypeAL)) == "AL");
 
-int main() {
-    return macros::SHEENBIDI_VERSION_MAJOR == 3 && macros::SBLevelMax == 125 ? 0 : 1;
-}
+UTest sheenbidi_macros_test{"the sheenbidi macros", tag{"macros"}, [] {
+    expect(macros::SHEENBIDI_VERSION_MAJOR == 3 && macros::SBLevelMax == 125);
+}};

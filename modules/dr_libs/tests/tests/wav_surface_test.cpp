@@ -6,6 +6,9 @@
 // the submodule is complete on its own.
 import std;
 import mcpplibs.mwrap.dr_libs.wav;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 // types (42)
 
@@ -201,9 +204,6 @@ const any_function functions[] = {
     reinterpret_cast<any_function>(&::drwav_write_raw),
 };
 
-int main() {
-    for (any_function f : functions)
-        if (f == nullptr) return 1;
-    std::println("mcpplibs.mwrap.dr_libs.wav: 42 types, 48 enumerators, 94 functions");
-    return 0;
-}
+UTest dr_libs_wav_surface{"every wav function is linked (42 types, 48 enumerators, 94 functions)", tag{"surface"}, [] {
+    for (any_function f : functions) expect(f != nullptr);
+}};

@@ -4,6 +4,9 @@
 // length-unit values are functions of the length unit.
 import std;
 import mcpplibs.mwrap.box2d.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::box2d::macros;
 using namespace mcpplibs::mwrap::box2d::macros;
@@ -41,10 +44,13 @@ struct Polygon {
 constexpr Polygon square = {{-1, -1, 1, -1, 1, 1, -1, 1}, 4};
 static_assert(square.count < B2_MAX_POLYGON_VERTICES && std::size(square.vertices) == 16);
 
-int main() {
+UTest box2d_macros{"the box2d macros", tag{"macros"}, [] {
     // At the default length unit (1 per meter): upstream's documented values.
-    if (B2_LINEAR_SLOP() != 0.005f || B2_SPECULATIVE_DISTANCE() != 4.0f * 0.005f) return 1;
-    if (B2_HUGE() != 100.0f * 1000.0f || B2_MAX_AABB_MARGIN() != 0.05f) return 2;
-    if (B2_CONTACT_RECYCLE_DISTANCE() != 10.0f * 0.005f) return 3;
-    return macros::B2_VERSION_MAJOR == 3 && macros::B2_MAX_POLYGON_VERTICES == 8 ? 0 : 4;
-}
+    expect(eq(B2_LINEAR_SLOP(), 0.005f));
+    expect(eq(B2_SPECULATIVE_DISTANCE(), 4.0f * 0.005f));
+    expect(eq(B2_HUGE(), 100.0f * 1000.0f));
+    expect(eq(B2_MAX_AABB_MARGIN(), 0.05f));
+    expect(eq(B2_CONTACT_RECYCLE_DISTANCE(), 10.0f * 0.005f));
+    expect(eq(macros::B2_VERSION_MAJOR, 3));
+    expect(eq(macros::B2_MAX_POLYGON_VERTICES, 8));
+}};

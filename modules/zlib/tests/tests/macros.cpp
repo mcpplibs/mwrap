@@ -93,6 +93,9 @@ using type_z_off_t = z_off_t;
 
 import std;
 import mcpplibs.mwrap.zlib.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::zlib::macros;
 
@@ -109,8 +112,7 @@ bool same(A a, B b)
         return a == b;
 }
 
-int main()
-{
+UTest zlib_macros{"the zlib macros", tag{"macros"}, [] {
     int differ = 0;
     if (!same(m::MAX_MEM_LEVEL, header::value_MAX_MEM_LEVEL)) { std::println("FAIL MAX_MEM_LEVEL"); ++differ; }
     if (!same(m::MAX_WBITS, header::value_MAX_WBITS)) { std::println("FAIL MAX_WBITS"); ++differ; }
@@ -152,5 +154,5 @@ int main()
     if (!same(m::Z_UNKNOWN, header::value_Z_UNKNOWN)) { std::println("FAIL Z_UNKNOWN"); ++differ; }
     if (!same(m::Z_VERSION_ERROR, header::value_Z_VERSION_ERROR)) { std::println("FAIL Z_VERSION_ERROR"); ++differ; }
     std::println("39 constants and 3 types compared, {} differ", differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

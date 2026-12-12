@@ -5,13 +5,15 @@
 #include <archive_entry.h>
 import std;
 import mcpplibs.mwrap.libarchive;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest libarchive_header_mix_test{"the libarchive header mix", tag{"header mix"}, [] {
     struct archive* a = ::archive_write_new();                          // the header's declaration
     const bool format = archive_write_set_format_pax(a) == ARCHIVE_OK;  // the module's
     const bool freed = archive_write_free(a) == ARCHIVE_OK;
     const bool same = &::archive_entry_new == &archive_entry_new;
     std::println("{}", format && freed && same ? "header and module agree" : "FAIL");
-    return format && freed && same ? 0 : 1;
-}
+    expect(format && freed && same);
+}};

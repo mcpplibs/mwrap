@@ -6,10 +6,13 @@
 // compat.libvpx or by the module, so a program that calls any of them links.
 import std;
 import mcpplibs.mwrap.libvpx;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using fn = void (*)();
 
-int main() {
+UTest libvpx_link_test{"the libvpx link", tag{"link"}, [] {
     const fn functions[] = {
         reinterpret_cast<fn>(&::vpx_codec_build_config),
         reinterpret_cast<fn>(&::vpx_codec_control_),
@@ -137,5 +140,5 @@ int main() {
     for (fn f : functions) missing += f == nullptr;
     for (const void* d : interfaces) missing += d == nullptr;
     std::println("{} functions and controls, {} codec interfaces: {}", std::size(functions), std::size(interfaces), missing ? "MISSING" : "all linked");
-    return missing;
-}
+    expect(!(missing));
+}};
