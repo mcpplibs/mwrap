@@ -150,17 +150,17 @@ class Mirror(unittest.TestCase):
             base = Path(scratch)
             packages, index = base / "owned", base / "index"
             packages.mkdir()
-            (index / "pkgs" / "m").mkdir(parents=True)
-            (index / "pkgs" / "m" / "mwrap.lua").write_text(MWRAP_LUA, encoding="utf-8")
+            (index / "pkgs" / "mwrap").mkdir(parents=True)
+            (index / "pkgs" / "mwrap" / "mwrap.lua").write_text(MWRAP_LUA, encoding="utf-8")
             (packages / "zlib.lua").write_text("zlib", encoding="utf-8")
             (packages / "lz4.lua").write_text("lz4", encoding="utf-8")
             self.assertEqual(ci.sync(index, "2026.12.13.1", "d" * 64, packages), ["lz4", "zlib"])
             mirror = index / ci.MIRROR
             self.assertEqual((mirror / "zlib.lua").read_text(encoding="utf-8"), "zlib")
-            record = (mirror / "SYNC.toml").read_text(encoding="utf-8")
+            record = (index / ci.RECORDS / "SYNC.toml").read_text(encoding="utf-8")
             self.assertIn(ci.tree_hash(mirror), record)
             self.assertIn('version     = "2026.12.13.1"', record)
-            self.assertIn("2026.12.13.1", (index / "pkgs" / "m" / "mwrap.lua").read_text(encoding="utf-8"))
+            self.assertIn("2026.12.13.1", (index / "pkgs" / "mwrap" / "mwrap.lua").read_text(encoding="utf-8"))
             self.assertEqual(ci.check_checkout(index, {"zlib": "", "lz4": ""}), [])
             # a second sync changes nothing
             self.assertEqual(ci.sync(index, None, None, packages), [])
@@ -180,7 +180,7 @@ class Mirror(unittest.TestCase):
             ci.sync(index, None, None, packages)
             mirror = index / ci.MIRROR
             (mirror / "zlib.lua").write_text("zlib, patched by an administrator", encoding="utf-8")
-            (mirror / "SYNC.toml").write_text(
+            (index / ci.RECORDS / "SYNC.toml").write_text(
                 f'source = "mcpplibs/mwrap"\nhotfix = "a build fix"\ntree_sha256 = "{ci.tree_hash(mirror)}"\n', encoding="utf-8")
             found = ci.check_checkout(index, {"zlib": "zlib"})
             self.assertTrue(any("hotfix" in p for p in found))

@@ -75,7 +75,7 @@
   `compat.ffmpeg` 的步骤和注释、`tools/compat-ffmpeg/gen_config.sh` 的默认输出、`tests/test_select_members.py` 的夹具，
   以及 `docs/` 中的描述符布局说明。
 - 每个包配一个「消费者测试」的约定存在，但不是机械强制的（`select_members.py` 对没有成员触达的描述符只发提示）。
-- `pkgs/m/mwrap.lua` 带 `extensions.autoupdate`：标签出现后机器人开 PR 增加新版本。描述符以 CC0 发布。
+- `pkgs/mwrap/mwrap.lua` 带 `extensions.autoupdate`：标签出现后机器人开 PR 增加新版本。描述符以 CC0 发布。
 
 ### 3.3 mwrap
 
@@ -93,8 +93,8 @@
  ──────────                                            ──────────────
  mcpp/index/pkgs/compat/<名>.lua  ← 以此为准            pkgs/compat/<名>.lua        mcpp-index 自己维护（约 177 个）
    │                                                    pkgs/mwrap-compat/<名>.lua   mwrap 的镜像（先 36 个及依赖闭包）
-   │ 测试：每个测试工程                                   pkgs/mwrap-compat/SYNC.toml    来源版本与目录哈希
-   │   [indices] compat = { path = ".../mcpp/index" }     pkgs/m/mwrap.lua              mwrap 版本（无自动更新）
+   │ 测试：每个测试工程                                   tools/mwrap-compat/SYNC.toml    来源版本与目录哈希
+   │   [indices] compat = { path = ".../mcpp/index" }     pkgs/mwrap/mwrap.lua              mwrap 版本（无自动更新）
    │
    └── 提交 mwrap 新版本到 mcpp-index 的那个 PR：mwrap.lua 新版本 + 目录复制 + SYNC.toml
 ```
@@ -114,11 +114,11 @@
    面向使用者的模板不带。
 5. compat 包的头文件测试放在 mwrap，是库的嵌套测试工程（第 6.3 节）；mcpp-index 对这类包不要求再写消费者测试。
 6. 同步不自动化：每次把 mwrap 新版本提交到 mcpp-index 时，由工具生成 PR 内容、skill 说明步骤、人来提交；
-   同一个 PR 同时更新 `pkgs/m/mwrap.lua` 与 `pkgs/mwrap-compat/`，并去掉 `mwrap.lua` 的 `extensions.autoupdate`。
+   同一个 PR 同时更新 `pkgs/mwrap/mwrap.lua` 与 `pkgs/mwrap-compat/`，并去掉 `mwrap.lua` 的 `extensions.autoupdate`。
 7. mcpp-index 里的镜像目录受保护：lint 发现被手改就失败；compat 问题和 PR 到 mwrap 仓库。紧急修复也走 mwrap，再随下一次同步进入
-   mcpp-index；仓库管理员在特殊情况下可以直接向 mcpp-index 提 PR 修改镜像（同时更新 `SYNC.toml` 的哈希并写 `hotfix = "<原因>"`），
+   mcpp-index；仓库管理员在特殊情况下可以直接向 mcpp-index 提 PR 修改镜像（同时更新 `tools/mwrap-compat/SYNC.toml` 的哈希并写 `hotfix = "<原因>"`），
    此后 mwrap 一侧的 `check --index` 一直失败，直到同样的改动也进入 `mcpp/index`，下一次同步要显式带 `--acknowledge-hotfix`。
-   mcpp-index 的 lint 对这种 PR 以 `SYNC.toml` 的 `hotfix` 为准放行。
+   mcpp-index 的 lint 对这种 PR 以 `tools/mwrap-compat/SYNC.toml` 的 `hotfix` 为准放行。
 8. 描述符模式不复制进 mwrap 的文档：链接到 mcpp 与 mcpp-index 的权威文档，并用 `mcpp xpkg parse` 校验。
 9. 引擎侧的需求提为 mcpp 的 issue（第 9 节），不阻塞本方案。
 
@@ -197,8 +197,8 @@ mcpp/
 2. 同步工具（`tools/compat_index.py sync --index <mcpp-index 检出> --version <v> --sha256 <标签 v<v> 的归档>`）在 mcpp-index 的检出里：
    - 把 `mcpp/index/pkgs/compat/` 复制到 `pkgs/mwrap-compat/`：新增和修改的文件写入；某个名字已在 `pkgs/compat/`
      时拒绝（I2，需先按第 6.1 节转给 mwrap）；拒绝删除（I3）；
-   - 更新 `pkgs/mwrap-compat/SYNC.toml`：来源仓库、mwrap 版本、目录哈希；
-   - 更新 `pkgs/m/mwrap.lua`：新版本、下载地址、sha256；删除 `extensions.autoupdate`；
+   - 更新 `tools/mwrap-compat/SYNC.toml`：来源仓库、mwrap 版本、目录哈希；
+   - 更新 `pkgs/mwrap/mwrap.lua`：新版本、下载地址、sha256；删除 `extensions.autoupdate`；
    - 对复制的文件运行 `mcpp xpkg parse` 与 mcpp-index 的 lint（有检出时）。
 3. 人读 diff，提交一个 PR；mcpp-index 评审与测试。
 4. skill `mwrap-add-library`（或新增的发布 skill）写明这一流程；不自动开 PR。
@@ -221,7 +221,7 @@ mcpp/
   （`.agents/docs`、`docs/superpowers`）不改。
 - **新增 lint**：
   - `namespace = "compat"` 的描述符必须在 `pkgs/compat/` 或 `pkgs/mwrap-compat/`，且这两个目录下只能是 compat（I2 的检查）；
-  - `pkgs/mwrap-compat/` 的内容必须与 `SYNC.toml` 记录的目录哈希一致，被手改就失败，错误信息指向 mwrap 仓库；
+  - `pkgs/mwrap-compat/` 的内容必须与 `tools/mwrap-compat/SYNC.toml` 记录的目录哈希一致，被手改就失败，错误信息指向 mwrap 仓库；
   - `pkgs/mwrap-compat/` 里不得有 `extensions.autoupdate`。
 - **两个 README**：`pkgs/mwrap-compat/README.md` 说明「由 mcpplibs/mwrap 同步，勿直接编辑；compat 的问题与 PR 提到 mwrap」；
   `pkgs/compat/README.md` 说明哪些包归 mwrap、怎样转给 mwrap（第 6.1 节）。
@@ -252,11 +252,25 @@ mcpp/
 - compat 描述符的质量在 mwrap 一侧至少由 `mcpp xpkg parse`、闭合检查和头文件测试兜底；mcpp-index 的 lint
   在同步时再检查一次。
 
+### 6.10 实施中发现的约束与取舍（对第 3–6 节的修订）
+
+- **客户端只扫描 `pkgs/<目录>/*.lua` 一层**（mcpp 2026.12.9.1 实测：`pkgs/mwrap/compat/x.lua` 找不到，`pkgs/compat/x.lua` 找得到）。
+  所以镜像目录是一层的 `pkgs/mwrap-compat/`，不是 `pkgs/mwrap/compat/`；嵌套需要客户端（mcpp 或 xlings）改动。
+- **`pkgs/` 里只放描述符。** mcpp-index 的站点构建（xpkgindex）按 git 历史回放 `pkgs/`，把其中每个文件当作一个包；镜像的说明和
+  `SYNC.toml` 因此放在 `tools/mwrap-compat/`，不放在 `pkgs/mwrap-compat/`。
+- **集合自己的包 `mcpplibs:mwrap` 在 `pkgs/mwrap/mwrap.lua`**（与它的封装同目录）；mcpp-index 的身份 lint 为它留了例外。
+- **GL/X11 的 `--strict` 例外。** compat 重定向到 `mcpp/index`（项目级索引）时，mcpp 在没有 libGL 的主机上把 glfw、glx-runtime 的
+  GL/X11 运行时库报为 degraded；从发布索引取同样的包则不报（对照：同一 runner 上的 main）。运行时行为不变，原因还在追查。
+  过渡办法：imgui 的测试工程和 `tests/all-features` 不带 `--strict`（`tools/mwrap_repo.py` 的 `NOT_STRICT` 与 CI 注释写明理由）。
+- **imgui 的测试工程不在 Windows 上运行**：mtest 的依赖图是 openkal，而 glfw 要求 kernel-abi 为 windows（`NOT_ON`）；imgui 模块
+  仍由 `tests/all-features` 在 Windows 上构建并运行。
+- **mtest 的消息流不接受流操纵符**（`std::hex` 等）：用 `std::format` 写进消息。
+
 ## 7. 风险与缓解
 
 | 风险 | 缓解 |
 |---|---|
-| 镜像被直接改动，下次同步被覆盖 | `SYNC.toml` 的目录哈希 lint；README 指向 mwrap；紧急修复也走 mwrap 并做一次计划外同步 |
+| 镜像被直接改动，下次同步被覆盖 | `tools/mwrap-compat/SYNC.toml` 的目录哈希 lint；README 指向 mwrap；紧急修复也走 mwrap 并做一次计划外同步 |
 | mwrap 发布节奏约束 compat 的更新 | 转给 mwrap 的只是 mwrap 依赖的部分；其余仍由 mcpp-index 自己的机器人和流程更新；计划外的同步是允许的 |
 | 转入镜像的包失去自动更新机器人 | 版本更新走 mwrap 的「移动锁定版本」流程；这是转入的代价，逐包决定是否值得转 |
 | 重定向遮挡整个命名空间，漏了一个依赖就解析失败 | I1 的闭合检查；`check_repo.py` 在 PR 阶段就报 |
@@ -269,7 +283,7 @@ mcpp/
 
 ## 8. 分期（带实现状态）
 
-1. **mcpp-index（未提交）**：第 6.7 节：目录整理、路径与文档更新、新 lint、两个 README、初始的 `SYNC.toml`、`mwrap.lua` 去掉自动更新。
+1. **mcpp-index（已提交为 mcpplibs/mcpp-index#1032）**：第 6.7 节：目录整理、路径与文档更新、新 lint、两个 README、初始的 `tools/mwrap-compat/SYNC.toml`、`mwrap.lua` 去掉自动更新。
 2. **mwrap（已实现，在同一个 PR 里）**：`mcpp/index/`（初始内容是第 3.3 节的 36 个连同依赖闭包共 53 个描述符，
    全部在 `owned.toml` 里，去掉了 `extensions.autoupdate`；测试曾经用的 `compat.gtest` 随测试改用 mtest 而移除）、`tools/compat_index.py`（`check`：解析、闭合、唯一归属、测试工程的
    重定向、头文件测试；`adopt`；`sync`，含管理员 hotfix 的处理）、35 个测试工程的 `[indices]`、`test_template.py` 的注入、

@@ -92,7 +92,7 @@ UTest determinism_encoded_bytes_are_pinned{"encoded bytes are pinned", tag{"dete
         expect(fatal(!(file.empty()))) << c.name;
         const auto hash = fnv1a(file);
         std::println("{}: {} bytes, fnv1a 0x{:016x}", c.name, file.size(), hash);
-        expect(eq(hash, c.expected)) << c.name << ": 0x" << std::hex << hash;
+        expect(eq(hash, c.expected)) << c.name << ": 0x" << std::format("{:x}", hash);
     }
 }};
 
@@ -109,7 +109,7 @@ UTest determinism_decoded_pixels_are_pinned{"decoded pixels are pinned", tag{"de
         expect(fatal(eq(WebPDecode(file.data(), file.size(), &dc), VP8_STATUS_OK)));
         const auto hash = fnv1a({dc.output.u.RGBA.rgba, dc.output.u.RGBA.size});
         std::println("decoded, fancy upsampling {}: fnv1a 0x{:016x}", fancy, hash);
-        expect(eq(hash, fancy ? 0xf4122fabaf7ed9abull : 0x9662fda975cec432ull)) << "fancy " << fancy << ": 0x" << std::hex << hash;
+        expect(eq(hash, fancy ? 0xf4122fabaf7ed9abull : 0x9662fda975cec432ull)) << "fancy " << fancy << ": 0x" << std::format("{:x}", hash);
         WebPFreeDecBuffer(&dc.output);
     }
 }};

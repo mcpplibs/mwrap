@@ -109,7 +109,7 @@ in [`mcpp/index/pkgs/compat/<name>.lua`](../mcpp/index/README.md), and mcpp-inde
 - **One identity.** A package is `compat.<name>` everywhere: no prefix, no namespace of the collection's own. Two identities of one
   library would put two implementations into one program.
 - **Written here.** Problems and pull requests about these packages come to this repository; the copy in mcpp-index is not edited by
-  hand (its `SYNC.toml` records a hash of the directory, and a lint there holds it). Normally a change goes here first and reaches
+  hand (its `tools/mwrap-compat/SYNC.toml` records a hash of the directory, and a lint there holds it). Normally a change goes here first and reaches
   mcpp-index with the next mwrap version; a repository administrator may, in a special case, change the copy there directly, and the
   change is then made here too ([contributing](contributing.md#submitting-a-mwrap-version-to-mcpp-index)).
 - **No automatic updates.** A descriptor here has no `extensions.autoupdate`: its version moves with the collection's pins, by hand,

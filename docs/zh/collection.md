@@ -87,7 +87,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 - **一个身份。** 包在任何地方都是 `compat.<名>`：不加前缀，也没有集合自己的命名空间。同一个库有两个身份，会让一个程序里
   出现两份实现。
-- **在这里写。** 这些包的问题和 PR 都提到本仓库；mcpp-index 里的拷贝不手改（它的 `SYNC.toml` 记录目录的哈希，那边有 lint 守着）。
+- **在这里写。** 这些包的问题和 PR 都提到本仓库；mcpp-index 里的拷贝不手改（它的 `tools/mwrap-compat/SYNC.toml` 记录目录的哈希，那边有 lint 守着）。
   通常改动先到这里，随下一个 mwrap 版本进入 mcpp-index；仓库管理员在特殊情况下可以直接改那边的拷贝，之后同样的改动也要
   做到这里（[贡献](contributing.md#把-mwrap-新版本提交到-mcpp-index)）。
 - **没有自动更新。** 这里的描述符不带 `extensions.autoupdate`：版本随集合的锁定版本手动移动，mcpp-index 里没有东西会改它。

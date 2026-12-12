@@ -68,7 +68,7 @@ UTest bidi_types_of_every_class{"of every class", tag{"bidi types"}, [] {
     };
     std::u32string all;
     for (auto [c, type] : table) {
-        expect(eq(fribidi_get_bidi_type(c), type)) << std::hex << static_cast<std::uint32_t>(c);
+        expect(eq(fribidi_get_bidi_type(c), type)) << std::format("{:x}", static_cast<std::uint32_t>(c));
         all.push_back(c);
     }
     auto str = text(all);

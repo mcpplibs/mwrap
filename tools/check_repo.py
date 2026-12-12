@@ -34,8 +34,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import (KINDS, MODULE_NAME, MTEST_VERSION, REPOSITORY_MAINTAINERS, STATUSES, ROOT,  # noqa: E402
-                        feature_module, load_toml, module_names)
+from mwrap_repo import (KINDS, MODULE_NAME, MTEST_VERSION, NOT_ON, NOT_STRICT, REPOSITORY_MAINTAINERS,  # noqa: E402
+                        STATUSES, ROOT, feature_module, load_toml, module_names)
 
 errors: list[str] = []
 
@@ -177,6 +177,9 @@ def mtest_requirement(data: dict) -> object:
 
 def check_tests() -> None:
     """The tests are mtest's (`UTest`, `expect`; docs/contributing.md, "Tests"): no GoogleTest, one mtest version."""
+    for name in sorted(set(NOT_STRICT) | set(NOT_ON)):
+        if name not in module_names():
+            error(f"tools/mwrap_repo.py: NOT_STRICT/NOT_ON names {name!r}, which is not a library under modules/")
     import compat_index
     for path in compat_index.manifests():
         data = load_toml(path)

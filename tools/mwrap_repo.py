@@ -15,6 +15,14 @@ KINDS = ("builtin", "standalone")
 STATUSES = ("certified", "candidate")
 # The test library of every test project: mtest (docs/contributing.md, "Tests"). GoogleTest is not used.
 MTEST_VERSION = "0.11.6"
+# What a test run does not hold a library to, and why (docs/contributing.md, "When a rule does not fit"). Each entry is a deviation
+# with a reason that ends: remove it when the reason does.
+#   NOT_STRICT: `mcpp test` runs without --strict. With the compat packages redirected to mcpp/index (a project-level index), mcpp
+#               reports the GL/X11 run-time libraries of glfw and glx-runtime as degraded on a host that has no libGL; the same
+#               packages from the published index are not reported. Run-time behaviour is unchanged; the cause is being traced.
+#   NOT_ON:     the test project is not run on that platform. mtest's graph is openkal; on Windows glfw requires kernel-abi windows.
+NOT_STRICT = {"imgui": "compat.glfw and compat.glx-runtime are reported degraded under the redirect on a host without libGL"}
+NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's graph is openkal"}}
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.
 REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 

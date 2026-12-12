@@ -156,10 +156,10 @@ python3 tools/compat_index.py sync --index <mcpp-index checkout> --version <mwra
 ```
 
 It copies `mcpp/index/pkgs/compat/` to the mirror directory of mcpp-index (`pkgs/mwrap-compat/`; only added or changed files,
-a deletion is refused), writes its `SYNC.toml` (the version and a hash of the directory), and adds the version to `pkgs/m/mwrap.lua`
+a deletion is refused), writes its `tools/mwrap-compat/SYNC.toml` (the version and a hash of the directory), and adds the version to `pkgs/mwrap/mwrap.lua`
 (without `extensions.autoupdate`). Read the diff, run mcpp-index's lints on it, open the pull request. The mirror is never edited
 there by hand, and problems and pull requests about a compat package are sent to this repository. A repository administrator may, in
-a special case, change the mirror in mcpp-index directly: the pull request updates `SYNC.toml` (the hash, and `hotfix = "<why>"`);
+a special case, change the mirror in mcpp-index directly: the pull request updates `tools/mwrap-compat/SYNC.toml` (the hash, and `hotfix = "<why>"`);
 `python3 tools/compat_index.py check --index <checkout>` then fails until the change is made in `mcpp/index` too, and the next sync
 takes `--acknowledge-hotfix`.
 

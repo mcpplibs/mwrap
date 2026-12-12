@@ -25,8 +25,8 @@ descriptors"; .agents/docs/2026-12-12-mwrap-mcpp-index-compat-design.md).
            this repository's manifests name.
   sync     what a submission of a mwrap version to mcpp-index needs, written into the checkout:
            pkgs/mwrap-compat/ is made a copy of mcpp/index/pkgs/compat/ (only added or changed files; a
-           deletion is refused), SYNC.toml records the version and the tree hash, and with --version
-           pkgs/m/mwrap.lua gets that version (and no extensions.autoupdate). The pull request is
+           deletion is refused), tools/mwrap-compat/SYNC.toml records the version and the tree hash, and with
+           --version pkgs/mwrap/mwrap.lua gets that version (and no extensions.autoupdate). The pull request is
            opened by a person. A repository administrator may, in a special case, change the mirror
            in mcpp-index directly: the pull request updates SYNC.toml (tree_sha256, and `hotfix = "<why>"`),
            `check --index` then fails until the change is made in mcpp/index too, and the next sync
@@ -53,6 +53,8 @@ from mwrap_repo import ROOT, load_toml  # noqa: E402
 INDEX = ROOT / "mcpp" / "index"
 PACKAGES = INDEX / "pkgs" / "compat"
 MIRROR = "pkgs/mwrap-compat"
+# The notes and SYNC.toml are not in pkgs/: the site build of mcpp-index takes every file there for a package.
+RECORDS = "tools/mwrap-compat"
 LICENCE = "-- SPDX-License-Identifier: CC0-1.0"
 NOTE = ("-- Maintained in mcpplibs/mwrap (mcpp/index) and mirrored into mcpp-index at each mwrap release;\n"
         "-- report problems and send changes there. No extensions.autoupdate: the version moves with mwrap's pins.")
@@ -257,15 +259,15 @@ def check_checkout(index: Path, descriptors: dict[str, str]) -> list[str]:
     for name in sorted(descriptors):
         if (generic / f"{name}.lua").exists() or list((index / "pkgs").glob(f"*/compat.{name}.lua")):
             problems.append(f"compat.{name} is in mcpp-index outside {MIRROR}/ (one owner: move it with the first sync)")
-    sync = mirror / "SYNC.toml"
+    sync = index / RECORDS / "SYNC.toml"
     if mirror.is_dir():
         record = tomllib.loads(sync.read_text(encoding="utf-8")) if sync.is_file() else {}
         recorded = record.get("tree_sha256")
         if record.get("hotfix"):
-            problems.append(f"{MIRROR}/SYNC.toml records a hotfix made in mcpp-index ({record['hotfix']}): "
+            problems.append(f"{RECORDS}/SYNC.toml records a hotfix made in mcpp-index ({record['hotfix']}): "
                             "make the same change in mcpp/index")
         if recorded != tree_hash(mirror):
-            problems.append(f"{MIRROR}/ is not what {MIRROR}/SYNC.toml records (edited by hand, or SYNC.toml is stale)")
+            problems.append(f"{MIRROR}/ is not what {RECORDS}/SYNC.toml records (edited by hand, or SYNC.toml is stale)")
         extra = sorted(p.stem for p in mirror.glob("*.lua") if p.stem not in descriptors)
         if extra:
             problems.append(f"{MIRROR}/ has descriptors that mcpp/index does not: {', '.join(extra)} "
@@ -331,9 +333,9 @@ def add_version(text: str, version: str, sha256: str) -> str:
 def sync(index: Path, version: str | None, sha256: str | None, packages: Path = PACKAGES,
          acknowledge_hotfix: bool = False) -> list[str]:
     descriptors = owned(packages)
-    record = index / MIRROR / "SYNC.toml"
+    record = index / RECORDS / "SYNC.toml"
     if record.is_file() and tomllib.loads(record.read_text(encoding="utf-8")).get("hotfix") and not acknowledge_hotfix:
-        raise SystemExit(f"{MIRROR}/SYNC.toml records a hotfix made in mcpp-index: make the same change in mcpp/index, "
+        raise SystemExit(f"{RECORDS}/SYNC.toml records a hotfix made in mcpp-index: make the same change in mcpp/index, "
                          "then sync with --acknowledge-hotfix (the mirror is overwritten)")
     problems = check_checkout(index, descriptors)
     problems = [p for p in problems if "SYNC.toml" not in p and "mcpp/index does not" not in p and "hotfix" not in p]
@@ -355,15 +357,18 @@ def sync(index: Path, version: str | None, sha256: str | None, packages: Path = 
     if version:
         if not sha256 or not re.fullmatch(r"[0-9a-f]{64}", sha256):
             raise SystemExit("--version needs --sha256: the SHA-256 of the archive of the tag v<version>")
-        target = index / "pkgs" / "m" / "mwrap.lua"
+        target = next((p for p in (index / "pkgs" / "mwrap" / "mwrap.lua", index / "pkgs" / "m" / "mwrap.lua") if p.is_file()),
+                      index / "pkgs" / "mwrap" / "mwrap.lua")
         target.write_text(add_version(strip_autoupdate(target.read_text(encoding="utf-8")), version, sha256),
                           encoding="utf-8", newline="\n")
-    (mirror / "README.md").write_text(
-        "# pkgs/mwrap-compat\n\nThe `compat.*` packages that the mwrap collection needs. They are written in\n"
-        "[mcpplibs/mwrap](https://github.com/mcpplibs/mwrap) (`mcpp/index`) and copied here by\n"
-        "`tools/compat_index.py sync` when a mwrap version is submitted: do not edit them here, and report problems or\n"
-        "send changes to mwrap. `SYNC.toml` records the version and the hash of this directory.\n", encoding="utf-8")
-    (mirror / "SYNC.toml").write_text(
+    (index / RECORDS).mkdir(parents=True, exist_ok=True)
+    (index / RECORDS / "README.md").write_text(
+        "# pkgs/mwrap-compat (the notes are here, not in pkgs/: the site's build takes every file of pkgs/ for a package)\n\n"
+        "The `compat.*` packages that the mwrap collection needs. They are written in\n"
+        "[mcpplibs/mwrap](https://github.com/mcpplibs/mwrap) (`mcpp/index`) and copied to `pkgs/mwrap-compat/` by\n"
+        "`tools/compat_index.py sync` when a mwrap version is submitted: do not edit them there, and report problems or\n"
+        "send changes to mwrap. `SYNC.toml` (here) records the version and the hash of that directory.\n", encoding="utf-8")
+    (index / RECORDS / "SYNC.toml").write_text(
         "# Written by tools/compat_index.py sync (mcpplibs/mwrap). Do not edit.\n"
         'source      = "mcpplibs/mwrap"\n' + (f'version     = "{version}"\n' if version else "") +
         f"files       = {len(descriptors)}\n" + f'tree_sha256 = "{tree_hash(mirror)}"\n', encoding="utf-8")

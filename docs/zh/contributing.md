@@ -131,9 +131,9 @@ python3 tools/compat_index.py sync --index <mcpp-index 检出> --version <mwrap 
 ```
 
 它把 `mcpp/index/pkgs/compat/` 复制到 mcpp-index 的镜像目录（`pkgs/mwrap-compat/`；只写新增或改变的文件，拒绝删除），写它的
-`SYNC.toml`（版本和目录哈希），并把这个版本加进 `pkgs/m/mwrap.lua`（不带 `extensions.autoupdate`）。读 diff，运行 mcpp-index
+`tools/mwrap-compat/SYNC.toml`（版本和目录哈希），并把这个版本加进 `pkgs/mwrap/mwrap.lua`（不带 `extensions.autoupdate`）。读 diff，运行 mcpp-index
 的 lint，开 PR。镜像在那边从不手改，compat 包的问题和 PR 提到本仓库。仓库管理员在特殊情况下可以直接在 mcpp-index 里改镜像：
-PR 更新 `SYNC.toml`（哈希，以及 `hotfix = "<原因>"`）；`python3 tools/compat_index.py check --index <检出>` 在同样的改动也进入
+PR 更新 `tools/mwrap-compat/SYNC.toml`（哈希，以及 `hotfix = "<原因>"`）；`python3 tools/compat_index.py check --index <检出>` 在同样的改动也进入
 `mcpp/index` 之前一直失败，之后的第一次同步要带 `--acknowledge-hotfix`。
 
 ## 迁入已有的封装

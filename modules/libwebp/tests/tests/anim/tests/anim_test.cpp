@@ -299,6 +299,6 @@ UTest anim_assembled_bytes_are_pinned{"assembled bytes are pinned", tag{"anim"},
     std::println("animation lossless: {} bytes, fnv1a 0x{:016x}", lossless.size(), fnv1a(lossless));
     std::println("animation lossy q75: {} bytes, fnv1a 0x{:016x}", lossy.size(), fnv1a(lossy));
     expect(eq(animate(true, 75), lossless));
-    expect(eq(fnv1a(lossless), 0x8acfc1377bc9e0c9ull)) << std::hex << fnv1a(lossless);
-    expect(eq(fnv1a(lossy), 0x507c1a778261343cull)) << std::hex << fnv1a(lossy);
+    expect(eq(fnv1a(lossless), 0x8acfc1377bc9e0c9ull)) << std::format("{:x}", fnv1a(lossless));
+    expect(eq(fnv1a(lossy), 0x507c1a778261343cull)) << std::format("{:x}", fnv1a(lossy));
 }};
