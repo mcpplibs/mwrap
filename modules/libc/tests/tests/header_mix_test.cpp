@@ -10,12 +10,14 @@ static int* header_errno() { return &errno; }
 #undef errno
 
 import mcpplibs.mwrap.libc;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace c = mcpplibs::mwrap::libc::macros;
 
-int main()
-{
+UTest libc_header_mix_test{"the libc header mix", tag{"header mix"}, [] {
     const bool same = c::stdout() == header_stdout() && &c::errno() == header_errno();
     std::puts(same ? "header and module agree" : "FAIL");
-    return same ? 0 : 1;
-}
+    expect(same);
+}};

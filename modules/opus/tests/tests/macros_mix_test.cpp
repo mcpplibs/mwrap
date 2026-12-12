@@ -14,10 +14,12 @@
 //     not expanded when its name is followed by `)`, so `(m::NAME)(args)`
 //     calls the function beside the macro `NAME(args)`.
 #include <mwrap/opus/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.opus;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::opus::macros;
 
@@ -654,327 +656,327 @@ static_assert(std::is_same_v<m::opus_uint8, raw_type_opus_uint8>);
 #pragma pop_macro("opus_uint8")
 
 // ── CTL macros ──────────────────────────────────────────────────────────────
-TEST(Ctl, OPUS_SET_COMPLEXITY) {
+UTest ctl_opus_set_complexity{"opus set complexity", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_COMPLEXITY(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_COMPLEXITY)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_COMPLEXITY) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_complexity{"opus get complexity", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_COMPLEXITY(&int_value));
     auto mapped = args_of((m::OPUS_GET_COMPLEXITY)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_BITRATE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_bitrate{"opus set bitrate", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_BITRATE(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_BITRATE)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_BITRATE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_bitrate{"opus get bitrate", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_BITRATE(&int_value));
     auto mapped = args_of((m::OPUS_GET_BITRATE)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_VBR) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_vbr{"opus set vbr", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_VBR(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_VBR)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_VBR) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_vbr{"opus get vbr", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_VBR(&int_value));
     auto mapped = args_of((m::OPUS_GET_VBR)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_VBR_CONSTRAINT) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_vbr_constraint{"opus set vbr constraint", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_VBR_CONSTRAINT(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_VBR_CONSTRAINT)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_VBR_CONSTRAINT) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_vbr_constraint{"opus get vbr constraint", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_VBR_CONSTRAINT(&int_value));
     auto mapped = args_of((m::OPUS_GET_VBR_CONSTRAINT)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_FORCE_CHANNELS) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_force_channels{"opus set force channels", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_FORCE_CHANNELS(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_FORCE_CHANNELS)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_FORCE_CHANNELS) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_force_channels{"opus get force channels", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_FORCE_CHANNELS(&int_value));
     auto mapped = args_of((m::OPUS_GET_FORCE_CHANNELS)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_MAX_BANDWIDTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_max_bandwidth{"opus set max bandwidth", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_MAX_BANDWIDTH(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_MAX_BANDWIDTH)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_MAX_BANDWIDTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_max_bandwidth{"opus get max bandwidth", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_MAX_BANDWIDTH(&int_value));
     auto mapped = args_of((m::OPUS_GET_MAX_BANDWIDTH)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_BANDWIDTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_bandwidth{"opus set bandwidth", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_BANDWIDTH(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_BANDWIDTH)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_SIGNAL) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_signal{"opus set signal", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_SIGNAL(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_SIGNAL)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_SIGNAL) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_signal{"opus get signal", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_SIGNAL(&int_value));
     auto mapped = args_of((m::OPUS_GET_SIGNAL)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_APPLICATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_application{"opus set application", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_APPLICATION(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_APPLICATION)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_APPLICATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_application{"opus get application", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_APPLICATION(&int_value));
     auto mapped = args_of((m::OPUS_GET_APPLICATION)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_LOOKAHEAD) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_lookahead{"opus get lookahead", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_LOOKAHEAD(&int_value));
     auto mapped = args_of((m::OPUS_GET_LOOKAHEAD)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_INBAND_FEC) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_inband_fec{"opus set inband fec", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_INBAND_FEC(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_INBAND_FEC)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_INBAND_FEC) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_inband_fec{"opus get inband fec", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_INBAND_FEC(&int_value));
     auto mapped = args_of((m::OPUS_GET_INBAND_FEC)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_PACKET_LOSS_PERC) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_packet_loss_perc{"opus set packet loss perc", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_PACKET_LOSS_PERC(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_PACKET_LOSS_PERC)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_PACKET_LOSS_PERC) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_packet_loss_perc{"opus get packet loss perc", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_PACKET_LOSS_PERC(&int_value));
     auto mapped = args_of((m::OPUS_GET_PACKET_LOSS_PERC)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_DTX) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_dtx{"opus set dtx", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_DTX(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_DTX)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_DTX) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_dtx{"opus get dtx", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_DTX(&int_value));
     auto mapped = args_of((m::OPUS_GET_DTX)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_LSB_DEPTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_lsb_depth{"opus set lsb depth", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_LSB_DEPTH(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_LSB_DEPTH)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_LSB_DEPTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_lsb_depth{"opus get lsb depth", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_LSB_DEPTH(&int_value));
     auto mapped = args_of((m::OPUS_GET_LSB_DEPTH)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_EXPERT_FRAME_DURATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_expert_frame_duration{"opus set expert frame duration", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_EXPERT_FRAME_DURATION(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_EXPERT_FRAME_DURATION)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_EXPERT_FRAME_DURATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_expert_frame_duration{"opus get expert frame duration", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_EXPERT_FRAME_DURATION(&int_value));
     auto mapped = args_of((m::OPUS_GET_EXPERT_FRAME_DURATION)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_PREDICTION_DISABLED) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_prediction_disabled{"opus set prediction disabled", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_PREDICTION_DISABLED(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_PREDICTION_DISABLED)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_PREDICTION_DISABLED) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_prediction_disabled{"opus get prediction disabled", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_PREDICTION_DISABLED(&int_value));
     auto mapped = args_of((m::OPUS_GET_PREDICTION_DISABLED)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_DRED_DURATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_dred_duration{"opus set dred duration", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_DRED_DURATION(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_DRED_DURATION)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_DRED_DURATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_dred_duration{"opus get dred duration", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_DRED_DURATION(&int_value));
     auto mapped = args_of((m::OPUS_GET_DRED_DURATION)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_DNN_BLOB) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_dnn_blob{"opus set dnn blob", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_DNN_BLOB(static_cast<const void *>(matrix), opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_DNN_BLOB)(static_cast<const void *>(matrix), opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_QEXT) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_qext{"opus set qext", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_QEXT(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_QEXT)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_QEXT) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_qext{"opus get qext", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_QEXT(&int_value));
     auto mapped = args_of((m::OPUS_GET_QEXT)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_FINAL_RANGE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_final_range{"opus get final range", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_FINAL_RANGE(&uint_value));
     auto mapped = args_of((m::OPUS_GET_FINAL_RANGE)(&uint_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_BANDWIDTH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_bandwidth{"opus get bandwidth", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_BANDWIDTH(&int_value));
     auto mapped = args_of((m::OPUS_GET_BANDWIDTH)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_SAMPLE_RATE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_sample_rate{"opus get sample rate", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_SAMPLE_RATE(&int_value));
     auto mapped = args_of((m::OPUS_GET_SAMPLE_RATE)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_PHASE_INVERSION_DISABLED) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_phase_inversion_disabled{"opus set phase inversion disabled", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_PHASE_INVERSION_DISABLED(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_PHASE_INVERSION_DISABLED)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_PHASE_INVERSION_DISABLED) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_phase_inversion_disabled{"opus get phase inversion disabled", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_PHASE_INVERSION_DISABLED(&int_value));
     auto mapped = args_of((m::OPUS_GET_PHASE_INVERSION_DISABLED)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_IN_DTX) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_in_dtx{"opus get in dtx", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_IN_DTX(&int_value));
     auto mapped = args_of((m::OPUS_GET_IN_DTX)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_GAIN) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_gain{"opus set gain", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_GAIN(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_GAIN)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_GAIN) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_gain{"opus get gain", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_GAIN(&int_value));
     auto mapped = args_of((m::OPUS_GET_GAIN)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_LAST_PACKET_DURATION) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_last_packet_duration{"opus get last packet duration", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_LAST_PACKET_DURATION(&int_value));
     auto mapped = args_of((m::OPUS_GET_LAST_PACKET_DURATION)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_PITCH) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_pitch{"opus get pitch", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_PITCH(&int_value));
     auto mapped = args_of((m::OPUS_GET_PITCH)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_OSCE_BWE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_osce_bwe{"opus set osce bwe", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_OSCE_BWE(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_OSCE_BWE)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_OSCE_BWE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_osce_bwe{"opus get osce bwe", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_OSCE_BWE(&int_value));
     auto mapped = args_of((m::OPUS_GET_OSCE_BWE)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_SET_IGNORE_EXTENSIONS) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_set_ignore_extensions{"opus set ignore extensions", tag{"ctl"}, [] {
     auto raw = args(OPUS_SET_IGNORE_EXTENSIONS(opus_int32{7}));
     auto mapped = args_of((m::OPUS_SET_IGNORE_EXTENSIONS)(opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_GET_IGNORE_EXTENSIONS) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_get_ignore_extensions{"opus get ignore extensions", tag{"ctl"}, [] {
     auto raw = args(OPUS_GET_IGNORE_EXTENSIONS(&int_value));
     auto mapped = args_of((m::OPUS_GET_IGNORE_EXTENSIONS)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_MULTISTREAM_GET_ENCODER_STATE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_multistream_get_encoder_state{"opus multistream get encoder state", tag{"ctl"}, [] {
     auto raw = args(OPUS_MULTISTREAM_GET_ENCODER_STATE(opus_int32{7}, &encoder_state));
     auto mapped = args_of((m::OPUS_MULTISTREAM_GET_ENCODER_STATE)(opus_int32{7}, &encoder_state));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_MULTISTREAM_GET_DECODER_STATE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_multistream_get_decoder_state{"opus multistream get decoder state", tag{"ctl"}, [] {
     auto raw = args(OPUS_MULTISTREAM_GET_DECODER_STATE(opus_int32{7}, &decoder_state));
     auto mapped = args_of((m::OPUS_MULTISTREAM_GET_DECODER_STATE)(opus_int32{7}, &decoder_state));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_projection_get_demixing_matrix_gain{"opus projection get demixing matrix gain", tag{"ctl"}, [] {
     auto raw = args(OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN(&int_value));
     auto mapped = args_of((m::OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_projection_get_demixing_matrix_size{"opus projection get demixing matrix size", tag{"ctl"}, [] {
     auto raw = args(OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE(&int_value));
     auto mapped = args_of((m::OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE)(&int_value));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
-TEST(Ctl, OPUS_PROJECTION_GET_DEMIXING_MATRIX) {
+    expect(raw == mapped);
+}};
+UTest ctl_opus_projection_get_demixing_matrix{"opus projection get demixing matrix", tag{"ctl"}, [] {
     auto raw = args(OPUS_PROJECTION_GET_DEMIXING_MATRIX(matrix, opus_int32{7}));
     auto mapped = args_of((m::OPUS_PROJECTION_GET_DEMIXING_MATRIX)(matrix, opus_int32{7}));
     static_assert(std::is_same_v<decltype(raw), decltype(mapped)>);
-    EXPECT_TRUE(raw == mapped);
-}
+    expect(raw == mapped);
+}};

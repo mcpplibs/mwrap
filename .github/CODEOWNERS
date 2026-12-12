@@ -1,0 +1,7 @@
+# Written by tools/gen_codeowners.py from catalog.toml (docs/branch-protection.md). Do not edit by hand.
+#
+# The last row that matches a path wins: the repository maintainers own everything, and a library
+# that has maintainers of its own has a row for its directories, naming them and the repository
+# maintainers. One approval of any owner of the row satisfies it.
+
+*                                 @Sunrisepeak

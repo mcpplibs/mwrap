@@ -7,12 +7,13 @@ Start with a repository of your own if you have none: `<owner>/<lib>-m`, package
 it is. To bring a library into the collection, open an issue (the add-a-library form), then one pull request that closes it. The
 library [has to be known and fit](collection.md#how-a-library-joins); stars are a reference, not a check, and an upstream that
 ships modules goes to mcpp-index. The pull request's author reviews it by hand at least once, whoever wrote it, runs the tests
-locally and says so in a comment. Then pick the way in: **a new built-in library** when `compat.<lib>` exists in mcpp-index and
-the wrapper is only module units and macro mappings; **an existing wrapper**, the organization's or a personal one, brought in
+locally and says so in a comment. Then pick the way in: **a new built-in library** when the wrapper is only module units and macro mappings over a
+`compat.<lib>` package (in [mcpp/index](../mcpp/index/README.md), or written there with the library); **an existing wrapper**, the organization's or a personal one, brought in
 from its repository; **a complex library**, which stays a repository of its own and is only listed.
 
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
-same), and a C preprocessor (`$CC`, or `cc`).
+same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+`cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 ## With an Agent
 
@@ -25,13 +26,27 @@ whether <library> is admitted to the collection. If it is, add it as a built-in 
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
+### The Thousand Libraries Plan
+
+[The plan](../README.md) welcomes spare agent quota: when your weekly quota is about to reset and would go unused, give an agent
+the skill above and a well-known C or C++ library. The rules are the same as for any library, and a `compat.<lib>` package that
+mcpp-index lacks is written in the same pull request:
+
+- Look at `catalog.toml` and the open issues and pull requests first, so that two agents do not write the same library; one issue
+  and one pull request per library.
+- If the skill's admission check says no, stop and do not submit.
+- Before it is submitted, the author reads all of it and has run the tests locally with GCC and Clang, whoever wrote it: that is what
+  [the pull request template](../.github/pull_request_template.md) asks the author to confirm.
+- A rule that does not fit is a Deviation in the pull request, not something to work around quietly.
+
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the
-repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc`).
+repository installs them; CI does the same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+`cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 ## A built-in library
 
-1. Start it. The archive and its SHA-256 are those of the `compat.<lib>` descriptor in mcpp-index;
-   paths are inside the archive.
+1. Start it. The archive and its SHA-256 are those of the `compat.<lib>` descriptor ([mcpp/index](../mcpp/index/README.md),
+   or mcpp-index's); paths are inside the archive.
 
    ```sh
    python3 tools/new_lib.py builtin yyjson --title yyjson --category rpc \
@@ -39,7 +54,7 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
      --source https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz \
      --sha256 34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae \
      --header yyjson-0.13.0/src/yyjson.h --prefix yyjson --prefix YYJSON \
-     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --maintainer <you>
+     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
    It writes `upstreams/<lib>/` (fill in each document's `source` URL), `modules/<lib>/surface.toml`,
@@ -53,23 +68,100 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
      goes to `include/mwrap/<lib>/macros.hpp`, upstream's definition unchanged;
    - a declaration helper (`LZ4LIB_API`), a build switch or an internal name goes under `[skip]` in
      `surface.toml`, with the reason.
-3. Write the tests in `modules/<lib>/tests/tests/`: a real contract of the library through the
-   module (a round trip, a parse, a query), the macro constants with `static_assert`, the macro
-   header when there is one. Run them with GCC and Clang:
+3. Write the tests in `modules/<lib>/tests/tests/`, in [mtest](https://github.com/mcpp-community/mtest)'s way (below): a real
+   contract of the library through the module (a round trip, a parse, a query), the macro constants with `static_assert`, the
+   macro header when there is one. Run them with GCC and Clang:
 
    ```sh
    python3 tools/test_module.py <lib>
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
+   The same CI can run on your fork before the pull request exists
+   ([docs/branch-protection.md](branch-protection.md#try-it-on-your-fork-first)); put the link of the run in the pull request.
+
 4. Write `modules/<lib>/README.md` (feature, modules, macros, one example) and a template,
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]` and writes the key out, `mcpplibs.mwrap = { version =
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
 5. `python3 tools/gen_umbrella.py` (the umbrella module `mcpplibs.mwrap` re-exports each feature's module), then
-   `python3 tools/check_repo.py` and `python3 tools/gen_readme.py` (it writes the README tables of both languages
+   `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
    CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
    and Windows, and nothing else.
+
+### The compat descriptor
+
+A built-in library runs on `compat.<lib>`. The descriptors the collection needs live in `mcpp/index/pkgs/compat/<name>.lua`
+([how, and why they are here](collection.md#the-compat-descriptors)). When the library needs a package that is not there:
+
+- one that mcpp-index has: `python3 tools/compat_index.py adopt <name> --index <mcpp-index checkout>` copies it with what it depends on
+  (without `extensions.autoupdate`, with the licence line) and you list it in `mcpp/index/owned.toml`; first the package has to be
+  moved to the mirror directory of mcpp-index (a change there: `git mv`, no `extensions.autoupdate`), so that it has one owner;
+- one that nobody has: write `mcpp/index/pkgs/compat/<name>.lua` after the descriptors of mcpp-index
+  ([schema](https://github.com/mcpplibs/mcpp-index/blob/main/docs/repository-and-schema.md),
+  [examples](https://github.com/mcpplibs/mcpp-index/blob/main/docs/descriptor-examples.md),
+  [its skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md),
+  [identity](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)), check it with
+  `mcpp xpkg parse mcpp/index/pkgs/compat/<name>.lua`, and add its header test: a nested project
+  `modules/<lib>/tests/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
+  descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
+
+`python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
+descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
+descriptor is `compat.<name>` in `<name>.lua`, starts with the licence line and has no `extensions.autoupdate`.
+
+## Tests
+
+Every test is mtest's (`mcpplibs.mtest`; the guide is
+[writing-tests.md](https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md)), and GoogleTest is not used:
+`tools/check_repo.py` refuses it, and one version of mtest (`tools/mwrap_repo.py`) is named in every test manifest, in
+`[dev-dependencies]`.
+
+```cpp
+#include <mwrap/zlib/macros.hpp>          // includes first, then the imports
+import std;
+import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
+
+UTest round_trip{"a round trip", tag{"api"}, [] {
+    std::vector<Bytef> packed(compressBound(text.size()));
+    ...
+    expect(fatal(eq(compress2(...), Z_OK))) << "compress2";   // fatal: the case ends here when it fails
+    expect(eq(restored, text));
+}};
+```
+
+- A file is objects, no `main`: one `UTest` for each behaviour, named in words (`"a round trip"`), with the group in a
+  `tag{"api"}` (`api`, `header mix`, `macros`, ...), so `mcpp test` lists, selects and reports by case. A case may declare cases
+  (`"name"_test = [] { ... };` inside a body), and the statements around them are its fixture: a local object is the set-up
+  and its destructor the tear-down; a thing that may be done once (`py_initialize`) is a function-local `static`.
+- `expect(eq(a, b))`, `ne`, `lt`, `le`, `gt`, `ge`, `near(a, b, tolerance)`, `contains`, `throws<E>`, `nothrow`;
+  `expect(cond)` for a condition; `expect(fatal(...))` ends the case when it fails; `<< "message"` after it;
+  `skip("why")`, `fail("why")`. Numbers compare by value whatever their signedness. A `const char*` is compared as text:
+  `eq(std::string_view{a}, "text")`, not `eq(a, "text")` (that compares addresses).
+- A header test (the raw header and the import in one translation unit) puts every `#include` before the first `import`;
+  a descriptor's header test, `modules/<lib>/tests/tests/compat/`, is the same kind of file over `#include <upstream.h>`.
+- Not yet in mtest's way: the older tests that count their own failures in a `main` and return it. They are rewritten as
+  they are touched; a new test is never written that way.
+
+## Submitting a mwrap version to mcpp-index
+
+The compat descriptors go with it, in the same pull request, and a person opens it:
+
+```sh
+python3 tools/compat_index.py sync --index <mcpp-index checkout> --version <mwrap version> \
+  --sha256 <SHA-256 of the archive of the tag v<version>>
+```
+
+It copies `mcpp/index/pkgs/compat/` to the mirror directory of mcpp-index (`pkgs/mwrap-compat/`; only added or changed files,
+a deletion is refused), writes its `tools/mwrap-compat/SYNC.toml` (the version and a hash of the directory), and adds the version to `pkgs/mwrap/mwrap.lua`
+(without `extensions.autoupdate`). Read the diff, run mcpp-index's lints on it, open the pull request. The mirror is never edited
+there by hand, and problems and pull requests about a compat package are sent to this repository. A repository administrator may, in
+a special case, change the mirror in mcpp-index directly: the pull request updates `tools/mwrap-compat/SYNC.toml` (the hash, and `hotfix = "<why>"`);
+`python3 tools/compat_index.py check --index <checkout>` then fails until the change is made in `mcpp/index` too, and the next sync
+takes `--acknowledge-hotfix`.
 
 ## An existing wrapper
 
@@ -87,7 +179,7 @@ It moves the units, the macro headers, the tests (with their data and nested tes
 templates (as `templates/<lib>[-<name>]`) and the upstream documents, writes the feature, its
 sub-features `<lib>-<f>` and `[feature-deps.<lib>]`, and the upstream record from the compat
 descriptors (`migrated-from = "<repo>@<tag>"`). Then add or update the catalog entry (`kind =
-"builtin"`, `migrated-from`, `maintainers`), run `python3 tools/test_module.py <lib>`, and check
+"builtin"`, `migrated-from`, `maintainers`, and the wrapper's author as `associate-maintainers` if they are not the repository maintainer), run `python3 tools/test_module.py <lib>`, and check
 what the tool reports: a test that includes a file outside `tests/` (box2d's example scenes) needs
 it beside the test. examples/ and conformance/ of the repository stay there. Once the pull request
 is merged, the old repository is archived; its published packages are not touched.
@@ -100,14 +192,49 @@ with its sheet, `docs/skill.md`. Then add its entry to `catalog.toml` (`kind = "
 sheet list it. It is not built in, wired as a feature or re-exported, so no version crosses repositories. slint and llamacpp
 were wired as features before this rule (`tools/new_lib.py standalone`) and stay; no new one is.
 
+### A C++ library
+
+A library whose headers are C++ (spdlog) has `lang = "c++"` and its `namespaces` in `surface.toml`, and Clang reads its
+declarations ([`tools/surface.py`](../tools/surface.py)). Give the namespaces to the scaffold, and `--prefix` names the macros only:
+
+```sh
+python3 tools/new_lib.py builtin spdlog ... --include spdlog-1.17.0/include \
+  --namespace spdlog --exclude-namespace spdlog::details --prefix SPDLOG_
+```
+
+A name is qualified (`spdlog::logger`, an unscoped enumerator `spdlog::level::trace`), exported as `export namespace spdlog { using
+::spdlog::logger; }`; one using-declaration exports every overload. Clang is `clang++` or `$CXX`. The macros are mapped, kept or
+skipped as for a C library.
+
+## When a rule does not fit
+
+Some rules have a good reason to give way once: a library whose export audit cannot yet read its headers, a test that needs a
+platform CI does not have. Say so, and say it where the reviewer reads: the pull request's **Deviations** section of the template
+names the rule, the reason, what covers its place, and until when (or which issue closes it). Where the repository already records
+a reason in a file, use it: a `[skip]` of `surface.toml`, `ALL_FEATURES_EXCLUDED` of `check_repo.py`, `status = "candidate"` for a
+library tested here before it is admitted. The repository maintainer decides on the pull request. Meeting the rule is the better
+case; a deviation is one that is visible, with its reason, and ends.
+
+These do not give way: the upstream licence and its notices kept and deployed, the archive's SHA-256 recorded, tests that pass, and
+the author's own review of the whole change.
+
+## After it is added: the maintainer
+
+The pull request's author is the library's **associate maintainer** (`associate-maintainers` in its catalog entry): the one who
+answers its issues and moves its upstream pin. Becoming a **maintainer**, with review of the library's changes, is by an
+application issue once there is a record of maintaining it and of writing about it; the path, the conditions and the states are
+[maintainers.md](maintainers.md).
+
 ## Rules that CI holds you to
 
 - `tools/check_repo.py`: the directory, the feature, the catalog entry and the upstream record
   agree; a standalone library is `mcpplibs/<...>-m` and is pinned at the catalog's version (or its
-  `mwrap-<version>` tag); every upstream document is deployed; a template names its library.
-- `tools/surface.py check --all`: every public name of the headers of every library that has a
-  `surface.toml` is exported, mapped, kept as a macro or skipped with a reason; nothing is exported
-  that the headers do not declare. A new built-in library has one; a migrated one gets one.
+  `mwrap-<version>` tag); every upstream document is deployed; a template names its library; a built-in library has a maintainer or an
+  associate maintainer, each a GitHub login in one list only; `.github/CODEOWNERS` is what the catalog's maintainers say
+  (`tools/gen_codeowners.py`); the ruleset requires a check a job reports.
+- `tools/surface.py check <lib>` (CI: the libraries a change tests that have a `surface.toml`): every public name of the headers
+  is exported, mapped, kept as a macro or skipped with a reason; nothing is exported that the headers do not declare. A new
+  built-in library has one; a migrated one gets one.
 - `tools/gen_readme.py --check`: the README tables and the feature list of `docs/skill.md` are what the catalog and the manifest say.
 - `tools/gen_umbrella.py --check` (inside `check_repo.py`): `src/mwrap.cppm` is what the features say; a new
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out

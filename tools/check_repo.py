@@ -16,7 +16,14 @@
 - src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
   every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
-- the catalog names known categories and kinds, and each library once.
+- the test projects use mtest (`mcpplibs.mtest`, at one version) and no GoogleTest;
+- mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
+  test project of a built-in library redirects `compat` to it (tools/compat_index.py);
+- .github/CODEOWNERS is what the catalog's maintainers say (tools/gen_codeowners.py), and the repository maintainers
+  are the ones docs/maintainers.md names, and the ruleset names the check the workflow reports;
+- the catalog names known categories and kinds, and each library once; a built-in library has a maintainer or an
+  associate maintainer, and the lists of GitHub logins (maintainers, associate-maintainers, inactive-maintainers)
+  name each person once.
 """
 
 from __future__ import annotations
@@ -27,7 +34,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import KINDS, MODULE_NAME, STATUSES, ROOT, feature_module, load_toml, module_names  # noqa: E402
+from mwrap_repo import (KINDS, MODULE_NAME, MTEST_VERSION, NOT_ON, REPOSITORY_MAINTAINERS,  # noqa: E402
+                        STATUSES, ROOT, feature_module, load_toml, module_names)
 
 errors: list[str] = []
 
@@ -120,12 +128,107 @@ def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
 
 
 
+def check_review(catalog: dict) -> None:
+    """Who reviews (docs/branch-protection.md): CODEOWNERS, the repository maintainers, the ruleset's required check."""
+    import gen_codeowners
+    target = gen_codeowners.TARGET
+    if not target.is_file() or target.read_text(encoding="utf-8") != gen_codeowners.wanted(catalog):
+        error(".github/CODEOWNERS is not what catalog.toml says (run tools/gen_codeowners.py)")
+    page = (ROOT / "docs" / "maintainers.md").read_text(encoding="utf-8")
+    for login in REPOSITORY_MAINTAINERS:
+        if f"@{login}]" not in page:
+            error(f"docs/maintainers.md does not name the repository maintainer {login} (tools/mwrap_repo.py)")
+    ruleset = ROOT / ".github" / "rulesets" / "main.json"
+    if not ruleset.is_file():
+        error(".github/rulesets/main.json is missing (the branch protection, docs/branch-protection.md)")
+        return
+    import json
+    rules = {rule["type"]: rule.get("parameters", {}) for rule in json.loads(ruleset.read_text(encoding="utf-8"))["rules"]}
+    contexts = [c["context"] for c in rules.get("required_status_checks", {}).get("required_status_checks", [])]
+    reported = [(job.get("name") or key) for key, job in
+                workflow_jobs(ROOT / ".github" / "workflows" / "ci.yml").items()]
+    for context in contexts:
+        if context not in reported:
+            error(f".github/rulesets/main.json requires the check {context!r}, which no job of ci.yml reports")
+
+
+def workflow_jobs(path: Path) -> dict:
+    """The jobs of a workflow, read without a YAML library: each job is a two-space key under `jobs:` and its
+    `name:` the first line below it that says so."""
+    jobs: dict[str, dict] = {}
+    inside, current = False, None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("jobs:"):
+            inside = True
+        elif inside and re.fullmatch(r"  [A-Za-z0-9_-]+:", line):
+            current = line.strip()[:-1]
+            jobs[current] = {}
+        elif inside and current and re.match(r"    name: ", line) and "name" not in jobs[current]:
+            jobs[current]["name"] = line.split("name:", 1)[1].strip()
+    return jobs
+
+
+def mtest_requirement(data: dict) -> object:
+    """What a manifest asks of mcpplibs.mtest in [dev-dependencies] (None when it does not), however TOML nested the key."""
+    table = data.get("dev-dependencies", {})
+    entry = table.get("mcpplibs.mtest", table.get("mcpplibs", {}).get("mtest") if isinstance(table.get("mcpplibs"), dict) else None)
+    return entry.get("version") if isinstance(entry, dict) else entry
+
+
+def check_tests() -> None:
+    """The tests are mtest's (`UTest`, `expect`; docs/contributing.md, "Tests"): no GoogleTest, one mtest version."""
+    for name in sorted(set(NOT_ON)):
+        if name not in module_names():
+            error(f"tools/mwrap_repo.py: NOT_ON names {name!r}, which is not a library under modules/")
+    import compat_index
+    for path in compat_index.manifests():
+        data = load_toml(path)
+        relative = path.relative_to(ROOT).as_posix()
+        if "gtest" in compat_index.manifest_compat(data):
+            error(f"{relative}: compat.gtest; the tests use mcpplibs.mtest")
+        wanted = mtest_requirement(data)
+        if wanted is not None and wanted != MTEST_VERSION:
+            error(f"{relative}: mcpplibs.mtest {wanted!r}, the collection's tests use {MTEST_VERSION!r} (tools/mwrap_repo.py)")
+    for path in sorted((ROOT / "modules").glob("*/tests/**/*.cpp")):
+        if "target" in path.relative_to(ROOT).parts:
+            continue
+        if re.search(r"\bgtest/|\bgmock/|\bTEST(_F|_P)?\(|\b(EXPECT|ASSERT)_[A-Z]+\(", path.read_text(encoding="utf-8", errors="ignore")):
+            error(f"{path.relative_to(ROOT).as_posix()}: GoogleTest; the tests use mcpplibs.mtest (UTest, expect)")
+
+
 def check_readmes() -> None:
     for name in ("README.md", "README.zh.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         shown = len(re.sub(r"<details.*?</details>", "", text, flags=re.S).splitlines())
         if shown > README_LINES:
             error(f"{name}: {shown} lines outside <details>, the limit is {README_LINES}")
+
+
+# A maintainer is in one state at a time (docs/maintainers.md): an associate maintainer (the submitter, until
+# confirmed), a maintainer (an application was confirmed), or inactive (no activity for six months).
+MAINTAINER_LISTS = ("maintainers", "associate-maintainers", "inactive-maintainers")
+GITHUB_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
+
+
+def maintainer_problems(entry: dict) -> list[str]:
+    """What is wrong with the maintainer lists of one catalog entry (empty when it is right)."""
+    problems: list[str] = []
+    states: dict[str, str] = {}
+    for key in MAINTAINER_LISTS:
+        logins = entry.get(key, [])
+        if not isinstance(logins, list) or not all(isinstance(login, str) for login in logins):
+            problems.append(f"{key} must be a list of GitHub logins")
+            continue
+        for login in logins:
+            if not GITHUB_LOGIN.fullmatch(login):
+                problems.append(f"{key}: {login!r} is not a GitHub login")
+            elif login.lower() in states:
+                problems.append(f"{login!r} is in {states[login.lower()]} and in {key}; a person is in one state")
+            else:
+                states[login.lower()] = key
+    if entry.get("kind") == "builtin" and not (entry.get("maintainers") or entry.get("associate-maintainers")):
+        problems.append("maintainers or associate-maintainers is missing (who answers for the wrapper)")
+    return problems
 
 
 def check_catalog(catalog: dict) -> dict[str, dict]:
@@ -150,8 +253,8 @@ def check_catalog(catalog: dict) -> dict[str, dict]:
                 error(f"{where}: {key} is missing")
         if entry.get("status", "certified") not in STATUSES:
             error(f"{where}: status must be one of {', '.join(STATUSES)}")
-        if entry.get("kind") == "builtin" and not entry.get("maintainers"):
-            error(f"{where}: maintainers is missing (who answers for the wrapper)")
+        for problem in maintainer_problems(entry):
+            error(f"{where}: {problem}")
         if entry.get("kind") == "standalone":
             for key in ("package", "repo"):
                 if not entry.get(key):
@@ -333,6 +436,11 @@ def main() -> int:
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
+    check_review(load_toml(ROOT / "catalog.toml"))
+    check_tests()
+    import compat_index
+    for problem in compat_index.check(parse=True):
+        error(problem)
     for message in errors:
         print(f"error: {message}", file=sys.stderr)
     if not errors:

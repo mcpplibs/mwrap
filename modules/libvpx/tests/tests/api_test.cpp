@@ -7,18 +7,15 @@
 // the muxer with its track UID given write the same bytes on every target).
 import std;
 import mcpplibs.mwrap.libvpx;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libvpx::macros;
 namespace vpx = mcpplibs::mwrap::libvpx;
 
 namespace {
 
-int failures = 0;
-
-void check(bool ok, std::string_view what) {
-    std::println("{:<72} {}", what, ok ? "ok" : "FAILED");
-    if (!ok) ++failures;
-}
 
 constexpr int W = 256, H = 144, FRAMES = 30;
 
@@ -214,19 +211,16 @@ std::uint64_t fnv(const std::vector<unsigned char>& b) {
 
 }  // namespace
 
-int main() {
-    check(std::string_view(vpx_codec_version_str()) == "v1.17.0" && m::VPX_VERSION_MAJOR(vpx_codec_version()) == 1 &&
-              m::VPX_VERSION_MINOR(vpx_codec_version()) == 17,
-          "libvpx v1.17.0");
+UTest libvpx_api_test{"the libvpx api", tag{"api"}, [] {
+    expect(std::string_view(vpx_codec_version_str()) == "v1.17.0" && m::VPX_VERSION_MAJOR(vpx_codec_version()) == 1 &&
+              m::VPX_VERSION_MINOR(vpx_codec_version()) == 17) << "libvpx v1.17.0";
     // libwebm 1.0.0.32's parser and muxer report their own versions.
     int major = 0, minor = 0, build = 0, revision = 0;
     mkvparser::GetVersion(major, minor, build, revision);
     mkvmuxer::int32 mmajor = 0, mminor = 0, mbuild = 0, mrevision = 0;
     mkvmuxer::GetVersion(&mmajor, &mminor, &mbuild, &mrevision);
-    check(major == 1 && minor == 1 && build == 4 && revision == 0 && mmajor == 0 && mminor == 3 && mbuild == 4 && mrevision == 0,
-          "libwebm 1.0.0.32: mkvparser 1.1.4.0, mkvmuxer 0.3.4.0");
-    check((vpx_codec_get_caps(vpx_codec_vp9_cx()) & m::VPX_CODEC_CAP_ENCODER) != 0 && (vpx_codec_get_caps(vpx_codec_vp9_dx()) & m::VPX_CODEC_CAP_DECODER) != 0,
-          "the VP9 encoder and decoder interfaces");
+    expect(major == 1 && minor == 1 && build == 4 && revision == 0 && mmajor == 0 && mminor == 3 && mbuild == 4 && mrevision == 0) << "libwebm 1.0.0.32: mkvparser 1.1.4.0, mkvmuxer 0.3.4.0";
+    expect((vpx_codec_get_caps(vpx_codec_vp9_cx()) & m::VPX_CODEC_CAP_ENCODER) != 0 && (vpx_codec_get_caps(vpx_codec_vp9_dx()) & m::VPX_CODEC_CAP_DECODER) != 0) << "the VP9 encoder and decoder interfaces";
 
     struct Case {
         std::string_view   name;
@@ -242,21 +236,19 @@ int main() {
                           Case{"four threads, tile columns", static_cast<vpx_enc_deadline_t>(m::VPX_DL_GOOD_QUALITY), 5, false, 4, 36, 0x2c42d979708eaf23},
                           Case{"lossless", static_cast<vpx_enc_deadline_t>(m::VPX_DL_GOOD_QUALITY), 4, true, 1, 99, 0xeed41b6461e2327a}}) {
         const auto packets = encode(k.deadline, k.speed, k.lossless, k.threads);
-        check(packets.size() == FRAMES && packets.front().key, std::format("{}: a packet a frame, the first a key frame", k.name));
+        expect(packets.size() == FRAMES && packets.front().key) << std::format("{}: a packet a frame, the first a key frame", k.name);
         const auto file = mux(packets);
         int width = 0;
         bool bt709 = false;
         const auto frames = demux(file, width, bt709);
-        check(frames.size() == FRAMES && width == W && bt709, std::format("{}: muxed into WebM and parsed back ({} bytes)", k.name, file.size()));
+        expect(frames.size() == FRAMES && width == W && bt709) << std::format("{}: muxed into WebM and parsed back ({} bytes)", k.name, file.size());
         bool same = frames.size() == packets.size();
         for (std::size_t i = 0; same && i < frames.size(); ++i) same = frames[i] == packets[i].bytes;
-        check(same, std::format("{}: every frame's bytes through the container", k.name));
+        expect(same) << std::format("{}: every frame's bytes through the container", k.name);
         const Decoded d = decode(frames, k.threads > 1 ? 2 : 1);
         std::println("    {}: worst PSNR {:.2f} dB, stream {:016x}", k.name, d.worst, fnv(file));
-        check(d.frames == FRAMES && d.worst >= k.floor && (!k.lossless || d.exact), std::format("{}: decoded back, at least {} dB", k.name, k.floor));
-        if (k.threads == 1 && !k.lossless) check(file == mux(encode(k.deadline, k.speed, k.lossless, k.threads)), std::format("{}: the same bytes twice", k.name));
-        check(fnv(file) == k.pinned, std::format("{}: the bytes pinned ({:016x})", k.name, k.pinned));
+        expect(d.frames == FRAMES && d.worst >= k.floor && (!k.lossless || d.exact)) << std::format("{}: decoded back, at least {} dB", k.name, k.floor);
+        if (k.threads == 1 && !k.lossless) expect(eq(file, mux(encode(k.deadline, k.speed, k.lossless, k.threads)))) << std::format("{}: the same bytes twice", k.name);
+        expect(eq(fnv(file), k.pinned)) << std::format("{}: the bytes pinned ({:016x})", k.name, k.pinned);
     }
-    std::println("{}", failures ? "FAILED" : "all passed");
-    return failures;
-}
+}};

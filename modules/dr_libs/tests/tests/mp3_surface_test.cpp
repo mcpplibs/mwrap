@@ -6,6 +6,9 @@
 // the submodule is complete on its own.
 import std;
 import mcpplibs.mwrap.dr_libs.mp3;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 // types (28)
 
@@ -82,9 +85,6 @@ const any_function functions[] = {
     reinterpret_cast<any_function>(&::drmp3dec_init),
 };
 
-int main() {
-    for (any_function f : functions)
-        if (f == nullptr) return 1;
-    std::println("mcpplibs.mwrap.dr_libs.mp3: 28 types, 8 enumerators, 29 functions");
-    return 0;
-}
+UTest dr_libs_mp3_surface{"every mp3 function is linked (28 types, 8 enumerators, 29 functions)", tag{"surface"}, [] {
+    for (any_function f : functions) expect(f != nullptr);
+}};

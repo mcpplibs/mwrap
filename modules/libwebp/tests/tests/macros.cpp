@@ -3,6 +3,9 @@
 // reports them.
 import std;
 import mcpplibs.mwrap.libwebp;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libwebp::macros;
 
@@ -14,14 +17,13 @@ static_assert(!m::WEBP_ABI_IS_INCOMPATIBLE(0x0209, 0x0201) && m::WEBP_ABI_IS_INC
 static_assert(m::SHARPYUV_VERSION_MAJOR == 0 && m::SHARPYUV_VERSION_MINOR == 4 && m::SHARPYUV_VERSION_PATCH == 1);
 static_assert(m::SHARPYUV_VERSION == m::SHARPYUV_MAKE_VERSION(0, 4, 1) && m::SHARPYUV_VERSION == 0x00040001);
 
-int main() {
-    int failures = 0;
+UTest libwebp_macros{"the libwebp macros", tag{"macros"}, [] {
     for (auto [name, value, expected] : {std::tuple{"WebPGetDecoderVersion", WebPGetDecoderVersion(), 0x010500},
                                          {"WebPGetEncoderVersion", WebPGetEncoderVersion(), 0x010500},
                                          {"SharpYuvGetVersion", SharpYuvGetVersion(), m::SHARPYUV_VERSION}}) {
         const bool ok = value == expected;
         std::println("{:<24} 0x{:06x} {}", name, value, ok ? "ok" : "FAILED");
-        failures += !ok;
+        expect(ok);
     }
     // The ABI version the module's adaptations pass is the one the library accepts.
     WebPDecoderConfig config;
@@ -29,5 +31,4 @@ int main() {
     const bool refused = WebPInitDecoderConfigInternal(&config, m::WEBP_DECODER_ABI_VERSION + 0x100) == 0;
     std::println("WEBP_DECODER_ABI_VERSION accepted {}, a newer major refused {}", init ? "ok" : "FAILED",
                  refused ? "ok" : "FAILED");
-    return failures + !init + !refused;
-}
+}};

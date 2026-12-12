@@ -643,6 +643,9 @@ inline constexpr auto value_WUFFS_WBMP__DECODER_WORKBUF_LEN_MAX_INCL_WORST_CASE 
 #undef wuffs_base__store_u64le__no_bounds_check
 
 import mcpplibs.mwrap.wuffs;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace w = mcpplibs::mwrap::wuffs;
 namespace m = mcpplibs::mwrap::wuffs::macros;
@@ -1492,4 +1495,5 @@ static_assert(&::wuffs_zlib__decoder__set_quirk_enabled != nullptr);
 static_assert(&::wuffs_zlib__decoder__transform_io != nullptr);
 static_assert(&::wuffs_zlib__decoder__workbuf_len != nullptr);
 
-int main() { return 0; }
+UTest wuffs_surface_test{"the wuffs surface", tag{"surface"}, [] {  
+}};

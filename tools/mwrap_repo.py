@@ -13,6 +13,14 @@ KINDS = ("builtin", "standalone")
 # certified: in the collection's next version. candidate: tested in this repository, not yet
 # admitted (a release refuses it).
 STATUSES = ("certified", "candidate")
+# The test library of every test project: mtest (docs/contributing.md, "Tests"). GoogleTest is not used.
+MTEST_VERSION = "0.11.6"
+# What a test run does not hold a library to, and why (docs/contributing.md, "When a rule does not fit"). Each entry is a deviation
+# with a reason that ends: remove it when the reason does.
+#   NOT_ON:     the test project is not run on that platform. mtest's graph is openkal; on Windows glfw requires kernel-abi windows.
+NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's graph is openkal"}}
+# The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.
+REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 
 
 def module_names(root: Path = ROOT) -> list[str]:

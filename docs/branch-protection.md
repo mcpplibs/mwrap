@@ -1,0 +1,81 @@
+# Branch protection, CI and review
+
+[简体中文](zh/branch-protection.md)
+
+How a change reaches `main`, what CI runs for it, who reviews it, and how to try it on your own fork first.
+
+## The path of a change
+
+A change is a pull request against `main`. It merges when all of these hold:
+
+- The check `CI` passes. It is the last job of [`ci.yml`](../.github/workflows/ci.yml) and fails when any job the change selected failed.
+- A code owner of the changed paths approved it (below). An author does not approve their own pull request.
+- Every review conversation is resolved.
+- It is squash-merged: one commit per pull request, titled by the pull request's title in a declarative sentence.
+
+A push after an approval dismisses the approval. `main` takes no direct push, no force push and no deletion, and its history is
+linear. The enforcement is one GitHub ruleset, `main-branch-protect`, defined in [`.github/rulesets/main.json`](../.github/rulesets/main.json).
+
+## What CI runs for a change
+
+The workflow starts for every pull request: the one check the ruleset names is reported by its last job, and a path filter on the
+workflow would leave a documentation-only pull request waiting for a check that never comes. The filtering is inside, in
+[`tools/select_modules.py`](../tools/select_modules.py), from the files the change touches:
+
+| The change touches | CI runs |
+|---|---|
+| a document (`docs/`, READMEs, `.agents/`), `catalog.toml`, the templates of issues and pull requests, `CODEOWNERS`, the rulesets | the records job only: `check_repo.py`, the README tables, the tools' unit tests |
+| `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on four legs (GCC and Clang on Linux, macOS, Windows), and its export audit when it has a `surface.toml` |
+| `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
+| `tests/`, `templates/quickstart/` | the core package |
+| `src/`, `.xlings.json`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
+| `tools/surface.py` | the export audit of every library that has a `surface.toml` |
+| `spec/` | the specification mirror check |
+
+The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
+
+## Try it on your fork first
+
+The same workflow runs on a fork, on your runners. Enable Actions on the fork, push the branch, then:
+
+```sh
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=<lib>      # one library (names separated by spaces)
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=all        # everything
+```
+
+A manual run tests the libraries it names (the records job always runs). A push to the fork's `main` selects from what changed, as
+a pull request does. Put the link of the run in the pull request; the last job, `CI`, is the one to read.
+
+## Who reviews
+
+[`.github/CODEOWNERS`](../.github/CODEOWNERS) is written by `python3 tools/gen_codeowners.py` from `catalog.toml` and checked by
+`tools/check_repo.py`. The [repository maintainers](maintainers.md) own every path. A library that has a maintainer besides them has a
+row for its directories (`modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>/`, `templates/<lib>-*/`)
+naming them and the library's maintainers; one approval of any of them satisfies the row.
+
+Only a **maintainer** has a row; an associate maintainer, whose changes are reviewed like anyone's, and an inactive maintainer have
+none. GitHub counts a code owner only with write access to the repository, so the row and the access come together, in the pull
+request that records a confirmed application (`maintainers` in the catalog entry, then `tools/gen_codeowners.py`), and go together
+when the person becomes inactive ([maintainers.md](maintainers.md#the-states-of-a-maintainer)).
+
+## Bypass
+
+[@Sunrisepeak](https://github.com/Sunrisepeak) may merge a pull request without the approval and the checks above, as a pull request
+only: a direct push to `main` stays refused for everyone.
+
+## Changing the ruleset
+
+A change to the rules is a change to `.github/rulesets/main.json`, in a pull request the repository maintainer approves. GitHub
+does not read the file: an administrator applies it after the merge.
+
+```sh
+# create
+gh api repos/mcpplibs/mwrap/rulesets --method POST --input .github/rulesets/main.json
+
+# update: the id is the one `rulesets` lists for main-branch-protect
+id=$(gh api repos/mcpplibs/mwrap/rulesets --jq '.[] | select(.name == "main-branch-protect") | .id')
+gh api repos/mcpplibs/mwrap/rulesets/$id --method PUT --input .github/rulesets/main.json
+```
+
+The required check is the job named `CI` in `ci.yml`; `tools/check_repo.py` fails when no job reports a check the ruleset requires.
+Whether a first-time contributor's workflow run needs approval is a repository setting, not part of the file.

@@ -2,9 +2,11 @@
 // where compat.zlib defines each one. Written by tools/generate.py.
 import std;
 import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest zlib_linked{"the zlib linked", tag{"linked"}, [] {
     // volatile: an optimiser may not drop a reference, so each one reaches the link.
     const void* volatile functions[] = {
         reinterpret_cast<const void*>(&adler32),
@@ -99,5 +101,5 @@ int main()
     int missing = 0;
     for (const void* f : functions) missing += f == nullptr;
     std::println("88 functions linked, {} null", missing);
-    return missing != 0;
-}
+    expect(eq(missing, 0));
+}};

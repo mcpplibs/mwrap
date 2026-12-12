@@ -1,0 +1,103 @@
+name: Maintainer application
+description: Apply to become the maintainer of one built-in library of the collection
+title: "maintainer: <library>"
+labels: ["maintainer-application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for wanting to maintain a library. One application covers one library.
+
+        A maintainer reviews the changes to the library together with the repository maintainer, and does two things of the same
+        weight: **technical maintenance** (issues, reviews, the upstream pin, tests and templates) and **technical outreach and
+        ecosystem building** (articles, videos, tutorials, real projects). The path, the conditions and the states are in
+        [docs/maintainers.md](https://github.com/mcpplibs/mwrap/blob/main/docs/maintainers.md). Review authority and repository
+        access are configured after this issue is confirmed, not before.
+
+        The default conditions: at least three merged pull requests to this repository in the last six months, contributions to
+        the library in both halves, and a self-assessment. A recommendation from an existing maintainer, with reasons, lets you
+        apply without meeting all of them; meeting them is the better case.
+  - type: input
+    id: library
+    attributes:
+      label: The library
+      description: One library per application; for another, open another issue.
+      placeholder: "zlib"
+    validations:
+      required: true
+  - type: dropdown
+    id: standing
+    attributes:
+      label: Your standing with the library
+      options:
+        - Associate maintainer (I submitted it)
+        - Contributor to it
+        - Neither yet (a recommendation is needed)
+    validations:
+      required: true
+  - type: textarea
+    id: familiarity
+    attributes:
+      label: Your familiarity with the library
+      description: What you build with it, how long you have used it, which parts of the module and its upstream you know.
+    validations:
+      required: true
+  - type: textarea
+    id: pull-requests
+    attributes:
+      label: Merged pull requests in the last six months
+      description: Required. Link at least three to this repository, and say which of them concern this library.
+      placeholder: "#12 — fix the macro mapping of X; #18 — the template of Y; #21 — move the pin to 1.2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: triage-review
+    attributes:
+      label: Issue and review work
+      description: Issues you answered and pull requests you reviewed, linked. Say what you learned from them.
+    validations:
+      required: true
+  - type: textarea
+    id: outreach
+    attributes:
+      label: Technical outreach and ecosystem building
+      description: Required. Public, linked articles, videos or tutorials about the library as a module, and real projects built on it. None yet means a recommendation is needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: self-assessment
+    attributes:
+      label: Self-assessment
+      description: Tick what is true today. Each is something a maintainer does, for changes written by people and by AI alike.
+      options:
+        - label: I know this library's headers, its module and its macro mappings well enough to say whether an export is right.
+        - label: I can read the export audit's output, and I know when a `[skip]` has a good reason and when it hides a gap.
+        - label: I read every line of a change, whoever wrote it, and treat passing tests as evidence, not a verdict.
+        - label: I can tell a test that checks a contract from one that only asserts what it set up.
+        - label: When an AI helps me answer or review, I read its output first and post it under my own name; a person's comment is answered by a person.
+  - type: textarea
+    id: review-example
+    attributes:
+      label: One review you did
+      description: Required. Link a pull request or issue where you found a problem in a change, and say what it was. If you have none, write "none yet" and go back to reviewing; see the path in docs/maintainers.md.
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Your plan
+      description: Required, for both halves — what you will keep doing for the library (issues, reviews, the pin, tests), and what you will write or build about it.
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation (optional; needed when a default condition is not met)
+      description: An existing maintainer of the collection who knows your work, and their reasons.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I read docs/maintainers.md; I know that review authority and access come only after this issue is confirmed.
+          required: true

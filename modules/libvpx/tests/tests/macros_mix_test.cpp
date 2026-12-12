@@ -13,6 +13,9 @@
 
 import std;
 import mcpplibs.mwrap.libvpx;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libvpx::macros;
 
@@ -345,35 +348,25 @@ static_assert(std::is_same_v<decltype(raw_VP8_EFLAG_NO_UPD_ENTROPY), decltype(m:
 static_assert((m::VPX_VERSION_MAJOR)(0x011100) == VPX_VERSION_MAJOR(0x011100) && (m::VPX_VERSION_MINOR)(0x011100) == VPX_VERSION_MINOR(0x011100) &&
               (m::VPX_VERSION_PATCH)(0x011102) == VPX_VERSION_PATCH(0x011102));
 
-int main() {
-    int failures = 0;
-    auto check = [&](bool ok, const char* what) {
-        std::println("{:<64} {}", what, ok ? "ok" : "FAILED");
-        failures += !ok;
-    };
-    check((m::vpx_codec_version_major)() == vpx_codec_version_major() && (m::vpx_codec_version_minor)() == vpx_codec_version_minor() &&
-              (m::vpx_codec_version_patch)() == vpx_codec_version_patch(),
-          "vpx_codec_version_major/_minor/_patch");
+UTest libvpx_macros_mix_test{"the libvpx macros mix", tag{"macros mix"}, [] {
+    expect((m::vpx_codec_version_major)() == vpx_codec_version_major() && (m::vpx_codec_version_minor)() == vpx_codec_version_minor() &&
+              (m::vpx_codec_version_patch)() == vpx_codec_version_patch()) << "vpx_codec_version_major/_minor/_patch";
     vpx_codec_enc_cfg_t cfg;
-    check(vpx_codec_enc_config_default(vpx_codec_vp9_cx(), &cfg, 0) == VPX_CODEC_OK, "a default configuration");
+    expect(eq(vpx_codec_enc_config_default(vpx_codec_vp9_cx(), &cfg, 0), VPX_CODEC_OK)) << "a default configuration";
     cfg.g_w = 64;
     cfg.g_h = 64;
     vpx_codec_ctx_t a, b;
-    check((m::vpx_codec_enc_init)(&a, vpx_codec_vp9_cx(), &cfg, 0) == VPX_CODEC_OK && vpx_codec_enc_init(&b, vpx_codec_vp9_cx(), &cfg, 0) == VPX_CODEC_OK,
-          "the mapped vpx_codec_enc_init beside the macro");
+    expect((m::vpx_codec_enc_init)(&a, vpx_codec_vp9_cx(), &cfg, 0) == VPX_CODEC_OK && vpx_codec_enc_init(&b, vpx_codec_vp9_cx(), &cfg, 0) == VPX_CODEC_OK) << "the mapped vpx_codec_enc_init beside the macro";
     // The header's typed control through its macro, and the module's adapted one.
-    check(vpx_codec_control(&a, VP8E_SET_CPUUSED, 7) == VPX_CODEC_OK &&
-              mcpplibs::mwrap::libvpx::vpx_codec_control_VP8E_SET_CPUUSED(&b, VP8E_SET_CPUUSED, 7) == VPX_CODEC_OK,
-          "vpx_codec_control (the macro) and the adapted control");
+    expect(vpx_codec_control(&a, VP8E_SET_CPUUSED, 7) == VPX_CODEC_OK &&
+              mcpplibs::mwrap::libvpx::vpx_codec_control_VP8E_SET_CPUUSED(&b, VP8E_SET_CPUUSED, 7) == VPX_CODEC_OK) << "vpx_codec_control (the macro) and the adapted control";
 #ifndef VPX_CTRL_VP9E_SET_ROW_MT
-    check(false, "the VPX_CTRL_<id> feature tests are defined");
+    expect(false) << "the VPX_CTRL_<id> feature tests are defined";
 #endif
     vpx_codec_destroy(&a);
     vpx_codec_destroy(&b);
     vpx_codec_dec_cfg_t dcfg{};
     vpx_codec_ctx_t d;
-    check((m::vpx_codec_dec_init)(&d, vpx_codec_vp9_dx(), &dcfg, 0) == VPX_CODEC_OK, "the mapped vpx_codec_dec_init");
+    expect(eq((m::vpx_codec_dec_init)(&d, vpx_codec_vp9_dx(), &dcfg, 0), VPX_CODEC_OK)) << "the mapped vpx_codec_dec_init";
     vpx_codec_destroy(&d);
-    std::println("{}", failures ? "FAILED" : "all passed");
-    return failures;
-}
+}};

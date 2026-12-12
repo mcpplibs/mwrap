@@ -3,10 +3,14 @@
 // promises and the job queue, ES modules through a loader, classes with
 // opaque data and a finalizer, property tables built with JS_CFUNC_DEF in a
 // constant-initialised array — spelled as quickjs.h documents them.
-#include <gtest/gtest.h>
+
+#include <cstdint>  // int32_t, int64_t, the C library's
 
 import std;
 import mcpplibs.mwrap.quickjs_ng;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::quickjs_ng;          // the static inline API, adapted
 using namespace mcpplibs::mwrap::quickjs_ng::macros;  // JS_UNDEFINED, JS_EVAL_TYPE_GLOBAL …
@@ -72,75 +76,75 @@ void point_finalizer(JSRuntime*, JSValueConst v) {
 
 }  // namespace
 
-TEST(Api, EvaluateAndConvert) {
+UTest api_evaluate_and_convert{"evaluate and convert", tag{"api"}, [] {
     Engine e;
     JSValue v = e.eval("[1, 2, 3].map(x => x * 2).join('-')");
-    ASSERT_TRUE(JS_IsString(v));
-    EXPECT_EQ(e.string(v), "2-4-6");
+    expect(fatal(JS_IsString(v)));
+    expect(eq(e.string(v), "2-4-6"));
     JS_FreeValue(e.ctx, v);
     v = e.eval("6 * 7");
     int32_t n = 0;
-    EXPECT_EQ(JS_ToInt32(e.ctx, &n, v), 0);
-    EXPECT_EQ(n, 42);
-    EXPECT_TRUE(JS_IsNumber(v));
-    EXPECT_EQ(JS_VALUE_GET_TAG(v), JS_TAG_INT);
-    EXPECT_TRUE(JS_IsUndefined(JS_UNDEFINED) && JS_IsNull(JS_NULL) && JS_IsBool(JS_TRUE));
-}
+    expect(eq(JS_ToInt32(e.ctx, &n, v), 0));
+    expect(eq(n, 42));
+    expect(JS_IsNumber(v));
+    expect(eq(JS_VALUE_GET_TAG(v), JS_TAG_INT));
+    expect(JS_IsUndefined(JS_UNDEFINED) && JS_IsNull(JS_NULL) && JS_IsBool(JS_TRUE));
+}};
 
-TEST(Api, CFunctionsAndExceptions) {
+UTest api_c_functions_and_exceptions{"c functions and exceptions", tag{"api"}, [] {
     Engine e;
     JSValue global = JS_GetGlobalObject(e.ctx);
     JS_SetPropertyStr(e.ctx, global, "add", JS_NewCFunction(e.ctx, add, "add", 2));
     JSValue v = e.eval("add(40, 2)");
-    EXPECT_EQ(e.string(v), "42");
+    expect(eq(e.string(v), "42"));
     JS_FreeValue(e.ctx, v);
     v = e.eval("add('x')");
-    ASSERT_TRUE(JS_IsException(v));
-    EXPECT_EQ(e.exception(), "TypeError: add(a, b) takes two numbers");
+    expect(fatal(JS_IsException(v)));
+    expect(eq(e.exception(), "TypeError: add(a, b) takes two numbers"));
     v = e.eval("throw new RangeError('out of range')");
-    ASSERT_TRUE(JS_IsException(v));
-    EXPECT_EQ(e.exception(), "RangeError: out of range");
+    expect(fatal(JS_IsException(v)));
+    expect(eq(e.exception(), "RangeError: out of range"));
     v = e.eval("let = ;");
-    ASSERT_TRUE(JS_IsException(v));
-    EXPECT_NE(e.exception().find("SyntaxError"), std::string::npos);
+    expect(fatal(JS_IsException(v)));
+    expect(ne(e.exception().find("SyntaxError"), std::string::npos));
     JS_FreeValue(e.ctx, global);
-}
+}};
 
-TEST(Api, PropertyTablesFromConstantInitialisers) {
+UTest api_property_tables_from_constant_initialisers{"property tables from constant initialisers", tag{"api"}, [] {
     Engine e;
     JSValue global = JS_GetGlobalObject(e.ctx);
     JSValue maths = JS_NewObject(e.ctx);
-    ASSERT_EQ(JS_SetPropertyFunctionList(e.ctx, maths, math_table, 3), 0);
+    expect(fatal(eq(JS_SetPropertyFunctionList(e.ctx, maths, math_table, 3), 0)));
     JS_SetPropertyStr(e.ctx, global, "maths", maths);
     JSValue v = e.eval("`${maths.name}: ${maths.twice(maths.answer)}`");
-    EXPECT_EQ(e.string(v), "maths: 84");
+    expect(eq(e.string(v), "maths: 84"));
     JS_FreeValue(e.ctx, v);
     JS_FreeValue(e.ctx, global);
-}
+}};
 
-TEST(Api, JsonPromisesAndJobs) {
+UTest api_json_promises_and_jobs{"json promises and jobs", tag{"api"}, [] {
     Engine e;
     const std::string_view json = R"({"a": [1, 2], "b": "c"})";
     JSValue parsed = JS_ParseJSON(e.ctx, json.data(), json.size(), "<json>");
-    ASSERT_FALSE(JS_IsException(parsed));
+    expect(fatal(!(JS_IsException(parsed))));
     JSValue text = JS_JSONStringify(e.ctx, parsed, JS_UNDEFINED, JS_UNDEFINED);
-    EXPECT_EQ(e.string(text), R"({"a":[1,2],"b":"c"})");
+    expect(eq(e.string(text), R"({"a":[1,2],"b":"c"})"));
     JS_FreeValue(e.ctx, text);
     JS_FreeValue(e.ctx, parsed);
 
     JSValue p = e.eval("Promise.resolve(20).then(x => x + 1).then(x => x * 2)");
-    ASSERT_TRUE(JS_IsPromise(p));
-    EXPECT_EQ(JS_PromiseState(e.ctx, p), JS_PROMISE_PENDING);
+    expect(fatal(JS_IsPromise(p)));
+    expect(eq(JS_PromiseState(e.ctx, p), JS_PROMISE_PENDING));
     JSContext* job_ctx = nullptr;
-    while (JS_IsJobPending(e.rt)) ASSERT_GE(JS_ExecutePendingJob(e.rt, &job_ctx), 0);
-    EXPECT_EQ(JS_PromiseState(e.ctx, p), JS_PROMISE_FULFILLED);
+    while (JS_IsJobPending(e.rt)) expect(fatal(ge(JS_ExecutePendingJob(e.rt, &job_ctx), 0)));
+    expect(eq(JS_PromiseState(e.ctx, p), JS_PROMISE_FULFILLED));
     JSValue r = JS_PromiseResult(e.ctx, p);
-    EXPECT_EQ(e.string(r), "42");
+    expect(eq(e.string(r), "42"));
     JS_FreeValue(e.ctx, r);
     JS_FreeValue(e.ctx, p);
-}
+}};
 
-TEST(Api, ModulesThroughALoader) {
+UTest api_modules_through_a_loader{"modules through a loader", tag{"api"}, [] {
     Engine e;
     JS_SetModuleLoaderFunc(
         e.rt, nullptr,
@@ -155,16 +159,16 @@ TEST(Api, ModulesThroughALoader) {
         },
         nullptr);
     JSValue result = e.eval("import { square } from 'maths'; globalThis.out = square(12);", JS_EVAL_TYPE_MODULE, "<main>");
-    ASSERT_FALSE(JS_IsException(result)) << e.exception();
+    expect(fatal(!(JS_IsException(result)))) << e.exception();
     JSContext* job_ctx = nullptr;
     while (JS_IsJobPending(e.rt)) JS_ExecutePendingJob(e.rt, &job_ctx);
     JS_FreeValue(e.ctx, result);
     JSValue out = e.eval("out");
-    EXPECT_EQ(e.string(out), "144");
+    expect(eq(e.string(out), "144"));
     JS_FreeValue(e.ctx, out);
-}
+}};
 
-TEST(Api, ClassesWithOpaqueDataAndFinalizers) {
+UTest api_classes_with_opaque_data_and_finalizers{"classes with opaque data and finalizers", tag{"api"}, [] {
     finalized = 0;
     {
         Engine e;
@@ -172,19 +176,19 @@ TEST(Api, ClassesWithOpaqueDataAndFinalizers) {
         JSClassDef def{};
         def.class_name = "Point";
         def.finalizer = point_finalizer;
-        ASSERT_EQ(JS_NewClass(e.rt, point_class, &def), 0);
+        expect(fatal(eq(JS_NewClass(e.rt, point_class, &def), 0)));
         JSValue obj = JS_NewObjectClass(e.ctx, static_cast<int>(point_class));
         JS_SetOpaque(obj, new Point{3, 4});
         auto* p = static_cast<Point*>(JS_GetOpaque2(e.ctx, obj, point_class));
-        ASSERT_NE(p, nullptr);
-        EXPECT_DOUBLE_EQ(std::hypot(p->x, p->y), 5.0);
+        expect(fatal(ne(p, nullptr)));
+        expect(near(std::hypot(p->x, p->y), 5.0, 1e-9));
         JS_FreeValue(e.ctx, obj);
     }
-    EXPECT_EQ(finalized, 1);
-}
+    expect(eq(finalized, 1));
+}};
 
-TEST(Api, Version) {
-    EXPECT_EQ(std::string_view(JS_GetVersion()), "0.17.0");
-    EXPECT_EQ(QJS_VERSION_MAJOR, 0);
-    EXPECT_EQ(QJS_VERSION_MINOR, 17);
-}
+UTest api_version{"version", tag{"api"}, [] {
+    expect(eq(std::string_view(JS_GetVersion()), "0.17.0"));
+    expect(eq(QJS_VERSION_MAJOR, 0));
+    expect(eq(QJS_VERSION_MINOR, 17));
+}};

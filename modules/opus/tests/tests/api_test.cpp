@@ -6,10 +6,12 @@
 // Opus streams from memory, callbacks and a file: headers, tags, pictures,
 // chained links, seeking, gains, dithering and the decode callback). Only the
 // module is imported; no Opus header is included.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.opus;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::opus::macros;  // OPUS_OK, OPUS_SET_BITRATE, OP_EOF …
 
@@ -44,7 +46,7 @@ struct Encoder {
     Encoder(opus_int32 rate, int channels, int application) {
         int err = OPUS_INTERNAL_ERROR;
         st = opus_encoder_create(rate, channels, application, &err);
-        EXPECT_EQ(err, OPUS_OK);
+        expect(eq(err, OPUS_OK));
     }
     ~Encoder() { opus_encoder_destroy(st); }
 };
@@ -54,7 +56,7 @@ struct Decoder {
     Decoder(opus_int32 rate, int channels) {
         int err = OPUS_INTERNAL_ERROR;
         st = opus_decoder_create(rate, channels, &err);
-        EXPECT_EQ(err, OPUS_OK);
+        expect(eq(err, OPUS_OK));
     }
     ~Decoder() { opus_decoder_destroy(st); }
 };
@@ -126,7 +128,7 @@ void link(std::vector<unsigned char>& file, int serial, int channels, int sample
     opus_encoder_ctl(enc.st, OPUS_GET_LOOKAHEAD(&preskip));
 
     ogg_stream_state os;
-    EXPECT_EQ(ogg_stream_init(&os, serial), 0);
+    expect(eq(ogg_stream_init(&os, serial), 0));
     ogg_page page;
     std::vector<unsigned char> head = {'O', 'p', 'u', 's', 'H', 'e', 'a', 'd', 1, static_cast<unsigned char>(channels)};
     put16(head, static_cast<unsigned>(preskip));
@@ -157,7 +159,7 @@ void link(std::vector<unsigned char>& file, int serial, int channels, int sample
     for (int f = 0; f < frames; ++f) {
         const int n = opus_encode_float(enc.st, pcm.data() + static_cast<std::size_t>(f) * frame * channels, frame,
                                         packet, sizeof packet);
-        EXPECT_GT(n, 0);
+        expect(gt(n, 0));
         const bool last = f == frames - 1;
         op = ogg_packet{packet, n, 0, last ? 1 : 0, last ? total : static_cast<ogg_int64_t>(f + 1) * frame, 2 + f};
         ogg_stream_packetin(&os, &op);
@@ -177,21 +179,21 @@ std::vector<unsigned char> stream(int samples) {
 
 // ── libopus ─────────────────────────────────────────────────────────────────
 
-TEST(Codec, VersionAndErrors) {
-    EXPECT_STREQ(opus_get_version_string(), "libopus 1.6.1");
-    EXPECT_STREQ(opus_strerror(OPUS_OK), "success");
-    EXPECT_STREQ(opus_strerror(OPUS_BAD_ARG), "invalid argument");
-    EXPECT_STREQ(opus_strerror(OPUS_INVALID_PACKET), "corrupted stream");
+UTest codec_version_and_errors{"version and errors", tag{"codec"}, [] {
+    expect(eq(std::string_view{opus_get_version_string()}, "libopus 1.6.1"));
+    expect(eq(std::string_view{opus_strerror(OPUS_OK)}, "success"));
+    expect(eq(std::string_view{opus_strerror(OPUS_BAD_ARG)}, "invalid argument"));
+    expect(eq(std::string_view{opus_strerror(OPUS_INVALID_PACKET)}, "corrupted stream"));
     int err = OPUS_OK;
-    EXPECT_EQ(opus_encoder_create(44100, 2, OPUS_APPLICATION_AUDIO, &err), nullptr);  // not an Opus rate
-    EXPECT_EQ(err, OPUS_BAD_ARG);
-}
+    expect(eq(opus_encoder_create(44100, 2, OPUS_APPLICATION_AUDIO, &err), nullptr));  // not an Opus rate
+    expect(eq(err, OPUS_BAD_ARG));
+}};
 
-TEST(Codec, CeltRoundTripFloat) {
+UTest codec_celt_round_trip_float{"celt round trip float", tag{"codec"}, [] {
     constexpr int rate = 48000, ch = 2, frame = 960, frames = 50;
     Encoder enc(rate, ch, OPUS_APPLICATION_AUDIO);
     Decoder dec(rate, ch);
-    ASSERT_EQ(opus_encoder_ctl(enc.st, OPUS_SET_BITRATE(128000)), OPUS_OK);
+    expect(fatal(eq(opus_encoder_ctl(enc.st, OPUS_SET_BITRATE(128000)), OPUS_OK)));
     opus_int32 lookahead = 0;
     opus_encoder_ctl(enc.st, OPUS_GET_LOOKAHEAD(&lookahead));
     auto in = tone(rate, ch, frame * frames, 440.0);
@@ -201,23 +203,23 @@ TEST(Codec, CeltRoundTripFloat) {
     for (int f = 0; f < frames; ++f) {
         const int n = opus_encode_float(enc.st, in.data() + static_cast<std::size_t>(f) * frame * ch, frame, packet,
                                         sizeof packet);
-        ASSERT_GT(n, 0);
-        EXPECT_GE(packet[0] >> 3, 16);  // TOC config 16..31: CELT-only (RFC 6716 §3.1)
+        expect(fatal(gt(n, 0)));
+        expect(ge(packet[0] >> 3, 16));  // TOC config 16..31: CELT-only (RFC 6716 §3.1)
         decoded += opus_decode_float(dec.st, packet, n, out.data() + static_cast<std::size_t>(decoded) * ch, frame, 0);
         // The range coder's final state, the same on both sides of a bit-exact decode.
         opus_uint32 enc_range = 0, dec_range = 1;
         opus_encoder_ctl(enc.st, OPUS_GET_FINAL_RANGE(&enc_range));
         opus_decoder_ctl(dec.st, OPUS_GET_FINAL_RANGE(&dec_range));
-        EXPECT_EQ(enc_range, dec_range);
+        expect(eq(enc_range, dec_range));
     }
-    EXPECT_EQ(decoded, frame * frames);
-    EXPECT_GT(snr(in, out, ch, lookahead, frame * 5, frame * frames - lookahead), 20.0);
+    expect(eq(decoded, frame * frames));
+    expect(gt(snr(in, out, ch, lookahead, frame * 5, frame * frames - lookahead), 20.0));
     opus_int32 duration = 0;
     opus_decoder_ctl(dec.st, OPUS_GET_LAST_PACKET_DURATION(&duration));
-    EXPECT_EQ(duration, frame);
-}
+    expect(eq(duration, frame));
+}};
 
-TEST(Codec, SixteenAndTwentyFourBit) {
+UTest codec_sixteen_and_twenty_four_bit{"sixteen and twenty four bit", tag{"codec"}, [] {
     constexpr int rate = 48000, frame = 480;
     Encoder enc(rate, 1, OPUS_APPLICATION_AUDIO);
     Decoder dec(rate, 1);
@@ -230,16 +232,16 @@ TEST(Codec, SixteenAndTwentyFourBit) {
     }
     unsigned char packet[1500];
     int n = opus_encode(enc.st, pcm16.data(), frame, packet, sizeof packet);
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_decode(dec.st, packet, n, out16.data(), frame, 0), frame);
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_decode(dec.st, packet, n, out16.data(), frame, 0), frame));
     n = opus_encode24(enc.st, pcm24.data(), frame, packet, sizeof packet);
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_decode24(dec.st, packet, n, out24.data(), frame, 0), frame);
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_decode24(dec.st, packet, n, out24.data(), frame, 0), frame));
     // A 10 ms frame size is accepted; 7 ms is not.
-    EXPECT_EQ(opus_encode(enc.st, pcm16.data(), 336, packet, sizeof packet), OPUS_BAD_ARG);
-}
+    expect(eq(opus_encode(enc.st, pcm16.data(), 336, packet, sizeof packet), OPUS_BAD_ARG));
+}};
 
-TEST(Codec, SilkSpeechFecAndConcealment) {
+UTest codec_silk_speech_fec_and_concealment{"silk speech fec and concealment", tag{"codec"}, [] {
     constexpr int rate = 16000, frame = 320, frames = 25;
     Encoder enc(rate, 1, OPUS_APPLICATION_VOIP);
     Decoder dec(rate, 1);
@@ -251,34 +253,34 @@ TEST(Codec, SilkSpeechFecAndConcealment) {
     opus_encoder_ctl(enc.st, OPUS_GET_INBAND_FEC(&fec));
     opus_encoder_ctl(enc.st, OPUS_GET_PACKET_LOSS_PERC(&loss));
     opus_encoder_ctl(enc.st, OPUS_GET_SIGNAL(&signal));
-    EXPECT_EQ(fec, 1);
-    EXPECT_EQ(loss, 20);
-    EXPECT_EQ(signal, OPUS_SIGNAL_VOICE);
+    expect(eq(fec, 1));
+    expect(eq(loss, 20));
+    expect(eq(signal, OPUS_SIGNAL_VOICE));
     auto in = tone(rate, 1, frame * frames, 300.0);
     std::vector<float> out(frame);
     unsigned char packet[1500];
     bool silk = true, lbrr = false;
     for (int f = 0; f < frames; ++f) {
         const int n = opus_encode_float(enc.st, in.data() + static_cast<std::size_t>(f) * frame, frame, packet, sizeof packet);
-        ASSERT_GT(n, 0);
+        expect(fatal(gt(n, 0)));
         silk = silk && (packet[0] >> 3) <= 11;  // TOC config 0..11: SILK-only
         lbrr = lbrr || opus_packet_has_lbrr(packet, n) == 1;
         // Every fifth packet is "lost": concealed, then recovered from the next one's FEC.
         if (f % 5 == 4) {
-            EXPECT_EQ(opus_decode_float(dec.st, nullptr, 0, out.data(), frame, 0), frame);
-            EXPECT_EQ(opus_decode_float(dec.st, packet, n, out.data(), frame, 1), frame);
+            expect(eq(opus_decode_float(dec.st, nullptr, 0, out.data(), frame, 0), frame));
+            expect(eq(opus_decode_float(dec.st, packet, n, out.data(), frame, 1), frame));
         } else {
-            EXPECT_EQ(opus_decode_float(dec.st, packet, n, out.data(), frame, 0), frame);
+            expect(eq(opus_decode_float(dec.st, packet, n, out.data(), frame, 0), frame));
         }
     }
-    EXPECT_TRUE(silk);
-    EXPECT_TRUE(lbrr);
+    expect(silk);
+    expect(lbrr);
     opus_int32 bandwidth = 0;
     opus_decoder_ctl(dec.st, OPUS_GET_BANDWIDTH(&bandwidth));
-    EXPECT_EQ(bandwidth, OPUS_BANDWIDTH_WIDEBAND);
-}
+    expect(eq(bandwidth, OPUS_BANDWIDTH_WIDEBAND));
+}};
 
-TEST(Codec, CtlsThroughTheMappedMacros) {
+UTest codec_ctls_through_the_mapped_macros{"ctls through the mapped macros", tag{"codec"}, [] {
     Encoder enc(48000, 2, OPUS_APPLICATION_AUDIO);
     struct Setting {
         ctl_request<opus_int32> set;
@@ -299,203 +301,203 @@ TEST(Codec, CtlsThroughTheMappedMacros) {
         {OPUS_SET_PHASE_INVERSION_DISABLED(1), OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST, 1},
     };
     for (const auto& s : settings) {
-        EXPECT_EQ(opus_encoder_ctl(enc.st, s.set), OPUS_OK) << s.set.request;
+        expect(eq(opus_encoder_ctl(enc.st, s.set), OPUS_OK)) << s.set.request;
         opus_int32 value = -12345;
         // The GET request with a pointer, as the header's macros pass it.
-        EXPECT_EQ(opus_encoder_ctl(enc.st, ctl_request<opus_int32*>{s.get, &value}), OPUS_OK);
-        EXPECT_EQ(value, s.expected) << s.get;
+        expect(eq(opus_encoder_ctl(enc.st, ctl_request<opus_int32*>{s.get, &value}), OPUS_OK));
+        expect(eq(value, s.expected)) << s.get;
     }
     opus_int32 rate = 0;
-    EXPECT_EQ(opus_encoder_ctl(enc.st, OPUS_GET_SAMPLE_RATE(&rate)), OPUS_OK);
-    EXPECT_EQ(rate, 48000);
+    expect(eq(opus_encoder_ctl(enc.st, OPUS_GET_SAMPLE_RATE(&rate)), OPUS_OK));
+    expect(eq(rate, 48000));
     // A constant request passes straight to the variadic function.
-    EXPECT_EQ(opus_encoder_ctl(enc.st, OPUS_RESET_STATE), OPUS_OK);
-    EXPECT_EQ(opus_encoder_ctl(enc.st, 9999), OPUS_UNIMPLEMENTED);
+    expect(eq(opus_encoder_ctl(enc.st, OPUS_RESET_STATE), OPUS_OK));
+    expect(eq(opus_encoder_ctl(enc.st, 9999), OPUS_UNIMPLEMENTED));
     static_assert(OPUS_SET_BITRATE(OPUS_AUTO).request == OPUS_SET_BITRATE_REQUEST);
     static_assert(OPUS_SET_BITRATE(OPUS_BITRATE_MAX).a == -1);
 
     Decoder dec(48000, 2);
-    EXPECT_EQ(opus_decoder_ctl(dec.st, OPUS_SET_GAIN(256)), OPUS_OK);
+    expect(eq(opus_decoder_ctl(dec.st, OPUS_SET_GAIN(256)), OPUS_OK));
     opus_int32 gain = 0, pitch = -1;
-    EXPECT_EQ(opus_decoder_ctl(dec.st, OPUS_GET_GAIN(&gain)), OPUS_OK);
-    EXPECT_EQ(gain, 256);
-    EXPECT_EQ(opus_decoder_ctl(dec.st, OPUS_GET_PITCH(&pitch)), OPUS_OK);
-    EXPECT_EQ(opus_decoder_ctl(dec.st, OPUS_SET_IGNORE_EXTENSIONS(1)), OPUS_OK);
+    expect(eq(opus_decoder_ctl(dec.st, OPUS_GET_GAIN(&gain)), OPUS_OK));
+    expect(eq(gain, 256));
+    expect(eq(opus_decoder_ctl(dec.st, OPUS_GET_PITCH(&pitch)), OPUS_OK));
+    expect(eq(opus_decoder_ctl(dec.st, OPUS_SET_IGNORE_EXTENSIONS(1)), OPUS_OK));
     opus_int32 ignore = 0;
-    EXPECT_EQ(opus_decoder_ctl(dec.st, OPUS_GET_IGNORE_EXTENSIONS(&ignore)), OPUS_OK);
-    EXPECT_EQ(ignore, 1);
-}
+    expect(eq(opus_decoder_ctl(dec.st, OPUS_GET_IGNORE_EXTENSIONS(&ignore)), OPUS_OK));
+    expect(eq(ignore, 1));
+}};
 
-TEST(Codec, StatesInCallerMemory) {
+UTest codec_states_in_caller_memory{"states in caller memory", tag{"codec"}, [] {
     const int enc_size = opus_encoder_get_size(2), dec_size = opus_decoder_get_size(2);
-    ASSERT_GT(enc_size, 0);
-    ASSERT_GT(dec_size, 0);
+    expect(fatal(gt(enc_size, 0)));
+    expect(fatal(gt(dec_size, 0)));
     std::vector<std::max_align_t> enc_mem(enc_size / sizeof(std::max_align_t) + 1), dec_mem(dec_size / sizeof(std::max_align_t) + 1);
     auto* enc = reinterpret_cast<OpusEncoder*>(enc_mem.data());
     auto* dec = reinterpret_cast<OpusDecoder*>(dec_mem.data());
-    ASSERT_EQ(opus_encoder_init(enc, 24000, 2, OPUS_APPLICATION_RESTRICTED_LOWDELAY), OPUS_OK);
-    ASSERT_EQ(opus_decoder_init(dec, 24000, 2), OPUS_OK);
+    expect(fatal(eq(opus_encoder_init(enc, 24000, 2, OPUS_APPLICATION_RESTRICTED_LOWDELAY), OPUS_OK)));
+    expect(fatal(eq(opus_decoder_init(dec, 24000, 2), OPUS_OK)));
     auto in = tone(24000, 2, 240, 600.0);
     std::vector<float> out(in.size());
     unsigned char packet[1500];
     const int n = opus_encode_float(enc, in.data(), 240, packet, sizeof packet);
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_decode_float(dec, packet, n, out.data(), 240, 0), 240);
-    EXPECT_EQ(opus_decoder_get_nb_samples(dec, packet, n), 240);
-}
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_decode_float(dec, packet, n, out.data(), 240, 0), 240));
+    expect(eq(opus_decoder_get_nb_samples(dec, packet, n), 240));
+}};
 
-TEST(Codec, PacketParsingAndPadding) {
+UTest codec_packet_parsing_and_padding{"packet parsing and padding", tag{"codec"}, [] {
     Encoder enc(48000, 1, OPUS_APPLICATION_AUDIO);
     opus_encoder_ctl(enc.st, OPUS_SET_BITRATE(32000));
     auto in = tone(48000, 1, 2880, 800.0);
     std::vector<unsigned char> packet(4000);
     const int n = opus_encode_float(enc.st, in.data(), 2880, packet.data(), 4000);  // 60 ms
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_packet_get_nb_channels(packet.data()), 1);
-    EXPECT_EQ(opus_packet_get_nb_samples(packet.data(), n, 48000), 2880);
-    EXPECT_EQ(opus_packet_get_nb_frames(packet.data(), n), 2880 / opus_packet_get_samples_per_frame(packet.data(), 48000));
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_packet_get_nb_channels(packet.data()), 1));
+    expect(eq(opus_packet_get_nb_samples(packet.data(), n, 48000), 2880));
+    expect(eq(opus_packet_get_nb_frames(packet.data(), n), 2880 / opus_packet_get_samples_per_frame(packet.data(), 48000)));
     unsigned char toc = 0;
     const unsigned char* frames[48];
     opus_int16 sizes[48];
     int offset = 0;
     const int count = opus_packet_parse(packet.data(), n, &toc, frames, sizes, &offset);
-    ASSERT_GT(count, 0);
-    EXPECT_EQ(toc, packet[0]);
-    EXPECT_EQ(count, opus_packet_get_nb_frames(packet.data(), n));
+    expect(fatal(gt(count, 0)));
+    expect(eq(toc, packet[0]));
+    expect(eq(count, opus_packet_get_nb_frames(packet.data(), n)));
     int total = offset;
     for (int i = 0; i < count; ++i) total += sizes[i];
-    EXPECT_LE(total, n);
+    expect(le(total, n));
     // Pad to 3000 bytes, and back.
-    ASSERT_EQ(opus_packet_pad(packet.data(), n, 3000), OPUS_OK);
-    EXPECT_EQ(opus_packet_get_nb_samples(packet.data(), 3000, 48000), 2880);
-    EXPECT_EQ(opus_packet_unpad(packet.data(), 3000), n);
-    EXPECT_EQ(opus_packet_get_bandwidth(packet.data()) >= OPUS_BANDWIDTH_NARROWBAND, true);
+    expect(fatal(eq(opus_packet_pad(packet.data(), n, 3000), OPUS_OK)));
+    expect(eq(opus_packet_get_nb_samples(packet.data(), 3000, 48000), 2880));
+    expect(eq(opus_packet_unpad(packet.data(), 3000), n));
+    expect(eq(opus_packet_get_bandwidth(packet.data()) >= OPUS_BANDWIDTH_NARROWBAND, true));
     unsigned char bad = 0xFF;
-    EXPECT_EQ(opus_packet_get_nb_samples(&bad, 1, 48000), OPUS_INVALID_PACKET);
-}
+    expect(eq(opus_packet_get_nb_samples(&bad, 1, 48000), OPUS_INVALID_PACKET));
+}};
 
-TEST(Codec, Repacketizer) {
+UTest codec_repacketizer{"repacketizer", tag{"codec"}, [] {
     Encoder enc(48000, 1, OPUS_APPLICATION_AUDIO);
     auto in = tone(48000, 1, 1920, 500.0);
     unsigned char a[1500], b[1500], out[3000];
     const int na = opus_encode_float(enc.st, in.data(), 960, a, sizeof a);
     const int nb = opus_encode_float(enc.st, in.data() + 960, 960, b, sizeof b);
     OpusRepacketizer* rp = opus_repacketizer_create();
-    ASSERT_NE(rp, nullptr);
-    EXPECT_EQ(opus_repacketizer_cat(rp, a, na), OPUS_OK);
-    EXPECT_EQ(opus_repacketizer_cat(rp, b, nb), OPUS_OK);
-    EXPECT_EQ(opus_repacketizer_get_nb_frames(rp), 2);
+    expect(fatal(ne(rp, nullptr)));
+    expect(eq(opus_repacketizer_cat(rp, a, na), OPUS_OK));
+    expect(eq(opus_repacketizer_cat(rp, b, nb), OPUS_OK));
+    expect(eq(opus_repacketizer_get_nb_frames(rp), 2));
     const int n = opus_repacketizer_out(rp, out, sizeof out);
-    EXPECT_EQ(opus_packet_get_nb_frames(out, n), 2);
-    EXPECT_EQ(opus_packet_get_nb_samples(out, n, 48000), 1920);
+    expect(eq(opus_packet_get_nb_frames(out, n), 2));
+    expect(eq(opus_packet_get_nb_samples(out, n, 48000), 1920));
     const int first = opus_repacketizer_out_range(rp, 0, 1, out, sizeof out);
-    EXPECT_EQ(opus_packet_get_nb_samples(out, first, 48000), 960);
+    expect(eq(opus_packet_get_nb_samples(out, first, 48000), 960));
     opus_repacketizer_destroy(rp);
-    EXPECT_GT(opus_repacketizer_get_size(), 0);
-}
+    expect(gt(opus_repacketizer_get_size(), 0));
+}};
 
-TEST(Codec, SurroundMultistream) {
+UTest codec_surround_multistream{"surround multistream", tag{"codec"}, [] {
     constexpr int rate = 48000, ch = 6, frame = 960;
     int err = 0, streams = 0, coupled = 0;
     unsigned char mapping[8] = {};
     OpusMSEncoder* enc = opus_multistream_surround_encoder_create(rate, ch, 1, &streams, &coupled, mapping,
                                                                   OPUS_APPLICATION_AUDIO, &err);
-    ASSERT_EQ(err, OPUS_OK);
-    EXPECT_EQ(streams, 4);  // 5.1: L/R and Ls/Rs coupled, C and LFE alone
-    EXPECT_EQ(coupled, 2);
+    expect(fatal(eq(err, OPUS_OK)));
+    expect(eq(streams, 4));  // 5.1: L/R and Ls/Rs coupled, C and LFE alone
+    expect(eq(coupled, 2));
     OpusMSDecoder* dec = opus_multistream_decoder_create(rate, ch, streams, coupled, mapping, &err);
-    ASSERT_EQ(err, OPUS_OK);
+    expect(fatal(eq(err, OPUS_OK)));
     auto in = tone(rate, ch, frame, 220.0);
     std::vector<float> out(in.size());
     unsigned char packet[8000];
     const int n = opus_multistream_encode_float(enc, in.data(), frame, packet, sizeof packet);
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_multistream_decode_float(dec, packet, n, out.data(), frame, 0), frame);
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_multistream_decode_float(dec, packet, n, out.data(), frame, 0), frame));
     // The state of one stream, through the mapped two-argument CTL.
     OpusEncoder* first = nullptr;
-    EXPECT_EQ(opus_multistream_encoder_ctl(enc, OPUS_MULTISTREAM_GET_ENCODER_STATE(0, &first)), OPUS_OK);
-    ASSERT_NE(first, nullptr);
+    expect(eq(opus_multistream_encoder_ctl(enc, OPUS_MULTISTREAM_GET_ENCODER_STATE(0, &first)), OPUS_OK));
+    expect(fatal(ne(first, nullptr)));
     opus_int32 bitrate = 0;
-    EXPECT_EQ(opus_encoder_ctl(first, OPUS_GET_BITRATE(&bitrate)), OPUS_OK);
-    EXPECT_GT(bitrate, 0);
+    expect(eq(opus_encoder_ctl(first, OPUS_GET_BITRATE(&bitrate)), OPUS_OK));
+    expect(gt(bitrate, 0));
     OpusDecoder* second = nullptr;
-    EXPECT_EQ(opus_multistream_decoder_ctl(dec, OPUS_MULTISTREAM_GET_DECODER_STATE(1, &second)), OPUS_OK);
-    EXPECT_NE(second, nullptr);
-    EXPECT_EQ(opus_multistream_packet_pad(packet, n, n + 100, streams), OPUS_OK);
-    EXPECT_EQ(opus_multistream_packet_unpad(packet, n + 100, streams), n);
+    expect(eq(opus_multistream_decoder_ctl(dec, OPUS_MULTISTREAM_GET_DECODER_STATE(1, &second)), OPUS_OK));
+    expect(ne(second, nullptr));
+    expect(eq(opus_multistream_packet_pad(packet, n, n + 100, streams), OPUS_OK));
+    expect(eq(opus_multistream_packet_unpad(packet, n + 100, streams), n));
     opus_multistream_encoder_destroy(enc);
     opus_multistream_decoder_destroy(dec);
-}
+}};
 
-TEST(Codec, AmbisonicsProjection) {
+UTest codec_ambisonics_projection{"ambisonics projection", tag{"codec"}, [] {
     constexpr int rate = 48000, ch = 4, frame = 960;
     int err = 0, streams = 0, coupled = 0;
     OpusProjectionEncoder* enc = opus_projection_ambisonics_encoder_create(rate, ch, 3, &streams, &coupled,
                                                                             OPUS_APPLICATION_AUDIO, &err);
-    ASSERT_EQ(err, OPUS_OK);
+    expect(fatal(eq(err, OPUS_OK)));
     opus_int32 size = 0, gain = 1;
-    ASSERT_EQ(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE(&size)), OPUS_OK);
-    ASSERT_GT(size, 0);
-    EXPECT_EQ(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN(&gain)), OPUS_OK);
+    expect(fatal(eq(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE(&size)), OPUS_OK)));
+    expect(fatal(gt(size, 0)));
+    expect(eq(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN(&gain)), OPUS_OK));
     std::vector<unsigned char> matrix(static_cast<std::size_t>(size));
-    ASSERT_EQ(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX(matrix.data(), size)), OPUS_OK);
+    expect(fatal(eq(opus_projection_encoder_ctl(enc, OPUS_PROJECTION_GET_DEMIXING_MATRIX(matrix.data(), size)), OPUS_OK)));
     OpusProjectionDecoder* dec = opus_projection_decoder_create(rate, ch, streams, coupled, matrix.data(), size, &err);
-    ASSERT_EQ(err, OPUS_OK);
+    expect(fatal(eq(err, OPUS_OK)));
     auto in = tone(rate, ch, frame, 330.0);
     std::vector<float> out(in.size());
     unsigned char packet[8000];
     const int n = opus_projection_encode_float(enc, in.data(), frame, packet, sizeof packet);
-    ASSERT_GT(n, 0);
-    EXPECT_EQ(opus_projection_decode_float(dec, packet, n, out.data(), frame, 0), frame);
+    expect(fatal(gt(n, 0)));
+    expect(eq(opus_projection_decode_float(dec, packet, n, out.data(), frame, 0), frame));
     opus_projection_encoder_destroy(enc);
     opus_projection_decoder_destroy(dec);
-}
+}};
 
-TEST(Codec, SoftClipAndDredWithoutDred) {
+UTest codec_soft_clip_and_dred_without_dred{"soft clip and dred without dred", tag{"codec"}, [] {
     float pcm[4] = {0.5f, 1.5f, -2.0f, 0.25f};
     float memory[1] = {0};
     opus_pcm_soft_clip(pcm, 4, 1, memory);
-    for (float v : pcm) EXPECT_LE(std::fabs(v), 1.0f);
+    for (float v : pcm) expect(le(std::fabs(v), 1.0f));
     // compat.opus is built without DRED (upstream's default): the API is there,
     // and reports it.
     int err = OPUS_OK;
-    EXPECT_EQ(opus_dred_alloc(&err), nullptr);
-    EXPECT_EQ(err, OPUS_UNIMPLEMENTED);
+    expect(eq(opus_dred_alloc(&err), nullptr));
+    expect(eq(err, OPUS_UNIMPLEMENTED));
     Encoder enc(48000, 1, OPUS_APPLICATION_AUDIO);
-    EXPECT_NE(opus_encoder_ctl(enc.st, OPUS_SET_DRED_DURATION(10)), OPUS_OK);
-}
+    expect(ne(opus_encoder_ctl(enc.st, OPUS_SET_DRED_DURATION(10)), OPUS_OK));
+}};
 
 // ── libogg ──────────────────────────────────────────────────────────────────
 
-TEST(Ogg, BitPacker) {
+UTest ogg_bit_packer{"bit packer", tag{"ogg"}, [] {
     oggpack_buffer w;
     oggpack_writeinit(&w);
     oggpack_write(&w, 5, 3);
     oggpack_write(&w, 0x1234, 16);
     oggpack_write(&w, 1, 1);
-    EXPECT_EQ(oggpack_bits(&w), 20);
-    EXPECT_EQ(oggpack_bytes(&w), 3);
+    expect(eq(oggpack_bits(&w), 20));
+    expect(eq(oggpack_bytes(&w), 3));
     oggpack_buffer r;
     oggpack_readinit(&r, oggpack_get_buffer(&w), static_cast<int>(oggpack_bytes(&w)));
-    EXPECT_EQ(oggpack_read(&r, 3), 5);
-    EXPECT_EQ(oggpack_look(&r, 16), 0x1234);
+    expect(eq(oggpack_read(&r, 3), 5));
+    expect(eq(oggpack_look(&r, 16), 0x1234));
     oggpack_adv(&r, 16);
-    EXPECT_EQ(oggpack_read1(&r), 1);
+    expect(eq(oggpack_read1(&r), 1));
     oggpack_writeclear(&w);
     // The big-endian packer.
     oggpackB_writeinit(&w);
     oggpackB_write(&w, 0xA, 4);
-    EXPECT_EQ(oggpackB_get_buffer(&w)[0], 0xA0);
+    expect(eq(oggpackB_get_buffer(&w)[0], 0xA0));
     oggpackB_writeclear(&w);
-}
+}};
 
-TEST(Ogg, PagesThroughTheSyncLayer) {
+UTest ogg_pages_through_the_sync_layer{"pages through the sync layer", tag{"ogg"}, [] {
     auto file = stream(4800);
     ogg_sync_state oy;
-    ASSERT_EQ(ogg_sync_init(&oy), 0);
+    expect(fatal(eq(ogg_sync_init(&oy), 0)));
     char* buffer = ogg_sync_buffer(&oy, static_cast<long>(file.size()));
     std::memcpy(buffer, file.data(), file.size());
-    ASSERT_EQ(ogg_sync_wrote(&oy, static_cast<long>(file.size())), 0);
+    expect(fatal(eq(ogg_sync_wrote(&oy, static_cast<long>(file.size())), 0)));
     ogg_page page;
     int pages = 0, bos = 0, eos = 0;
     ogg_int64_t last = -1;
@@ -503,47 +505,47 @@ TEST(Ogg, PagesThroughTheSyncLayer) {
         ++pages;
         bos += ogg_page_bos(&page) != 0;  // the header-type flags: 0x02, 0x04
         eos += ogg_page_eos(&page) != 0;
-        EXPECT_EQ(ogg_page_serialno(&page), 1234);
-        EXPECT_EQ(ogg_page_version(&page), 0);
+        expect(eq(ogg_page_serialno(&page), 1234));
+        expect(eq(ogg_page_version(&page), 0));
         if (ogg_page_granulepos(&page) >= 0) last = ogg_page_granulepos(&page);
     }
-    EXPECT_GE(pages, 3);
-    EXPECT_EQ(bos, 1);
-    EXPECT_EQ(eos, 1);
+    expect(ge(pages, 3));
+    expect(eq(bos, 1));
+    expect(eq(eos, 1));
     opus_int32 preskip = 0;
     {
         Encoder enc(48000, 2, OPUS_APPLICATION_AUDIO);
         opus_encoder_ctl(enc.st, OPUS_GET_LOOKAHEAD(&preskip));
     }
-    EXPECT_EQ(last, 4800 + preskip);
+    expect(eq(last, 4800 + preskip));
     ogg_sync_clear(&oy);
-}
+}};
 
 // ── opusfile ────────────────────────────────────────────────────────────────
 
-TEST(File, OpenFromMemory) {
+UTest file_open_from_memory{"open from memory", tag{"file"}, [] {
     constexpr int samples = 48000 + 123;  // not whole frames
     auto file = stream(samples);
     OpusHead probe;
-    EXPECT_EQ(op_test(&probe, file.data(), file.size()), 0);
-    EXPECT_EQ(probe.channel_count, 2);
+    expect(eq(op_test(&probe, file.data(), file.size()), 0));
+    expect(eq(probe.channel_count, 2));
     int err = -1;
     OggOpusFile* of = op_open_memory(file.data(), file.size(), &err);
-    ASSERT_NE(of, nullptr);
-    EXPECT_EQ(err, 0);
-    EXPECT_TRUE(op_seekable(of));
-    EXPECT_EQ(op_link_count(of), 1);
-    EXPECT_EQ(op_serialno(of, -1), 1234u);
-    EXPECT_EQ(op_channel_count(of, -1), 2);
-    EXPECT_EQ(op_pcm_total(of, -1), samples);
-    EXPECT_EQ(op_raw_total(of, -1), static_cast<opus_int64>(file.size()));
-    EXPECT_GT(op_bitrate(of, -1), 0);
+    expect(fatal(ne(of, nullptr)));
+    expect(eq(err, 0));
+    expect(op_seekable(of));
+    expect(eq(op_link_count(of), 1));
+    expect(eq(op_serialno(of, -1), 1234u));
+    expect(eq(op_channel_count(of, -1), 2));
+    expect(eq(op_pcm_total(of, -1), samples));
+    expect(eq(op_raw_total(of, -1), static_cast<opus_int64>(file.size())));
+    expect(gt(op_bitrate(of, -1), 0));
     const OpusHead* head = op_head(of, 0);
-    ASSERT_NE(head, nullptr);
-    EXPECT_EQ(head->version, 1);
-    EXPECT_EQ(head->input_sample_rate, 48000u);
-    EXPECT_EQ(head->mapping_family, 0);
-    EXPECT_EQ(opus_granule_sample(head, head->pre_skip + 10), 10);
+    expect(fatal(ne(head, nullptr)));
+    expect(eq(head->version, 1));
+    expect(eq(head->input_sample_rate, 48000u));
+    expect(eq(head->mapping_family, 0));
+    expect(eq(opus_granule_sample(head, head->pre_skip + 10), 10));
 
     std::vector<float> pcm(5760 * 2);
     long total = 0;
@@ -551,153 +553,153 @@ TEST(File, OpenFromMemory) {
     for (;;) {
         const int n = op_read_float(of, pcm.data(), static_cast<int>(pcm.size()), &link);
         if (n <= 0) {
-            EXPECT_EQ(n, 0);
+            expect(eq(n, 0));
             break;
         }
-        EXPECT_EQ(link, 0);
+        expect(eq(link, 0));
         total += n;
     }
-    EXPECT_EQ(total, samples);
-    EXPECT_EQ(op_read_float(of, pcm.data(), static_cast<int>(pcm.size()), nullptr), 0);  // OP_EOF is 0 here
+    expect(eq(total, samples));
+    expect(eq(op_read_float(of, pcm.data(), static_cast<int>(pcm.size()), nullptr), 0));  // OP_EOF is 0 here
 
-    EXPECT_EQ(op_pcm_seek(of, 24000), 0);
-    EXPECT_EQ(op_pcm_tell(of), 24000);
+    expect(eq(op_pcm_seek(of, 24000), 0));
+    expect(eq(op_pcm_tell(of), 24000));
     opus_int16 s16[5760 * 2];
     const int n = op_read_stereo(of, s16, 5760 * 2);
-    EXPECT_GT(n, 0);
-    EXPECT_EQ(op_pcm_tell(of), 24000 + n);
-    EXPECT_EQ(op_raw_seek(of, 0), 0);
-    EXPECT_GT(op_read(of, s16, 5760 * 2, nullptr), 0);
-    EXPECT_EQ(op_pcm_seek(of, samples + 1), OP_EINVAL);
+    expect(gt(n, 0));
+    expect(eq(op_pcm_tell(of), 24000 + n));
+    expect(eq(op_raw_seek(of, 0), 0));
+    expect(gt(op_read(of, s16, 5760 * 2, nullptr), 0));
+    expect(eq(op_pcm_seek(of, samples + 1), OP_EINVAL));
     op_free(of);
-    EXPECT_EQ(op_open_memory(file.data(), 10, &err), nullptr);
-    EXPECT_NE(err, 0);
-}
+    expect(eq(op_open_memory(file.data(), 10, &err), nullptr));
+    expect(ne(err, 0));
+}};
 
-TEST(File, TagsGainsAndPictures) {
+UTest file_tags_gains_and_pictures{"tags gains and pictures", tag{"file"}, [] {
     auto file = stream(9600);
     int err = 0;
     OggOpusFile* of = op_open_memory(file.data(), file.size(), &err);
-    ASSERT_NE(of, nullptr);
+    expect(fatal(ne(of, nullptr)));
     const OpusTags* tags = op_tags(of, -1);
-    ASSERT_NE(tags, nullptr);
-    EXPECT_STREQ(tags->vendor, "opus-m api_test");
-    EXPECT_EQ(tags->comments, 4);
-    EXPECT_STREQ(opus_tags_query(tags, "title", 0), "A440");  // tag names are case-insensitive
-    EXPECT_EQ(opus_tags_query_count(tags, "ARTIST"), 1);
-    EXPECT_EQ(opus_tags_query(tags, "ALBUM", 0), nullptr);
+    expect(fatal(ne(tags, nullptr)));
+    expect(eq(std::string_view{tags->vendor}, "opus-m api_test"));
+    expect(eq(tags->comments, 4));
+    expect(eq(std::string_view{opus_tags_query(tags, "title", 0)}, "A440"));  // tag names are case-insensitive
+    expect(eq(opus_tags_query_count(tags, "ARTIST"), 1));
+    expect(eq(opus_tags_query(tags, "ALBUM", 0), nullptr));
     int gain = 0;
-    EXPECT_EQ(opus_tags_get_track_gain(tags, &gain), 0);
-    EXPECT_EQ(gain, -256);
-    EXPECT_EQ(opus_tags_get_album_gain(tags, &gain), OP_FALSE);
-    EXPECT_EQ(opus_tagcompare("TITLE", "title=x"), 0);
-    EXPECT_EQ(opus_tagncompare("TITLE", 5, "TITLE=x"), 0);
-    EXPECT_NE(opus_tagncompare("TIT", 3, "TITLE=x"), 0);  // the name must end at the '='
+    expect(eq(opus_tags_get_track_gain(tags, &gain), 0));
+    expect(eq(gain, -256));
+    expect(eq(opus_tags_get_album_gain(tags, &gain), OP_FALSE));
+    expect(eq(opus_tagcompare("TITLE", "title=x"), 0));
+    expect(eq(opus_tagncompare("TITLE", 5, "TITLE=x"), 0));
+    expect(ne(opus_tagncompare("TIT", 3, "TITLE=x"), 0));  // the name must end at the '='
 
     OpusPictureTag pic;
     opus_picture_tag_init(&pic);
     const char* block = opus_tags_query(tags, "METADATA_BLOCK_PICTURE", 0);
-    ASSERT_NE(block, nullptr);
-    ASSERT_EQ(opus_picture_tag_parse(&pic, block), 0);
-    EXPECT_EQ(pic.type, 3);
-    EXPECT_STREQ(pic.mime_type, "image/png");
-    EXPECT_STREQ(pic.description, "cover");
-    EXPECT_EQ(pic.format, OP_PIC_FORMAT_PNG);
-    EXPECT_EQ(pic.width, 1u);
-    EXPECT_EQ(pic.height, 1u);
+    expect(fatal(ne(block, nullptr)));
+    expect(fatal(eq(opus_picture_tag_parse(&pic, block), 0)));
+    expect(eq(pic.type, 3));
+    expect(eq(std::string_view{pic.mime_type}, "image/png"));
+    expect(eq(std::string_view{pic.description}, "cover"));
+    expect(eq(pic.format, OP_PIC_FORMAT_PNG));
+    expect(eq(pic.width, 1u));
+    expect(eq(pic.height, 1u));
     opus_picture_tag_clear(&pic);
 
     // Tags of one's own, from a copy of the stream's. (opus_tags_copy reads the
     // source's vendor string, which opus_tags_init leaves null: in 0.12 a copy
     // of freshly initialised tags dereferences it.)
     OpusTags mine;
-    ASSERT_EQ(opus_tags_copy(&mine, tags), 0);
-    EXPECT_STREQ(mine.vendor, "opus-m api_test");
-    EXPECT_EQ(opus_tags_add(&mine, "GENRE", "Test"), 0);
-    EXPECT_EQ(opus_tags_add_comment(&mine, "COMMENT=hello"), 0);
-    EXPECT_EQ(mine.comments, 6);
+    expect(fatal(eq(opus_tags_copy(&mine, tags), 0)));
+    expect(eq(std::string_view{mine.vendor}, "opus-m api_test"));
+    expect(eq(opus_tags_add(&mine, "GENRE", "Test"), 0));
+    expect(eq(opus_tags_add_comment(&mine, "COMMENT=hello"), 0));
+    expect(eq(mine.comments, 6));
     const unsigned char text[] = {2, 3};
-    EXPECT_EQ(opus_tags_set_binary_suffix(&mine, text, 2), OP_EINVAL);  // binary data starts with a 1 bit
+    expect(eq(opus_tags_set_binary_suffix(&mine, text, 2), OP_EINVAL));  // binary data starts with a 1 bit
     const unsigned char suffix[] = {1, 2, 3};
-    EXPECT_EQ(opus_tags_set_binary_suffix(&mine, suffix, 3), 0);
+    expect(eq(opus_tags_set_binary_suffix(&mine, suffix, 3), 0));
     OpusTags copy;
-    EXPECT_EQ(opus_tags_copy(&copy, &mine), 0);
-    EXPECT_STREQ(opus_tags_query(&copy, "genre", 0), "Test");
+    expect(eq(opus_tags_copy(&copy, &mine), 0));
+    expect(eq(std::string_view{opus_tags_query(&copy, "genre", 0)}, "Test"));
     int length = -1;
     const unsigned char* data = opus_tags_get_binary_suffix(&copy, &length);
-    ASSERT_NE(data, nullptr);
-    EXPECT_EQ(length, 3);
-    EXPECT_EQ(data[2], 3);
+    expect(fatal(ne(data, nullptr)));
+    expect(eq(length, 3));
+    expect(eq(data[2], 3));
     opus_tags_clear(&copy);
     opus_tags_clear(&mine);
     OpusTags empty;
     opus_tags_init(&empty);
-    EXPECT_EQ(empty.comments, 0);
+    expect(eq(empty.comments, 0));
     opus_tags_clear(&empty);
 
     // A gain offset and no dithering change the 16-bit output, not its length.
-    EXPECT_EQ(op_set_gain_offset(of, OP_ABSOLUTE_GAIN, -6 * 256), 0);
+    expect(eq(op_set_gain_offset(of, OP_ABSOLUTE_GAIN, -6 * 256), 0));
     op_set_dither_enabled(of, 0);
     opus_int16 s16[5760 * 2];
-    EXPECT_GT(op_read_stereo(of, s16, 5760 * 2), 0);
-    EXPECT_EQ(op_set_gain_offset(of, 12345, 0), OP_EINVAL);
+    expect(gt(op_read_stereo(of, s16, 5760 * 2), 0));
+    expect(eq(op_set_gain_offset(of, 12345, 0), OP_EINVAL));
     op_free(of);
-}
+}};
 
-TEST(File, HeaderAndTagPackets) {
+UTest file_header_and_tag_packets{"header and tag packets", tag{"file"}, [] {
     const unsigned char head[19] = {'O', 'p', 'u', 's', 'H', 'e', 'a', 'd', 1, 2, 0x38, 0x01, 0x80, 0xBB, 0, 0, 0, 0, 0};
     OpusHead h;
-    ASSERT_EQ(opus_head_parse(&h, head, sizeof head), 0);
-    EXPECT_EQ(h.channel_count, 2);
-    EXPECT_EQ(h.pre_skip, 312u);
-    EXPECT_EQ(h.input_sample_rate, 48000u);
-    EXPECT_EQ(opus_head_parse(&h, head, 10), OP_EBADHEADER);
+    expect(fatal(eq(opus_head_parse(&h, head, sizeof head), 0)));
+    expect(eq(h.channel_count, 2));
+    expect(eq(h.pre_skip, 312u));
+    expect(eq(h.input_sample_rate, 48000u));
+    expect(eq(opus_head_parse(&h, head, 10), OP_EBADHEADER));
     const unsigned char tags[] = {'O', 'p', 'u', 's', 'T', 'a', 'g', 's', 1, 0, 0, 0, 'v', 1, 0, 0, 0, 3, 0, 0, 0, 'A', '=', 'b'};
     OpusTags t;
-    ASSERT_EQ(opus_tags_parse(&t, tags, sizeof tags), 0);
-    EXPECT_STREQ(t.vendor, "v");
-    EXPECT_STREQ(opus_tags_query(&t, "A", 0), "b");
+    expect(fatal(eq(opus_tags_parse(&t, tags, sizeof tags), 0)));
+    expect(eq(std::string_view{t.vendor}, "v"));
+    expect(eq(std::string_view{opus_tags_query(&t, "A", 0)}, "b"));
     opus_tags_clear(&t);
-}
+}};
 
-TEST(File, ChainedLinks) {
+UTest file_chained_links{"chained links", tag{"file"}, [] {
     std::vector<unsigned char> file;
     link(file, 11, 1, 9600, 0, {"TITLE=one"}, 440.0);
     link(file, 22, 2, 4800, 256, {"TITLE=two"}, 660.0);
     int err = 0;
     OggOpusFile* of = op_open_memory(file.data(), file.size(), &err);
-    ASSERT_NE(of, nullptr);
-    EXPECT_EQ(op_link_count(of), 2);
-    EXPECT_EQ(op_serialno(of, 0), 11u);
-    EXPECT_EQ(op_serialno(of, 1), 22u);
-    EXPECT_EQ(op_channel_count(of, 0), 1);
-    EXPECT_EQ(op_channel_count(of, 1), 2);
-    EXPECT_EQ(op_pcm_total(of, 0), 9600);
-    EXPECT_EQ(op_pcm_total(of, 1), 4800);
-    EXPECT_EQ(op_pcm_total(of, -1), 14400);
-    EXPECT_STREQ(opus_tags_query(op_tags(of, 1), "TITLE", 0), "two");
-    EXPECT_EQ(op_head(of, 1)->output_gain, 256);
+    expect(fatal(ne(of, nullptr)));
+    expect(eq(op_link_count(of), 2));
+    expect(eq(op_serialno(of, 0), 11u));
+    expect(eq(op_serialno(of, 1), 22u));
+    expect(eq(op_channel_count(of, 0), 1));
+    expect(eq(op_channel_count(of, 1), 2));
+    expect(eq(op_pcm_total(of, 0), 9600));
+    expect(eq(op_pcm_total(of, 1), 4800));
+    expect(eq(op_pcm_total(of, -1), 14400));
+    expect(eq(std::string_view{opus_tags_query(op_tags(of, 1), "TITLE", 0)}, "two"));
+    expect(eq(op_head(of, 1)->output_gain, 256));
     // Stereo downmixing reads both links as one stereo stream.
     std::vector<float> pcm(5760 * 2);
     long total = 0;
     for (int n; (n = op_read_float_stereo(of, pcm.data(), static_cast<int>(pcm.size()))) > 0;) {
         total += n;
-        EXPECT_GE(op_current_link(of), 0);
+        expect(ge(op_current_link(of), 0));
     }
-    EXPECT_EQ(total, 14400);
+    expect(eq(total, 14400));
     op_free(of);
-}
+}};
 
-TEST(File, CallbacksAndDecodeCallback) {
+UTest file_callbacks_and_decode_callback{"callbacks and decode callback", tag{"file"}, [] {
     auto file = stream(9600);
     OpusFileCallbacks cb{};
     void* source = op_mem_stream_create(&cb, file.data(), file.size());
-    ASSERT_NE(source, nullptr);
-    ASSERT_NE(cb.read, nullptr);
+    expect(fatal(ne(source, nullptr)));
+    expect(fatal(ne(cb.read, nullptr)));
     int err = 0;
     OggOpusFile* of = op_test_callbacks(source, &cb, nullptr, 0, &err);
-    ASSERT_NE(of, nullptr);
-    EXPECT_EQ(op_test_open(of), 0);
+    expect(fatal(ne(of, nullptr)));
+    expect(eq(op_test_open(of), 0));
     // The application decodes each packet itself, here into floats.
     struct Count {
         int calls = 0;
@@ -708,8 +710,8 @@ TEST(File, CallbacksAndDecodeCallback) {
         auto* c = static_cast<Count*>(ctx);
         ++c->calls;
         c->samples += nsamples;
-        EXPECT_EQ(nchannels, 2);
-        EXPECT_EQ(li, 0);
+        expect(eq(nchannels, 2));
+        expect(eq(li, 0));
         if (format != OP_DEC_FORMAT_FLOAT) return OP_DEC_USE_DEFAULT;
         const int n = opus_multistream_decode_float(dec, op->packet, op->bytes, static_cast<float*>(pcm), nsamples, 0);
         return n == nsamples ? 0 : OP_EBADPACKET;
@@ -718,12 +720,12 @@ TEST(File, CallbacksAndDecodeCallback) {
     std::vector<float> pcm(5760 * 2);
     long total = 0;
     for (int n; (n = op_read_float(of, pcm.data(), static_cast<int>(pcm.size()), nullptr)) > 0;) total += n;
-    EXPECT_EQ(total, 9600);
-    EXPECT_GT(count.calls, 0);
+    expect(eq(total, 9600));
+    expect(gt(count.calls, 0));
     op_free(of);
-}
+}};
 
-TEST(File, OpenAFile) {
+UTest file_open_a_file{"open a file", tag{"file"}, [] {
     auto file = stream(4800);
     const auto path = std::filesystem::temp_directory_path() / "opus-m-api-test.opus";
     {
@@ -732,25 +734,25 @@ TEST(File, OpenAFile) {
     }
     int err = 0;
     OggOpusFile* of = op_open_file(path.string().c_str(), &err);
-    ASSERT_NE(of, nullptr) << err;
-    EXPECT_EQ(op_pcm_total(of, -1), 4800);
-    EXPECT_EQ(op_raw_tell(of) > 0, true);
+    expect(fatal(ne(of, nullptr))) << err;
+    expect(eq(op_pcm_total(of, -1), 4800));
+    expect(eq(op_raw_tell(of) > 0, true));
     op_free(of);
     OpusFileCallbacks cb{};
     void* fp = op_fopen(&cb, path.string().c_str(), "rb");
-    ASSERT_NE(fp, nullptr);
+    expect(fatal(ne(fp, nullptr)));
     of = op_open_callbacks(fp, &cb, nullptr, 0, &err);
-    ASSERT_NE(of, nullptr);
-    EXPECT_EQ(op_pcm_total(of, -1), 4800);
-    EXPECT_EQ(op_bitrate_instant(of), OP_FALSE);  // nothing decoded yet
+    expect(fatal(ne(of, nullptr)));
+    expect(eq(op_pcm_total(of, -1), 4800));
+    expect(eq(op_bitrate_instant(of), OP_FALSE));  // nothing decoded yet
     op_free(of);
     of = op_test_file(path.string().c_str(), &err);
-    ASSERT_NE(of, nullptr);
+    expect(fatal(ne(of, nullptr)));
     op_free(of);
     of = op_test_memory(file.data(), file.size(), &err);
-    ASSERT_NE(of, nullptr);
+    expect(fatal(ne(of, nullptr)));
     op_free(of);
     std::filesystem::remove(path);
-    EXPECT_EQ(op_open_file("/nonexistent/opus-m.opus", &err), nullptr);
-    EXPECT_EQ(err, OP_EFAULT);
-}
+    expect(eq(op_open_file("/nonexistent/opus-m.opus", &err), nullptr));
+    expect(eq(err, OP_EFAULT));
+}};

@@ -8,6 +8,9 @@
 
 import std;
 import mcpplibs.mwrap.concurrentqueue;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using moodycamel::BlockingConcurrentQueue;
 using moodycamel::ConcurrentQueue;
@@ -350,7 +353,7 @@ void Details_AdaptedHelpers() {
 
 }  // namespace
 
-int main() {
+UTest concurrentqueue_api_test{"the concurrentqueue api", tag{"api"}, [] {
     check::run("ConcurrentQueue.MpmcImplicitProducers", ConcurrentQueue_MpmcImplicitProducers);
     check::run("ConcurrentQueue.MpmcTokensAndBulk", ConcurrentQueue_MpmcTokensAndBulk);
     check::run("ConcurrentQueue.TryEnqueueIsBounded", ConcurrentQueue_TryEnqueueIsBounded);
@@ -362,5 +365,5 @@ int main() {
     check::run("BlockingConcurrentQueue.TimedWaits", BlockingConcurrentQueue_TimedWaits);
     check::run("LightweightSemaphore.SignalWaitAndTimeouts", LightweightSemaphore_SignalWaitAndTimeouts);
     check::run("Details.AdaptedHelpers", Details_AdaptedHelpers);
-    return check::result();
-}
+    expect(!(check::result()));
+}};

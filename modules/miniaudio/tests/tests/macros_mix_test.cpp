@@ -10,10 +10,12 @@
 //   - each compatibility type is the type its macro names, and each
 //     compatibility function the very function its macro names.
 #include <mwrap/miniaudio/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.miniaudio;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::miniaudio::macros;
 
@@ -193,16 +195,16 @@ static_assert(std::is_same_v<m::ma_resource_manager_job, raw_type_ma_resource_ma
 static_assert(std::is_same_v<m::ma_resource_manager_job_queue_config, raw_type_ma_resource_manager_job_queue_config>);
 static_assert(std::is_same_v<m::ma_resource_manager_job_queue, raw_type_ma_resource_manager_job_queue>);
 
-TEST(MacrosMix, CompatibilityFunctionsAreTheFunctions) {
-    EXPECT_EQ(&m::ma_resource_manager_job_init, raw_ma_resource_manager_job_init);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_config_init, raw_ma_resource_manager_job_queue_config_init);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_get_heap_size, raw_ma_resource_manager_job_queue_get_heap_size);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_init_preallocated, raw_ma_resource_manager_job_queue_init_preallocated);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_init, raw_ma_resource_manager_job_queue_init);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_uninit, raw_ma_resource_manager_job_queue_uninit);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_post, raw_ma_resource_manager_job_queue_post);
-    EXPECT_EQ(&m::ma_resource_manager_job_queue_next, raw_ma_resource_manager_job_queue_next);
-}
+UTest macros_mix_compatibility_functions_are_the_functions{"compatibility functions are the functions", tag{"macros mix"}, [] {
+    expect(eq(&m::ma_resource_manager_job_init, raw_ma_resource_manager_job_init));
+    expect(eq(&m::ma_resource_manager_job_queue_config_init, raw_ma_resource_manager_job_queue_config_init));
+    expect(eq(&m::ma_resource_manager_job_queue_get_heap_size, raw_ma_resource_manager_job_queue_get_heap_size));
+    expect(eq(&m::ma_resource_manager_job_queue_init_preallocated, raw_ma_resource_manager_job_queue_init_preallocated));
+    expect(eq(&m::ma_resource_manager_job_queue_init, raw_ma_resource_manager_job_queue_init));
+    expect(eq(&m::ma_resource_manager_job_queue_uninit, raw_ma_resource_manager_job_queue_uninit));
+    expect(eq(&m::ma_resource_manager_job_queue_post, raw_ma_resource_manager_job_queue_post));
+    expect(eq(&m::ma_resource_manager_job_queue_next, raw_ma_resource_manager_job_queue_next));
+}};
 #pragma pop_macro("ma_resource_manager_job_queue_next")
 #pragma pop_macro("ma_resource_manager_job_queue_post")
 #pragma pop_macro("ma_resource_manager_job_queue_uninit")

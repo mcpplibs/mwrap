@@ -64,7 +64,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 图像与音频编解码、内存与并发、数学与几何、脚本、系统），不是应用；仍在维护，许可证与 Apache-2.0 的封装兼容。
 
 怎样添加：先开 issue（"添加库"表单），再提关闭它的 PR，一个 PR 一个库。作者至少人工审核一次全部内容，无论谁写的，在本地运行测试，
-并留言说明；PR 模板列出这条留言要确认的事项。用 agent 时，agent 负责准备 PR 并告诉作者要审核什么，审核和留言是作者的事。
+并留言说明；PR 模板列出这条留言要确认的事项。用 agent 时，agent 负责准备 PR 并告诉作者要审核什么，审核和留言是作者的事。内置库的提交者是该库的准维护者；成为维护者要经过[申请](maintainers.md#申请)。
 
 同一个清单里既有集合、又有被列出的库的 `mcpplibs.mwrap.<lib>` 包时，两个键里要有一个加引号（`"mcpplibs.mwrap" = { ... }`），
 因为 TOML 不能让同一个名字既是值又是表；其余情况都不加引号。
@@ -78,6 +78,24 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 - 这些封装此后在本仓库维护，通过集合交付给使用者；
 - 一个程序不能同时链接集合的 `mcpplibs.mwrap.<lib>` 和同名的旧包：同名的两个模块会被拒绝。程序从旧包换到集合的
   feature 要一步换完。
+
+## compat 描述符
+
+内置库运行在 `compat.<lib>` 上，它是索引里的一个包。集合需要的 compat 包的描述符（feature 的 `[feature-deps]`、测试工程和模板
+用到的，以及这些描述符依赖的）写在本仓库的 [`mcpp/index/pkgs/compat/<名>.lua`](../../mcpp/index/README.md)，mcpp-index 在
+`pkgs/mwrap-compat/` 下提供它们的一份拷贝。
+
+- **一个身份。** 包在任何地方都是 `compat.<名>`：不加前缀，也没有集合自己的命名空间。同一个库有两个身份，会让一个程序里
+  出现两份实现。
+- **在这里写。** 这些包的问题和 PR 都提到本仓库；mcpp-index 里的拷贝不手改（它的 `tools/mwrap-compat/SYNC.toml` 记录目录的哈希，那边有 lint 守着）。
+  通常改动先到这里，随下一个 mwrap 版本进入 mcpp-index；仓库管理员在特殊情况下可以直接改那边的拷贝，之后同样的改动也要
+  做到这里（[贡献](contributing.md#把-mwrap-新版本提交到-mcpp-index)）。
+- **没有自动更新。** 这里的描述符不带 `extensions.autoupdate`：版本随集合的锁定版本手动移动，mcpp-index 里没有东西会改它。
+  所以从 mcpp-index 接管一个包，意味着放弃它的更新机器人，逐个包决定。
+- **闭合。** 本仓库的测试把 `compat` 重定向到 `mcpp/index`（`[indices]`），测的就是发布出去的描述符。重定向会遮住整个命名空间，
+  所以工程解析到的所有包都要在那里；`tools/compat_index.py check` 管着这一点。
+- **有测试。** 在这里新写的描述符有头文件测试（`modules/<lib>/tests/tests/compat/`）；从 mcpp-index 接管的
+  （`mcpp/index/owned.toml`）可以没有。
 
 ## 给 agent 用
 
@@ -109,7 +127,9 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 
 | 角色 | 负责 | 记录在 |
 |---|---|---|
-| 仓库维护者 | 规范、工具、CI、收录裁定、发布 | [maintainers.md](../maintainers.md) |
-| 封装维护者 | 一个内置库 | 名单中该库的 `maintainers` |
+| 仓库维护者 | 规范、工具、CI、收录裁定、发布；没有其他维护者的库 | [maintainers.md](maintainers.md) |
+| 提交者 | 一个 PR，以及作者对它的确认 | 该 PR |
+| 准维护者 | 一个内置库，从库加入的那天起（默认是提交者） | 名单中该库的 `associate-maintainers` |
+| 维护者 | 一个内置库，并负责评审对它的改动；经申请获得 | 名单中该库的 `maintainers` |
 | 独立仓库维护者 | 一个独立仓库 | 该仓库 |
 | 上游 | 库本身 | 名单中的名称、版本、主页和上游记录；只是标识，不代表上游背书 |

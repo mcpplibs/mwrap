@@ -4,10 +4,12 @@
 // header's macro is defined it expands even inside a qualified name, so
 // `macros::LUA_OK` is only reachable with the macro set aside.
 #include <mwrap/lua/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.lua;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 constexpr int raw_ok = LUA_OK, raw_registry = LUA_REGISTRYINDEX;
@@ -29,15 +31,15 @@ static_assert(mcpplibs::mwrap::lua::macros::LUA_REGISTRYINDEX == raw_registry);
 #pragma pop_macro("LUA_REGISTRYINDEX")
 #pragma pop_macro("LUA_OK")
 
-TEST(HeaderMix, SameEntities) {
+UTest header_mix_same_entities{"same entities", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::lua_gettop), int (*)(lua_State*)>);
     static_assert(std::is_same_v<luaL_Reg, ::luaL_Reg>);
     lua_State* L = luaL_newstate();
     lua_pushcfunction(L, checked);  // the macro again
     lua_setglobal(L, "checked");
-    EXPECT_EQ(luaL_dostring(L, "return checked(4)"), LUA_OK);
-    EXPECT_EQ(lua_tointeger(L, -1), 40);
-    EXPECT_NE(luaL_dostring(L, "return checked(-1)"), LUA_OK);
-    EXPECT_NE(std::string(lua_tostring(L, -1)).find("must be positive"), std::string::npos);
+    expect(eq(luaL_dostring(L, "return checked(4)"), LUA_OK));
+    expect(eq(lua_tointeger(L, -1), 40));
+    expect(ne(luaL_dostring(L, "return checked(-1)"), LUA_OK));
+    expect(ne(std::string(lua_tostring(L, -1)).find("must be positive"), std::string::npos));
     lua_close(L);
-}
+}};

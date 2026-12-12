@@ -3,6 +3,9 @@
 // built with MBEDTLS_SELF_TEST_C, and say so otherwise.
 import std;
 import mcpplibs.mwrap.mbedtls;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 void* volatile sink;
@@ -13,8 +16,7 @@ void link(F*... f)
 }
 } // namespace
 
-int main()
-{
+UTest mbedtls_linked{"the mbedtls linked", tag{"linked"}, [] {
     link(&mbedtls_sha256_init, &mbedtls_sha256_free, &mbedtls_sha256_clone, &mbedtls_sha256_starts,
          &mbedtls_sha256_update, &mbedtls_sha256_finish, &mbedtls_sha256,
          &mbedtls_sha512_init, &mbedtls_sha512_free, &mbedtls_sha512_clone, &mbedtls_sha512_starts,
@@ -39,5 +41,4 @@ int main()
     std::println("ok   every exported function linked (the library was built without MBEDTLS_SELF_TEST_C: "
                  "the self-test functions are declared but not provided)");
 #endif
-    return 0;
-}
+}};

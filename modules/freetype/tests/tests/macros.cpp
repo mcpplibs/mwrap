@@ -3,6 +3,9 @@
 // computation macros are constexpr functions with the macros' results.
 import std;
 import mcpplibs.mwrap.freetype;  // re-exports mcpplibs.mwrap.freetype.macros
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::freetype::macros;
 
@@ -74,4 +77,5 @@ static_assert(m::FTC_IMAGE_TYPE_COMPARE(&a, &b) && !m::FTC_IMAGE_TYPE_COMPARE(&a
 constexpr FT_ListRec empty_list{};
 static_assert(m::FT_IS_EMPTY(empty_list));
 
-int main() { return m::FT_LOAD_TARGET_MODE(m::FT_LOAD_TARGET_MONO) == FT_RENDER_MODE_MONO ? 0 : 1; }
+UTest freetype_macros{"the freetype macros", tag{"macros"}, [] { expect(m::FT_LOAD_TARGET_MODE(m::FT_LOAD_TARGET_MONO) == FT_RENDER_MODE_MONO); 
+}};

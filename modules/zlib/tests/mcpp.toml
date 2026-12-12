@@ -6,6 +6,13 @@ version = "0.0.0"
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["zlib"] }
 
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
 [test]
 # Not the nested projects' sources: each is a test project of its own.
 discover = ["tests/*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

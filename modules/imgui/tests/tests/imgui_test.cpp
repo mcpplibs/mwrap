@@ -1,27 +1,29 @@
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.imgui.core;
+import mcpplibs.mtest;
 
-TEST(ImGuiCoreModuleTest, ExposesVersion) {
+using namespace mcpplibs::mtest;
+
+UTest im_gui_core_module_test_exposes_version{"exposes version", tag{"im gui core module test"}, [] {
     const char* version = ImGui::GetVersion();
-    ASSERT_NE(version, nullptr);
-    EXPECT_FALSE(std::string_view(version).empty());
-}
+    expect(fatal(ne(version, nullptr)));
+    expect(!(std::string_view(version).empty()));
+}};
 
-TEST(ImGuiCoreModuleTest, CreatesAndDestroysContext) {
+UTest im_gui_core_module_test_creates_and_destroys_context{"creates and destroys context", tag{"im gui core module test"}, [] {
     ImGuiContext* context = ImGui::CreateContext();
-    ASSERT_NE(context, nullptr);
+    expect(fatal(ne(context, nullptr)));
 
     ImGui::SetCurrentContext(context);
-    EXPECT_EQ(ImGui::GetCurrentContext(), context);
+    expect(eq(ImGui::GetCurrentContext(), context));
 
     ImGui::DestroyContext(context);
-}
+}};
 
-TEST(ImGuiCoreModuleTest, ExposesFrameAndWidgetApi) {
+UTest im_gui_core_module_test_exposes_frame_and_widget_api{"exposes frame and widget api", tag{"im gui core module test"}, [] {
     ImGuiContext* context = ImGui::CreateContext();
-    ASSERT_NE(context, nullptr);
+    expect(fatal(ne(context, nullptr)));
     ImGui::SetCurrentContext(context);
 
     ImGuiIO& io = ImGui::GetIO();
@@ -30,20 +32,20 @@ TEST(ImGuiCoreModuleTest, ExposesFrameAndWidgetApi) {
     int fontWidth = 0;
     int fontHeight = 0;
     io.Fonts->GetTexDataAsRGBA32(&fontPixels, &fontWidth, &fontHeight);
-    ASSERT_NE(fontPixels, nullptr);
-    EXPECT_GT(fontWidth, 0);
-    EXPECT_GT(fontHeight, 0);
+    expect(fatal(ne(fontPixels, nullptr)));
+    expect(gt(fontWidth, 0));
+    expect(gt(fontHeight, 0));
 
     ImGui::NewFrame();
     bool open = true;
-    EXPECT_TRUE(ImGui::Begin("mcpp imgui", &open));
-    EXPECT_FALSE(ImGui::Button("button"));
+    expect(ImGui::Begin("mcpp imgui", &open));
+    expect(!(ImGui::Button("button")));
     ImGui::TextUnformatted("hello");
     ImGui::End();
     ImGui::Render();
 
     ImDrawData* drawData = ImGui::GetDrawData();
-    ASSERT_NE(drawData, nullptr);
+    expect(fatal(ne(drawData, nullptr)));
 
     ImGui::DestroyContext(context);
-}
+}};

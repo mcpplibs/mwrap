@@ -40,6 +40,9 @@ inline constexpr auto value_ZSTD_VERSION_STRING = (ZSTD_VERSION_STRING);
 
 import std;
 import mcpplibs.mwrap.zstd.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::zstd::macros;
 
@@ -53,8 +56,7 @@ bool same(A a, B b)
         return a == b;
 }
 
-int main()
-{
+UTest zstd_macros{"the zstd macros", tag{"macros"}, [] {
     int differ = 0;
     if (!same(m::ZSTD_BLOCKSIZELOG_MAX, header::value_ZSTD_BLOCKSIZELOG_MAX)) { std::println("FAIL ZSTD_BLOCKSIZELOG_MAX"); ++differ; }
     if (!same(m::ZSTD_BLOCKSIZE_MAX, header::value_ZSTD_BLOCKSIZE_MAX)) { std::println("FAIL ZSTD_BLOCKSIZE_MAX"); ++differ; }
@@ -72,5 +74,5 @@ int main()
     if (!same(m::ZSTD_VERSION_RELEASE, header::value_ZSTD_VERSION_RELEASE)) { std::println("FAIL ZSTD_VERSION_RELEASE"); ++differ; }
     if (!same(m::ZSTD_VERSION_STRING, header::value_ZSTD_VERSION_STRING)) { std::println("FAIL ZSTD_VERSION_STRING"); ++differ; }
     std::println("15 constants and 0 types compared, {} differ", differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

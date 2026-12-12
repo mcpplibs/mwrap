@@ -5,11 +5,13 @@
 // features, chunks), WebPMux (ICC and EXIF chunks on a still image, an
 // animation assembled frame by frame), the error paths; and the assembled
 // animation's bytes, pinned like tests/determinism_test.cpp's.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.libwebp.demux;  // re-exports mcpplibs.mwrap.libwebp
 import mcpplibs.mwrap.libwebp.mux;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace mcpplibs::mwrap::libwebp;  // the adapted static inline API
 namespace macros = mcpplibs::mwrap::libwebp::macros;
@@ -75,176 +77,176 @@ std::vector<std::uint8_t> animate(bool lossless, float quality) {
 
 }  // namespace
 
-TEST(Anim, Versions) {
-    EXPECT_EQ(WebPGetDemuxVersion(), 0x010500);
-    EXPECT_EQ(WebPGetMuxVersion(), 0x010500);
-    EXPECT_EQ(macros::WEBP_DEMUX_ABI_VERSION, 0x0107);
-    EXPECT_EQ(macros::WEBP_MUX_ABI_VERSION, 0x0109);
-}
+UTest anim_versions{"versions", tag{"anim"}, [] {
+    expect(eq(WebPGetDemuxVersion(), 0x010500));
+    expect(eq(WebPGetMuxVersion(), 0x010500));
+    expect(eq(macros::WEBP_DEMUX_ABI_VERSION, 0x0107));
+    expect(eq(macros::WEBP_MUX_ABI_VERSION, 0x0109));
+}};
 
-TEST(Anim, LosslessRoundTripsEveryFrame) {
+UTest anim_lossless_round_trips_every_frame{"lossless round trips every frame", tag{"anim"}, [] {
     const auto file = animate(true, 75);
-    ASSERT_FALSE(file.empty());
+    expect(fatal(!(file.empty())));
     WebPBitstreamFeatures features;
-    ASSERT_EQ(WebPGetFeatures(file.data(), file.size(), &features), VP8_STATUS_OK);
-    EXPECT_TRUE(features.has_animation);
+    expect(fatal(eq(WebPGetFeatures(file.data(), file.size(), &features), VP8_STATUS_OK)));
+    expect(features.has_animation);
 
     const WebPData data{file.data(), file.size()};
     WebPAnimDecoderOptions options;
-    ASSERT_TRUE(WebPAnimDecoderOptionsInit(&options));
+    expect(fatal(WebPAnimDecoderOptionsInit(&options)));
     options.color_mode = MODE_RGBA;
     WebPAnimDecoder* decoder = WebPAnimDecoderNew(&data, &options);
-    ASSERT_NE(decoder, nullptr);
+    expect(fatal(ne(decoder, nullptr)));
     WebPAnimInfo info;
-    ASSERT_TRUE(WebPAnimDecoderGetInfo(decoder, &info));
-    EXPECT_EQ(info.canvas_width, static_cast<std::uint32_t>(W));
-    EXPECT_EQ(info.canvas_height, static_cast<std::uint32_t>(H));
-    EXPECT_EQ(info.frame_count, static_cast<std::uint32_t>(Frames));
-    EXPECT_EQ(info.loop_count, 3u);
+    expect(fatal(WebPAnimDecoderGetInfo(decoder, &info)));
+    expect(eq(info.canvas_width, static_cast<std::uint32_t>(W)));
+    expect(eq(info.canvas_height, static_cast<std::uint32_t>(H)));
+    expect(eq(info.frame_count, static_cast<std::uint32_t>(Frames)));
+    expect(eq(info.loop_count, 3u));
 
     for (int pass = 0; pass < 2; ++pass) {  // and again after a reset
         int f = 0;
         while (WebPAnimDecoderHasMoreFrames(decoder)) {
             std::uint8_t* canvas = nullptr;
             int timestamp = 0;
-            ASSERT_TRUE(WebPAnimDecoderGetNext(decoder, &canvas, &timestamp));
-            EXPECT_EQ(timestamp, (f + 1) * 100);  // the frame's end
+            expect(fatal(WebPAnimDecoderGetNext(decoder, &canvas, &timestamp)));
+            expect(eq(timestamp, (f + 1) * 100));  // the frame's end
             const auto expected = frame(f);
-            EXPECT_TRUE(std::equal(expected.begin(), expected.end(), canvas)) << "frame " << f;
+            expect(std::equal(expected.begin(), expected.end(), canvas)) << "frame " << f;
             ++f;
         }
-        EXPECT_EQ(f, Frames);
+        expect(eq(f, Frames));
         WebPAnimDecoderReset(decoder);
     }
     const WebPDemuxer* demux = WebPAnimDecoderGetDemuxer(decoder);
-    EXPECT_EQ(WebPDemuxGetI(demux, WEBP_FF_FRAME_COUNT), static_cast<std::uint32_t>(Frames));
+    expect(eq(WebPDemuxGetI(demux, WEBP_FF_FRAME_COUNT), static_cast<std::uint32_t>(Frames)));
     WebPAnimDecoderDelete(decoder);
-}
+}};
 
-TEST(Anim, LossyCloseAndEveryColourMode) {
+UTest anim_lossy_close_and_every_colour_mode{"lossy close and every colour mode", tag{"anim"}, [] {
     const auto file = animate(false, 80);
-    ASSERT_FALSE(file.empty());
+    expect(fatal(!(file.empty())));
     const WebPData data{file.data(), file.size()};
     for (const auto mode : {MODE_RGBA, MODE_BGRA, MODE_rgbA, MODE_bgrA}) {
         WebPAnimDecoderOptions options;
-        ASSERT_TRUE(WebPAnimDecoderOptionsInit(&options));
+        expect(fatal(WebPAnimDecoderOptionsInit(&options)));
         options.color_mode = mode;
         options.use_threads = 1;
         WebPAnimDecoder* decoder = WebPAnimDecoderNew(&data, &options);
-        ASSERT_NE(decoder, nullptr) << mode;
+        expect(fatal(ne(decoder, nullptr))) << mode;
         std::uint8_t* canvas = nullptr;
         int timestamp = 0;
-        ASSERT_TRUE(WebPAnimDecoderGetNext(decoder, &canvas, &timestamp));
+        expect(fatal(WebPAnimDecoderGetNext(decoder, &canvas, &timestamp)));
         if (mode == MODE_RGBA) {
             const auto expected = frame(0);
             double error = 0;
             for (std::size_t i = 0; i < expected.size(); ++i) error += std::abs(int(expected[i]) - int(canvas[i]));
-            EXPECT_LT(error / double(expected.size()), 4.0);  // mean absolute error per channel
+            expect(lt(error / double(expected.size()), 4.0));  // mean absolute error per channel
         }
         WebPAnimDecoderDelete(decoder);
     }
     // A colour mode the animation decoder does not support.
     WebPAnimDecoderOptions options;
-    ASSERT_TRUE(WebPAnimDecoderOptionsInit(&options));
+    expect(fatal(WebPAnimDecoderOptionsInit(&options)));
     options.color_mode = MODE_RGB;
-    EXPECT_EQ(WebPAnimDecoderNew(&data, &options), nullptr);
-}
+    expect(eq(WebPAnimDecoderNew(&data, &options), nullptr));
+}};
 
-TEST(Anim, DemuxFrames) {
+UTest anim_demux_frames{"demux frames", tag{"anim"}, [] {
     const auto file = animate(true, 75);
-    ASSERT_FALSE(file.empty());
+    expect(fatal(!(file.empty())));
     const WebPData data{file.data(), file.size()};
     WebPDemuxer* demux = WebPDemux(&data);
-    ASSERT_NE(demux, nullptr);
-    EXPECT_EQ(WebPDemuxGetI(demux, WEBP_FF_CANVAS_WIDTH), static_cast<std::uint32_t>(W));
-    EXPECT_EQ(WebPDemuxGetI(demux, WEBP_FF_LOOP_COUNT), 3u);
-    EXPECT_TRUE(WebPDemuxGetI(demux, WEBP_FF_FORMAT_FLAGS) & ANIMATION_FLAG);
+    expect(fatal(ne(demux, nullptr)));
+    expect(eq(WebPDemuxGetI(demux, WEBP_FF_CANVAS_WIDTH), static_cast<std::uint32_t>(W)));
+    expect(eq(WebPDemuxGetI(demux, WEBP_FF_LOOP_COUNT), 3u));
+    expect(WebPDemuxGetI(demux, WEBP_FF_FORMAT_FLAGS) & ANIMATION_FLAG);
     WebPIterator it;
-    ASSERT_TRUE(WebPDemuxGetFrame(demux, 1, &it));
+    expect(fatal(WebPDemuxGetFrame(demux, 1, &it)));
     int frames = 0, total = 0;
     do {
         ++frames;
         total += it.duration;
-        EXPECT_TRUE(it.complete);
-        EXPECT_GT(it.fragment.size, 0u);
+        expect(it.complete);
+        expect(gt(it.fragment.size, 0u));
     } while (WebPDemuxNextFrame(&it));
     WebPDemuxReleaseIterator(&it);
-    EXPECT_EQ(frames, Frames);
-    EXPECT_EQ(total, Frames * 100);
+    expect(eq(frames, Frames));
+    expect(eq(total, Frames * 100));
     WebPDemuxDelete(demux);
 
     // Partial data: the header parses, the frames are not all there yet.
     const WebPData half{file.data(), file.size() / 2};
     WebPDemuxState state;
     demux = WebPDemuxPartial(&half, &state);
-    ASSERT_NE(demux, nullptr);
-    EXPECT_TRUE(state == WEBP_DEMUX_PARSED_HEADER || state == WEBP_DEMUX_PARSING_HEADER);
+    expect(fatal(ne(demux, nullptr)));
+    expect(state == WEBP_DEMUX_PARSED_HEADER || state == WEBP_DEMUX_PARSING_HEADER);
     WebPDemuxDelete(demux);
-}
+}};
 
-TEST(Mux, ChunksOnAStillImage) {
+UTest mux_chunks_on_a_still_image{"chunks on a still image", tag{"mux"}, [] {
     const auto rgba = frame(0);
     std::uint8_t* still = nullptr;
     const std::size_t size = WebPEncodeLosslessRGBA(rgba.data(), W, H, W * 4, &still);
-    ASSERT_GT(size, 0u);
+    expect(fatal(gt(size, 0u)));
     const WebPData image{still, size};
     WebPMux* mux = WebPMuxCreate(&image, 1);
-    ASSERT_NE(mux, nullptr);
+    expect(fatal(ne(mux, nullptr)));
     WebPFree(still);
 
     using namespace std::literals;
     const std::string icc = "not really an ICC profile", exif = "Exif\0\0MM"s;
     const WebPData icc_data{reinterpret_cast<const std::uint8_t*>(icc.data()), icc.size()};
     const WebPData exif_data{reinterpret_cast<const std::uint8_t*>(exif.data()), exif.size()};
-    ASSERT_EQ(WebPMuxSetChunk(mux, "ICCP", &icc_data, 1), WEBP_MUX_OK);
-    ASSERT_EQ(WebPMuxSetChunk(mux, "EXIF", &exif_data, 1), WEBP_MUX_OK);
+    expect(fatal(eq(WebPMuxSetChunk(mux, "ICCP", &icc_data, 1), WEBP_MUX_OK)));
+    expect(fatal(eq(WebPMuxSetChunk(mux, "EXIF", &exif_data, 1), WEBP_MUX_OK)));
     WebPData assembled;
     WebPDataInit(&assembled);
-    ASSERT_EQ(WebPMuxAssemble(mux, &assembled), WEBP_MUX_OK);
+    expect(fatal(eq(WebPMuxAssemble(mux, &assembled), WEBP_MUX_OK)));
     WebPMuxDelete(mux);
 
     // Read back through the demuxer, and the image still decodes.
     WebPDemuxer* demux = WebPDemux(&assembled);
-    ASSERT_NE(demux, nullptr);
+    expect(fatal(ne(demux, nullptr)));
     WebPChunkIterator chunk;
-    ASSERT_TRUE(WebPDemuxGetChunk(demux, "ICCP", 1, &chunk));
-    EXPECT_EQ(std::string_view(reinterpret_cast<const char*>(chunk.chunk.bytes), chunk.chunk.size), icc);
+    expect(fatal(WebPDemuxGetChunk(demux, "ICCP", 1, &chunk)));
+    expect(eq(std::string_view(reinterpret_cast<const char*>(chunk.chunk.bytes), chunk.chunk.size), icc));
     WebPDemuxReleaseChunkIterator(&chunk);
-    EXPECT_FALSE(WebPDemuxGetChunk(demux, "XMP ", 1, &chunk));
+    expect(!(WebPDemuxGetChunk(demux, "XMP ", 1, &chunk)));
     WebPDemuxDelete(demux);
     int width = 0, height = 0;
     std::uint8_t* pixels = WebPDecodeRGBA(assembled.bytes, assembled.size, &width, &height);
-    ASSERT_NE(pixels, nullptr);
-    EXPECT_TRUE(std::equal(rgba.begin(), rgba.end(), pixels));
+    expect(fatal(ne(pixels, nullptr)));
+    expect(std::equal(rgba.begin(), rgba.end(), pixels));
     WebPFree(pixels);
 
     mux = WebPMuxCreate(&assembled, 0);
-    ASSERT_NE(mux, nullptr);
+    expect(fatal(ne(mux, nullptr)));
     std::uint32_t flags = 0;  // from the VP8X chunk the assembly wrote
-    ASSERT_EQ(WebPMuxGetFeatures(mux, &flags), WEBP_MUX_OK);
-    EXPECT_TRUE(flags & ICCP_FLAG);
-    EXPECT_TRUE(flags & EXIF_FLAG);
-    EXPECT_TRUE(flags & ALPHA_FLAG);
+    expect(fatal(eq(WebPMuxGetFeatures(mux, &flags), WEBP_MUX_OK)));
+    expect(flags & ICCP_FLAG);
+    expect(flags & EXIF_FLAG);
+    expect(flags & ALPHA_FLAG);
     WebPData got;
-    ASSERT_EQ(WebPMuxGetChunk(mux, "EXIF", &got), WEBP_MUX_OK);
-    EXPECT_EQ(got.size, exif.size());
-    EXPECT_EQ(WebPMuxDeleteChunk(mux, "EXIF"), WEBP_MUX_OK);
-    EXPECT_EQ(WebPMuxGetChunk(mux, "EXIF", &got), WEBP_MUX_NOT_FOUND);
+    expect(fatal(eq(WebPMuxGetChunk(mux, "EXIF", &got), WEBP_MUX_OK)));
+    expect(eq(got.size, exif.size()));
+    expect(eq(WebPMuxDeleteChunk(mux, "EXIF"), WEBP_MUX_OK));
+    expect(eq(WebPMuxGetChunk(mux, "EXIF", &got), WEBP_MUX_NOT_FOUND));
     WebPMuxDelete(mux);
     WebPDataClear(&assembled);
-}
+}};
 
-TEST(Mux, AnAnimationFrameByFrame) {
+UTest mux_an_animation_frame_by_frame{"an animation frame by frame", tag{"mux"}, [] {
     WebPMux* mux = WebPMuxNew();
-    ASSERT_NE(mux, nullptr);
+    expect(fatal(ne(mux, nullptr)));
     const WebPMuxAnimParams params{0xffffffffu, 0};
-    ASSERT_EQ(WebPMuxSetAnimationParams(mux, &params), WEBP_MUX_OK);
+    expect(fatal(eq(WebPMuxSetAnimationParams(mux, &params), WEBP_MUX_OK)));
     std::vector<std::uint8_t*> stills;
     for (int f = 0; f < 2; ++f) {
         const auto rgba = frame(f);
         std::uint8_t* still = nullptr;
         const std::size_t size = WebPEncodeLosslessRGBA(rgba.data(), W, H, W * 4, &still);
-        ASSERT_GT(size, 0u);
+        expect(fatal(gt(size, 0u)));
         stills.push_back(still);
         WebPMuxFrameInfo info{};
         info.bitstream = {still, size};
@@ -252,51 +254,51 @@ TEST(Mux, AnAnimationFrameByFrame) {
         info.id = WEBP_CHUNK_ANMF;
         info.dispose_method = WEBP_MUX_DISPOSE_NONE;
         info.blend_method = WEBP_MUX_NO_BLEND;
-        ASSERT_EQ(WebPMuxPushFrame(mux, &info, 1), WEBP_MUX_OK);
+        expect(fatal(eq(WebPMuxPushFrame(mux, &info, 1), WEBP_MUX_OK)));
     }
     for (auto* still : stills) WebPFree(still);
     int frames = 0;
-    ASSERT_EQ(WebPMuxNumChunks(mux, WEBP_CHUNK_ANMF, &frames), WEBP_MUX_OK);
-    EXPECT_EQ(frames, 2);
+    expect(fatal(eq(WebPMuxNumChunks(mux, WEBP_CHUNK_ANMF, &frames), WEBP_MUX_OK)));
+    expect(eq(frames, 2));
     WebPData out;
     WebPDataInit(&out);
-    ASSERT_EQ(WebPMuxAssemble(mux, &out), WEBP_MUX_OK);
+    expect(fatal(eq(WebPMuxAssemble(mux, &out), WEBP_MUX_OK)));
     WebPMuxDelete(mux);
     WebPDemuxer* demux = WebPDemux(&out);
-    ASSERT_NE(demux, nullptr);
-    EXPECT_EQ(WebPDemuxGetI(demux, WEBP_FF_FRAME_COUNT), 2u);
-    EXPECT_EQ(WebPDemuxGetI(demux, WEBP_FF_BACKGROUND_COLOR), 0xffffffffu);
+    expect(fatal(ne(demux, nullptr)));
+    expect(eq(WebPDemuxGetI(demux, WEBP_FF_FRAME_COUNT), 2u));
+    expect(eq(WebPDemuxGetI(demux, WEBP_FF_BACKGROUND_COLOR), 0xffffffffu));
     WebPDemuxDelete(demux);
     WebPDataClear(&out);
-}
+}};
 
-TEST(Anim, Errors) {
+UTest anim_errors{"errors", tag{"anim"}, [] {
     const std::array<std::uint8_t, 16> garbage{'R', 'I', 'F', 'F', 8, 0, 0, 0, 'W', 'E', 'B', 'P', 'V', 'P', '8', 'Q'};
     const WebPData data{garbage.data(), garbage.size()};
-    EXPECT_EQ(WebPDemux(&data), nullptr);
-    EXPECT_EQ(WebPAnimDecoderNew(&data, nullptr), nullptr);
-    EXPECT_EQ(WebPMuxCreate(&data, 0), nullptr);
+    expect(eq(WebPDemux(&data), nullptr));
+    expect(eq(WebPAnimDecoderNew(&data, nullptr), nullptr));
+    expect(eq(WebPMuxCreate(&data, 0), nullptr));
 
     WebPAnimEncoder* encoder = WebPAnimEncoderNew(W, H, nullptr);
-    ASSERT_NE(encoder, nullptr);
+    expect(fatal(ne(encoder, nullptr)));
     WebPPicture pic;
-    ASSERT_TRUE(WebPPictureInit(&pic));
+    expect(fatal(WebPPictureInit(&pic)));
     pic.width = W + 1;  // not the canvas
     pic.height = H;
-    ASSERT_TRUE(WebPPictureAlloc(&pic));
-    EXPECT_FALSE(WebPAnimEncoderAdd(encoder, &pic, 0, nullptr));
-    EXPECT_NE(std::string_view(WebPAnimEncoderGetError(encoder)), "");
+    expect(fatal(WebPPictureAlloc(&pic)));
+    expect(!(WebPAnimEncoderAdd(encoder, &pic, 0, nullptr)));
+    expect(ne(std::string_view(WebPAnimEncoderGetError(encoder)), ""));
     WebPPictureFree(&pic);
     WebPAnimEncoderDelete(encoder);
-}
+}};
 
-TEST(Anim, AssembledBytesArePinned) {
+UTest anim_assembled_bytes_are_pinned{"assembled bytes are pinned", tag{"anim"}, [] {
     const auto lossless = animate(true, 75), lossy = animate(false, 75);
-    ASSERT_FALSE(lossless.empty());
-    ASSERT_FALSE(lossy.empty());
+    expect(fatal(!(lossless.empty())));
+    expect(fatal(!(lossy.empty())));
     std::println("animation lossless: {} bytes, fnv1a 0x{:016x}", lossless.size(), fnv1a(lossless));
     std::println("animation lossy q75: {} bytes, fnv1a 0x{:016x}", lossy.size(), fnv1a(lossy));
-    EXPECT_EQ(animate(true, 75), lossless);
-    EXPECT_EQ(fnv1a(lossless), 0x8acfc1377bc9e0c9ull) << std::hex << fnv1a(lossless);
-    EXPECT_EQ(fnv1a(lossy), 0x507c1a778261343cull) << std::hex << fnv1a(lossy);
-}
+    expect(eq(animate(true, 75), lossless));
+    expect(eq(fnv1a(lossless), 0x8acfc1377bc9e0c9ull)) << std::format("{:x}", fnv1a(lossless));
+    expect(eq(fnv1a(lossy), 0x507c1a778261343cull)) << std::format("{:x}", fnv1a(lossy));
+}};

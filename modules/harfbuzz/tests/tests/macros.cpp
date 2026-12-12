@@ -2,6 +2,9 @@
 // constant has its macro's value and type, each computation is usable in a
 // constant expression, as the macros are.
 import mcpplibs.mwrap.harfbuzz.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::harfbuzz::macros;
 
 static_assert(macros::HB_TAG('G', 'S', 'U', 'B') == 0x47535542u);
@@ -54,4 +57,5 @@ static_assert(macros::HB_AAT_LAYOUT_FEATURE_TYPE_CURISVE_CONNECTION == 2 && macr
 #pragma GCC diagnostic pop
 #endif
 
-int main() { return 0; }
+UTest harfbuzz_macros{"the harfbuzz macros", tag{"macros"}, [] {  
+}};

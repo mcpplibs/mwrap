@@ -16,10 +16,12 @@
 //     function-like macro is not expanded when its name is followed by `)`,
 //     so `(m::NAME)(args)` calls the function beside the macro `NAME(args)`.
 #include <mwrap/sheenbidi/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.sheenbidi;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::sheenbidi::macros;
 
@@ -363,99 +365,99 @@ void ternary(F check) {
 }  // namespace
 
 // ── computation macros ──────────────────────────────────────────────────────
-TEST(MacroFunctions, SBUInt8InRange) {
+UTest macro_functions_sbu_int8_in_range{"sbu int8 in range", tag{"macro functions"}, [] {
     ternary([](auto v, auto s, auto e) {
         static_assert(std::is_same_v<decltype(SBUInt8InRange(v, s, e)), decltype((m::SBUInt8InRange)(v, s, e))>);
-        EXPECT_EQ(SBUInt8InRange(v, s, e), (m::SBUInt8InRange)(v, s, e));
+        expect(eq(SBUInt8InRange(v, s, e), (m::SBUInt8InRange)(v, s, e)));
     });
-}
-TEST(MacroFunctions, SBUInt16InRange) {
+}};
+UTest macro_functions_sbu_int16_in_range{"sbu int16 in range", tag{"macro functions"}, [] {
     ternary([](auto v, auto s, auto e) {
         static_assert(std::is_same_v<decltype(SBUInt16InRange(v, s, e)), decltype((m::SBUInt16InRange)(v, s, e))>);
-        EXPECT_EQ(SBUInt16InRange(v, s, e), (m::SBUInt16InRange)(v, s, e));
+        expect(eq(SBUInt16InRange(v, s, e), (m::SBUInt16InRange)(v, s, e)));
     });
-}
-TEST(MacroFunctions, SBUInt32InRange) {
+}};
+UTest macro_functions_sbu_int32_in_range{"sbu int32 in range", tag{"macro functions"}, [] {
     ternary([](auto v, auto s, auto e) {
         static_assert(std::is_same_v<decltype(SBUInt32InRange(v, s, e)), decltype((m::SBUInt32InRange)(v, s, e))>);
-        EXPECT_EQ(SBUInt32InRange(v, s, e), (m::SBUInt32InRange)(v, s, e));
+        expect(eq(SBUInt32InRange(v, s, e), (m::SBUInt32InRange)(v, s, e)));
     });
-}
-TEST(MacroFunctions, SBBidiTypeIsStrong) {
+}};
+UTest macro_functions_sb_bidi_type_is_strong{"sb bidi type is strong", tag{"macro functions"}, [] {
     unary([](auto t) {
         static_assert(std::is_same_v<decltype(SBBidiTypeIsStrong(t)), decltype((m::SBBidiTypeIsStrong)(t))>);
-        EXPECT_EQ(SBBidiTypeIsStrong(t), (m::SBBidiTypeIsStrong)(t));
+        expect(eq(SBBidiTypeIsStrong(t), (m::SBBidiTypeIsStrong)(t)));
     });
-}
-TEST(MacroFunctions, SBBidiTypeIsWeak) {
+}};
+UTest macro_functions_sb_bidi_type_is_weak{"sb bidi type is weak", tag{"macro functions"}, [] {
     unary([](auto t) {
         static_assert(std::is_same_v<decltype(SBBidiTypeIsWeak(t)), decltype((m::SBBidiTypeIsWeak)(t))>);
-        EXPECT_EQ(SBBidiTypeIsWeak(t), (m::SBBidiTypeIsWeak)(t));
+        expect(eq(SBBidiTypeIsWeak(t), (m::SBBidiTypeIsWeak)(t)));
     });
-}
-TEST(MacroFunctions, SBBidiTypeIsNeutral) {
+}};
+UTest macro_functions_sb_bidi_type_is_neutral{"sb bidi type is neutral", tag{"macro functions"}, [] {
     unary([](auto t) {
         static_assert(std::is_same_v<decltype(SBBidiTypeIsNeutral(t)), decltype((m::SBBidiTypeIsNeutral)(t))>);
-        EXPECT_EQ(SBBidiTypeIsNeutral(t), (m::SBBidiTypeIsNeutral)(t));
+        expect(eq(SBBidiTypeIsNeutral(t), (m::SBBidiTypeIsNeutral)(t)));
     });
-}
-TEST(MacroFunctions, SBBidiTypeIsFormat) {
+}};
+UTest macro_functions_sb_bidi_type_is_format{"sb bidi type is format", tag{"macro functions"}, [] {
     unary([](auto t) {
         static_assert(std::is_same_v<decltype(SBBidiTypeIsFormat(t)), decltype((m::SBBidiTypeIsFormat)(t))>);
-        EXPECT_EQ(SBBidiTypeIsFormat(t), (m::SBBidiTypeIsFormat)(t));
+        expect(eq(SBBidiTypeIsFormat(t), (m::SBBidiTypeIsFormat)(t)));
     });
-}
-TEST(MacroFunctions, SBCodepointIsSurrogate) {
+}};
+UTest macro_functions_sb_codepoint_is_surrogate{"sb codepoint is surrogate", tag{"macro functions"}, [] {
     unary([](auto c) {
         static_assert(std::is_same_v<decltype(SBCodepointIsSurrogate(c)), decltype((m::SBCodepointIsSurrogate)(c))>);
-        EXPECT_EQ(SBCodepointIsSurrogate(c), (m::SBCodepointIsSurrogate)(c));
+        expect(eq(SBCodepointIsSurrogate(c), (m::SBCodepointIsSurrogate)(c)));
     });
-}
-TEST(MacroFunctions, SBCodepointIsValid) {
+}};
+UTest macro_functions_sb_codepoint_is_valid{"sb codepoint is valid", tag{"macro functions"}, [] {
     unary([](auto c) {
         static_assert(std::is_same_v<decltype(SBCodepointIsValid(c)), decltype((m::SBCodepointIsValid)(c))>);
-        EXPECT_EQ(SBCodepointIsValid(c), (m::SBCodepointIsValid)(c));
+        expect(eq(SBCodepointIsValid(c), (m::SBCodepointIsValid)(c)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsLetter) {
+}};
+UTest macro_functions_sb_general_category_is_letter{"sb general category is letter", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsLetter(gc)), decltype((m::SBGeneralCategoryIsLetter)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsLetter(gc), (m::SBGeneralCategoryIsLetter)(gc));
+        expect(eq(SBGeneralCategoryIsLetter(gc), (m::SBGeneralCategoryIsLetter)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsMark) {
+}};
+UTest macro_functions_sb_general_category_is_mark{"sb general category is mark", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsMark(gc)), decltype((m::SBGeneralCategoryIsMark)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsMark(gc), (m::SBGeneralCategoryIsMark)(gc));
+        expect(eq(SBGeneralCategoryIsMark(gc), (m::SBGeneralCategoryIsMark)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsNumber) {
+}};
+UTest macro_functions_sb_general_category_is_number{"sb general category is number", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsNumber(gc)), decltype((m::SBGeneralCategoryIsNumber)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsNumber(gc), (m::SBGeneralCategoryIsNumber)(gc));
+        expect(eq(SBGeneralCategoryIsNumber(gc), (m::SBGeneralCategoryIsNumber)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsPunctuation) {
+}};
+UTest macro_functions_sb_general_category_is_punctuation{"sb general category is punctuation", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsPunctuation(gc)), decltype((m::SBGeneralCategoryIsPunctuation)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsPunctuation(gc), (m::SBGeneralCategoryIsPunctuation)(gc));
+        expect(eq(SBGeneralCategoryIsPunctuation(gc), (m::SBGeneralCategoryIsPunctuation)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsSymbol) {
+}};
+UTest macro_functions_sb_general_category_is_symbol{"sb general category is symbol", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsSymbol(gc)), decltype((m::SBGeneralCategoryIsSymbol)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsSymbol(gc), (m::SBGeneralCategoryIsSymbol)(gc));
+        expect(eq(SBGeneralCategoryIsSymbol(gc), (m::SBGeneralCategoryIsSymbol)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsSeparator) {
+}};
+UTest macro_functions_sb_general_category_is_separator{"sb general category is separator", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsSeparator(gc)), decltype((m::SBGeneralCategoryIsSeparator)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsSeparator(gc), (m::SBGeneralCategoryIsSeparator)(gc));
+        expect(eq(SBGeneralCategoryIsSeparator(gc), (m::SBGeneralCategoryIsSeparator)(gc)));
     });
-}
-TEST(MacroFunctions, SBGeneralCategoryIsOther) {
+}};
+UTest macro_functions_sb_general_category_is_other{"sb general category is other", tag{"macro functions"}, [] {
     unary([](auto gc) {
         static_assert(std::is_same_v<decltype(SBGeneralCategoryIsOther(gc)), decltype((m::SBGeneralCategoryIsOther)(gc))>);
-        EXPECT_EQ(SBGeneralCategoryIsOther(gc), (m::SBGeneralCategoryIsOther)(gc));
+        expect(eq(SBGeneralCategoryIsOther(gc), (m::SBGeneralCategoryIsOther)(gc)));
     });
-}
+}};

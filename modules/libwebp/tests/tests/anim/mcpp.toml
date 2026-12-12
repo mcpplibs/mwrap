@@ -9,4 +9,8 @@ description = "mcpplibs.mwrap.libwebp with the demux and mux features: WebPAnimE
 mcpplibs.mwrap = { path = "../../../../..", features = ["libwebp", "libwebp-demux", "libwebp-mux"] }
 
 [dev-dependencies]
-compat.gtest = "1.15.2"
+mcpplibs.mtest = "0.11.6"
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../../mcpp/index" }

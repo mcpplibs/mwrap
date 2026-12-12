@@ -1,6 +1,12 @@
+> [!TIP]
+> **千库计划 · The Thousand Libraries Plan：1000+ 个知名 C 和 C++ 库的 C++23 模块封装。** 欢迎开发者用 agent 的闲置额度参与：
+> 周额度快要重置、用不完的时候，让 agent 按[加库 skill](.agents/skills/mwrap-add-library/SKILL.md)，
+> 把一个知名库按[仓库规范](docs/zh/contributing.md#千库计划)准备成 PR；mcpp-index 里没有它的 `compat.<lib>` 时，描述符写在同一个 PR 里。
+> 一个库一个 PR，提交之前你要把全部内容读一遍，无论谁写的。
+
 # mwrap
 
-> `import mcpplibs.mwrap;` - 知名 C 和 C++ 库的 C++23 模块封装：zlib、SQLite、Lua、libpng、Dear ImGui 等。
+> `import mcpplibs.mwrap` — 从 `#include` 到 `import`：知名 C 和 C++ 库的 C++23 模块（zlib、SQLite、Lua、libpng、Dear ImGui 等）。
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -232,7 +238,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 先从自己的仓库开始：`<owner>/<lib>-m`。skill [`mwrap-new-wrapper`](.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建，可以直接提交到 mcpp-index。
 库通过一个 issue 和一个关闭它的 PR 加入集合，由作者人工审核（[规则](docs/zh/collection.md#库怎样加入)）。三种加入方式：
 
-- 新写内置封装，mcpp-index 里已有 `compat.<lib>`：`python3 tools/new_lib.py builtin <lib> ...`
+- 新写内置封装（它的 `compat.<lib>` 包在 [mcpp/index](mcpp/index/README.md) 里，或随库写在那里）：`python3 tools/new_lib.py builtin <lib> ...`
 - 已有封装，组织的或个人的 `<owner>.mwrap.<lib>`：`python3 tools/migrate_repo.py <lib> ...`
 - 复杂的封装保持独立仓库，只列出：在 `catalog.toml` 里加条目
 
@@ -245,7 +251,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
 [规范](spec/zh/mwrap.md) · [README 规范](spec/zh/mwrap-readme.md) · [许可规范](spec/zh/mwrap-licensing.md) ·
-[集合规则](docs/zh/collection.md) · [维护者](docs/maintainers.md) ·
+[集合规则](docs/zh/collection.md) · [维护者](docs/zh/maintainers.md) · [评审与 CI](docs/zh/branch-protection.md) ·
 [加库 skill](.agents/skills/mwrap-add-library/SKILL.md) · [写给 agent 的 sheet](docs/skill.md)
 
 ## License

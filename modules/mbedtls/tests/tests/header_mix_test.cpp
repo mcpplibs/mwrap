@@ -12,6 +12,9 @@
 
 import std;
 import mcpplibs.mwrap.mbedtls;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 
@@ -28,13 +31,12 @@ static_assert(MBEDTLS_SHA3_256 == ::MBEDTLS_SHA3_256);
 
 } // namespace
 
-int main()
-{
+UTest mbedtls_header_mix_test{"the mbedtls header mix", tag{"header mix"}, [] {
     unsigned char out[32] = {};
     // the same function through the header's name and the module's
     const int a = ::mbedtls_sha256(nullptr, 0, out, 0);
     const int b = mbedtls_sha256(nullptr, 0, out, 0);
     const bool same = a == 0 && b == 0 && &::mbedtls_sha256 == &mbedtls_sha256;
     std::println("{} header and module name the same mbedtls_sha256", same ? "ok  " : "FAIL");
-    return same ? 0 : 1;
-}
+    expect(same);
+}};

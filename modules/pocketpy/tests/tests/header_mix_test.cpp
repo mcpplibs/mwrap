@@ -5,10 +5,12 @@
 // a header's macro is defined it expands even inside a qualified name, so
 // `macros::PK_VERSION_MAJOR` is only reachable with the macro set aside.
 #include <mwrap/pocketpy/macros.hpp>
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.pocketpy;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace {
 constexpr int raw_major = PK_VERSION_MAJOR, raw_stack = PK_VM_STACK_SIZE;
@@ -37,23 +39,23 @@ constexpr std::string_view mapped_platform = mcpplibs::mwrap::pocketpy::macros::
 #pragma pop_macro("PK_VM_STACK_SIZE")
 #pragma pop_macro("PK_VERSION_MAJOR")
 
-TEST(HeaderMix, SameEntitiesAndValues) {
+UTest header_mix_same_entities_and_values{"same entities and values", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::py_exec), bool (*)(const char*, const char*, py_CompileMode, py_Ref)>);
     static_assert(std::is_same_v<py_TValue, ::py_TValue> && sizeof(py_TValue) == 24);
-    EXPECT_EQ(std::string_view(raw_platform), mapped_platform);
+    expect(eq(std::string_view(raw_platform), mapped_platform));
     py_initialize();
     py_bindfunc(py_getmodule("__main__"), "scale", scale);
-    ASSERT_TRUE(py_eval("scale(4, 0.5)", nullptr));
-    EXPECT_EQ(py_tofloat(py_retval()), 2.0);
-    EXPECT_FALSE(py_eval("scale(4)", nullptr));
-    EXPECT_TRUE(py_matchexc(tp_TypeError));
+    expect(fatal(py_eval("scale(4, 0.5)", nullptr)));
+    expect(eq(py_tofloat(py_retval()), 2.0));
+    expect(!(py_eval("scale(4)", nullptr)));
+    expect(py_matchexc(tp_TypeError));
     py_clearexc(nullptr);
-    EXPECT_FALSE(py_eval("scale(4, 2)", nullptr));  // an int where a float is checked
-    EXPECT_TRUE(py_matchexc(tp_TypeError));
+    expect(!(py_eval("scale(4, 2)", nullptr)));  // an int where a float is checked
+    expect(py_matchexc(tp_TypeError));
     py_clearexc(nullptr);
     // The header's register macro and the module's function: the same slot.
     py_newint(py_r3(), 9);
-    EXPECT_EQ((mcpplibs::mwrap::pocketpy::macros::py_r3)(), py_getreg(3));
-    EXPECT_EQ(py_toint((mcpplibs::mwrap::pocketpy::macros::py_r3)()), 9);
+    expect(eq((mcpplibs::mwrap::pocketpy::macros::py_r3)(), py_getreg(3)));
+    expect(eq(py_toint((mcpplibs::mwrap::pocketpy::macros::py_r3)()), 9));
     py_finalize();
-}
+}};

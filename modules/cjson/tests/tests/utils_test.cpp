@@ -2,19 +2,20 @@
 #include <cstring>
 
 import mcpplibs.mwrap.cjson.utils;
+import mcpplibs.mtest;
 
-int main() {
-    int failures = 0;
+using namespace mcpplibs::mtest;
+
+UTest cjson_utils_test{"the cjson utils", tag{"utils"}, [] {
     cJSON* doc = cJSON_Parse(R"({"a": {"b": [10, 20]}})");
     cJSON* item = cJSONUtils_GetPointer(doc, "/a/b/1");
-    failures += !(cJSON_IsNumber(item) && item->valuedouble == 20);
+    expect(cJSON_IsNumber(item) && item->valuedouble == 20);
 
     cJSON* patch = cJSON_Parse(R"({"a": {"c": "x"}})");
     doc = cJSONUtils_MergePatch(doc, patch);
     char* text = cJSON_PrintUnformatted(doc);
-    failures += std::strcmp(text, R"({"a":{"b":[10,20],"c":"x"}})") != 0;
+    expect(eq(std::strcmp(text, R"({"a":{"b":[10,20],"c":"x"}})"), 0));
     cJSON_free(text);
     cJSON_Delete(patch);
     cJSON_Delete(doc);
-    return failures;
-}
+}};

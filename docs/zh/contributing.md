@@ -5,12 +5,11 @@
 还没有自己的仓库的话先建一个：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`
 （[skill `mwrap-new-wrapper`](../../.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建），可以直接提交到 mcpp-index。要把库加入集合，
 先开 issue（"添加库"表单），再提一个关闭它的 PR。库要[知名且合适](collection.md#库怎样加入)；star 是参考，不是检查，上游已有模块的
-直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：mcpp-index 里已有
-`compat.<lib>`、封装只是模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
+直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：封装只是 `compat.<lib>`
+之上的模块单元和宏映射（包在 [mcpp/index](../../mcpp/index/README.md) 里，或随库写在那里）的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
 保持独立仓库，集合**只列出**。
 
-工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
-以及 C 预处理器（`$CC`，或 `cc`）。
+工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
 
 ## 用 Agent
 
@@ -23,9 +22,19 @@ whether <library> is admitted to the collection. If it is, add it as a built-in 
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
+### 千库计划
+
+[千库计划](../../README.zh.md)欢迎用 agent 的闲置额度来加库：周额度快要重置、用不完的时候，让 agent 按上面的 skill，
+把一个知名的 C 或 C++ 库封装成模块；mcpp-index 里没有它的 `compat.<lib>` 时，描述符写在同一个 PR 里。每个库的做法和别的库一样，规则不变：
+
+- 先看 `catalog.toml`、打开的 issue 和 PR，避免两个 agent 写同一个库；一个库一个 issue、一个 PR。
+- skill 的收录判断说"不收"，就停下，不提交。
+- 提交之前，作者本人把全部内容读一遍，并在本地用 GCC 和 Clang 跑过测试；无论谁写的，这是 [PR 模板](../../.github/pull_request_template.md)要作者确认的。
+- 规则不适用的地方，写在 PR 的 Deviations 一节，不要悄悄绕过。
+
 ## 内置库
 
-1. 建骨架。归档和它的 SHA-256 取自 mcpp-index 中 `compat.<lib>` 的描述符；路径是归档内的路径。
+1. 建骨架。归档和它的 SHA-256 取自 `compat.<lib>` 的描述符（[mcpp/index](../../mcpp/index/README.md)，或 mcpp-index 的）；路径是归档内的路径。
 
    ```sh
    python3 tools/new_lib.py builtin yyjson --title yyjson --category rpc \
@@ -33,7 +42,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
      --source https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz \
      --sha256 34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae \
      --header yyjson-0.13.0/src/yyjson.h --prefix yyjson --prefix YYJSON \
-     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --maintainer <you>
+     --document yyjson-0.13.0/LICENSE --document yyjson-0.13.0/README.md --associate-maintainer <you>
    ```
 
    它写出 `upstreams/<lib>/`（每份文档的 `source` URL 需手填）、`modules/<lib>/surface.toml`、测试工程、
@@ -51,11 +60,81 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
+   提 PR 之前，同一套 CI 可以先在你的 fork 上跑（[docs/zh/branch-protection.md](branch-protection.md#先在-fork-上试)）；把运行的链接放进 PR。
+
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
-   `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
+   `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
+
+### compat 描述符
+
+内置库运行在 `compat.<lib>` 上。集合需要的描述符放在 `mcpp/index/pkgs/compat/<名>.lua`
+（[为什么放在这里、怎么用](collection.md#compat-描述符)）。库需要一个不在那里的包时：
+
+- mcpp-index 有它：`python3 tools/compat_index.py adopt <名> --index <mcpp-index 检出>` 把它连同依赖复制过来
+  （去掉 `extensions.autoupdate`，加上许可行），并列进 `mcpp/index/owned.toml`；先要在 mcpp-index 里把这个包移到镜像目录
+  （`git mv`，不带 `extensions.autoupdate`），让它只有一个归属；
+- 谁都没有：参照 mcpp-index 的描述符写 `mcpp/index/pkgs/compat/<名>.lua`
+  （[模式](https://github.com/mcpplibs/mcpp-index/blob/main/docs/repository-and-schema.md)、
+  [示例](https://github.com/mcpplibs/mcpp-index/blob/main/docs/descriptor-examples.md)、
+  [它的 skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md)、
+  [身份规则](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)），用
+  `mcpp xpkg parse mcpp/index/pkgs/compat/<名>.lua` 检查，并补上它的头文件测试：嵌套工程
+  `modules/<lib>/tests/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
+  清单里有和库自己的测试一样的 `[indices]`。
+
+`python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
+（测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有
+`extensions.autoupdate`。
+
+## 测试
+
+所有测试都用 mtest（`mcpplibs.mtest`，指南见
+[writing-tests.md](https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md)），不使用 GoogleTest：
+`tools/check_repo.py` 会拒绝它，每个测试清单的 `[dev-dependencies]` 里写同一个 mtest 版本（`tools/mwrap_repo.py`）。
+
+```cpp
+#include <mwrap/zlib/macros.hpp>          // 先 include，后 import
+import std;
+import mcpplibs.mwrap.zlib;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
+
+UTest round_trip{"a round trip", tag{"api"}, [] {
+    expect(fatal(eq(compress2(...), Z_OK))) << "compress2";   // fatal：失败时用例到此结束
+    expect(eq(restored, text));
+}};
+```
+
+- 文件里是对象，没有 `main`：一个行为一个 `UTest`，名字用词语（`"a round trip"`），分组放在 `tag{"api"}`
+  （`api`、`header mix`、`macros` 等），这样 `mcpp test` 按用例列出、选择和报告。用例里可以再声明用例
+  （主体里写 `"name"_test = [] { ... };`），它们周围的语句就是夹具：局部对象是准备，它的析构是收尾；只做一次的事
+  （`py_initialize`）用函数内的 `static`。
+- `expect(eq(a, b))`、`ne`、`lt`、`le`、`gt`、`ge`、`near(a, b, 容差)`、`contains`、`throws<E>`、`nothrow`；
+  条件用 `expect(cond)`；`expect(fatal(...))` 失败时结束用例；后面可以接 `<< "说明"`；`skip("原因")`、`fail("原因")`。
+  数字按值比较，不管有无符号。`const char*` 要按文本比较：`eq(std::string_view{a}, "text")`，不是 `eq(a, "text")`
+  （那是比较地址）。
+- 头文件测试（原始头文件和 import 在同一个翻译单元里）把所有 `#include` 放在第一个 `import` 之前；描述符的头文件测试
+  `modules/<lib>/tests/tests/compat/` 是同一类文件，只是 `#include <上游.h>`。
+- 还不是 mtest 写法的：旧的、在 `main` 里自己数失败再返回的测试。动到它们时改写；新测试不再这样写。
+
+## 把 mwrap 新版本提交到 mcpp-index
+
+compat 描述符随它一起，在同一个 PR 里，由人来开：
+
+```sh
+python3 tools/compat_index.py sync --index <mcpp-index 检出> --version <mwrap 版本> \
+  --sha256 <tag v<版本> 的归档的 SHA-256>
+```
+
+它把 `mcpp/index/pkgs/compat/` 复制到 mcpp-index 的镜像目录（`pkgs/mwrap-compat/`；只写新增或改变的文件，拒绝删除），写它的
+`tools/mwrap-compat/SYNC.toml`（版本和目录哈希），并把这个版本加进 `pkgs/mwrap/mwrap.lua`（不带 `extensions.autoupdate`）。读 diff，运行 mcpp-index
+的 lint，开 PR。镜像在那边从不手改，compat 包的问题和 PR 提到本仓库。仓库管理员在特殊情况下可以直接在 mcpp-index 里改镜像：
+PR 更新 `tools/mwrap-compat/SYNC.toml`（哈希，以及 `hotfix = "<原因>"`）；`python3 tools/compat_index.py check --index <检出>` 在同样的改动也进入
+`mcpp/index` 之前一直失败，之后的第一次同步要带 `--acknowledge-hotfix`。
 
 ## 迁入已有的封装
 
@@ -71,7 +150,7 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 
 它迁移模块单元、宏头文件、测试（连同测试数据和嵌套测试工程）、模板（改名为 `templates/<lib>[-<name>]`）和上游文档，
 写出 feature、子 feature `<lib>-<f>`、`[feature-deps.<lib>]`，并按 compat 描述符写上游记录
-（`migrated-from = "<repo>@<tag>"`）。然后补上或更新名单记录（`kind = "builtin"`、`migrated-from`、`maintainers`），
+（`migrated-from = "<repo>@<tag>"`）。然后补上或更新名单记录（`kind = "builtin"`、`migrated-from`、`maintainers`；封装的作者若不是仓库维护者，写进 `associate-maintainers`），
 运行 `python3 tools/test_module.py <lib>`，并处理工具提示的问题：测试引用了 `tests/` 以外的文件时（如 box2d 的示例场景），
 要把文件放到测试旁边。原仓库的 examples/、conformance/ 留在原处。PR 合入后归档原仓库，已发布的包不动。
 
@@ -82,11 +161,39 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 `upstream`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet 就会列出它。它不内置、不接成 feature、不重导出，所以没有
 版本跨仓库。slint 和 llamacpp 是这条规则之前接成 feature 的（`tools/new_lib.py standalone`），保留；不再新增。
 
+### C++ 库
+
+头文件是 C++ 的库（如 spdlog）在 `surface.toml` 里写 `lang = "c++"` 和 `namespaces`，由 Clang 读取它的声明
+（[`tools/surface.py`](../../tools/surface.py)）。把命名空间交给脚手架，`--prefix` 只用于宏：
+
+```sh
+python3 tools/new_lib.py builtin spdlog ... --include spdlog-1.17.0/include \
+  --namespace spdlog --exclude-namespace spdlog::details --prefix SPDLOG_
+```
+
+名字是限定名（`spdlog::logger`；无作用域枚举的枚举项是 `spdlog::level::trace`），导出为 `export namespace spdlog { using
+::spdlog::logger; }`；一条 using 声明导出所有重载。Clang 即 `clang++`，或 `$CXX`。宏的处理（映射、保留、跳过）和 C 库相同。
+
+## 规则不适用时
+
+有些规则有充分的理由可以暂时让步：库的导出审计还读不了它的头文件，测试需要 CI 没有的平台。说出来，并说在评审者会看的地方：
+PR 模板的 **Deviations** 一节写明哪条规则、理由、由什么代替、到何时为止（或哪个 issue 关闭它）。仓库里已经有文件记录理由的地方就用它：
+`surface.toml` 的 `[skip]`、`check_repo.py` 的 `ALL_FEATURES_EXCLUDED`、`status = "candidate"`（先在这里测试再决定收录）。
+仓库维护者在 PR 上裁定。满足规则是更好的情形；偏离是可见的、有理由的、会结束的。
+
+这些不让步：保留并部署上游许可证和声明、记录归档的 SHA-256、测试通过、作者本人对全部改动的审核。
+
+## 加入之后：维护者
+
+PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintainers`）：回复它的 issue、更新它的上游版本。成为**维护者**、
+负责评审该库的改动，要在有了维护它、以及撰文讲它的记录之后，通过申请 issue 提出；路径、条件和状态见 [maintainers.md](maintainers.md)。
+
 ## CI 检查的规则
 
 - `tools/check_repo.py`：目录、feature、名单记录、上游记录一致；独立仓库必须是 `mcpplibs/<...>-m`，锁定名单版本
-  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库。
-- `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
+  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库；内置库至少有一个维护者或准维护者，每个都是 GitHub 用户名，且只在一个列表里；`.github/CODEOWNERS` 就是名单里
+  维护者的内容（`tools/gen_codeowners.py`）；ruleset 要求的检查有 job 报告。
+- `tools/surface.py check <lib>`（CI：改动测试的、有 `surface.toml` 的库）：头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
 - `tools/gen_umbrella.py --check`（在 `check_repo.py` 里）：`src/mwrap.cppm` 就是各 feature 的内容；新的内置库加入

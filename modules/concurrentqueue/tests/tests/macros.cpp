@@ -2,6 +2,9 @@
 #include <climits>  // the C library's version macros (__GLIBC__), for the expectations below
 
 import mcpplibs.mwrap.concurrentqueue.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::concurrentqueue::macros;
 // A C++ build with exceptions: try / catch, not the exception-free spelling.
 static_assert(macros::MOODYCAMEL_EXCEPTIONS_ENABLED);
@@ -25,4 +28,6 @@ static_assert(macros::MOODYCAMEL_LIGHTWEIGHTSEMAPHORE_MONOTONIC);
 #elif !defined(__linux__)
 static_assert(!macros::MOODYCAMEL_LIGHTWEIGHTSEMAPHORE_MONOTONIC);
 #endif
-int main() { return 0; }
+
+UTest concurrentqueue_macros{"the concurrentqueue macros", tag{"macros"}, [] {  
+}};

@@ -2359,6 +2359,9 @@ inline constexpr auto value_WEOF = (WEOF);
 
 import std;
 import mcpplibs.mwrap.libc.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libc::macros;
 
@@ -2384,1015 +2387,1010 @@ bool same_result(F mapped, G header)
         return same(mapped(), header());
 }
 
-int main()
-{
+UTest libc_macros{"the libc macros", tag{"macros"}, [] {
     int mapped = 0, differ = 0;
-    auto check = [&](bool ok, std::string_view name) {
-        ++mapped;
-        if (!ok) { std::println("FAIL {}", name); ++differ; }
-    };
 #ifdef MWRAP_LIBC_HAS_EDOM
-    check(same(m::EDOM, header::value_EDOM), "EDOM");
+    expect(same(m::EDOM, header::value_EDOM)) << "EDOM";
 #endif
 #ifdef MWRAP_LIBC_HAS_EILSEQ
-    check(same(m::EILSEQ, header::value_EILSEQ), "EILSEQ");
+    expect(same(m::EILSEQ, header::value_EILSEQ)) << "EILSEQ";
 #endif
 #ifdef MWRAP_LIBC_HAS_ERANGE
-    check(same(m::ERANGE, header::value_ERANGE), "ERANGE");
+    expect(same(m::ERANGE, header::value_ERANGE)) << "ERANGE";
 #endif
 #ifdef MWRAP_LIBC_HAS_errno
-    check(same_result([]() -> decltype(auto) { return m::errno(); }, header::get_errno), "errno");
+    expect(same_result([]() -> decltype(auto) { return m::errno(); }, header::get_errno)) << "errno";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_DIVBYZERO
-    check(same(m::FE_DIVBYZERO, header::value_FE_DIVBYZERO), "FE_DIVBYZERO");
+    expect(same(m::FE_DIVBYZERO, header::value_FE_DIVBYZERO)) << "FE_DIVBYZERO";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_INEXACT
-    check(same(m::FE_INEXACT, header::value_FE_INEXACT), "FE_INEXACT");
+    expect(same(m::FE_INEXACT, header::value_FE_INEXACT)) << "FE_INEXACT";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_INVALID
-    check(same(m::FE_INVALID, header::value_FE_INVALID), "FE_INVALID");
+    expect(same(m::FE_INVALID, header::value_FE_INVALID)) << "FE_INVALID";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_OVERFLOW
-    check(same(m::FE_OVERFLOW, header::value_FE_OVERFLOW), "FE_OVERFLOW");
+    expect(same(m::FE_OVERFLOW, header::value_FE_OVERFLOW)) << "FE_OVERFLOW";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_UNDERFLOW
-    check(same(m::FE_UNDERFLOW, header::value_FE_UNDERFLOW), "FE_UNDERFLOW");
+    expect(same(m::FE_UNDERFLOW, header::value_FE_UNDERFLOW)) << "FE_UNDERFLOW";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_ALL_EXCEPT
-    check(same(m::FE_ALL_EXCEPT, header::value_FE_ALL_EXCEPT), "FE_ALL_EXCEPT");
+    expect(same(m::FE_ALL_EXCEPT, header::value_FE_ALL_EXCEPT)) << "FE_ALL_EXCEPT";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_DOWNWARD
-    check(same(m::FE_DOWNWARD, header::value_FE_DOWNWARD), "FE_DOWNWARD");
+    expect(same(m::FE_DOWNWARD, header::value_FE_DOWNWARD)) << "FE_DOWNWARD";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_TONEAREST
-    check(same(m::FE_TONEAREST, header::value_FE_TONEAREST), "FE_TONEAREST");
+    expect(same(m::FE_TONEAREST, header::value_FE_TONEAREST)) << "FE_TONEAREST";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_TOWARDZERO
-    check(same(m::FE_TOWARDZERO, header::value_FE_TOWARDZERO), "FE_TOWARDZERO");
+    expect(same(m::FE_TOWARDZERO, header::value_FE_TOWARDZERO)) << "FE_TOWARDZERO";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_UPWARD
-    check(same(m::FE_UPWARD, header::value_FE_UPWARD), "FE_UPWARD");
+    expect(same(m::FE_UPWARD, header::value_FE_UPWARD)) << "FE_UPWARD";
 #endif
 #ifdef MWRAP_LIBC_HAS_FE_DFL_ENV
-    check(same_result([]() -> decltype(auto) { return m::FE_DFL_ENV(); }, header::get_FE_DFL_ENV), "FE_DFL_ENV");
+    expect(same_result([]() -> decltype(auto) { return m::FE_DFL_ENV(); }, header::get_FE_DFL_ENV)) << "FE_DFL_ENV";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_ROUNDS
-    check(same_result([]() -> decltype(auto) { return m::FLT_ROUNDS(); }, header::get_FLT_ROUNDS), "FLT_ROUNDS");
+    expect(same_result([]() -> decltype(auto) { return m::FLT_ROUNDS(); }, header::get_FLT_ROUNDS)) << "FLT_ROUNDS";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_EVAL_METHOD
-    check(same_result([]() -> decltype(auto) { return m::FLT_EVAL_METHOD(); }, header::get_FLT_EVAL_METHOD), "FLT_EVAL_METHOD");
+    expect(same_result([]() -> decltype(auto) { return m::FLT_EVAL_METHOD(); }, header::get_FLT_EVAL_METHOD)) << "FLT_EVAL_METHOD";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_HAS_SUBNORM
-    check(same(m::FLT_HAS_SUBNORM, header::value_FLT_HAS_SUBNORM), "FLT_HAS_SUBNORM");
+    expect(same(m::FLT_HAS_SUBNORM, header::value_FLT_HAS_SUBNORM)) << "FLT_HAS_SUBNORM";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_HAS_SUBNORM
-    check(same(m::DBL_HAS_SUBNORM, header::value_DBL_HAS_SUBNORM), "DBL_HAS_SUBNORM");
+    expect(same(m::DBL_HAS_SUBNORM, header::value_DBL_HAS_SUBNORM)) << "DBL_HAS_SUBNORM";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_HAS_SUBNORM
-    check(same(m::LDBL_HAS_SUBNORM, header::value_LDBL_HAS_SUBNORM), "LDBL_HAS_SUBNORM");
+    expect(same(m::LDBL_HAS_SUBNORM, header::value_LDBL_HAS_SUBNORM)) << "LDBL_HAS_SUBNORM";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_RADIX
-    check(same(m::FLT_RADIX, header::value_FLT_RADIX), "FLT_RADIX");
+    expect(same(m::FLT_RADIX, header::value_FLT_RADIX)) << "FLT_RADIX";
 #endif
 #ifdef MWRAP_LIBC_HAS_DECIMAL_DIG
-    check(same(m::DECIMAL_DIG, header::value_DECIMAL_DIG), "DECIMAL_DIG");
+    expect(same(m::DECIMAL_DIG, header::value_DECIMAL_DIG)) << "DECIMAL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MANT_DIG
-    check(same(m::FLT_MANT_DIG, header::value_FLT_MANT_DIG), "FLT_MANT_DIG");
+    expect(same(m::FLT_MANT_DIG, header::value_FLT_MANT_DIG)) << "FLT_MANT_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MANT_DIG
-    check(same(m::DBL_MANT_DIG, header::value_DBL_MANT_DIG), "DBL_MANT_DIG");
+    expect(same(m::DBL_MANT_DIG, header::value_DBL_MANT_DIG)) << "DBL_MANT_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MANT_DIG
-    check(same(m::LDBL_MANT_DIG, header::value_LDBL_MANT_DIG), "LDBL_MANT_DIG");
+    expect(same(m::LDBL_MANT_DIG, header::value_LDBL_MANT_DIG)) << "LDBL_MANT_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_DECIMAL_DIG
-    check(same(m::FLT_DECIMAL_DIG, header::value_FLT_DECIMAL_DIG), "FLT_DECIMAL_DIG");
+    expect(same(m::FLT_DECIMAL_DIG, header::value_FLT_DECIMAL_DIG)) << "FLT_DECIMAL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_DECIMAL_DIG
-    check(same(m::DBL_DECIMAL_DIG, header::value_DBL_DECIMAL_DIG), "DBL_DECIMAL_DIG");
+    expect(same(m::DBL_DECIMAL_DIG, header::value_DBL_DECIMAL_DIG)) << "DBL_DECIMAL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_DECIMAL_DIG
-    check(same(m::LDBL_DECIMAL_DIG, header::value_LDBL_DECIMAL_DIG), "LDBL_DECIMAL_DIG");
+    expect(same(m::LDBL_DECIMAL_DIG, header::value_LDBL_DECIMAL_DIG)) << "LDBL_DECIMAL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_DIG
-    check(same(m::FLT_DIG, header::value_FLT_DIG), "FLT_DIG");
+    expect(same(m::FLT_DIG, header::value_FLT_DIG)) << "FLT_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_DIG
-    check(same(m::DBL_DIG, header::value_DBL_DIG), "DBL_DIG");
+    expect(same(m::DBL_DIG, header::value_DBL_DIG)) << "DBL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_DIG
-    check(same(m::LDBL_DIG, header::value_LDBL_DIG), "LDBL_DIG");
+    expect(same(m::LDBL_DIG, header::value_LDBL_DIG)) << "LDBL_DIG";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MIN_EXP
-    check(same(m::FLT_MIN_EXP, header::value_FLT_MIN_EXP), "FLT_MIN_EXP");
+    expect(same(m::FLT_MIN_EXP, header::value_FLT_MIN_EXP)) << "FLT_MIN_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MIN_EXP
-    check(same(m::DBL_MIN_EXP, header::value_DBL_MIN_EXP), "DBL_MIN_EXP");
+    expect(same(m::DBL_MIN_EXP, header::value_DBL_MIN_EXP)) << "DBL_MIN_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MIN_EXP
-    check(same(m::LDBL_MIN_EXP, header::value_LDBL_MIN_EXP), "LDBL_MIN_EXP");
+    expect(same(m::LDBL_MIN_EXP, header::value_LDBL_MIN_EXP)) << "LDBL_MIN_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MIN_10_EXP
-    check(same(m::FLT_MIN_10_EXP, header::value_FLT_MIN_10_EXP), "FLT_MIN_10_EXP");
+    expect(same(m::FLT_MIN_10_EXP, header::value_FLT_MIN_10_EXP)) << "FLT_MIN_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MIN_10_EXP
-    check(same(m::DBL_MIN_10_EXP, header::value_DBL_MIN_10_EXP), "DBL_MIN_10_EXP");
+    expect(same(m::DBL_MIN_10_EXP, header::value_DBL_MIN_10_EXP)) << "DBL_MIN_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MIN_10_EXP
-    check(same(m::LDBL_MIN_10_EXP, header::value_LDBL_MIN_10_EXP), "LDBL_MIN_10_EXP");
+    expect(same(m::LDBL_MIN_10_EXP, header::value_LDBL_MIN_10_EXP)) << "LDBL_MIN_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MAX_EXP
-    check(same(m::FLT_MAX_EXP, header::value_FLT_MAX_EXP), "FLT_MAX_EXP");
+    expect(same(m::FLT_MAX_EXP, header::value_FLT_MAX_EXP)) << "FLT_MAX_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MAX_EXP
-    check(same(m::DBL_MAX_EXP, header::value_DBL_MAX_EXP), "DBL_MAX_EXP");
+    expect(same(m::DBL_MAX_EXP, header::value_DBL_MAX_EXP)) << "DBL_MAX_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MAX_EXP
-    check(same(m::LDBL_MAX_EXP, header::value_LDBL_MAX_EXP), "LDBL_MAX_EXP");
+    expect(same(m::LDBL_MAX_EXP, header::value_LDBL_MAX_EXP)) << "LDBL_MAX_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MAX_10_EXP
-    check(same(m::FLT_MAX_10_EXP, header::value_FLT_MAX_10_EXP), "FLT_MAX_10_EXP");
+    expect(same(m::FLT_MAX_10_EXP, header::value_FLT_MAX_10_EXP)) << "FLT_MAX_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MAX_10_EXP
-    check(same(m::DBL_MAX_10_EXP, header::value_DBL_MAX_10_EXP), "DBL_MAX_10_EXP");
+    expect(same(m::DBL_MAX_10_EXP, header::value_DBL_MAX_10_EXP)) << "DBL_MAX_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MAX_10_EXP
-    check(same(m::LDBL_MAX_10_EXP, header::value_LDBL_MAX_10_EXP), "LDBL_MAX_10_EXP");
+    expect(same(m::LDBL_MAX_10_EXP, header::value_LDBL_MAX_10_EXP)) << "LDBL_MAX_10_EXP";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MAX
-    check(same(m::FLT_MAX, header::value_FLT_MAX), "FLT_MAX");
+    expect(same(m::FLT_MAX, header::value_FLT_MAX)) << "FLT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MAX
-    check(same(m::DBL_MAX, header::value_DBL_MAX), "DBL_MAX");
+    expect(same(m::DBL_MAX, header::value_DBL_MAX)) << "DBL_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MAX
-    check(same(m::LDBL_MAX, header::value_LDBL_MAX), "LDBL_MAX");
+    expect(same(m::LDBL_MAX, header::value_LDBL_MAX)) << "LDBL_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_EPSILON
-    check(same(m::FLT_EPSILON, header::value_FLT_EPSILON), "FLT_EPSILON");
+    expect(same(m::FLT_EPSILON, header::value_FLT_EPSILON)) << "FLT_EPSILON";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_EPSILON
-    check(same(m::DBL_EPSILON, header::value_DBL_EPSILON), "DBL_EPSILON");
+    expect(same(m::DBL_EPSILON, header::value_DBL_EPSILON)) << "DBL_EPSILON";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_EPSILON
-    check(same(m::LDBL_EPSILON, header::value_LDBL_EPSILON), "LDBL_EPSILON");
+    expect(same(m::LDBL_EPSILON, header::value_LDBL_EPSILON)) << "LDBL_EPSILON";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_MIN
-    check(same(m::FLT_MIN, header::value_FLT_MIN), "FLT_MIN");
+    expect(same(m::FLT_MIN, header::value_FLT_MIN)) << "FLT_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_MIN
-    check(same(m::DBL_MIN, header::value_DBL_MIN), "DBL_MIN");
+    expect(same(m::DBL_MIN, header::value_DBL_MIN)) << "DBL_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_MIN
-    check(same(m::LDBL_MIN, header::value_LDBL_MIN), "LDBL_MIN");
+    expect(same(m::LDBL_MIN, header::value_LDBL_MIN)) << "LDBL_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_FLT_TRUE_MIN
-    check(same(m::FLT_TRUE_MIN, header::value_FLT_TRUE_MIN), "FLT_TRUE_MIN");
+    expect(same(m::FLT_TRUE_MIN, header::value_FLT_TRUE_MIN)) << "FLT_TRUE_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_DBL_TRUE_MIN
-    check(same(m::DBL_TRUE_MIN, header::value_DBL_TRUE_MIN), "DBL_TRUE_MIN");
+    expect(same(m::DBL_TRUE_MIN, header::value_DBL_TRUE_MIN)) << "DBL_TRUE_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_LDBL_TRUE_MIN
-    check(same(m::LDBL_TRUE_MIN, header::value_LDBL_TRUE_MIN), "LDBL_TRUE_MIN");
+    expect(same(m::LDBL_TRUE_MIN, header::value_LDBL_TRUE_MIN)) << "LDBL_TRUE_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRId8
-    check(same(m::PRId8, header::value_PRId8), "PRId8");
+    expect(same(m::PRId8, header::value_PRId8)) << "PRId8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRId16
-    check(same(m::PRId16, header::value_PRId16), "PRId16");
+    expect(same(m::PRId16, header::value_PRId16)) << "PRId16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRId32
-    check(same(m::PRId32, header::value_PRId32), "PRId32");
+    expect(same(m::PRId32, header::value_PRId32)) << "PRId32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRId64
-    check(same(m::PRId64, header::value_PRId64), "PRId64");
+    expect(same(m::PRId64, header::value_PRId64)) << "PRId64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdLEAST8
-    check(same(m::PRIdLEAST8, header::value_PRIdLEAST8), "PRIdLEAST8");
+    expect(same(m::PRIdLEAST8, header::value_PRIdLEAST8)) << "PRIdLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdLEAST16
-    check(same(m::PRIdLEAST16, header::value_PRIdLEAST16), "PRIdLEAST16");
+    expect(same(m::PRIdLEAST16, header::value_PRIdLEAST16)) << "PRIdLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdLEAST32
-    check(same(m::PRIdLEAST32, header::value_PRIdLEAST32), "PRIdLEAST32");
+    expect(same(m::PRIdLEAST32, header::value_PRIdLEAST32)) << "PRIdLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdLEAST64
-    check(same(m::PRIdLEAST64, header::value_PRIdLEAST64), "PRIdLEAST64");
+    expect(same(m::PRIdLEAST64, header::value_PRIdLEAST64)) << "PRIdLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdFAST8
-    check(same(m::PRIdFAST8, header::value_PRIdFAST8), "PRIdFAST8");
+    expect(same(m::PRIdFAST8, header::value_PRIdFAST8)) << "PRIdFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdFAST16
-    check(same(m::PRIdFAST16, header::value_PRIdFAST16), "PRIdFAST16");
+    expect(same(m::PRIdFAST16, header::value_PRIdFAST16)) << "PRIdFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdFAST32
-    check(same(m::PRIdFAST32, header::value_PRIdFAST32), "PRIdFAST32");
+    expect(same(m::PRIdFAST32, header::value_PRIdFAST32)) << "PRIdFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdFAST64
-    check(same(m::PRIdFAST64, header::value_PRIdFAST64), "PRIdFAST64");
+    expect(same(m::PRIdFAST64, header::value_PRIdFAST64)) << "PRIdFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdMAX
-    check(same(m::PRIdMAX, header::value_PRIdMAX), "PRIdMAX");
+    expect(same(m::PRIdMAX, header::value_PRIdMAX)) << "PRIdMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIdPTR
-    check(same(m::PRIdPTR, header::value_PRIdPTR), "PRIdPTR");
+    expect(same(m::PRIdPTR, header::value_PRIdPTR)) << "PRIdPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIi8
-    check(same(m::PRIi8, header::value_PRIi8), "PRIi8");
+    expect(same(m::PRIi8, header::value_PRIi8)) << "PRIi8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIi16
-    check(same(m::PRIi16, header::value_PRIi16), "PRIi16");
+    expect(same(m::PRIi16, header::value_PRIi16)) << "PRIi16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIi32
-    check(same(m::PRIi32, header::value_PRIi32), "PRIi32");
+    expect(same(m::PRIi32, header::value_PRIi32)) << "PRIi32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIi64
-    check(same(m::PRIi64, header::value_PRIi64), "PRIi64");
+    expect(same(m::PRIi64, header::value_PRIi64)) << "PRIi64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiLEAST8
-    check(same(m::PRIiLEAST8, header::value_PRIiLEAST8), "PRIiLEAST8");
+    expect(same(m::PRIiLEAST8, header::value_PRIiLEAST8)) << "PRIiLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiLEAST16
-    check(same(m::PRIiLEAST16, header::value_PRIiLEAST16), "PRIiLEAST16");
+    expect(same(m::PRIiLEAST16, header::value_PRIiLEAST16)) << "PRIiLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiLEAST32
-    check(same(m::PRIiLEAST32, header::value_PRIiLEAST32), "PRIiLEAST32");
+    expect(same(m::PRIiLEAST32, header::value_PRIiLEAST32)) << "PRIiLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiLEAST64
-    check(same(m::PRIiLEAST64, header::value_PRIiLEAST64), "PRIiLEAST64");
+    expect(same(m::PRIiLEAST64, header::value_PRIiLEAST64)) << "PRIiLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiFAST8
-    check(same(m::PRIiFAST8, header::value_PRIiFAST8), "PRIiFAST8");
+    expect(same(m::PRIiFAST8, header::value_PRIiFAST8)) << "PRIiFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiFAST16
-    check(same(m::PRIiFAST16, header::value_PRIiFAST16), "PRIiFAST16");
+    expect(same(m::PRIiFAST16, header::value_PRIiFAST16)) << "PRIiFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiFAST32
-    check(same(m::PRIiFAST32, header::value_PRIiFAST32), "PRIiFAST32");
+    expect(same(m::PRIiFAST32, header::value_PRIiFAST32)) << "PRIiFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiFAST64
-    check(same(m::PRIiFAST64, header::value_PRIiFAST64), "PRIiFAST64");
+    expect(same(m::PRIiFAST64, header::value_PRIiFAST64)) << "PRIiFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiMAX
-    check(same(m::PRIiMAX, header::value_PRIiMAX), "PRIiMAX");
+    expect(same(m::PRIiMAX, header::value_PRIiMAX)) << "PRIiMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIiPTR
-    check(same(m::PRIiPTR, header::value_PRIiPTR), "PRIiPTR");
+    expect(same(m::PRIiPTR, header::value_PRIiPTR)) << "PRIiPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIo8
-    check(same(m::PRIo8, header::value_PRIo8), "PRIo8");
+    expect(same(m::PRIo8, header::value_PRIo8)) << "PRIo8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIo16
-    check(same(m::PRIo16, header::value_PRIo16), "PRIo16");
+    expect(same(m::PRIo16, header::value_PRIo16)) << "PRIo16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIo32
-    check(same(m::PRIo32, header::value_PRIo32), "PRIo32");
+    expect(same(m::PRIo32, header::value_PRIo32)) << "PRIo32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIo64
-    check(same(m::PRIo64, header::value_PRIo64), "PRIo64");
+    expect(same(m::PRIo64, header::value_PRIo64)) << "PRIo64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoLEAST8
-    check(same(m::PRIoLEAST8, header::value_PRIoLEAST8), "PRIoLEAST8");
+    expect(same(m::PRIoLEAST8, header::value_PRIoLEAST8)) << "PRIoLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoLEAST16
-    check(same(m::PRIoLEAST16, header::value_PRIoLEAST16), "PRIoLEAST16");
+    expect(same(m::PRIoLEAST16, header::value_PRIoLEAST16)) << "PRIoLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoLEAST32
-    check(same(m::PRIoLEAST32, header::value_PRIoLEAST32), "PRIoLEAST32");
+    expect(same(m::PRIoLEAST32, header::value_PRIoLEAST32)) << "PRIoLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoLEAST64
-    check(same(m::PRIoLEAST64, header::value_PRIoLEAST64), "PRIoLEAST64");
+    expect(same(m::PRIoLEAST64, header::value_PRIoLEAST64)) << "PRIoLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoFAST8
-    check(same(m::PRIoFAST8, header::value_PRIoFAST8), "PRIoFAST8");
+    expect(same(m::PRIoFAST8, header::value_PRIoFAST8)) << "PRIoFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoFAST16
-    check(same(m::PRIoFAST16, header::value_PRIoFAST16), "PRIoFAST16");
+    expect(same(m::PRIoFAST16, header::value_PRIoFAST16)) << "PRIoFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoFAST32
-    check(same(m::PRIoFAST32, header::value_PRIoFAST32), "PRIoFAST32");
+    expect(same(m::PRIoFAST32, header::value_PRIoFAST32)) << "PRIoFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoFAST64
-    check(same(m::PRIoFAST64, header::value_PRIoFAST64), "PRIoFAST64");
+    expect(same(m::PRIoFAST64, header::value_PRIoFAST64)) << "PRIoFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoMAX
-    check(same(m::PRIoMAX, header::value_PRIoMAX), "PRIoMAX");
+    expect(same(m::PRIoMAX, header::value_PRIoMAX)) << "PRIoMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIoPTR
-    check(same(m::PRIoPTR, header::value_PRIoPTR), "PRIoPTR");
+    expect(same(m::PRIoPTR, header::value_PRIoPTR)) << "PRIoPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIu8
-    check(same(m::PRIu8, header::value_PRIu8), "PRIu8");
+    expect(same(m::PRIu8, header::value_PRIu8)) << "PRIu8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIu16
-    check(same(m::PRIu16, header::value_PRIu16), "PRIu16");
+    expect(same(m::PRIu16, header::value_PRIu16)) << "PRIu16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIu32
-    check(same(m::PRIu32, header::value_PRIu32), "PRIu32");
+    expect(same(m::PRIu32, header::value_PRIu32)) << "PRIu32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIu64
-    check(same(m::PRIu64, header::value_PRIu64), "PRIu64");
+    expect(same(m::PRIu64, header::value_PRIu64)) << "PRIu64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuLEAST8
-    check(same(m::PRIuLEAST8, header::value_PRIuLEAST8), "PRIuLEAST8");
+    expect(same(m::PRIuLEAST8, header::value_PRIuLEAST8)) << "PRIuLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuLEAST16
-    check(same(m::PRIuLEAST16, header::value_PRIuLEAST16), "PRIuLEAST16");
+    expect(same(m::PRIuLEAST16, header::value_PRIuLEAST16)) << "PRIuLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuLEAST32
-    check(same(m::PRIuLEAST32, header::value_PRIuLEAST32), "PRIuLEAST32");
+    expect(same(m::PRIuLEAST32, header::value_PRIuLEAST32)) << "PRIuLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuLEAST64
-    check(same(m::PRIuLEAST64, header::value_PRIuLEAST64), "PRIuLEAST64");
+    expect(same(m::PRIuLEAST64, header::value_PRIuLEAST64)) << "PRIuLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuFAST8
-    check(same(m::PRIuFAST8, header::value_PRIuFAST8), "PRIuFAST8");
+    expect(same(m::PRIuFAST8, header::value_PRIuFAST8)) << "PRIuFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuFAST16
-    check(same(m::PRIuFAST16, header::value_PRIuFAST16), "PRIuFAST16");
+    expect(same(m::PRIuFAST16, header::value_PRIuFAST16)) << "PRIuFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuFAST32
-    check(same(m::PRIuFAST32, header::value_PRIuFAST32), "PRIuFAST32");
+    expect(same(m::PRIuFAST32, header::value_PRIuFAST32)) << "PRIuFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuFAST64
-    check(same(m::PRIuFAST64, header::value_PRIuFAST64), "PRIuFAST64");
+    expect(same(m::PRIuFAST64, header::value_PRIuFAST64)) << "PRIuFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuMAX
-    check(same(m::PRIuMAX, header::value_PRIuMAX), "PRIuMAX");
+    expect(same(m::PRIuMAX, header::value_PRIuMAX)) << "PRIuMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIuPTR
-    check(same(m::PRIuPTR, header::value_PRIuPTR), "PRIuPTR");
+    expect(same(m::PRIuPTR, header::value_PRIuPTR)) << "PRIuPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIx8
-    check(same(m::PRIx8, header::value_PRIx8), "PRIx8");
+    expect(same(m::PRIx8, header::value_PRIx8)) << "PRIx8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIx16
-    check(same(m::PRIx16, header::value_PRIx16), "PRIx16");
+    expect(same(m::PRIx16, header::value_PRIx16)) << "PRIx16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIx32
-    check(same(m::PRIx32, header::value_PRIx32), "PRIx32");
+    expect(same(m::PRIx32, header::value_PRIx32)) << "PRIx32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIx64
-    check(same(m::PRIx64, header::value_PRIx64), "PRIx64");
+    expect(same(m::PRIx64, header::value_PRIx64)) << "PRIx64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxLEAST8
-    check(same(m::PRIxLEAST8, header::value_PRIxLEAST8), "PRIxLEAST8");
+    expect(same(m::PRIxLEAST8, header::value_PRIxLEAST8)) << "PRIxLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxLEAST16
-    check(same(m::PRIxLEAST16, header::value_PRIxLEAST16), "PRIxLEAST16");
+    expect(same(m::PRIxLEAST16, header::value_PRIxLEAST16)) << "PRIxLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxLEAST32
-    check(same(m::PRIxLEAST32, header::value_PRIxLEAST32), "PRIxLEAST32");
+    expect(same(m::PRIxLEAST32, header::value_PRIxLEAST32)) << "PRIxLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxLEAST64
-    check(same(m::PRIxLEAST64, header::value_PRIxLEAST64), "PRIxLEAST64");
+    expect(same(m::PRIxLEAST64, header::value_PRIxLEAST64)) << "PRIxLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxFAST8
-    check(same(m::PRIxFAST8, header::value_PRIxFAST8), "PRIxFAST8");
+    expect(same(m::PRIxFAST8, header::value_PRIxFAST8)) << "PRIxFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxFAST16
-    check(same(m::PRIxFAST16, header::value_PRIxFAST16), "PRIxFAST16");
+    expect(same(m::PRIxFAST16, header::value_PRIxFAST16)) << "PRIxFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxFAST32
-    check(same(m::PRIxFAST32, header::value_PRIxFAST32), "PRIxFAST32");
+    expect(same(m::PRIxFAST32, header::value_PRIxFAST32)) << "PRIxFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxFAST64
-    check(same(m::PRIxFAST64, header::value_PRIxFAST64), "PRIxFAST64");
+    expect(same(m::PRIxFAST64, header::value_PRIxFAST64)) << "PRIxFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxMAX
-    check(same(m::PRIxMAX, header::value_PRIxMAX), "PRIxMAX");
+    expect(same(m::PRIxMAX, header::value_PRIxMAX)) << "PRIxMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIxPTR
-    check(same(m::PRIxPTR, header::value_PRIxPTR), "PRIxPTR");
+    expect(same(m::PRIxPTR, header::value_PRIxPTR)) << "PRIxPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIX8
-    check(same(m::PRIX8, header::value_PRIX8), "PRIX8");
+    expect(same(m::PRIX8, header::value_PRIX8)) << "PRIX8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIX16
-    check(same(m::PRIX16, header::value_PRIX16), "PRIX16");
+    expect(same(m::PRIX16, header::value_PRIX16)) << "PRIX16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIX32
-    check(same(m::PRIX32, header::value_PRIX32), "PRIX32");
+    expect(same(m::PRIX32, header::value_PRIX32)) << "PRIX32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIX64
-    check(same(m::PRIX64, header::value_PRIX64), "PRIX64");
+    expect(same(m::PRIX64, header::value_PRIX64)) << "PRIX64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXLEAST8
-    check(same(m::PRIXLEAST8, header::value_PRIXLEAST8), "PRIXLEAST8");
+    expect(same(m::PRIXLEAST8, header::value_PRIXLEAST8)) << "PRIXLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXLEAST16
-    check(same(m::PRIXLEAST16, header::value_PRIXLEAST16), "PRIXLEAST16");
+    expect(same(m::PRIXLEAST16, header::value_PRIXLEAST16)) << "PRIXLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXLEAST32
-    check(same(m::PRIXLEAST32, header::value_PRIXLEAST32), "PRIXLEAST32");
+    expect(same(m::PRIXLEAST32, header::value_PRIXLEAST32)) << "PRIXLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXLEAST64
-    check(same(m::PRIXLEAST64, header::value_PRIXLEAST64), "PRIXLEAST64");
+    expect(same(m::PRIXLEAST64, header::value_PRIXLEAST64)) << "PRIXLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXFAST8
-    check(same(m::PRIXFAST8, header::value_PRIXFAST8), "PRIXFAST8");
+    expect(same(m::PRIXFAST8, header::value_PRIXFAST8)) << "PRIXFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXFAST16
-    check(same(m::PRIXFAST16, header::value_PRIXFAST16), "PRIXFAST16");
+    expect(same(m::PRIXFAST16, header::value_PRIXFAST16)) << "PRIXFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXFAST32
-    check(same(m::PRIXFAST32, header::value_PRIXFAST32), "PRIXFAST32");
+    expect(same(m::PRIXFAST32, header::value_PRIXFAST32)) << "PRIXFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXFAST64
-    check(same(m::PRIXFAST64, header::value_PRIXFAST64), "PRIXFAST64");
+    expect(same(m::PRIXFAST64, header::value_PRIXFAST64)) << "PRIXFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXMAX
-    check(same(m::PRIXMAX, header::value_PRIXMAX), "PRIXMAX");
+    expect(same(m::PRIXMAX, header::value_PRIXMAX)) << "PRIXMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PRIXPTR
-    check(same(m::PRIXPTR, header::value_PRIXPTR), "PRIXPTR");
+    expect(same(m::PRIXPTR, header::value_PRIXPTR)) << "PRIXPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNd8
-    check(same(m::SCNd8, header::value_SCNd8), "SCNd8");
+    expect(same(m::SCNd8, header::value_SCNd8)) << "SCNd8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNd16
-    check(same(m::SCNd16, header::value_SCNd16), "SCNd16");
+    expect(same(m::SCNd16, header::value_SCNd16)) << "SCNd16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNd32
-    check(same(m::SCNd32, header::value_SCNd32), "SCNd32");
+    expect(same(m::SCNd32, header::value_SCNd32)) << "SCNd32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNd64
-    check(same(m::SCNd64, header::value_SCNd64), "SCNd64");
+    expect(same(m::SCNd64, header::value_SCNd64)) << "SCNd64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdLEAST8
-    check(same(m::SCNdLEAST8, header::value_SCNdLEAST8), "SCNdLEAST8");
+    expect(same(m::SCNdLEAST8, header::value_SCNdLEAST8)) << "SCNdLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdLEAST16
-    check(same(m::SCNdLEAST16, header::value_SCNdLEAST16), "SCNdLEAST16");
+    expect(same(m::SCNdLEAST16, header::value_SCNdLEAST16)) << "SCNdLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdLEAST32
-    check(same(m::SCNdLEAST32, header::value_SCNdLEAST32), "SCNdLEAST32");
+    expect(same(m::SCNdLEAST32, header::value_SCNdLEAST32)) << "SCNdLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdLEAST64
-    check(same(m::SCNdLEAST64, header::value_SCNdLEAST64), "SCNdLEAST64");
+    expect(same(m::SCNdLEAST64, header::value_SCNdLEAST64)) << "SCNdLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdFAST8
-    check(same(m::SCNdFAST8, header::value_SCNdFAST8), "SCNdFAST8");
+    expect(same(m::SCNdFAST8, header::value_SCNdFAST8)) << "SCNdFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdFAST16
-    check(same(m::SCNdFAST16, header::value_SCNdFAST16), "SCNdFAST16");
+    expect(same(m::SCNdFAST16, header::value_SCNdFAST16)) << "SCNdFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdFAST32
-    check(same(m::SCNdFAST32, header::value_SCNdFAST32), "SCNdFAST32");
+    expect(same(m::SCNdFAST32, header::value_SCNdFAST32)) << "SCNdFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdFAST64
-    check(same(m::SCNdFAST64, header::value_SCNdFAST64), "SCNdFAST64");
+    expect(same(m::SCNdFAST64, header::value_SCNdFAST64)) << "SCNdFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdMAX
-    check(same(m::SCNdMAX, header::value_SCNdMAX), "SCNdMAX");
+    expect(same(m::SCNdMAX, header::value_SCNdMAX)) << "SCNdMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNdPTR
-    check(same(m::SCNdPTR, header::value_SCNdPTR), "SCNdPTR");
+    expect(same(m::SCNdPTR, header::value_SCNdPTR)) << "SCNdPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNi8
-    check(same(m::SCNi8, header::value_SCNi8), "SCNi8");
+    expect(same(m::SCNi8, header::value_SCNi8)) << "SCNi8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNi16
-    check(same(m::SCNi16, header::value_SCNi16), "SCNi16");
+    expect(same(m::SCNi16, header::value_SCNi16)) << "SCNi16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNi32
-    check(same(m::SCNi32, header::value_SCNi32), "SCNi32");
+    expect(same(m::SCNi32, header::value_SCNi32)) << "SCNi32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNi64
-    check(same(m::SCNi64, header::value_SCNi64), "SCNi64");
+    expect(same(m::SCNi64, header::value_SCNi64)) << "SCNi64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiLEAST8
-    check(same(m::SCNiLEAST8, header::value_SCNiLEAST8), "SCNiLEAST8");
+    expect(same(m::SCNiLEAST8, header::value_SCNiLEAST8)) << "SCNiLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiLEAST16
-    check(same(m::SCNiLEAST16, header::value_SCNiLEAST16), "SCNiLEAST16");
+    expect(same(m::SCNiLEAST16, header::value_SCNiLEAST16)) << "SCNiLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiLEAST32
-    check(same(m::SCNiLEAST32, header::value_SCNiLEAST32), "SCNiLEAST32");
+    expect(same(m::SCNiLEAST32, header::value_SCNiLEAST32)) << "SCNiLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiLEAST64
-    check(same(m::SCNiLEAST64, header::value_SCNiLEAST64), "SCNiLEAST64");
+    expect(same(m::SCNiLEAST64, header::value_SCNiLEAST64)) << "SCNiLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiFAST8
-    check(same(m::SCNiFAST8, header::value_SCNiFAST8), "SCNiFAST8");
+    expect(same(m::SCNiFAST8, header::value_SCNiFAST8)) << "SCNiFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiFAST16
-    check(same(m::SCNiFAST16, header::value_SCNiFAST16), "SCNiFAST16");
+    expect(same(m::SCNiFAST16, header::value_SCNiFAST16)) << "SCNiFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiFAST32
-    check(same(m::SCNiFAST32, header::value_SCNiFAST32), "SCNiFAST32");
+    expect(same(m::SCNiFAST32, header::value_SCNiFAST32)) << "SCNiFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiFAST64
-    check(same(m::SCNiFAST64, header::value_SCNiFAST64), "SCNiFAST64");
+    expect(same(m::SCNiFAST64, header::value_SCNiFAST64)) << "SCNiFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiMAX
-    check(same(m::SCNiMAX, header::value_SCNiMAX), "SCNiMAX");
+    expect(same(m::SCNiMAX, header::value_SCNiMAX)) << "SCNiMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNiPTR
-    check(same(m::SCNiPTR, header::value_SCNiPTR), "SCNiPTR");
+    expect(same(m::SCNiPTR, header::value_SCNiPTR)) << "SCNiPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNo8
-    check(same(m::SCNo8, header::value_SCNo8), "SCNo8");
+    expect(same(m::SCNo8, header::value_SCNo8)) << "SCNo8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNo16
-    check(same(m::SCNo16, header::value_SCNo16), "SCNo16");
+    expect(same(m::SCNo16, header::value_SCNo16)) << "SCNo16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNo32
-    check(same(m::SCNo32, header::value_SCNo32), "SCNo32");
+    expect(same(m::SCNo32, header::value_SCNo32)) << "SCNo32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNo64
-    check(same(m::SCNo64, header::value_SCNo64), "SCNo64");
+    expect(same(m::SCNo64, header::value_SCNo64)) << "SCNo64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoLEAST8
-    check(same(m::SCNoLEAST8, header::value_SCNoLEAST8), "SCNoLEAST8");
+    expect(same(m::SCNoLEAST8, header::value_SCNoLEAST8)) << "SCNoLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoLEAST16
-    check(same(m::SCNoLEAST16, header::value_SCNoLEAST16), "SCNoLEAST16");
+    expect(same(m::SCNoLEAST16, header::value_SCNoLEAST16)) << "SCNoLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoLEAST32
-    check(same(m::SCNoLEAST32, header::value_SCNoLEAST32), "SCNoLEAST32");
+    expect(same(m::SCNoLEAST32, header::value_SCNoLEAST32)) << "SCNoLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoLEAST64
-    check(same(m::SCNoLEAST64, header::value_SCNoLEAST64), "SCNoLEAST64");
+    expect(same(m::SCNoLEAST64, header::value_SCNoLEAST64)) << "SCNoLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoFAST8
-    check(same(m::SCNoFAST8, header::value_SCNoFAST8), "SCNoFAST8");
+    expect(same(m::SCNoFAST8, header::value_SCNoFAST8)) << "SCNoFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoFAST16
-    check(same(m::SCNoFAST16, header::value_SCNoFAST16), "SCNoFAST16");
+    expect(same(m::SCNoFAST16, header::value_SCNoFAST16)) << "SCNoFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoFAST32
-    check(same(m::SCNoFAST32, header::value_SCNoFAST32), "SCNoFAST32");
+    expect(same(m::SCNoFAST32, header::value_SCNoFAST32)) << "SCNoFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoFAST64
-    check(same(m::SCNoFAST64, header::value_SCNoFAST64), "SCNoFAST64");
+    expect(same(m::SCNoFAST64, header::value_SCNoFAST64)) << "SCNoFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoMAX
-    check(same(m::SCNoMAX, header::value_SCNoMAX), "SCNoMAX");
+    expect(same(m::SCNoMAX, header::value_SCNoMAX)) << "SCNoMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNoPTR
-    check(same(m::SCNoPTR, header::value_SCNoPTR), "SCNoPTR");
+    expect(same(m::SCNoPTR, header::value_SCNoPTR)) << "SCNoPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNu8
-    check(same(m::SCNu8, header::value_SCNu8), "SCNu8");
+    expect(same(m::SCNu8, header::value_SCNu8)) << "SCNu8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNu16
-    check(same(m::SCNu16, header::value_SCNu16), "SCNu16");
+    expect(same(m::SCNu16, header::value_SCNu16)) << "SCNu16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNu32
-    check(same(m::SCNu32, header::value_SCNu32), "SCNu32");
+    expect(same(m::SCNu32, header::value_SCNu32)) << "SCNu32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNu64
-    check(same(m::SCNu64, header::value_SCNu64), "SCNu64");
+    expect(same(m::SCNu64, header::value_SCNu64)) << "SCNu64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuLEAST8
-    check(same(m::SCNuLEAST8, header::value_SCNuLEAST8), "SCNuLEAST8");
+    expect(same(m::SCNuLEAST8, header::value_SCNuLEAST8)) << "SCNuLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuLEAST16
-    check(same(m::SCNuLEAST16, header::value_SCNuLEAST16), "SCNuLEAST16");
+    expect(same(m::SCNuLEAST16, header::value_SCNuLEAST16)) << "SCNuLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuLEAST32
-    check(same(m::SCNuLEAST32, header::value_SCNuLEAST32), "SCNuLEAST32");
+    expect(same(m::SCNuLEAST32, header::value_SCNuLEAST32)) << "SCNuLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuLEAST64
-    check(same(m::SCNuLEAST64, header::value_SCNuLEAST64), "SCNuLEAST64");
+    expect(same(m::SCNuLEAST64, header::value_SCNuLEAST64)) << "SCNuLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuFAST8
-    check(same(m::SCNuFAST8, header::value_SCNuFAST8), "SCNuFAST8");
+    expect(same(m::SCNuFAST8, header::value_SCNuFAST8)) << "SCNuFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuFAST16
-    check(same(m::SCNuFAST16, header::value_SCNuFAST16), "SCNuFAST16");
+    expect(same(m::SCNuFAST16, header::value_SCNuFAST16)) << "SCNuFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuFAST32
-    check(same(m::SCNuFAST32, header::value_SCNuFAST32), "SCNuFAST32");
+    expect(same(m::SCNuFAST32, header::value_SCNuFAST32)) << "SCNuFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuFAST64
-    check(same(m::SCNuFAST64, header::value_SCNuFAST64), "SCNuFAST64");
+    expect(same(m::SCNuFAST64, header::value_SCNuFAST64)) << "SCNuFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuMAX
-    check(same(m::SCNuMAX, header::value_SCNuMAX), "SCNuMAX");
+    expect(same(m::SCNuMAX, header::value_SCNuMAX)) << "SCNuMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNuPTR
-    check(same(m::SCNuPTR, header::value_SCNuPTR), "SCNuPTR");
+    expect(same(m::SCNuPTR, header::value_SCNuPTR)) << "SCNuPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNx8
-    check(same(m::SCNx8, header::value_SCNx8), "SCNx8");
+    expect(same(m::SCNx8, header::value_SCNx8)) << "SCNx8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNx16
-    check(same(m::SCNx16, header::value_SCNx16), "SCNx16");
+    expect(same(m::SCNx16, header::value_SCNx16)) << "SCNx16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNx32
-    check(same(m::SCNx32, header::value_SCNx32), "SCNx32");
+    expect(same(m::SCNx32, header::value_SCNx32)) << "SCNx32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNx64
-    check(same(m::SCNx64, header::value_SCNx64), "SCNx64");
+    expect(same(m::SCNx64, header::value_SCNx64)) << "SCNx64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxLEAST8
-    check(same(m::SCNxLEAST8, header::value_SCNxLEAST8), "SCNxLEAST8");
+    expect(same(m::SCNxLEAST8, header::value_SCNxLEAST8)) << "SCNxLEAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxLEAST16
-    check(same(m::SCNxLEAST16, header::value_SCNxLEAST16), "SCNxLEAST16");
+    expect(same(m::SCNxLEAST16, header::value_SCNxLEAST16)) << "SCNxLEAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxLEAST32
-    check(same(m::SCNxLEAST32, header::value_SCNxLEAST32), "SCNxLEAST32");
+    expect(same(m::SCNxLEAST32, header::value_SCNxLEAST32)) << "SCNxLEAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxLEAST64
-    check(same(m::SCNxLEAST64, header::value_SCNxLEAST64), "SCNxLEAST64");
+    expect(same(m::SCNxLEAST64, header::value_SCNxLEAST64)) << "SCNxLEAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxFAST8
-    check(same(m::SCNxFAST8, header::value_SCNxFAST8), "SCNxFAST8");
+    expect(same(m::SCNxFAST8, header::value_SCNxFAST8)) << "SCNxFAST8";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxFAST16
-    check(same(m::SCNxFAST16, header::value_SCNxFAST16), "SCNxFAST16");
+    expect(same(m::SCNxFAST16, header::value_SCNxFAST16)) << "SCNxFAST16";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxFAST32
-    check(same(m::SCNxFAST32, header::value_SCNxFAST32), "SCNxFAST32");
+    expect(same(m::SCNxFAST32, header::value_SCNxFAST32)) << "SCNxFAST32";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxFAST64
-    check(same(m::SCNxFAST64, header::value_SCNxFAST64), "SCNxFAST64");
+    expect(same(m::SCNxFAST64, header::value_SCNxFAST64)) << "SCNxFAST64";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxMAX
-    check(same(m::SCNxMAX, header::value_SCNxMAX), "SCNxMAX");
+    expect(same(m::SCNxMAX, header::value_SCNxMAX)) << "SCNxMAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCNxPTR
-    check(same(m::SCNxPTR, header::value_SCNxPTR), "SCNxPTR");
+    expect(same(m::SCNxPTR, header::value_SCNxPTR)) << "SCNxPTR";
 #endif
 #ifdef MWRAP_LIBC_HAS_CHAR_BIT
-    check(same(m::CHAR_BIT, header::value_CHAR_BIT), "CHAR_BIT");
+    expect(same(m::CHAR_BIT, header::value_CHAR_BIT)) << "CHAR_BIT";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCHAR_MIN
-    check(same(m::SCHAR_MIN, header::value_SCHAR_MIN), "SCHAR_MIN");
+    expect(same(m::SCHAR_MIN, header::value_SCHAR_MIN)) << "SCHAR_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_SCHAR_MAX
-    check(same(m::SCHAR_MAX, header::value_SCHAR_MAX), "SCHAR_MAX");
+    expect(same(m::SCHAR_MAX, header::value_SCHAR_MAX)) << "SCHAR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UCHAR_MAX
-    check(same(m::UCHAR_MAX, header::value_UCHAR_MAX), "UCHAR_MAX");
+    expect(same(m::UCHAR_MAX, header::value_UCHAR_MAX)) << "UCHAR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_CHAR_MIN
-    check(same(m::CHAR_MIN, header::value_CHAR_MIN), "CHAR_MIN");
+    expect(same(m::CHAR_MIN, header::value_CHAR_MIN)) << "CHAR_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_CHAR_MAX
-    check(same(m::CHAR_MAX, header::value_CHAR_MAX), "CHAR_MAX");
+    expect(same(m::CHAR_MAX, header::value_CHAR_MAX)) << "CHAR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_MB_LEN_MAX
-    check(same(m::MB_LEN_MAX, header::value_MB_LEN_MAX), "MB_LEN_MAX");
+    expect(same(m::MB_LEN_MAX, header::value_MB_LEN_MAX)) << "MB_LEN_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SHRT_MIN
-    check(same(m::SHRT_MIN, header::value_SHRT_MIN), "SHRT_MIN");
+    expect(same(m::SHRT_MIN, header::value_SHRT_MIN)) << "SHRT_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_SHRT_MAX
-    check(same(m::SHRT_MAX, header::value_SHRT_MAX), "SHRT_MAX");
+    expect(same(m::SHRT_MAX, header::value_SHRT_MAX)) << "SHRT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_USHRT_MAX
-    check(same(m::USHRT_MAX, header::value_USHRT_MAX), "USHRT_MAX");
+    expect(same(m::USHRT_MAX, header::value_USHRT_MAX)) << "USHRT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_MIN
-    check(same(m::INT_MIN, header::value_INT_MIN), "INT_MIN");
+    expect(same(m::INT_MIN, header::value_INT_MIN)) << "INT_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_MAX
-    check(same(m::INT_MAX, header::value_INT_MAX), "INT_MAX");
+    expect(same(m::INT_MAX, header::value_INT_MAX)) << "INT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_MAX
-    check(same(m::UINT_MAX, header::value_UINT_MAX), "UINT_MAX");
+    expect(same(m::UINT_MAX, header::value_UINT_MAX)) << "UINT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_LONG_MIN
-    check(same(m::LONG_MIN, header::value_LONG_MIN), "LONG_MIN");
+    expect(same(m::LONG_MIN, header::value_LONG_MIN)) << "LONG_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_LONG_MAX
-    check(same(m::LONG_MAX, header::value_LONG_MAX), "LONG_MAX");
+    expect(same(m::LONG_MAX, header::value_LONG_MAX)) << "LONG_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_ULONG_MAX
-    check(same(m::ULONG_MAX, header::value_ULONG_MAX), "ULONG_MAX");
+    expect(same(m::ULONG_MAX, header::value_ULONG_MAX)) << "ULONG_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_LLONG_MIN
-    check(same(m::LLONG_MIN, header::value_LLONG_MIN), "LLONG_MIN");
+    expect(same(m::LLONG_MIN, header::value_LLONG_MIN)) << "LLONG_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_LLONG_MAX
-    check(same(m::LLONG_MAX, header::value_LLONG_MAX), "LLONG_MAX");
+    expect(same(m::LLONG_MAX, header::value_LLONG_MAX)) << "LLONG_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_ULLONG_MAX
-    check(same(m::ULLONG_MAX, header::value_ULLONG_MAX), "ULLONG_MAX");
+    expect(same(m::ULLONG_MAX, header::value_ULLONG_MAX)) << "ULLONG_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_ALL
-    check(same(m::LC_ALL, header::value_LC_ALL), "LC_ALL");
+    expect(same(m::LC_ALL, header::value_LC_ALL)) << "LC_ALL";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_COLLATE
-    check(same(m::LC_COLLATE, header::value_LC_COLLATE), "LC_COLLATE");
+    expect(same(m::LC_COLLATE, header::value_LC_COLLATE)) << "LC_COLLATE";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_CTYPE
-    check(same(m::LC_CTYPE, header::value_LC_CTYPE), "LC_CTYPE");
+    expect(same(m::LC_CTYPE, header::value_LC_CTYPE)) << "LC_CTYPE";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_MONETARY
-    check(same(m::LC_MONETARY, header::value_LC_MONETARY), "LC_MONETARY");
+    expect(same(m::LC_MONETARY, header::value_LC_MONETARY)) << "LC_MONETARY";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_NUMERIC
-    check(same(m::LC_NUMERIC, header::value_LC_NUMERIC), "LC_NUMERIC");
+    expect(same(m::LC_NUMERIC, header::value_LC_NUMERIC)) << "LC_NUMERIC";
 #endif
 #ifdef MWRAP_LIBC_HAS_LC_TIME
-    check(same(m::LC_TIME, header::value_LC_TIME), "LC_TIME");
+    expect(same(m::LC_TIME, header::value_LC_TIME)) << "LC_TIME";
 #endif
 #ifdef MWRAP_LIBC_HAS_HUGE_VAL
-    check(same_result([]() -> decltype(auto) { return m::HUGE_VAL(); }, header::get_HUGE_VAL), "HUGE_VAL");
+    expect(same_result([]() -> decltype(auto) { return m::HUGE_VAL(); }, header::get_HUGE_VAL)) << "HUGE_VAL";
 #endif
 #ifdef MWRAP_LIBC_HAS_HUGE_VALF
-    check(same_result([]() -> decltype(auto) { return m::HUGE_VALF(); }, header::get_HUGE_VALF), "HUGE_VALF");
+    expect(same_result([]() -> decltype(auto) { return m::HUGE_VALF(); }, header::get_HUGE_VALF)) << "HUGE_VALF";
 #endif
 #ifdef MWRAP_LIBC_HAS_HUGE_VALL
-    check(same_result([]() -> decltype(auto) { return m::HUGE_VALL(); }, header::get_HUGE_VALL), "HUGE_VALL");
+    expect(same_result([]() -> decltype(auto) { return m::HUGE_VALL(); }, header::get_HUGE_VALL)) << "HUGE_VALL";
 #endif
 #ifdef MWRAP_LIBC_HAS_INFINITY
-    check(same_result([]() -> decltype(auto) { return m::INFINITY(); }, header::get_INFINITY), "INFINITY");
+    expect(same_result([]() -> decltype(auto) { return m::INFINITY(); }, header::get_INFINITY)) << "INFINITY";
 #endif
 #ifdef MWRAP_LIBC_HAS_NAN
-    check(same_result([]() -> decltype(auto) { return m::NAN(); }, header::get_NAN), "NAN");
+    expect(same_result([]() -> decltype(auto) { return m::NAN(); }, header::get_NAN)) << "NAN";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_INFINITE
-    check(same(m::FP_INFINITE, header::value_FP_INFINITE), "FP_INFINITE");
+    expect(same(m::FP_INFINITE, header::value_FP_INFINITE)) << "FP_INFINITE";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_NAN
-    check(same(m::FP_NAN, header::value_FP_NAN), "FP_NAN");
+    expect(same(m::FP_NAN, header::value_FP_NAN)) << "FP_NAN";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_NORMAL
-    check(same(m::FP_NORMAL, header::value_FP_NORMAL), "FP_NORMAL");
+    expect(same(m::FP_NORMAL, header::value_FP_NORMAL)) << "FP_NORMAL";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_SUBNORMAL
-    check(same(m::FP_SUBNORMAL, header::value_FP_SUBNORMAL), "FP_SUBNORMAL");
+    expect(same(m::FP_SUBNORMAL, header::value_FP_SUBNORMAL)) << "FP_SUBNORMAL";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_ZERO
-    check(same(m::FP_ZERO, header::value_FP_ZERO), "FP_ZERO");
+    expect(same(m::FP_ZERO, header::value_FP_ZERO)) << "FP_ZERO";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_FAST_FMA
-    check(same_result([]() -> decltype(auto) { return m::FP_FAST_FMA(); }, header::get_FP_FAST_FMA), "FP_FAST_FMA");
+    expect(same_result([]() -> decltype(auto) { return m::FP_FAST_FMA(); }, header::get_FP_FAST_FMA)) << "FP_FAST_FMA";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_FAST_FMAF
-    check(same_result([]() -> decltype(auto) { return m::FP_FAST_FMAF(); }, header::get_FP_FAST_FMAF), "FP_FAST_FMAF");
+    expect(same_result([]() -> decltype(auto) { return m::FP_FAST_FMAF(); }, header::get_FP_FAST_FMAF)) << "FP_FAST_FMAF";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_FAST_FMAL
-    check(same_result([]() -> decltype(auto) { return m::FP_FAST_FMAL(); }, header::get_FP_FAST_FMAL), "FP_FAST_FMAL");
+    expect(same_result([]() -> decltype(auto) { return m::FP_FAST_FMAL(); }, header::get_FP_FAST_FMAL)) << "FP_FAST_FMAL";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_ILOGB0
-    check(same(m::FP_ILOGB0, header::value_FP_ILOGB0), "FP_ILOGB0");
+    expect(same(m::FP_ILOGB0, header::value_FP_ILOGB0)) << "FP_ILOGB0";
 #endif
 #ifdef MWRAP_LIBC_HAS_FP_ILOGBNAN
-    check(same(m::FP_ILOGBNAN, header::value_FP_ILOGBNAN), "FP_ILOGBNAN");
+    expect(same(m::FP_ILOGBNAN, header::value_FP_ILOGBNAN)) << "FP_ILOGBNAN";
 #endif
 #ifdef MWRAP_LIBC_HAS_MATH_ERRNO
-    check(same(m::MATH_ERRNO, header::value_MATH_ERRNO), "MATH_ERRNO");
+    expect(same(m::MATH_ERRNO, header::value_MATH_ERRNO)) << "MATH_ERRNO";
 #endif
 #ifdef MWRAP_LIBC_HAS_MATH_ERREXCEPT
-    check(same(m::MATH_ERREXCEPT, header::value_MATH_ERREXCEPT), "MATH_ERREXCEPT");
+    expect(same(m::MATH_ERREXCEPT, header::value_MATH_ERREXCEPT)) << "MATH_ERREXCEPT";
 #endif
 #ifdef MWRAP_LIBC_HAS_math_errhandling
-    check(same_result([]() -> decltype(auto) { return m::math_errhandling(); }, header::get_math_errhandling), "math_errhandling");
+    expect(same_result([]() -> decltype(auto) { return m::math_errhandling(); }, header::get_math_errhandling)) << "math_errhandling";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIG_DFL
-    check(same(m::SIG_DFL, header::value_SIG_DFL), "SIG_DFL");
+    expect(same(m::SIG_DFL, header::value_SIG_DFL)) << "SIG_DFL";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIG_ERR
-    check(same_result([]() -> decltype(auto) { return m::SIG_ERR(); }, header::get_SIG_ERR), "SIG_ERR");
+    expect(same_result([]() -> decltype(auto) { return m::SIG_ERR(); }, header::get_SIG_ERR)) << "SIG_ERR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIG_IGN
-    check(same_result([]() -> decltype(auto) { return m::SIG_IGN(); }, header::get_SIG_IGN), "SIG_IGN");
+    expect(same_result([]() -> decltype(auto) { return m::SIG_IGN(); }, header::get_SIG_IGN)) << "SIG_IGN";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGABRT
-    check(same(m::SIGABRT, header::value_SIGABRT), "SIGABRT");
+    expect(same(m::SIGABRT, header::value_SIGABRT)) << "SIGABRT";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGFPE
-    check(same(m::SIGFPE, header::value_SIGFPE), "SIGFPE");
+    expect(same(m::SIGFPE, header::value_SIGFPE)) << "SIGFPE";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGILL
-    check(same(m::SIGILL, header::value_SIGILL), "SIGILL");
+    expect(same(m::SIGILL, header::value_SIGILL)) << "SIGILL";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGINT
-    check(same(m::SIGINT, header::value_SIGINT), "SIGINT");
+    expect(same(m::SIGINT, header::value_SIGINT)) << "SIGINT";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGSEGV
-    check(same(m::SIGSEGV, header::value_SIGSEGV), "SIGSEGV");
+    expect(same(m::SIGSEGV, header::value_SIGSEGV)) << "SIGSEGV";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIGTERM
-    check(same(m::SIGTERM, header::value_SIGTERM), "SIGTERM");
+    expect(same(m::SIGTERM, header::value_SIGTERM)) << "SIGTERM";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT8_MIN
-    check(same(m::INT8_MIN, header::value_INT8_MIN), "INT8_MIN");
+    expect(same(m::INT8_MIN, header::value_INT8_MIN)) << "INT8_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT8_MAX
-    check(same(m::INT8_MAX, header::value_INT8_MAX), "INT8_MAX");
+    expect(same(m::INT8_MAX, header::value_INT8_MAX)) << "INT8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT8_MAX
-    check(same(m::UINT8_MAX, header::value_UINT8_MAX), "UINT8_MAX");
+    expect(same(m::UINT8_MAX, header::value_UINT8_MAX)) << "UINT8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST8_MIN
-    check(same(m::INT_LEAST8_MIN, header::value_INT_LEAST8_MIN), "INT_LEAST8_MIN");
+    expect(same(m::INT_LEAST8_MIN, header::value_INT_LEAST8_MIN)) << "INT_LEAST8_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST8_MAX
-    check(same(m::INT_LEAST8_MAX, header::value_INT_LEAST8_MAX), "INT_LEAST8_MAX");
+    expect(same(m::INT_LEAST8_MAX, header::value_INT_LEAST8_MAX)) << "INT_LEAST8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_LEAST8_MAX
-    check(same(m::UINT_LEAST8_MAX, header::value_UINT_LEAST8_MAX), "UINT_LEAST8_MAX");
+    expect(same(m::UINT_LEAST8_MAX, header::value_UINT_LEAST8_MAX)) << "UINT_LEAST8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST8_MIN
-    check(same(m::INT_FAST8_MIN, header::value_INT_FAST8_MIN), "INT_FAST8_MIN");
+    expect(same(m::INT_FAST8_MIN, header::value_INT_FAST8_MIN)) << "INT_FAST8_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST8_MAX
-    check(same(m::INT_FAST8_MAX, header::value_INT_FAST8_MAX), "INT_FAST8_MAX");
+    expect(same(m::INT_FAST8_MAX, header::value_INT_FAST8_MAX)) << "INT_FAST8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_FAST8_MAX
-    check(same(m::UINT_FAST8_MAX, header::value_UINT_FAST8_MAX), "UINT_FAST8_MAX");
+    expect(same(m::UINT_FAST8_MAX, header::value_UINT_FAST8_MAX)) << "UINT_FAST8_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT16_MIN
-    check(same(m::INT16_MIN, header::value_INT16_MIN), "INT16_MIN");
+    expect(same(m::INT16_MIN, header::value_INT16_MIN)) << "INT16_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT16_MAX
-    check(same(m::INT16_MAX, header::value_INT16_MAX), "INT16_MAX");
+    expect(same(m::INT16_MAX, header::value_INT16_MAX)) << "INT16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT16_MAX
-    check(same(m::UINT16_MAX, header::value_UINT16_MAX), "UINT16_MAX");
+    expect(same(m::UINT16_MAX, header::value_UINT16_MAX)) << "UINT16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST16_MIN
-    check(same(m::INT_LEAST16_MIN, header::value_INT_LEAST16_MIN), "INT_LEAST16_MIN");
+    expect(same(m::INT_LEAST16_MIN, header::value_INT_LEAST16_MIN)) << "INT_LEAST16_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST16_MAX
-    check(same(m::INT_LEAST16_MAX, header::value_INT_LEAST16_MAX), "INT_LEAST16_MAX");
+    expect(same(m::INT_LEAST16_MAX, header::value_INT_LEAST16_MAX)) << "INT_LEAST16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_LEAST16_MAX
-    check(same(m::UINT_LEAST16_MAX, header::value_UINT_LEAST16_MAX), "UINT_LEAST16_MAX");
+    expect(same(m::UINT_LEAST16_MAX, header::value_UINT_LEAST16_MAX)) << "UINT_LEAST16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST16_MIN
-    check(same(m::INT_FAST16_MIN, header::value_INT_FAST16_MIN), "INT_FAST16_MIN");
+    expect(same(m::INT_FAST16_MIN, header::value_INT_FAST16_MIN)) << "INT_FAST16_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST16_MAX
-    check(same(m::INT_FAST16_MAX, header::value_INT_FAST16_MAX), "INT_FAST16_MAX");
+    expect(same(m::INT_FAST16_MAX, header::value_INT_FAST16_MAX)) << "INT_FAST16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_FAST16_MAX
-    check(same(m::UINT_FAST16_MAX, header::value_UINT_FAST16_MAX), "UINT_FAST16_MAX");
+    expect(same(m::UINT_FAST16_MAX, header::value_UINT_FAST16_MAX)) << "UINT_FAST16_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT32_MIN
-    check(same(m::INT32_MIN, header::value_INT32_MIN), "INT32_MIN");
+    expect(same(m::INT32_MIN, header::value_INT32_MIN)) << "INT32_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT32_MAX
-    check(same(m::INT32_MAX, header::value_INT32_MAX), "INT32_MAX");
+    expect(same(m::INT32_MAX, header::value_INT32_MAX)) << "INT32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT32_MAX
-    check(same(m::UINT32_MAX, header::value_UINT32_MAX), "UINT32_MAX");
+    expect(same(m::UINT32_MAX, header::value_UINT32_MAX)) << "UINT32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST32_MIN
-    check(same(m::INT_LEAST32_MIN, header::value_INT_LEAST32_MIN), "INT_LEAST32_MIN");
+    expect(same(m::INT_LEAST32_MIN, header::value_INT_LEAST32_MIN)) << "INT_LEAST32_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST32_MAX
-    check(same(m::INT_LEAST32_MAX, header::value_INT_LEAST32_MAX), "INT_LEAST32_MAX");
+    expect(same(m::INT_LEAST32_MAX, header::value_INT_LEAST32_MAX)) << "INT_LEAST32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_LEAST32_MAX
-    check(same(m::UINT_LEAST32_MAX, header::value_UINT_LEAST32_MAX), "UINT_LEAST32_MAX");
+    expect(same(m::UINT_LEAST32_MAX, header::value_UINT_LEAST32_MAX)) << "UINT_LEAST32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST32_MIN
-    check(same(m::INT_FAST32_MIN, header::value_INT_FAST32_MIN), "INT_FAST32_MIN");
+    expect(same(m::INT_FAST32_MIN, header::value_INT_FAST32_MIN)) << "INT_FAST32_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST32_MAX
-    check(same(m::INT_FAST32_MAX, header::value_INT_FAST32_MAX), "INT_FAST32_MAX");
+    expect(same(m::INT_FAST32_MAX, header::value_INT_FAST32_MAX)) << "INT_FAST32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_FAST32_MAX
-    check(same(m::UINT_FAST32_MAX, header::value_UINT_FAST32_MAX), "UINT_FAST32_MAX");
+    expect(same(m::UINT_FAST32_MAX, header::value_UINT_FAST32_MAX)) << "UINT_FAST32_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT64_MIN
-    check(same(m::INT64_MIN, header::value_INT64_MIN), "INT64_MIN");
+    expect(same(m::INT64_MIN, header::value_INT64_MIN)) << "INT64_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT64_MAX
-    check(same(m::INT64_MAX, header::value_INT64_MAX), "INT64_MAX");
+    expect(same(m::INT64_MAX, header::value_INT64_MAX)) << "INT64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT64_MAX
-    check(same(m::UINT64_MAX, header::value_UINT64_MAX), "UINT64_MAX");
+    expect(same(m::UINT64_MAX, header::value_UINT64_MAX)) << "UINT64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST64_MIN
-    check(same(m::INT_LEAST64_MIN, header::value_INT_LEAST64_MIN), "INT_LEAST64_MIN");
+    expect(same(m::INT_LEAST64_MIN, header::value_INT_LEAST64_MIN)) << "INT_LEAST64_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_LEAST64_MAX
-    check(same(m::INT_LEAST64_MAX, header::value_INT_LEAST64_MAX), "INT_LEAST64_MAX");
+    expect(same(m::INT_LEAST64_MAX, header::value_INT_LEAST64_MAX)) << "INT_LEAST64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_LEAST64_MAX
-    check(same(m::UINT_LEAST64_MAX, header::value_UINT_LEAST64_MAX), "UINT_LEAST64_MAX");
+    expect(same(m::UINT_LEAST64_MAX, header::value_UINT_LEAST64_MAX)) << "UINT_LEAST64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST64_MIN
-    check(same(m::INT_FAST64_MIN, header::value_INT_FAST64_MIN), "INT_FAST64_MIN");
+    expect(same(m::INT_FAST64_MIN, header::value_INT_FAST64_MIN)) << "INT_FAST64_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INT_FAST64_MAX
-    check(same(m::INT_FAST64_MAX, header::value_INT_FAST64_MAX), "INT_FAST64_MAX");
+    expect(same(m::INT_FAST64_MAX, header::value_INT_FAST64_MAX)) << "INT_FAST64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINT_FAST64_MAX
-    check(same(m::UINT_FAST64_MAX, header::value_UINT_FAST64_MAX), "UINT_FAST64_MAX");
+    expect(same(m::UINT_FAST64_MAX, header::value_UINT_FAST64_MAX)) << "UINT_FAST64_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INTPTR_MIN
-    check(same(m::INTPTR_MIN, header::value_INTPTR_MIN), "INTPTR_MIN");
+    expect(same(m::INTPTR_MIN, header::value_INTPTR_MIN)) << "INTPTR_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INTPTR_MAX
-    check(same(m::INTPTR_MAX, header::value_INTPTR_MAX), "INTPTR_MAX");
+    expect(same(m::INTPTR_MAX, header::value_INTPTR_MAX)) << "INTPTR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINTPTR_MAX
-    check(same(m::UINTPTR_MAX, header::value_UINTPTR_MAX), "UINTPTR_MAX");
+    expect(same(m::UINTPTR_MAX, header::value_UINTPTR_MAX)) << "UINTPTR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_INTMAX_MIN
-    check(same(m::INTMAX_MIN, header::value_INTMAX_MIN), "INTMAX_MIN");
+    expect(same(m::INTMAX_MIN, header::value_INTMAX_MIN)) << "INTMAX_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_INTMAX_MAX
-    check(same(m::INTMAX_MAX, header::value_INTMAX_MAX), "INTMAX_MAX");
+    expect(same(m::INTMAX_MAX, header::value_INTMAX_MAX)) << "INTMAX_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_UINTMAX_MAX
-    check(same(m::UINTMAX_MAX, header::value_UINTMAX_MAX), "UINTMAX_MAX");
+    expect(same(m::UINTMAX_MAX, header::value_UINTMAX_MAX)) << "UINTMAX_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_PTRDIFF_MIN
-    check(same(m::PTRDIFF_MIN, header::value_PTRDIFF_MIN), "PTRDIFF_MIN");
+    expect(same(m::PTRDIFF_MIN, header::value_PTRDIFF_MIN)) << "PTRDIFF_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_PTRDIFF_MAX
-    check(same(m::PTRDIFF_MAX, header::value_PTRDIFF_MAX), "PTRDIFF_MAX");
+    expect(same(m::PTRDIFF_MAX, header::value_PTRDIFF_MAX)) << "PTRDIFF_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIG_ATOMIC_MIN
-    check(same(m::SIG_ATOMIC_MIN, header::value_SIG_ATOMIC_MIN), "SIG_ATOMIC_MIN");
+    expect(same(m::SIG_ATOMIC_MIN, header::value_SIG_ATOMIC_MIN)) << "SIG_ATOMIC_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIG_ATOMIC_MAX
-    check(same(m::SIG_ATOMIC_MAX, header::value_SIG_ATOMIC_MAX), "SIG_ATOMIC_MAX");
+    expect(same(m::SIG_ATOMIC_MAX, header::value_SIG_ATOMIC_MAX)) << "SIG_ATOMIC_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_SIZE_MAX
-    check(same(m::SIZE_MAX, header::value_SIZE_MAX), "SIZE_MAX");
+    expect(same(m::SIZE_MAX, header::value_SIZE_MAX)) << "SIZE_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_WCHAR_MIN
-    check(same(m::WCHAR_MIN, header::value_WCHAR_MIN), "WCHAR_MIN");
+    expect(same(m::WCHAR_MIN, header::value_WCHAR_MIN)) << "WCHAR_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_WCHAR_MAX
-    check(same(m::WCHAR_MAX, header::value_WCHAR_MAX), "WCHAR_MAX");
+    expect(same(m::WCHAR_MAX, header::value_WCHAR_MAX)) << "WCHAR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_WINT_MIN
-    check(same(m::WINT_MIN, header::value_WINT_MIN), "WINT_MIN");
+    expect(same(m::WINT_MIN, header::value_WINT_MIN)) << "WINT_MIN";
 #endif
 #ifdef MWRAP_LIBC_HAS_WINT_MAX
-    check(same(m::WINT_MAX, header::value_WINT_MAX), "WINT_MAX");
+    expect(same(m::WINT_MAX, header::value_WINT_MAX)) << "WINT_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS__IOFBF
-    check(same(m::_IOFBF, header::value__IOFBF), "_IOFBF");
+    expect(same(m::_IOFBF, header::value__IOFBF)) << "_IOFBF";
 #endif
 #ifdef MWRAP_LIBC_HAS__IOLBF
-    check(same(m::_IOLBF, header::value__IOLBF), "_IOLBF");
+    expect(same(m::_IOLBF, header::value__IOLBF)) << "_IOLBF";
 #endif
 #ifdef MWRAP_LIBC_HAS__IONBF
-    check(same(m::_IONBF, header::value__IONBF), "_IONBF");
+    expect(same(m::_IONBF, header::value__IONBF)) << "_IONBF";
 #endif
 #ifdef MWRAP_LIBC_HAS_BUFSIZ
-    check(same(m::BUFSIZ, header::value_BUFSIZ), "BUFSIZ");
+    expect(same(m::BUFSIZ, header::value_BUFSIZ)) << "BUFSIZ";
 #endif
 #ifdef MWRAP_LIBC_HAS_EOF
-    check(same(m::EOF, header::value_EOF), "EOF");
+    expect(same(m::EOF, header::value_EOF)) << "EOF";
 #endif
 #ifdef MWRAP_LIBC_HAS_FOPEN_MAX
-    check(same(m::FOPEN_MAX, header::value_FOPEN_MAX), "FOPEN_MAX");
+    expect(same(m::FOPEN_MAX, header::value_FOPEN_MAX)) << "FOPEN_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_FILENAME_MAX
-    check(same(m::FILENAME_MAX, header::value_FILENAME_MAX), "FILENAME_MAX");
+    expect(same(m::FILENAME_MAX, header::value_FILENAME_MAX)) << "FILENAME_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_L_tmpnam
-    check(same(m::L_tmpnam, header::value_L_tmpnam), "L_tmpnam");
+    expect(same(m::L_tmpnam, header::value_L_tmpnam)) << "L_tmpnam";
 #endif
 #ifdef MWRAP_LIBC_HAS_SEEK_CUR
-    check(same(m::SEEK_CUR, header::value_SEEK_CUR), "SEEK_CUR");
+    expect(same(m::SEEK_CUR, header::value_SEEK_CUR)) << "SEEK_CUR";
 #endif
 #ifdef MWRAP_LIBC_HAS_SEEK_END
-    check(same(m::SEEK_END, header::value_SEEK_END), "SEEK_END");
+    expect(same(m::SEEK_END, header::value_SEEK_END)) << "SEEK_END";
 #endif
 #ifdef MWRAP_LIBC_HAS_SEEK_SET
-    check(same(m::SEEK_SET, header::value_SEEK_SET), "SEEK_SET");
+    expect(same(m::SEEK_SET, header::value_SEEK_SET)) << "SEEK_SET";
 #endif
 #ifdef MWRAP_LIBC_HAS_TMP_MAX
-    check(same(m::TMP_MAX, header::value_TMP_MAX), "TMP_MAX");
+    expect(same(m::TMP_MAX, header::value_TMP_MAX)) << "TMP_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_stderr
-    check(same_result([]() -> decltype(auto) { return m::stderr(); }, header::get_stderr), "stderr");
+    expect(same_result([]() -> decltype(auto) { return m::stderr(); }, header::get_stderr)) << "stderr";
 #endif
 #ifdef MWRAP_LIBC_HAS_stdin
-    check(same_result([]() -> decltype(auto) { return m::stdin(); }, header::get_stdin), "stdin");
+    expect(same_result([]() -> decltype(auto) { return m::stdin(); }, header::get_stdin)) << "stdin";
 #endif
 #ifdef MWRAP_LIBC_HAS_stdout
-    check(same_result([]() -> decltype(auto) { return m::stdout(); }, header::get_stdout), "stdout");
+    expect(same_result([]() -> decltype(auto) { return m::stdout(); }, header::get_stdout)) << "stdout";
 #endif
 #ifdef MWRAP_LIBC_HAS_EXIT_FAILURE
-    check(same(m::EXIT_FAILURE, header::value_EXIT_FAILURE), "EXIT_FAILURE");
+    expect(same(m::EXIT_FAILURE, header::value_EXIT_FAILURE)) << "EXIT_FAILURE";
 #endif
 #ifdef MWRAP_LIBC_HAS_EXIT_SUCCESS
-    check(same(m::EXIT_SUCCESS, header::value_EXIT_SUCCESS), "EXIT_SUCCESS");
+    expect(same(m::EXIT_SUCCESS, header::value_EXIT_SUCCESS)) << "EXIT_SUCCESS";
 #endif
 #ifdef MWRAP_LIBC_HAS_RAND_MAX
-    check(same(m::RAND_MAX, header::value_RAND_MAX), "RAND_MAX");
+    expect(same(m::RAND_MAX, header::value_RAND_MAX)) << "RAND_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_MB_CUR_MAX
-    check(same_result([]() -> decltype(auto) { return m::MB_CUR_MAX(); }, header::get_MB_CUR_MAX), "MB_CUR_MAX");
+    expect(same_result([]() -> decltype(auto) { return m::MB_CUR_MAX(); }, header::get_MB_CUR_MAX)) << "MB_CUR_MAX";
 #endif
 #ifdef MWRAP_LIBC_HAS_CLOCKS_PER_SEC
-    check(same(m::CLOCKS_PER_SEC, header::value_CLOCKS_PER_SEC), "CLOCKS_PER_SEC");
+    expect(same(m::CLOCKS_PER_SEC, header::value_CLOCKS_PER_SEC)) << "CLOCKS_PER_SEC";
 #endif
 #ifdef MWRAP_LIBC_HAS_TIME_UTC
-    check(same(m::TIME_UTC, header::value_TIME_UTC), "TIME_UTC");
+    expect(same(m::TIME_UTC, header::value_TIME_UTC)) << "TIME_UTC";
 #endif
 #ifdef MWRAP_LIBC_HAS_WEOF
-    check(same(m::WEOF, header::value_WEOF), "WEOF");
+    expect(same(m::WEOF, header::value_WEOF)) << "WEOF";
 #endif
     std::println("{} macros mapped here, {} differ", mapped, differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

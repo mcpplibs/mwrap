@@ -2,9 +2,11 @@
 // where compat.xxhash defines each one. Written by tools/generate.py.
 import std;
 import mcpplibs.mwrap.xxhash;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest xxhash_linked{"the xxhash linked", tag{"linked"}, [] {
     // volatile: an optimiser may not drop a reference, so each one reaches the link.
     const void* volatile functions[] = {
         reinterpret_cast<const void*>(&XXH128_canonicalFromHash),
@@ -53,5 +55,5 @@ int main()
     int missing = 0;
     for (const void* f : functions) missing += f == nullptr;
     std::println("42 functions linked, {} null", missing);
-    return missing != 0;
-}
+    expect(eq(missing, 0));
+}};

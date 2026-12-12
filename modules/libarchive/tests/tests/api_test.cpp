@@ -4,6 +4,9 @@
 // version against its macros.
 import std;
 import mcpplibs.mwrap.libarchive;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libarchive::macros;
 
@@ -58,14 +61,7 @@ static std::vector<File> read(const std::string& bytes, std::string& format, std
     return files;
 }
 
-int main()
-{
-    int failures = 0;
-    auto check = [&](bool ok, std::string_view what) {
-        std::println("{} {}", ok ? "ok  " : "FAIL", what);
-        failures += ok ? 0 : 1;
-    };
-
+UTest libarchive_api_test{"the libarchive api", tag{"api"}, [] {
     std::string big;
     for (int i = 0; i < 2000; ++i) big += std::format("line {}\n", i);
     const std::vector<File> files{{"hello.txt", "hello, archive\n"}, {"dir/big.txt", big}, {"empty", ""}};
@@ -81,9 +77,8 @@ int main()
         const auto back = read(bytes, format, filter);
         const bool same = back.size() == files.size()
             && std::ranges::equal(back, files, [](const File& a, const File& b) { return a.path == b.path && a.data == b.data; });
-        check(!bytes.empty() && same && format.starts_with(c.detected) && (c.filter ? filter == c.filter : true),
-              std::format("{} + {}: {} bytes, read back as {} / {}", c.format, c.filter ? c.filter : "none", bytes.size(),
-                          format, filter));
+        expect(!bytes.empty() && same && format.starts_with(c.detected) && (c.filter ? filter == c.filter : true)) << std::format("{} + {}: {} bytes, read back as {} / {}", c.format, c.filter ? c.filter : "none", bytes.size(),
+                          format, filter);
     }
 
     // Entry metadata.
@@ -93,9 +88,9 @@ int main()
     archive_entry_set_uid(e, 1000);
     archive_entry_set_uname(e, "builder");
     archive_entry* copy = archive_entry_clone(e);
-    check(std::string_view(archive_entry_pathname(copy)) == "a/b.txt" && archive_entry_filetype(copy) == m::AE_IFREG
+    expect(std::string_view(archive_entry_pathname(copy)) == "a/b.txt" && archive_entry_filetype(copy) == m::AE_IFREG
               && (archive_entry_perm(copy) & 0777) == 0640 && archive_entry_uid(copy) == 1000
-              && std::string_view(archive_entry_uname(copy)) == "builder", "an entry's metadata survives a clone");
+              && std::string_view(archive_entry_uname(copy)) == "builder") << "an entry's metadata survives a clone";
     archive_entry_free(copy);
     archive_entry_free(e);
 
@@ -107,13 +102,11 @@ int main()
     archive_entry* entry;
     const bool refused = archive_read_open_memory(a, garbage, sizeof garbage) != m::ARCHIVE_OK
         || archive_read_next_header(a, &entry) == m::ARCHIVE_FATAL;
-    check(refused && archive_error_string(a) != nullptr, std::format("garbage is refused: {}",
-          archive_error_string(a) ? archive_error_string(a) : "(no message)"));
+    expect(refused && archive_error_string(a) != nullptr) << std::format("garbage is refused: {}",
+          archive_error_string(a) ? archive_error_string(a) : "(no message)");
     archive_read_free(a);
 
-    check(archive_version_number() == m::ARCHIVE_VERSION_NUMBER
-              && std::string_view(archive_version_string()) == m::ARCHIVE_VERSION_STRING, "the library is the headers' version");
+    expect(archive_version_number() == m::ARCHIVE_VERSION_NUMBER
+              && std::string_view(archive_version_string()) == m::ARCHIVE_VERSION_STRING) << "the library is the headers' version";
     std::println("{}", archive_version_details());
-    std::println("{} failures", failures);
-    return failures != 0;
-}
+}};

@@ -35,6 +35,9 @@ inline constexpr auto value_XXH_VSX = (XXH_VSX);
 
 import std;
 import mcpplibs.mwrap.xxhash.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::xxhash::macros;
 
@@ -48,8 +51,7 @@ bool same(A a, B b)
         return a == b;
 }
 
-int main()
-{
+UTest xxhash_macros{"the xxhash macros", tag{"macros"}, [] {
     int differ = 0;
     if (!same(m::XXH3_SECRET_SIZE_MIN, header::value_XXH3_SECRET_SIZE_MIN)) { std::println("FAIL XXH3_SECRET_SIZE_MIN"); ++differ; }
     if (!same(m::XXH_AVX2, header::value_XXH_AVX2)) { std::println("FAIL XXH_AVX2"); ++differ; }
@@ -65,5 +67,5 @@ int main()
     if (!same(m::XXH_VERSION_RELEASE, header::value_XXH_VERSION_RELEASE)) { std::println("FAIL XXH_VERSION_RELEASE"); ++differ; }
     if (!same(m::XXH_VSX, header::value_XXH_VSX)) { std::println("FAIL XXH_VSX"); ++differ; }
     std::println("13 constants and 0 types compared, {} differ", differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

@@ -9,10 +9,12 @@
 // cxxflags, as upstream compiles its tests): the falling-hinges setup does
 // float arithmetic of its own (positions, b2MakeRot), which an FMA would
 // change. The pyramid's setup is exact in binary and needs no flag.
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.box2d;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 #include "support/scenes.hpp"  // the scenes of box2d-m's example, beside the test
 
@@ -49,27 +51,27 @@ void report(const char* scene, const Config& config, const Result& r) {
 
 }  // namespace
 
-TEST(Determinism, Platform) {
+UTest determinism_platform{"platform", tag{"determinism"}, [] {
     std::printf("determinism platform AVX2=%s\n", b2IsAVX2Available() ? "yes" : "no");
-}
+}};
 
-TEST(Determinism, FallingHingesUpstreamHash) {
+UTest determinism_falling_hinges_upstream_hash{"falling hinges upstream hash", tag{"determinism"}, [] {
     for (const Config& config : kRuns) {
         Result r = box2d_scenes::fallingHinges(config);
         report("falling-hinges", config, r);
-        EXPECT_EQ(r.sleepStep, kHingesSleepStep) << describe(config);
-        EXPECT_EQ(r.transforms, kHingesHash) << describe(config);
+        expect(eq(r.sleepStep, kHingesSleepStep)) << describe(config);
+        expect(eq(r.transforms, kHingesHash)) << describe(config);
     }
-}
+}};
 
-TEST(Determinism, Pyramid600Steps) {
+UTest determinism_pyramid600_steps{"pyramid600 steps", tag{"determinism"}, [] {
     for (const Config& config : kRuns) {
         Result r = box2d_scenes::pyramid(config);
         report("pyramid", config, r);
-        EXPECT_EQ(r.steps, 600);
-        EXPECT_EQ(r.sleepStep, kPyramidSleepStep) << describe(config);
-        EXPECT_EQ(r.transforms, kPyramidTransforms) << describe(config);
-        EXPECT_EQ(r.events, kPyramidEvents) << describe(config);
-        EXPECT_EQ(r.state, kPyramidState) << describe(config);
+        expect(eq(r.steps, 600));
+        expect(eq(r.sleepStep, kPyramidSleepStep)) << describe(config);
+        expect(eq(r.transforms, kPyramidTransforms)) << describe(config);
+        expect(eq(r.events, kPyramidEvents)) << describe(config);
+        expect(eq(r.state, kPyramidState)) << describe(config);
     }
-}
+}};

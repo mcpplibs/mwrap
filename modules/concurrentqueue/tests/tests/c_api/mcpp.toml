@@ -1,5 +1,5 @@
 # The C API through the module: its own project, for the c-api feature (and,
-# here, gtest with no-thread-local, which GCC needs beside <cxxabi.h>).
+# here with no-thread-local, which GCC needs beside <cxxabi.h>).
 [package]
 name        = "concurrentqueue-c-api-tests"
 version     = "0.1.0"
@@ -9,4 +9,8 @@ description = "mcpplibs.mwrap.concurrentqueue with the c-api and no-thread-local
 mcpplibs.mwrap = { path = "../../../../..", features = ["concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local"] }
 
 [dev-dependencies]
-compat.gtest = "1.15.2"
+mcpplibs.mtest = "0.11.6"
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../../mcpp/index" }

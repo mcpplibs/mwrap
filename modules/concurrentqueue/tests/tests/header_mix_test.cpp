@@ -8,6 +8,9 @@
 
 import std;
 import mcpplibs.mwrap.concurrentqueue;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::concurrentqueue::macros;
 
@@ -80,7 +83,7 @@ void same_entities() {
     CHECK(mcpplibs::mwrap::concurrentqueue::details::ceil_to_pow_2(17u) == moodycamel::details::ceil_to_pow_2(17u));
 }
 
-int main() {
+UTest concurrentqueue_header_mix_test{"the concurrentqueue header mix", tag{"header mix"}, [] {
     check::run("HeaderMix.SameEntities", same_entities);
-    return check::result();
-}
+    expect(!(check::result()));
+}};

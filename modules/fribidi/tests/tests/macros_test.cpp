@@ -3,6 +3,9 @@
 // constant-initialised tables and static_asserts.
 import std;
 import mcpplibs.mwrap.fribidi.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace macros = mcpplibs::mwrap::fribidi::macros;
 using namespace mcpplibs::mwrap::fribidi::macros;
@@ -57,6 +60,6 @@ constexpr Class classes[] = {
 };
 static_assert(!classes[0].rtl && classes[1].rtl && classes[1].strong && !classes[2].strong);
 
-int main() {
-    return macros::FRIBIDI_MAJOR_VERSION == 1 && macros::FRIBIDI_UNICODE_CHARS == 0x110000 ? 0 : 1;
-}
+UTest fribidi_macros_test{"the fribidi macros", tag{"macros"}, [] {
+    expect(macros::FRIBIDI_MAJOR_VERSION == 1 && macros::FRIBIDI_UNICODE_CHARS == 0x110000);
+}};

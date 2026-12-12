@@ -359,6 +359,9 @@ inline constexpr auto value_OLD_ARCHIVE_ENTRY_ACL_STYLE_MARK_DEFAULT = (OLD_ARCH
 
 import std;
 import mcpplibs.mwrap.libarchive.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::libarchive::macros;
 
@@ -372,8 +375,7 @@ bool same(A a, B b)
         return a == b;
 }
 
-int main()
-{
+UTest libarchive_macros{"the libarchive macros", tag{"macros"}, [] {
     int differ = 0;
     if (!same(m::AE_IFBLK, header::value_AE_IFBLK)) { std::println("FAIL AE_IFBLK"); ++differ; }
     if (!same(m::AE_IFCHR, header::value_AE_IFCHR)) { std::println("FAIL AE_IFCHR"); ++differ; }
@@ -549,5 +551,5 @@ int main()
     if (!same(m::OLD_ARCHIVE_ENTRY_ACL_STYLE_EXTRA_ID, header::value_OLD_ARCHIVE_ENTRY_ACL_STYLE_EXTRA_ID)) { std::println("FAIL OLD_ARCHIVE_ENTRY_ACL_STYLE_EXTRA_ID"); ++differ; }
     if (!same(m::OLD_ARCHIVE_ENTRY_ACL_STYLE_MARK_DEFAULT, header::value_OLD_ARCHIVE_ENTRY_ACL_STYLE_MARK_DEFAULT)) { std::println("FAIL OLD_ARCHIVE_ENTRY_ACL_STYLE_MARK_DEFAULT"); ++differ; }
     std::println("173 constants and 0 types compared, {} differ", differ);
-    return differ != 0;
-}
+    expect(eq(differ, 0));
+}};

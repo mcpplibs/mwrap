@@ -10,10 +10,12 @@
 #include <mwrap/freetype/macros.hpp>
 #include FT_FREETYPE_H
 #include FT_GLYPH_H
-#include <gtest/gtest.h>
 
 import std;
 import mcpplibs.mwrap.freetype;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 namespace m = mcpplibs::mwrap::freetype::macros;
 
@@ -51,30 +53,30 @@ static_assert(std::is_same_v<decltype(m::FT_LOAD_RENDER), decltype(raw_render)>)
 #pragma pop_macro("FT_FACE_FLAG_KERNING")
 #pragma pop_macro("FT_LOAD_RENDER")
 
-TEST(HeaderMix, SameEntitiesAndValues) {
+UTest header_mix_same_entities_and_values{"same entities and values", tag{"header mix"}, [] {
     static_assert(std::is_same_v<decltype(&::FT_Init_FreeType), FT_Error (*)(FT_Library*)>);
     static_assert(std::is_same_v<FT_Face, ::FT_FaceRec_*>);
     static_assert(static_cast<FT_UInt32>(Mine::latin) == FT_MAKE_TAG('l', 'a', 't', 'n'));
-    EXPECT_EQ(m::FT_Err_Invalid_Argument, ::FT_Err_Invalid_Argument);
-    EXPECT_EQ(m::FT_Mod_Err_Max, ::FT_Mod_Err_Max);
+    expect(eq(m::FT_Err_Invalid_Argument, ::FT_Err_Invalid_Argument));
+    expect(eq(m::FT_Mod_Err_Max, ::FT_Mod_Err_Max));
 
     FT_Library lib{};
-    ASSERT_EQ(FT_Init_FreeType(&lib), FT_Err_Ok);
+    expect(fatal(eq(FT_Init_FreeType(&lib), FT_Err_Ok)));
     FT_Face face{};
     const std::vector<FT_Byte> garbage(4096, 0x5A);  // no format's signature
     FT_Error error = FT_New_Memory_Face(lib, garbage.data(), static_cast<FT_Long>(garbage.size()), 0, &face);
     // The token-pasting macros. fterrors.h undefines FT_ERR_PREFIX outside
     // the library's own build; a program that uses them names its prefix.
 #define FT_ERR_PREFIX FT_Err_
-    EXPECT_TRUE(FT_ERR_EQ(error, Unknown_File_Format));
-    EXPECT_TRUE(FT_ERR_NEQ(error, Ok));
-    EXPECT_EQ(FT_ERR(Unknown_File_Format), m::FT_Err_Unknown_File_Format);
+    expect(FT_ERR_EQ(error, Unknown_File_Format));
+    expect(FT_ERR_NEQ(error, Ok));
+    expect(eq(FT_ERR(Unknown_File_Format), m::FT_Err_Unknown_File_Format));
 #undef FT_ERR_PREFIX
     const auto* entry = std::find_if(std::begin(error_table), std::end(error_table),
                                      [&](const ErrorName& e) { return e.code == error; });
-    ASSERT_NE(entry, std::end(error_table));
-    EXPECT_STREQ(entry->message, "unknown file format");
-    EXPECT_EQ(std::size(error_table), 96u);  // 95 codes and the terminator
+    expect(fatal(ne(entry, std::end(error_table))));
+    expect(eq(std::string_view{entry->message}, "unknown file format"));
+    expect(eq(std::size(error_table), 96u));  // 95 codes and the terminator
     // A header macro and the mapped function agree on a real face.
     std::vector<FT_Byte> font;
     {
@@ -83,17 +85,17 @@ TEST(HeaderMix, SameEntitiesAndValues) {
                          std::ios::binary);
         font.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
     }
-    ASSERT_EQ(FT_New_Memory_Face(lib, font.data(), static_cast<FT_Long>(font.size()), 0, &face), FT_Err_Ok);
+    expect(fatal(eq(FT_New_Memory_Face(lib, font.data(), static_cast<FT_Long>(font.size()), 0, &face), FT_Err_Ok)));
     const bool raw_kerns = FT_HAS_KERNING(face), raw_color = FT_HAS_COLOR(face);
 #pragma push_macro("FT_HAS_KERNING")
 #pragma push_macro("FT_HAS_COLOR")
 #undef FT_HAS_KERNING
 #undef FT_HAS_COLOR
-    EXPECT_EQ(m::FT_HAS_KERNING(face), raw_kerns);
-    EXPECT_EQ(m::FT_HAS_COLOR(face), raw_color);
-    EXPECT_TRUE(raw_kerns && raw_color);
+    expect(eq(m::FT_HAS_KERNING(face), raw_kerns));
+    expect(eq(m::FT_HAS_COLOR(face), raw_color));
+    expect(raw_kerns && raw_color);
 #pragma pop_macro("FT_HAS_COLOR")
 #pragma pop_macro("FT_HAS_KERNING")
     FT_Done_Face(face);
     FT_Done_FreeType(lib);
-}
+}};

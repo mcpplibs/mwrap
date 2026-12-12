@@ -3,9 +3,11 @@
 #include <mimalloc.h>
 import std;
 import mcpplibs.mwrap.mimalloc;
+import mcpplibs.mtest;
 
-int main()
-{
+using namespace mcpplibs::mtest;
+
+UTest mimalloc_header_mix_test{"the mimalloc header mix", tag{"header mix"}, [] {
     void* p = ::mi_malloc(64);              // the header's declaration
     const bool same = ::mi_usable_size(p) >= 64;
     mi_free(p);                             // the module's
@@ -13,5 +15,5 @@ int main()
     const bool heap = h != nullptr;
     if (h) mi_heap_delete(h);
     std::println("{}", same && heap ? "header and module agree" : "FAIL");
-    return same && heap ? 0 : 1;
-}
+    expect(same && heap);
+}};

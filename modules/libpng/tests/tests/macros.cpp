@@ -3,6 +3,9 @@
 // png_uint_32 …) are the root module's: each entity has one export owner.
 import mcpplibs.mwrap.libpng.macros;
 import mcpplibs.mwrap.libpng;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::libpng::macros;
 using namespace macros;
 
@@ -87,4 +90,5 @@ static_assert(composite(255, 255, 0) == 255 && composite(255, 0, 7) == 7 && comp
 constexpr int composite16(png_uint_16 fg, png_uint_16 alpha, png_uint_16 bg) { png_uint_16 c = 0; png_composite_16(c, fg, alpha, bg); return c; }
 static_assert(composite16(65535, 65535, 0) == 65535 && composite16(1000, 0, 2000) == 2000);
 
-int main() { return 0; }
+UTest libpng_macros{"the libpng macros", tag{"macros"}, [] {  
+}};

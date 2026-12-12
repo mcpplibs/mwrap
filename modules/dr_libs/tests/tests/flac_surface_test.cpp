@@ -6,6 +6,9 @@
 // the submodule is complete on its own.
 import std;
 import mcpplibs.mwrap.dr_libs.flac;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 // types (32)
 
@@ -86,9 +89,6 @@ const any_function functions[] = {
     reinterpret_cast<any_function>(&::drflac_version_string),
 };
 
-int main() {
-    for (any_function f : functions)
-        if (f == nullptr) return 1;
-    std::println("mcpplibs.mwrap.dr_libs.flac: 32 types, 6 enumerators, 31 functions");
-    return 0;
-}
+UTest dr_libs_flac_surface{"every flac function is linked (32 types, 6 enumerators, 31 functions)", tag{"surface"}, [] {
+    for (any_function f : functions) expect(f != nullptr);
+}};

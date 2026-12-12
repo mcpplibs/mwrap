@@ -1,4 +1,7 @@
 import mcpplibs.mwrap.quickjs_ng.macros;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::quickjs_ng::macros;
 static_assert(!macros::JS_NAN_BOXING);
 static_assert(macros::JS_VALUE_GET_TAG(macros::JS_UNDEFINED) == macros::JS_TAG_UNDEFINED);
@@ -13,4 +16,6 @@ static_assert(macros::JS_EVAL_TYPE_MODULE == (1 << 0) && macros::JS_EVAL_FLAG_CO
 static_assert(macros::JS_ATOM_NULL == 0 && macros::JS_INVALID_CLASS_ID == 0);
 constexpr auto entry = macros::JS_PROP_INT32_DEF("answer", 42, macros::JS_PROP_C_W_E);
 static_assert(entry.def_type == macros::JS_DEF_PROP_INT32 && entry.u.i32 == 42 && entry.prop_flags == macros::JS_PROP_C_W_E);
-int main() { return macros::QJS_VERSION_SUFFIX[0] == '\0' && macros::JS_DEFAULT_STACK_SIZE == 1024 * 1024 ? 0 : 1; }
+
+UTest quickjs_ng_macros{"the quickjs_ng macros", tag{"macros"}, [] { expect(macros::QJS_VERSION_SUFFIX[0] == '\0' && macros::JS_DEFAULT_STACK_SIZE == 1024 * 1024); 
+}};

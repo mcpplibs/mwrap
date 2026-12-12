@@ -19,6 +19,9 @@
 
 import std;
 import mcpplibs.mwrap.godot_cpp;
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 using namespace godot;
 
@@ -42,7 +45,7 @@ private:
     double position_x = 0.0;
 };
 
-int main() {
+UTest godot_cpp_godot_cpp_macros{"the godot_cpp godot cpp macros", tag{"godot cpp macros"}, [] {
     // GDCLASS produced a real Node2D subclass with its own state
     const bool hierarchy_ok = std::is_base_of_v<Node2D, TestSprite> &&
                               std::is_base_of_v<Node, TestSprite> &&
@@ -72,5 +75,5 @@ int main() {
     const bool ok = hierarchy_ok && plumbing_ok && members_ok && helper_ok;
     std::println("hierarchy={} plumbing={} members={} helper={}",
                  hierarchy_ok, plumbing_ok, members_ok, helper_ok);
-    return ok ? 0 : 1;
-}
+    expect(ok);
+}};

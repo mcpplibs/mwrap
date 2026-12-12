@@ -6,13 +6,18 @@ import mcpplibs.mwrap.abseil;
 #include <absl/strings/str_cat.h>
 #include <absl/status/status.h>
 #endif
-#include <gtest/gtest.h>
+
+import mcpplibs.mtest;
+
+using namespace mcpplibs::mtest;
 
 #if defined(__clang__)
-TEST(ImportFirst, ModuleThenHeaders) {
+UTest import_first_module_then_headers{"module then headers", tag{"import first"}, [] {
     const absl::Status status = absl::UnavailableError(absl::StrCat("try ", 2));
-    EXPECT_EQ(status.ToString(), "UNAVAILABLE: try 2");
-}
+    expect(eq(status.ToString(), "UNAVAILABLE: try 2"));
+}};
 #else
-TEST(ImportFirst, NotForGcc) { SUCCEED(); }
+UTest import_first_not_for_gcc{"not for gcc", tag{"import first"}, [] {
+    skip("with GCC an import before the includes of the same headers redefines the standard library's internals");
+}};
 #endif
