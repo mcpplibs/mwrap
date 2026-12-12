@@ -43,8 +43,10 @@ associate maintainer ── application confirmed ──▶ maintainer
   that was moved in has the repository maintainer as its maintainer until someone applies.
 - **Maintainer.** Someone whose [application](#applying) was confirmed. They review the changes to their library together with
   the repository maintainer. Authority is configured only after the application issue is confirmed, and for that library only:
-  the catalog entry, the review routing of its directories (`modules/<lib>/`, `templates/<lib>*/`, `upstreams/<lib>/`,
-  `include/mwrap/<lib>/`) and the repository access. The application issue is the record.
+  the catalog entry, the review routing of its directories (`modules/<lib>/`, `templates/<lib>/`, `templates/<lib>-*/`,
+  `upstreams/<lib>/`, `include/mwrap/<lib>/`) and the repository access. The application issue is the record; one pull request
+  moves the login into `maintainers` and runs `python3 tools/gen_codeowners.py`
+  ([how review is routed](branch-protection.md#who-reviews)).
 - **Active.** A maintainer or associate is active when they made at least one commit, opened a pull request or reviewed one in
   this repository in the last six months. The state is meant to be about their library; the rule counts any of it.
 - **Inactive.** No such activity for six months. The repository maintainer moves the person to `inactive-maintainers` (checked at
@@ -114,7 +116,7 @@ library itself: its pull request counts as the first, and the library's maintena
 ## Tools
 
 `python3 tools/check_repo.py` holds the catalog's lists: each is a list of GitHub logins, a person is in one list, a built-in
-library has a maintainer or an associate maintainer. `python3 tools/new_lib.py builtin ... --associate-maintainer <login>` writes the
+library has a maintainer or an associate maintainer, and `.github/CODEOWNERS` is what the maintainers say. `python3 tools/new_lib.py builtin ... --associate-maintainer <login>` writes the
 submitter into the entry. The activity of a person, and whether an application's links and conditions hold, is read with `gh` by
 [the skill `mwrap-maintainer-activity`](../.agents/skills/mwrap-maintainer-activity/SKILL.md): ask an agent to check an application
 issue, or to run the six-month check. It reads and reports; the decision is the repository maintainer's.

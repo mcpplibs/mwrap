@@ -16,6 +16,8 @@
 - src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
   every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
+- .github/CODEOWNERS is what the catalog's maintainers say (tools/gen_codeowners.py), and the repository maintainers
+  are the ones docs/maintainers.md names, and the ruleset names the check the workflow reports;
 - the catalog names known categories and kinds, and each library once; a built-in library has a maintainer or an
   associate maintainer, and the lists of GitHub logins (maintainers, associate-maintainers, inactive-maintainers)
   name each person once.
@@ -29,7 +31,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import KINDS, MODULE_NAME, STATUSES, ROOT, feature_module, load_toml, module_names  # noqa: E402
+from mwrap_repo import (KINDS, MODULE_NAME, REPOSITORY_MAINTAINERS, STATUSES, ROOT, feature_module,  # noqa: E402
+                        load_toml, module_names)
 
 errors: list[str] = []
 
@@ -120,6 +123,46 @@ def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
               "a library left out needs a reason in ALL_FEATURES_EXCLUDED")
 
 
+
+
+def check_review(catalog: dict) -> None:
+    """Who reviews (docs/branch-protection.md): CODEOWNERS, the repository maintainers, the ruleset's required check."""
+    import gen_codeowners
+    target = gen_codeowners.TARGET
+    if not target.is_file() or target.read_text(encoding="utf-8") != gen_codeowners.wanted(catalog):
+        error(".github/CODEOWNERS is not what catalog.toml says (run tools/gen_codeowners.py)")
+    page = (ROOT / "docs" / "maintainers.md").read_text(encoding="utf-8")
+    for login in REPOSITORY_MAINTAINERS:
+        if f"@{login}]" not in page:
+            error(f"docs/maintainers.md does not name the repository maintainer {login} (tools/mwrap_repo.py)")
+    ruleset = ROOT / ".github" / "rulesets" / "main.json"
+    if not ruleset.is_file():
+        error(".github/rulesets/main.json is missing (the branch protection, docs/branch-protection.md)")
+        return
+    import json
+    rules = {rule["type"]: rule.get("parameters", {}) for rule in json.loads(ruleset.read_text(encoding="utf-8"))["rules"]}
+    contexts = [c["context"] for c in rules.get("required_status_checks", {}).get("required_status_checks", [])]
+    reported = [(job.get("name") or key) for key, job in
+                workflow_jobs(ROOT / ".github" / "workflows" / "ci.yml").items()]
+    for context in contexts:
+        if context not in reported:
+            error(f".github/rulesets/main.json requires the check {context!r}, which no job of ci.yml reports")
+
+
+def workflow_jobs(path: Path) -> dict:
+    """The jobs of a workflow, read without a YAML library: each job is a two-space key under `jobs:` and its
+    `name:` the first line below it that says so."""
+    jobs: dict[str, dict] = {}
+    inside, current = False, None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("jobs:"):
+            inside = True
+        elif inside and re.fullmatch(r"  [A-Za-z0-9_-]+:", line):
+            current = line.strip()[:-1]
+            jobs[current] = {}
+        elif inside and current and re.match(r"    name: ", line) and "name" not in jobs[current]:
+            jobs[current]["name"] = line.split("name:", 1)[1].strip()
+    return jobs
 
 
 def check_readmes() -> None:
@@ -362,6 +405,7 @@ def main() -> int:
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
+    check_review(load_toml(ROOT / "catalog.toml"))
     for message in errors:
         print(f"error: {message}", file=sys.stderr)
     if not errors:

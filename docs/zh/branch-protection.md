@@ -1,0 +1,74 @@
+# 分支保护、CI 与评审
+
+[English](../branch-protection.md)
+
+一个改动怎样进入 `main`、CI 为它跑什么、谁来评审，以及怎样先在自己的 fork 上试。
+
+## 一个改动的路径
+
+改动是一个指向 `main` 的 PR。满足下面全部条件才能合并：
+
+- 检查 `CI` 通过。它是 [`ci.yml`](../../.github/workflows/ci.yml) 的最后一个 job，改动选中的任何 job 失败它就失败。
+- 改动路径的代码所有者批准了（见下）。作者不能批准自己的 PR。
+- 每个评审会话都已解决。
+- 以 squash 合并：一个 PR 一个提交，标题是 PR 标题，用陈述句。
+
+批准之后再推送会使批准失效。`main` 不接受直接推送、强制推送和删除，历史是线性的。
+这些由一个 GitHub ruleset `main-branch-protect` 执行，定义在 [`.github/rulesets/main.json`](../../.github/rulesets/main.json)。
+
+## CI 为一个改动跑什么
+
+工作流对每个 PR 都启动：ruleset 要求的那个检查由工作流的最后一个 job 报告，对工作流做路径过滤，会让只改文档的 PR 一直等一个永远不来的检查。
+过滤在工作流里面，由 [`tools/select_modules.py`](../../tools/select_modules.py) 按改动的文件决定：
+
+| 改动涉及 | CI 跑 |
+|---|---|
+| 文档（`docs/`、README、`.agents/`）、`catalog.toml`、issue 和 PR 模板、`CODEOWNERS`、rulesets | 只跑记录 job：`check_repo.py`、README 表格、工具的单元测试 |
+| `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库的测试和模板，四条腿（Linux 的 GCC 和 Clang、macOS、Windows）；有 `surface.toml` 时还有它的导出审计 |
+| `tests/`、`templates/quickstart/` | 核心包 |
+| `src/`、`.xlings.json`、`.github/workflows/`、`.github/actions/`、工作流运行的脚本 | 全部 |
+| `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
+| `spec/` | 规范镜像检查 |
+
+导出审计是单独的 job：C 库由 runner 的 `cc` 读，C++ 库由 Clang 的 AST（`clang++`，或 `$CXX`）读。
+
+## 先在 fork 上试
+
+同一个工作流可以在 fork 上、用你自己的 runner 跑。在 fork 上启用 Actions，推送分支，然后：
+
+```sh
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=<lib>      # 一个库（多个用空格分隔）
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=all        # 全部
+```
+
+手动运行只测它点名的库（记录 job 总会运行）。推送到 fork 的 `main`，选择方式和 PR 一样，按改动的文件。把运行的链接放进 PR；看最后一个 job `CI`。
+
+## 谁评审
+
+[`.github/CODEOWNERS`](../../.github/CODEOWNERS) 由 `python3 tools/gen_codeowners.py` 按 `catalog.toml` 写出，`tools/check_repo.py` 检查。
+[仓库维护者](maintainers.md)拥有所有路径。除他们之外还有维护者的库，有一行覆盖它的目录（`modules/<lib>/`、`upstreams/<lib>/`、
+`include/mwrap/<lib>/`、`templates/<lib>/`、`templates/<lib>-*/`），写上他们和该库的维护者；其中任何一人批准即满足这一行。
+
+只有**维护者**有这一行；准维护者（改动像任何人的一样评审）和不活跃维护者都没有。GitHub 只认有仓库写权限的代码所有者，所以这一行和权限一起给，
+在记录申请获确认的那个 PR 里（名单记录的 `maintainers`，再运行 `tools/gen_codeowners.py`），变为不活跃时也一起撤
+（[maintainers.md](maintainers.md#维护者的状态)）。
+
+## 绕过
+
+[@Sunrisepeak](https://github.com/Sunrisepeak) 可以不经上述批准和检查合并 PR，仅限 PR：直接推送 `main` 对任何人都仍被拒绝。
+
+## 修改 ruleset
+
+改规则就是改 `.github/rulesets/main.json`，通过仓库维护者批准的 PR。GitHub 不读这个文件：合并之后由管理员应用。
+
+```sh
+# 创建
+gh api repos/mcpplibs/mwrap/rulesets --method POST --input .github/rulesets/main.json
+
+# 更新：id 取 `rulesets` 列出的 main-branch-protect
+id=$(gh api repos/mcpplibs/mwrap/rulesets --jq '.[] | select(.name == "main-branch-protect") | .id')
+gh api repos/mcpplibs/mwrap/rulesets/$id --method PUT --input .github/rulesets/main.json
+```
+
+要求的检查是 `ci.yml` 里名为 `CI` 的 job；ruleset 要求的检查没有任何 job 报告时 `tools/check_repo.py` 会失败。
+首次贡献者的工作流运行是否需要批准，是仓库设置，不在这个文件里。

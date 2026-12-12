@@ -3,6 +3,8 @@
 
     new_lib.py builtin <lib> --title T --category C --compat-version V --source URL --sha256 H
                        --license SPDX --header PATH [--header PATH ...] --prefix P [--prefix P ...]
+                       (a C++ library: --namespace NS [--namespace NS ...] [--exclude-namespace NS ...] [--std c++23],
+                       --prefix then names the macros only)
                        [--include DIR ...] --document PATH [--document PATH ...]
                        [--associate-maintainer LOGIN | --maintainer LOGIN]
                        [--candidate]
@@ -104,6 +106,10 @@ def surface_toml(lib: str, arguments: argparse.Namespace, inline_upstream: bool)
             f"headers  = {toml_list(arguments.header)}\n"
             f"include  = {toml_list(arguments.include or sorted({str(Path(h).parent) for h in arguments.header}))}\n"
             f"prefixes = {toml_list(arguments.prefix)}\n")
+    if arguments.namespace:  # a C++ library: Clang reads the declarations of these namespaces (tools/surface.py)
+        text = text.replace("\nheaders ", f'\nlang     = "c++"\nstd      = "{arguments.std or "c++23"}"\nheaders ', 1)
+        text += (f"namespaces         = {toml_list(arguments.namespace)}\n"
+                 f"exclude-namespaces = {toml_list(arguments.exclude_namespace)}\n")
     if inline_upstream:
         text += f'\n[upstream]\nsource = "{arguments.source}"\nsha256 = "{arguments.sha256}"\n'
     text += "\n[skip]\n# NAME = \"why it is left out\"\n"
@@ -163,7 +169,9 @@ def main() -> int:
         parser.add_argument(option)
     parser.add_argument("--candidate", action="store_true",
                         help="builtin: tested here before the decision to admit it (status = candidate)")
-    for option in ("--header", "--include", "--prefix", "--document", "--maintainer", "--associate-maintainer"):
+    parser.add_argument("--std", help="builtin, a C++ library: the language standard Clang reads the headers in")
+    for option in ("--header", "--include", "--prefix", "--document", "--maintainer", "--associate-maintainer",
+                   "--namespace", "--exclude-namespace"):
         parser.add_argument(option, action="append", default=[])
     arguments = parser.parse_args()
     lib = arguments.lib
@@ -180,7 +188,8 @@ def main() -> int:
         raise SystemExit(f"--category must be one of {', '.join(categories)}")
     needed = {"builtin": ("title", "compat_version", "source", "sha256", "license", "header", "prefix", "document"),
               "standalone": () if promoting else ("title", "version", "upstream")}
-    missing = [name for name in needed[arguments.kind] if not getattr(arguments, name)]
+    missing = [name for name in needed[arguments.kind]
+               if not getattr(arguments, name) and not (name == "prefix" and arguments.namespace)]
     if missing:
         raise SystemExit(f"{arguments.kind} needs: {', '.join('--' + m.replace('_', '-') for m in missing)}")
     if arguments.kind == "standalone":

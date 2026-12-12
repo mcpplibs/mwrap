@@ -1,8 +1,13 @@
 name: CI
 
 # A change tests what it touches: one library per directory under modules/, the
-# core package, the specification mirror (tools/select_modules.py decides). A
-# manual run tests everything, or the libraries it names.
+# core package, the specification mirror, the export audit of the libraries that have
+# one (tools/select_modules.py decides). Documents, the templates of issues and pull
+# requests, CODEOWNERS and the rulesets test nothing beyond the records job. A manual
+# run tests everything, or the libraries it names; a fork runs it the same way
+# (docs/branch-protection.md).
+# The workflow always starts, whatever a change touches: the check that branch protection
+# names, `CI`, is reported by its last job, which a path filter on the workflow would leave out.
 
 on:
   push:
@@ -31,13 +36,14 @@ jobs:
     outputs:
       core: ${{ steps.select.outputs.core }}
       modules: ${{ steps.select.outputs.modules }}
+      audit: ${{ steps.select.outputs.audit }}
       spec: ${{ steps.select.outputs.spec }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # Python and mcpp from .xlings.json; the export audit's preprocessor is the runner's cc.
+      # Python and mcpp from .xlings.json.
       - uses: ./.github/actions/setup-xlings
 
       - name: The repository's records agree (version, modules, features, catalog, upstreams)
@@ -48,9 +54,6 @@ jobs:
 
       - name: Tests of the tools
         run: python3 -m unittest discover -s tools/tests
-
-      - name: Export audit (every public name of each library's headers)
-        run: python3 tools/surface.py check --all
 
 
       - name: Select what this run tests
@@ -65,6 +68,35 @@ jobs:
             pull_request)      python3 tools/select_modules.py --base 'HEAD^1' ;;
             *)                 python3 tools/select_modules.py --base "$BEFORE" ;;
           esac
+
+  # Every public name of the headers of the libraries tested that have a surface.toml (tools/surface.py). A C library is read
+  # by the runner's cc, a C++ one by Clang's AST ($CXX, clang++). The upstream archives are kept between runs by their SHA-256.
+  audit:
+    name: export audit
+    needs: select
+    if: needs.select.outputs.audit != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-xlings
+
+      - uses: actions/cache@v4
+        with:
+          path: target/upstreams
+          key: upstreams-${{ hashFiles('upstreams/*/upstream.toml', 'modules/*/surface.toml') }}
+
+      - name: Clang, for a C++ library
+        run: |
+          if grep -qs '^lang *= *"c++"' modules/*/surface.toml; then
+            command -v clang++ >/dev/null || sudo apt-get install -y --no-install-recommends clang
+          fi
+
+      - name: The names of the headers are exported, mapped, kept or skipped
+        env:
+          LIBRARIES: ${{ needs.select.outputs.audit }}
+        run: python3 tools/surface.py check $(python3 -c 'import json, os; print(*json.loads(os.environ["LIBRARIES"]))')
 
   core:
     name: core (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})
@@ -176,7 +208,7 @@ jobs:
   # The one check a branch protection rule names: the legs above differ per run.
   done:
     name: CI
-    needs: [select, core, module, umbrella, spec]
+    needs: [select, audit, core, module, umbrella, spec]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

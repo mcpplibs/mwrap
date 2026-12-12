@@ -249,7 +249,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
 [Specification](spec/mwrap.md) · [README layout](spec/mwrap-readme.md) · [Licensing](spec/mwrap-licensing.md) ·
-[Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) ·
+[Collection rules](docs/collection.md) · [Maintainers](docs/maintainers.md) · [Review and CI](docs/branch-protection.md) ·
 [Skill](.agents/skills/mwrap-add-library/SKILL.md) · [Sheet for agents](docs/skill.md)
 
 ## License

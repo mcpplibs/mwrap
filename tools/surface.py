@@ -15,6 +15,20 @@ A library states what to read in modules/<lib>/surface.toml:
     [skip]                                # a name left out on purpose, and why
     CJSON_NESTING_LIMIT = "a build setting of cJSON.c, not part of the interface"
 
+A C++ library says so, and names the namespaces whose declarations are its interface (the headers are then read
+by Clang's AST, the macros by its preprocessor):
+
+    lang               = "c++"
+    std                = "c++23"                  # the default of a C++ library
+    namespaces         = ["spdlog"]               # declarations of these namespaces and theirs
+    exclude-namespaces = ["spdlog::details"]      # inside them, what is not interface
+    prefixes           = ["SPDLOG_"]              # macros only
+
+A name of a C++ library is qualified (`spdlog::logger`, `spdlog::level::trace`; an inline namespace is left out of it),
+exported as `export namespace spdlog { using ::spdlog::logger; }`. One using-declaration exports every overload; an
+unscoped enumerator is a name of its own; a specialization is not a name. A C++ library's headers are read with
+$CXX (or clang++); the AST dump needs Clang.
+
 The archive is the one upstreams/<lib>/upstream.toml records (source and sha256), fetched into
 target/upstreams/ and checked against the recorded SHA-256. For a library whose implementation
 is another package (a certified third party), `upstream` in surface.toml names the archive
@@ -37,6 +51,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -114,22 +129,36 @@ def archive_of(lib: str, config: dict) -> Path:
 
 # ---------------------------------------------------------------------------- the headers
 
-def preprocess(archive: Path, config: dict, *extra: str) -> str:
+def is_cxx(config: dict) -> bool:
+    language = config.get("lang", "c")
+    if language not in ("c", "c++"):
+        raise SystemExit(f"surface.toml: lang is c or c++, not {language!r}")
+    return language == "c++"
+
+
+def compile_unit(archive: Path, config: dict, *extra: str) -> str:
+    """Run the compiler of the library's language over one unit that includes every header; its stdout."""
     headers = [archive / h for h in config["headers"]]
     for header in headers:
         if not header.is_file():
             raise SystemExit(f"{header.relative_to(archive)}: not in the upstream archive")
+    cxx = is_cxx(config)
     with tempfile.TemporaryDirectory() as scratch:
-        unit = Path(scratch) / "surface.c"
+        unit = Path(scratch) / ("surface.cpp" if cxx else "surface.c")
         unit.write_text("".join(f'#include "{h.as_posix()}"\n' for h in headers), encoding="utf-8")
-        command = [os.environ.get("CC", "cc"), "-E", "-x", "c", "-std=c11", *extra]
+        compiler = os.environ.get("CXX", "clang++") if cxx else os.environ.get("CC", "cc")
+        command = [compiler, "-x", "c++" if cxx else "c", f"-std={config.get('std', 'c++23' if cxx else 'c11')}", *extra]
         command += [f"-I{archive / i}" for i in config.get("include", [])]
         command += [f"-D{d}" for d in config.get("defines", [])]
         command.append(str(unit))
         result = subprocess.run(command, capture_output=True, text=True)
         if result.returncode != 0:
-            raise SystemExit(f"the preprocessor failed on {', '.join(config['headers'])}:\n{result.stderr}")
+            raise SystemExit(f"{compiler} failed on {', '.join(config['headers'])}:\n{result.stderr}")
         return result.stdout
+
+
+def preprocess(archive: Path, config: dict, *extra: str) -> str:
+    return compile_unit(archive, config, "-E", *extra)
 
 
 def own_lines(text: str, archive: Path, config: dict) -> list[str]:
@@ -227,14 +256,89 @@ def declared(statement: str) -> list[tuple[str, str]]:
     return [("variable", found[-1])] if found else []
 
 
-def header_names(archive: Path, config: dict) -> dict[str, str]:
-    prefixes = tuple(config["prefixes"])
-    text = "\n".join(own_lines(preprocess(archive, config), archive, config))
+# ---------------------------------------------------------------------------- C++ declarations (Clang's AST)
+
+# What a namespace holds that is a name of the interface, by the kind of AST node.
+CXX_KINDS = {"ClassTemplateDecl": "class-template", "FunctionTemplateDecl": "function-template",
+             "VarTemplateDecl": "variable-template", "TypeAliasTemplateDecl": "alias-template",
+             "ConceptDecl": "concept", "TypedefDecl": "typedef", "TypeAliasDecl": "typedef",
+             "UsingDecl": "using", "NamespaceAliasDecl": "namespace-alias"}
+
+
+def inside(namespace: str, roots: list[str]) -> bool:
+    return any(namespace == r or namespace.startswith(r + "::") for r in roots)
+
+
+def walk_namespace(node: dict, scope: list[str], config: dict, names: dict[str, str]) -> None:
+    """The names declared directly in a namespace node (and in the namespaces it holds)."""
+    roots, excluded = config["namespaces"], config.get("exclude-namespaces", [])
+    here = "::".join(scope)
+
+    def add(name: str, kind: str) -> None:
+        if name and inside(here, roots):
+            names.setdefault(f"{here}::{name}", kind)
+
+    for child in node.get("inner", []):
+        kind, name = child.get("kind"), child.get("name", "")
+        if child.get("isImplicit"):
+            continue
+        if kind == "NamespaceDecl":
+            if not name:
+                continue  # an unnamed namespace has internal linkage
+            inner_scope = scope if child.get("isInline") else scope + [name]
+            if not inside("::".join(inner_scope), excluded):
+                walk_namespace(child, inner_scope, config, names)
+        elif kind == "LinkageSpecDecl":
+            walk_namespace(child, scope, config, names)
+        elif kind == "CXXRecordDecl":
+            add(name, child.get("tagUsed", "class"))
+        elif kind in ("FunctionDecl", "VarDecl"):
+            if child.get("storageClass") != "static":
+                add(name, "function" if kind == "FunctionDecl" else "variable")
+        elif kind == "EnumDecl":
+            add(name, "enum")
+            if not child.get("scopedEnumTag"):  # the enumerators of an unscoped enum are names of the namespace
+                for item in child.get("inner", []):
+                    if item.get("kind") == "EnumConstantDecl":
+                        add(item.get("name", ""), "enumerator")
+        elif kind in CXX_KINDS:
+            add(name, CXX_KINDS[kind])
+
+
+def cxx_declarations(archive: Path, config: dict) -> dict[str, str]:
+    if not config.get("namespaces"):
+        raise SystemExit("surface.toml: a C++ library names its `namespaces`")
     names: dict[str, str] = {}
-    for statement in statements(strip_attributes(text)):
-        for kind, name in declared(statement):
-            if name.startswith(prefixes):
-                names.setdefault(name, kind)
+    decoder = json.JSONDecoder()
+    for top in sorted({n.split("::")[0] for n in config["namespaces"]}):
+        # -ast-dump-filter keeps the dump to the declarations whose name contains the namespace (the standard
+        # library's, a few hundred thousand lines, stays out); it prints one JSON object per match.
+        text = compile_unit(archive, config, "-fsyntax-only", "-Xclang", "-ast-dump=json",
+                            "-Xclang", f"-ast-dump-filter={top}")
+        index = 0
+        while True:
+            while index < len(text) and text[index].isspace():
+                index += 1
+            if index >= len(text):
+                break
+            node, index = decoder.raw_decode(text, index)
+            # a nested match (`top::detail::x`) is also printed on its own: only the namespace itself is walked
+            if node.get("kind") == "NamespaceDecl" and node.get("name") == top and not node.get("isImplicit"):
+                walk_namespace(node, [top], config, names)
+    return names
+
+
+def header_names(archive: Path, config: dict) -> dict[str, str]:
+    prefixes = tuple(config.get("prefixes", []))
+    names: dict[str, str] = {}
+    if is_cxx(config):
+        names |= cxx_declarations(archive, config)
+    else:
+        text = "\n".join(own_lines(preprocess(archive, config), archive, config))
+        for statement in statements(strip_attributes(text)):
+            for kind, name in declared(statement):
+                if name.startswith(prefixes):
+                    names.setdefault(name, kind)
     defines = preprocess(archive, config, "-dD")
     roots = {str((archive / h).parent.resolve()) for h in config["headers"]}
     keep = False
@@ -256,11 +360,35 @@ def header_names(archive: Path, config: dict) -> dict[str, str]:
 
 # ---------------------------------------------------------------------------- the module
 
-def module_side(lib: str) -> tuple[set[str], set[str], set[str]]:
+TOKENS = re.compile(r"export\s+namespace\s+[\w:]+\s*\{|export\s*\{|namespace\s+[\w:]+\s*\{|\{|\}|"
+                    r"(export\s+)?using\s+::((?:\w+::)*(?:operator\s*[^\s;(]+|\w+))\s*;")
+
+
+def exported_names(text: str, cxx: bool) -> set[str]:
+    """The names a unit exports: `export using ::name;`; for C++ also `using ::ns::name;` inside an
+    `export namespace ns { ... }` or `export { ... }` block (a qualified name, `operator <<` as `operator<<`)."""
+    if not cxx:
+        return set(re.findall(r"export\s+using\s+::(\w+)\s*;", text))
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    names: set[str] = set()
+    stack: list[bool] = []  # per open brace: is it an export block
+    for token in TOKENS.finditer(text):
+        word = token.group(0)
+        if word == "}":
+            if stack:
+                stack.pop()
+        elif word.endswith("{"):
+            stack.append(word.startswith("export") or any(stack))
+        elif token.group(2) and (token.group(1) or any(stack)):
+            names.add(re.sub(r"operator\s+", "operator", token.group(2)))
+    return names
+
+
+def module_side(lib: str, cxx: bool = False) -> tuple[set[str], set[str], set[str]]:
     directory = library_dir(lib)
     exported: set[str] = set()
     for unit in sorted((directory / "src").rglob("*.cppm")):
-        exported |= set(re.findall(r"export\s+using\s+::(\w+)\s*;", unit.read_text(encoding="utf-8")))
+        exported |= exported_names(unit.read_text(encoding="utf-8"), cxx)
     mapped: set[str] = set()
     macros = directory / "src" / "macros.cppm"
     if macros.is_file():
@@ -287,7 +415,7 @@ def check(lib: str) -> list[str]:
     config = load_toml(config_path)
     names = header_names(archive_of(lib, config), config)
     skip = config.get("skip", {})
-    exported, mapped, kept = module_side(lib)
+    exported, mapped, kept = module_side(lib, is_cxx(config))
     problems = []
     missing = sorted(n for n, k in names.items()
                      if n not in skip and (n not in exported if "macro" not in k else n not in mapped | kept))
@@ -308,8 +436,37 @@ def check(lib: str) -> list[str]:
     return problems
 
 
-SKELETON_KINDS = (("types", ("typedef", "struct", "union", "enum")), ("enumerators", ("enumerator",)),
-                  ("functions", ("function",)), ("variables", ("variable",)))
+SKELETON_KINDS = (("types", ("typedef", "struct", "union", "enum", "class", "class-template", "alias-template", "concept")),
+                  ("enumerators", ("enumerator",)), ("functions", ("function", "function-template")),
+                  ("variables", ("variable", "variable-template")), ("using-declarations", ("using",)),
+                  ("namespace aliases", ("namespace-alias",)))
+
+
+def include_lines(config: dict) -> str:
+    """`#include <...>` of each header, as the include directories spell it."""
+    lines = []
+    for header in config["headers"]:
+        roots = [Path(i) for i in config.get("include", []) if Path(header).is_relative_to(i)]
+        base = max(roots, key=lambda r: len(r.parts)) if roots else Path(header).parent
+        lines.append(f"#include <{Path(header).relative_to(base).as_posix()}>")
+    return "\n".join(lines)
+
+
+def cxx_exports(names: dict[str, str], skip: dict) -> list[str]:
+    """`export namespace ns { using ::ns::name; }` for each namespace, its names grouped by kind."""
+    spaces: dict[str, dict[str, str]] = {}
+    for name, kind in sorted(names.items()):
+        if "macro" not in kind and name not in skip:
+            spaces.setdefault(name.rpartition("::")[0], {})[name] = kind
+    lines: list[str] = []
+    for space, members in sorted(spaces.items()):
+        lines += ["", f"export namespace {space} {{" if space else "export {"]
+        for title, kinds in SKELETON_KINDS:
+            chosen = [n for n, k in members.items() if k in kinds]
+            if chosen:
+                lines += [f"// {title}", *(f"using ::{n};" for n in chosen)]
+        lines.append("}")
+    return lines
 
 
 def skeleton(lib: str, module: str) -> int:
@@ -323,16 +480,19 @@ def skeleton(lib: str, module: str) -> int:
         if unit.exists():
             print(f"{unit.relative_to(ROOT)} exists; the skeleton writes only missing units", file=sys.stderr)
             return 1
-    includes = "".join(f"#include <{Path(h).name}>\n" for h in config["headers"])
+    includes = include_lines(config) + "\n"
     namespace = module.replace(".", "::")
     lines = [f"// {module} — <one line: the library, as a C++ module>. Every exported name is the",
              "// upstream global, unchanged; the macros are in the .macros module, re-exported here.",
              "module;", includes.rstrip("\n"), "", f"export module {module};", "",
              f"export import {module}.macros;"]
-    for title, kinds in SKELETON_KINDS:
-        chosen = sorted(n for n, k in names.items() if k in kinds and n not in skip)
-        if chosen:
-            lines += ["", f"// {title}", *(f"export using ::{n};" for n in chosen)]
+    if is_cxx(config):
+        lines += cxx_exports(names, skip)
+    else:
+        for title, kinds in SKELETON_KINDS:
+            chosen = sorted(n for n, k in names.items() if k in kinds and n not in skip)
+            if chosen:
+                lines += ["", f"// {title}", *(f"export using ::{n};" for n in chosen)]
     root.parent.mkdir(parents=True, exist_ok=True)
     root.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

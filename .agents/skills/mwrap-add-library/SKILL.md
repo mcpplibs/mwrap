@@ -57,6 +57,12 @@ Loop on `python3 tools/surface.py check <lib>` until it passes:
 - `[skip]` only with a reason: declaration/visibility macros, deprecation attributes,
   stringification helpers, build switches.
 - Never edit an export to make a test pass; the audit compares against the headers.
+- A C++ library (`lang = "c++"` in `surface.toml`; `new_lib.py --namespace NS`): Clang reads the declarations of the
+  `namespaces`, so the names are qualified (`spdlog::logger`) and exported as `export namespace spdlog { using ::spdlog::logger; }`;
+  an unscoped enumerator is a name of its own, one using-declaration covers every overload, `exclude-namespaces` leaves out
+  `details`. `clang++` or `$CXX` must exist; the macros are handled as for C.
+- A rule that cannot be met yet is a **Deviation** in the pull request, with its reason and its end
+  (docs/contributing.md, "When a rule does not fit"); the licence, the SHA-256, passing tests and the author's review are not.
 
 ## 4. Bringing in an existing wrapper
 

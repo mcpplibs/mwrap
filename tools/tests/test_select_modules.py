@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from select_modules import manifest_changes, select  # noqa: E402
+from select_modules import audit, manifest_changes, select  # noqa: E402
 
 MODULES = ["cjson", "lz4", "quickjs_ng"]
 BASE = """
@@ -62,6 +62,12 @@ class Select(unittest.TestCase):
                      "tools/test_module.py"):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
 
+    def test_what_reviews_and_templates_select_nothing(self):
+        for path in (".github/ISSUE_TEMPLATE/add-library.md", ".github/ISSUE_TEMPLATE/maintainer-application.yml",
+                     ".github/pull_request_template.md", ".github/CODEOWNERS", ".github/rulesets/main.json",
+                     "docs/branch-protection.md", ".agents/skills/mwrap-maintainer-activity/SKILL.md"):
+            self.assertEqual(chosen([path]), {"core": False, "modules": [], "spec": False}, path)
+
     def test_the_specification_selects_the_mirror_check(self):
         self.assertEqual(chosen(["spec/mwrap.md"]), {"core": False, "modules": [], "spec": True})
 
@@ -104,6 +110,26 @@ class Manifest(unittest.TestCase):
 
     def test_formatting_alone_is_nothing(self):
         self.assertEqual(manifest_changes(BASE, BASE.replace("\n\n", "\n\n# a comment\n"), MODULES), set())
+
+
+class Audit(unittest.TestCase):
+    AUDITED = ["cjson", "lz4"]
+
+    def test_the_libraries_tested_that_have_a_surface(self):
+        selection = {"core": False, "modules": ["cjson", "quickjs_ng"], "spec": False}
+        self.assertEqual(audit(selection, ["modules/cjson/src/cjson.cppm"], self.AUDITED), ["cjson"])
+
+    def test_documents_audit_nothing(self):
+        selection = {"core": False, "modules": [], "spec": False}
+        self.assertEqual(audit(selection, ["docs/a.md"], self.AUDITED), [])
+
+    def test_the_tool_audits_every_library_that_has_a_surface(self):
+        selection = {"core": False, "modules": [], "spec": False}
+        self.assertEqual(audit(selection, ["tools/surface.py"], self.AUDITED), ["cjson", "lz4"])
+
+    def test_a_manual_run_audits_what_it_names(self):
+        selection = {"core": False, "modules": ["lz4", "zlib"], "spec": False}
+        self.assertEqual(audit(selection, None, self.AUDITED), ["lz4"])
 
 
 if __name__ == "__main__":

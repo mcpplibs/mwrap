@@ -51,6 +51,8 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
+   提 PR 之前，同一套 CI 可以先在你的 fork 上跑（[docs/zh/branch-protection.md](branch-protection.md#先在-fork-上试)）；把运行的链接放进 PR。
+
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
    `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
@@ -82,6 +84,28 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 `upstream`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet 就会列出它。它不内置、不接成 feature、不重导出，所以没有
 版本跨仓库。slint 和 llamacpp 是这条规则之前接成 feature 的（`tools/new_lib.py standalone`），保留；不再新增。
 
+### C++ 库
+
+头文件是 C++ 的库（如 spdlog）在 `surface.toml` 里写 `lang = "c++"` 和 `namespaces`，由 Clang 读取它的声明
+（[`tools/surface.py`](../../tools/surface.py)）。把命名空间交给脚手架，`--prefix` 只用于宏：
+
+```sh
+python3 tools/new_lib.py builtin spdlog ... --include spdlog-1.17.0/include \
+  --namespace spdlog --exclude-namespace spdlog::details --prefix SPDLOG_
+```
+
+名字是限定名（`spdlog::logger`；无作用域枚举的枚举项是 `spdlog::level::trace`），导出为 `export namespace spdlog { using
+::spdlog::logger; }`；一条 using 声明导出所有重载。Clang 即 `clang++`，或 `$CXX`。宏的处理（映射、保留、跳过）和 C 库相同。
+
+## 规则不适用时
+
+有些规则有充分的理由可以暂时让步：库的导出审计还读不了它的头文件，测试需要 CI 没有的平台。说出来，并说在评审者会看的地方：
+PR 模板的 **Deviations** 一节写明哪条规则、理由、由什么代替、到何时为止（或哪个 issue 关闭它）。仓库里已经有文件记录理由的地方就用它：
+`surface.toml` 的 `[skip]`、`check_repo.py` 的 `ALL_FEATURES_EXCLUDED`、`status = "candidate"`（先在这里测试再决定收录）。
+仓库维护者在 PR 上裁定。满足规则是更好的情形；偏离是可见的、有理由的、会结束的。
+
+这些不让步：保留并部署上游许可证和声明、记录归档的 SHA-256、测试通过、作者本人对全部改动的审核。
+
 ## 加入之后：维护者
 
 PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintainers`）：回复它的 issue、更新它的上游版本。成为**维护者**、
@@ -90,8 +114,9 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 ## CI 检查的规则
 
 - `tools/check_repo.py`：目录、feature、名单记录、上游记录一致；独立仓库必须是 `mcpplibs/<...>-m`，锁定名单版本
-  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库；内置库至少有一个维护者或准维护者，每个都是 GitHub 用户名，且只在一个列表里。
-- `tools/surface.py check --all`：有 `surface.toml` 的库，其头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
+  （或其 `mwrap-<version>` tag）；每份上游文档都部署；模板名对应一个库；内置库至少有一个维护者或准维护者，每个都是 GitHub 用户名，且只在一个列表里；`.github/CODEOWNERS` 就是名单里
+  维护者的内容（`tools/gen_codeowners.py`）；ruleset 要求的检查有 job 报告。
+- `tools/surface.py check <lib>`（CI：改动测试的、有 `surface.toml` 的库）：头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
 - `tools/gen_umbrella.py --check`（在 `check_repo.py` 里）：`src/mwrap.cppm` 就是各 feature 的内容；新的内置库加入

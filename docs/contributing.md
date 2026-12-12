@@ -62,6 +62,9 @@ repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc
    python3 tools/test_module.py <lib> -- --toolchain llvm@23.1.3
    ```
 
+   The same CI can run on your fork before the pull request exists
+   ([docs/branch-protection.md](branch-protection.md#try-it-on-your-fork-first)); put the link of the run in the pull request.
+
 4. Write `modules/<lib>/README.md` (feature, modules, macros, one example) and a template,
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]` and writes the key out, `mcpplibs.mwrap = { version =
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
@@ -100,6 +103,32 @@ with its sheet, `docs/skill.md`. Then add its entry to `catalog.toml` (`kind = "
 sheet list it. It is not built in, wired as a feature or re-exported, so no version crosses repositories. slint and llamacpp
 were wired as features before this rule (`tools/new_lib.py standalone`) and stay; no new one is.
 
+### A C++ library
+
+A library whose headers are C++ (spdlog) has `lang = "c++"` and its `namespaces` in `surface.toml`, and Clang reads its
+declarations ([`tools/surface.py`](../tools/surface.py)). Give the namespaces to the scaffold, and `--prefix` names the macros only:
+
+```sh
+python3 tools/new_lib.py builtin spdlog ... --include spdlog-1.17.0/include \
+  --namespace spdlog --exclude-namespace spdlog::details --prefix SPDLOG_
+```
+
+A name is qualified (`spdlog::logger`, an unscoped enumerator `spdlog::level::trace`), exported as `export namespace spdlog { using
+::spdlog::logger; }`; one using-declaration exports every overload. Clang is `clang++` or `$CXX`. The macros are mapped, kept or
+skipped as for a C library.
+
+## When a rule does not fit
+
+Some rules have a good reason to give way once: a library whose export audit cannot yet read its headers, a test that needs a
+platform CI does not have. Say so, and say it where the reviewer reads: the pull request's **Deviations** section of the template
+names the rule, the reason, what covers its place, and until when (or which issue closes it). Where the repository already records
+a reason in a file, use it: a `[skip]` of `surface.toml`, `ALL_FEATURES_EXCLUDED` of `check_repo.py`, `status = "candidate"` for a
+library tested here before it is admitted. The repository maintainer decides on the pull request. Meeting the rule is the better
+case; a deviation is one that is visible, with its reason, and ends.
+
+These do not give way: the upstream licence and its notices kept and deployed, the archive's SHA-256 recorded, tests that pass, and
+the author's own review of the whole change.
+
 ## After it is added: the maintainer
 
 The pull request's author is the library's **associate maintainer** (`associate-maintainers` in its catalog entry): the one who
@@ -112,10 +141,11 @@ application issue once there is a record of maintaining it and of writing about 
 - `tools/check_repo.py`: the directory, the feature, the catalog entry and the upstream record
   agree; a standalone library is `mcpplibs/<...>-m` and is pinned at the catalog's version (or its
   `mwrap-<version>` tag); every upstream document is deployed; a template names its library; a built-in library has a maintainer or an
-  associate maintainer, each a GitHub login in one list only.
-- `tools/surface.py check --all`: every public name of the headers of every library that has a
-  `surface.toml` is exported, mapped, kept as a macro or skipped with a reason; nothing is exported
-  that the headers do not declare. A new built-in library has one; a migrated one gets one.
+  associate maintainer, each a GitHub login in one list only; `.github/CODEOWNERS` is what the catalog's maintainers say
+  (`tools/gen_codeowners.py`); the ruleset requires a check a job reports.
+- `tools/surface.py check <lib>` (CI: the libraries a change tests that have a `surface.toml`): every public name of the headers
+  is exported, mapped, kept as a macro or skipped with a reason; nothing is exported that the headers do not declare. A new
+  built-in library has one; a migrated one gets one.
 - `tools/gen_readme.py --check`: the README tables and the feature list of `docs/skill.md` are what the catalog and the manifest say.
 - `tools/gen_umbrella.py --check` (inside `check_repo.py`): `src/mwrap.cppm` is what the features say; a new
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out

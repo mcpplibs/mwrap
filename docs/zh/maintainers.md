@@ -38,8 +38,9 @@
 - **准维护者。** 内置库的提交者默认是该库的准维护者；"添加库"issue 写明，PR 记录。他们做维护者的工作，改动像任何人的一样经过评审：
   由仓库维护者评审并合入，这个状态不带评审权限，也不带仓库权限。迁入的库在有人申请之前，维护者是仓库维护者。
 - **维护者。** [申请](#申请)获得确认的人。他们和仓库维护者一起评审对该库的改动。权限在申请 issue 确认之后才配置，且只针对这一个库：
-  名单记录、该库目录（`modules/<lib>/`、`templates/<lib>*/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`）的评审路由，以及仓库权限。
-  申请 issue 就是记录。
+  名单记录、该库目录（`modules/<lib>/`、`templates/<lib>/`、`templates/<lib>-*/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`）的评审路由，
+  以及仓库权限。申请 issue 就是记录；一个 PR 把用户名移进 `maintainers` 并运行 `python3 tools/gen_codeowners.py`
+  （[评审怎样路由](branch-protection.md#谁评审)）。
 - **活跃。** 维护者或准维护者在最近半年内，在本仓库至少有一次提交、一个 PR 或一次 PR 评审。状态本意是针对他们的库，规则只计这些。
 - **不活跃。** 半年没有上述活动。仓库维护者把此人移到 `inactive-maintainers`（每次发布时检查；*提议*），并撤掉已配置的评审路由和权限。
   库回到仓库维护者手里，他仍列在 `maintainers` 中。重新活跃后，在 issue 里留一句话即回到原来的状态，不必再申请一次。
@@ -98,7 +99,7 @@
 
 ## 工具
 
-`python3 tools/check_repo.py` 检查名单里的这几个列表：每个都是 GitHub 用户名的列表，一个人只在一个列表里，内置库至少有一个维护者或准维护者。
+`python3 tools/check_repo.py` 检查名单里的这几个列表：每个都是 GitHub 用户名的列表，一个人只在一个列表里，内置库至少有一个维护者或准维护者，`.github/CODEOWNERS` 就是维护者的内容。
 `python3 tools/new_lib.py builtin ... --associate-maintainer <login>` 把提交者写进记录。一个人的活跃情况、申请里的链接和条件是否属实，由 [skill `mwrap-maintainer-activity`](../../.agents/skills/mwrap-maintainer-activity/SKILL.md)
 用 `gh` 查：让 agent 检查某个申请 issue，或做半年检查。它只读取并报告，裁定是仓库维护者的。
 
