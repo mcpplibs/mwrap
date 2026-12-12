@@ -72,8 +72,12 @@ mcpplibs.mwrap = {{ path = "../../..", features = ["{lib}"] }}
 
 [dev-dependencies]
 mcpplibs.mtest = "{MTEST_VERSION}"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
 {redirect}""")
-    write(ROOT / "modules" / lib / "tests" / "tests" / f"{lib}_test.cpp", f"""// TODO: exercise a real contract of the library through the module: mtest's cases, one `UTest` for each
+    write(ROOT / "modules" / lib / "tests" / f"{lib}_test.cpp", f"""// TODO: exercise a real contract of the library through the module: mtest's cases, one `UTest` for each
 // behaviour (see modules/lua/tests, docs/contributing.md "Tests").
 import mcpplibs.mwrap.{lib};
 import mcpplibs.mtest;
@@ -152,7 +156,7 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
     surface.skeleton(lib, f"mcpplibs.mwrap.{lib}")
     if not (ROOT / "mcpp" / "index" / "pkgs" / "compat" / f"{lib}.lua").is_file():
         print(f"compat.{lib} has no descriptor in mcpp/index/pkgs/compat/: write {lib}.lua there (a header test goes in "
-              f"modules/{lib}/tests/tests/compat/), or `python3 tools/compat_index.py adopt {lib} --index <mcpp-index checkout>`")
+              f"modules/{lib}/tests/compat/), or `python3 tools/compat_index.py adopt {lib} --index <mcpp-index checkout>`")
 
 
 def standalone(lib: str, arguments: argparse.Namespace, listed: dict | None) -> None:

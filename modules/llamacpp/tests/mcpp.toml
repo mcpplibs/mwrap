@@ -9,3 +9,7 @@ mcpplibs.mwrap = { path = "../../..", features = ["llamacpp"] }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]

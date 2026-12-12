@@ -83,7 +83,7 @@
   godot-cpp、harfbuzz、imgui、libarchive、libpng、libvpx、libwebm、libwebp、lua、lz4、mbedtls、mimalloc、miniaudio、ogg、
   opengl、opus、opusfile、pocketpy、quickjs-ng、sheenbidi、sqlite3、utf8proc、wuffs、xxhash、xz、zlib、zstd。
 - `tools/select_modules.py` 把 `modules/<lib>/` 等映射到该库；`tools/test_module.py` 依次运行 `modules/<lib>/tests` 与
-  嵌套工程 `modules/<lib>/tests/tests/<名>/mcpp.toml`；`tools/test_template.py` 把模板渲染到临时目录并改写清单后构建。
+  嵌套工程 `modules/<lib>/tests/<名>/mcpp.toml`；`tools/test_template.py` 把模板渲染到临时目录并改写清单后构建。
 - 规范 `spec/mwrap*.md` 与 mcpp-index 的 `docs/mwrap*.md` 逐字节相同；集合自身的规则不在规范里，写在本目录和 `docs/`。
 
 ## 4. 方案总览
@@ -169,10 +169,10 @@ mcpp/
 
 测试证明「描述符本身能构建、链接，头文件可用」，与模块封装的测试（证明 `import` 的契约）是两件事。
 
-- **位置**：`modules/<库>/tests/tests/compat/`，一个嵌套测试工程：`mcpp.toml` **只依赖** `compat.<库>`（不依赖
+- **位置**：`modules/<库>/tests/compat/`，一个嵌套测试工程：`mcpp.toml` **只依赖** `compat.<库>`（不依赖
   `mcpplibs.mwrap`），`tests/*.cpp` 用 `#include` 直接调用上游函数，并按 mtest 的写法（`UTest`、`expect`，无 `main`）断言。
   整个仓库的测试统一使用 mtest（`mcpplibs.mtest`，一个版本，`tools/mwrap_repo.py`），不使用 GoogleTest，`check_repo.py` 检查。
-- **为什么放这里**：`tools/test_module.py` 已经按 `tests/tests/*/mcpp.toml` 运行嵌套工程；`select_modules.py` 已把
+- **为什么放这里**：`tools/test_module.py` 已经按 `tests/*/mcpp.toml` 运行嵌套工程；`select_modules.py` 已把
   `modules/<库>/` 映射到该库的 CI；测试不随目录移动而消失。比较过的另外两处：`mcpp/index/tests/`（要新增选择规则与
   job）、顶层 `tests/compat/`（顶层 `tests/` 在 `select_modules.py` 里只触发核心，不触发该库的 CI）。
 - **何时要求**：新增的 compat 描述符必须有；已有的 36 个可选，逐步补。`tools/check_repo.py` 检查前一种情形。

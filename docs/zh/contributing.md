@@ -52,7 +52,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
    - 做计算的函数式宏，改为宏命名空间里的函数，每个参数只求值一次（如 `cJSON_SetNumberValue`）；
    - 必须保持为宏的（循环、记号拼接、字符串化、条件编译），放进 `include/mwrap/<lib>/macros.hpp`，用上游原定义；
    - 声明辅助宏（`LZ4LIB_API`）、构建开关、内部名字，写进 `surface.toml` 的 `[skip]` 并注明原因。
-3. 在 `modules/<lib>/tests/tests/` 写测试：经模块使用库的真实功能（往返、解析、查询），用 `static_assert`
+3. 在 `modules/<lib>/tests/` 写测试：经模块使用库的真实功能（往返、解析、查询），用 `static_assert`
    检查宏常量，有宏头文件时测它。用 GCC 和 Clang 各跑一次：
 
    ```sh
@@ -82,7 +82,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
   [它的 skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md)、
   [身份规则](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)），用
   `mcpp xpkg parse mcpp/index/pkgs/compat/<名>.lua` 检查，并补上它的头文件测试：嵌套工程
-  `modules/<lib>/tests/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
+  `modules/<lib>/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
   清单里有和库自己的测试一样的 `[indices]`。
 
 `python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
@@ -118,7 +118,7 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
   数字按值比较，不管有无符号。`const char*` 要按文本比较：`eq(std::string_view{a}, "text")`，不是 `eq(a, "text")`
   （那是比较地址）。
 - 头文件测试（原始头文件和 import 在同一个翻译单元里）把所有 `#include` 放在第一个 `import` 之前；描述符的头文件测试
-  `modules/<lib>/tests/tests/compat/` 是同一类文件，只是 `#include <上游.h>`。
+  `modules/<lib>/tests/compat/` 是同一类文件，只是 `#include <上游.h>`。
 - 还不是 mtest 写法的：旧的、在 `main` 里自己数失败再返回的测试。动到它们时改写；新测试不再这样写。
 
 ## 把 mwrap 新版本提交到 mcpp-index

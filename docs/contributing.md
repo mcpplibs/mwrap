@@ -68,7 +68,7 @@ repository installs them; CI does the same), and, for the export audit, Clang fr
      goes to `include/mwrap/<lib>/macros.hpp`, upstream's definition unchanged;
    - a declaration helper (`LZ4LIB_API`), a build switch or an internal name goes under `[skip]` in
      `surface.toml`, with the reason.
-3. Write the tests in `modules/<lib>/tests/tests/`, in [mtest](https://github.com/mcpp-community/mtest)'s way (below): a real
+3. Write the tests in `modules/<lib>/tests/`, in [mtest](https://github.com/mcpp-community/mtest)'s way (below): a real
    contract of the library through the module (a round trip, a parse, a query), the macro constants with `static_assert`, the
    macro header when there is one. Run them with GCC and Clang:
 
@@ -103,7 +103,7 @@ A built-in library runs on `compat.<lib>`. The descriptors the collection needs 
   [its skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md),
   [identity](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)), check it with
   `mcpp xpkg parse mcpp/index/pkgs/compat/<name>.lua`, and add its header test: a nested project
-  `modules/<lib>/tests/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
+  `modules/<lib>/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
   descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
 
 `python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
@@ -142,7 +142,7 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
   `skip("why")`, `fail("why")`. Numbers compare by value whatever their signedness. A `const char*` is compared as text:
   `eq(std::string_view{a}, "text")`, not `eq(a, "text")` (that compares addresses).
 - A header test (the raw header and the import in one translation unit) puts every `#include` before the first `import`;
-  a descriptor's header test, `modules/<lib>/tests/tests/compat/`, is the same kind of file over `#include <upstream.h>`.
+  a descriptor's header test, `modules/<lib>/tests/compat/`, is the same kind of file over `#include <upstream.h>`.
 - Not yet in mtest's way: the older tests that count their own failures in a `main` and return it. They are rewritten as
   they are touched; a new test is never written that way.
 

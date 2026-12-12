@@ -60,16 +60,5 @@ gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=all        # 全
 
 ## 修改 ruleset
 
-改规则就是改 `.github/rulesets/main.json`，通过仓库维护者批准的 PR。GitHub 不读这个文件：合并之后由管理员应用。
-
-```sh
-# 创建
-gh api repos/mcpplibs/mwrap/rulesets --method POST --input .github/rulesets/main.json
-
-# 更新：id 取 `rulesets` 列出的 main-branch-protect
-id=$(gh api repos/mcpplibs/mwrap/rulesets --jq '.[] | select(.name == "main-branch-protect") | .id')
-gh api repos/mcpplibs/mwrap/rulesets/$id --method PUT --input .github/rulesets/main.json
-```
-
-要求的检查是 `ci.yml` 里名为 `CI` 的 job；ruleset 要求的检查没有任何 job 报告时 `tools/check_repo.py` 会失败。
-首次贡献者的工作流运行是否需要批准，是仓库设置，不在这个文件里。
+规则就是 `.github/rulesets/main.json`，和其他文件一样通过 PR 修改。GitHub 不读这个文件：合并之后由管理员应用到仓库。
+ruleset 要求的检查没有任何 job 报告时，`tools/check_repo.py` 会失败。

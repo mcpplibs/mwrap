@@ -118,7 +118,7 @@ in [`mcpp/index/pkgs/compat/<name>.lua`](../mcpp/index/README.md), and mcpp-inde
 - **Closed.** The tests of this repository redirect `compat` to `mcpp/index` (`[indices]`), so that what is tested is the descriptor
   that ships. A redirect hides the whole namespace, so everything a project resolves has to be there; `tools/compat_index.py check`
   holds that.
-- **Tested.** A descriptor written here has a header test (`modules/<lib>/tests/tests/compat/`); the ones adopted from mcpp-index
+- **Tested.** A descriptor written here has a header test (`modules/<lib>/tests/compat/`); the ones adopted from mcpp-index
   (`mcpp/index/owned.toml`) may have one.
 
 ## For agents

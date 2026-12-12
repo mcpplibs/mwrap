@@ -21,7 +21,7 @@ namespace {
 std::string font_path(std::string_view name) {
     const std::filesystem::path here = std::filesystem::path(std::source_location::current().file_name()).parent_path();
     const std::filesystem::path beside = here / "fonts" / name;
-    return (std::filesystem::exists(beside) ? beside : std::filesystem::path("tests/fonts") / name).string();
+    return (std::filesystem::exists(beside) ? beside : std::filesystem::path("fonts") / name).string();
 }
 
 std::string shape(hb_font_t* font, std::string_view text) {

@@ -17,7 +17,7 @@ descriptors"; .agents/docs/2026-12-12-mwrap-mcpp-index-compat-design.md).
            package a manifest of this repository names (the root manifest, the test projects, the
            templates) is there, and so is everything those descriptors depend on; every test project of
            a built-in library redirects `compat` to mcpp/index; each descriptor that is not adopted has
-           its header test (modules/<lib>/tests/tests/compat). With --index it also compares with the
+           its header test (modules/<lib>/tests/compat). With --index it also compares with the
            checkout: no name in both pkgs/compat and pkgs/mwrap-compat, and the mirror's SYNC.toml
            is what its files hash to.
   adopt    copy descriptors (and their compat dependencies) from a mcpp-index checkout into mcpp/index,
@@ -151,7 +151,7 @@ def manifests(root: Path = ROOT) -> list[Path]:
     """The manifests whose compat packages mwrap has to serve: the root, the test projects, all-features."""
     found = [root / "mcpp.toml", root / "tests" / "all-features" / "mcpp.toml"]
     found += sorted((root / "modules").glob("*/tests/mcpp.toml"))
-    found += sorted((root / "modules").glob("*/tests/tests/*/mcpp.toml"))
+    found += sorted((root / "modules").glob("*/tests/*/mcpp.toml"))
     return [p for p in found if p.is_file()]
 
 
@@ -241,10 +241,10 @@ def check(index: Path | None = None, parse: bool = True) -> list[str]:
                             "(the test project resolves compat from this repository)")
     legacy = adopted()
     tested: set[str] = set()
-    for path in sorted((ROOT / "modules").glob("*/tests/tests/compat/mcpp.toml")):
+    for path in sorted((ROOT / "modules").glob("*/tests/compat/mcpp.toml")):
         tested |= manifest_compat(tomllib.loads(path.read_text(encoding="utf-8")))
     for name in sorted(set(descriptors) - legacy - tested):
-        problems.append(f"{where}/pkgs/compat/{name}.lua: no header test (modules/<lib>/tests/tests/compat/ depends on "
+        problems.append(f"{where}/pkgs/compat/{name}.lua: no header test (modules/<lib>/tests/compat/ depends on "
                         f"compat.{name}); a descriptor adopted from mcpp-index is listed in {where}/owned.toml")
     for name in sorted(legacy - set(descriptors)):
         problems.append(f"{where}/owned.toml lists {name!r}, which has no descriptor")

@@ -6,7 +6,7 @@
 
 A library's tests are their own mcpp project, modules/<lib>/tests, which depends on this
 package by path with the library's feature: what a consumer of the collection writes. A nested
-project, modules/<lib>/tests/tests/<name>/mcpp.toml, tests another combination of its features;
+project, modules/<lib>/tests/<name>/mcpp.toml, tests another combination of its features;
 the library's templates (templates/<lib>, templates/<lib>-<name>) are rendered, built and run.
 The mcpp to run is $MCPP, or `mcpp` on PATH.
 """
@@ -48,7 +48,7 @@ def main() -> int:
             continue
         # The library's test project, the nested ones (a project per feature combination), and
         # its templates (templates/<lib>, templates/<lib>-<name>).
-        projects = [project, *sorted(p.parent for p in (project / "tests").glob("*/mcpp.toml"))]
+        projects = [project, *sorted(p.parent for p in project.glob("*/mcpp.toml"))]
         here = "windows" if sys.platform.startswith("win") else "macos" if sys.platform == "darwin" else "linux"
         for directory in projects:
             if here in NOT_ON.get(name, {}):

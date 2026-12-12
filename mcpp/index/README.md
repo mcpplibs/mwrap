@@ -12,7 +12,7 @@ version is submitted; it is not edited there by hand.
   redirect hides the published `compat.*`: everything a project of this repository resolves has to be here, with what the
   descriptors depend on. `python3 tools/compat_index.py check` holds it.
 - `owned.toml` lists the descriptors adopted from mcpp-index as they were; any other descriptor has a header test,
-  `modules/<lib>/tests/tests/compat/`.
+  `modules/<lib>/tests/compat/`.
 - `index.toml` is the index version contract (`[index] min_mcpp`), as in mcpp-index.
 - This directory is not mcpp's state directory `.mcpp/`, and `xpkgs/` (installed payloads in mcpp's terms) is not used.
   Later it may also hold build plugins.

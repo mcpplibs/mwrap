@@ -16,7 +16,7 @@ A standalone library is a complex wrapper of its own repository under the organi
 A sub-feature of a library is `<lib>-<name>` and takes its units from a subdirectory of
 `src/` (for example `cjson-utils`, `modules/cjson/src/utils/`); it implies `<lib>`, and its units see
 `MCPP_FEATURE_<LIB>_<NAME>`. A test project of another feature combination is nested,
-`tests/tests/<name>/mcpp.toml` (`modules/libwebp/tests/tests/anim`), and runs with the library.
+`tests/<name>/mcpp.toml` (`modules/libwebp/tests/anim`), and runs with the library.
 
 The macro headers live under `include/mwrap/<lib>/`, at the repository root, and not here: a
 feature cannot add an include directory, so `[build] include_dirs = ["include"]` serves them all.

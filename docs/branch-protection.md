@@ -65,17 +65,6 @@ only: a direct push to `main` stays refused for everyone.
 
 ## Changing the ruleset
 
-A change to the rules is a change to `.github/rulesets/main.json`, in a pull request the repository maintainer approves. GitHub
-does not read the file: an administrator applies it after the merge.
-
-```sh
-# create
-gh api repos/mcpplibs/mwrap/rulesets --method POST --input .github/rulesets/main.json
-
-# update: the id is the one `rulesets` lists for main-branch-protect
-id=$(gh api repos/mcpplibs/mwrap/rulesets --jq '.[] | select(.name == "main-branch-protect") | .id')
-gh api repos/mcpplibs/mwrap/rulesets/$id --method PUT --input .github/rulesets/main.json
-```
-
-The required check is the job named `CI` in `ci.yml`; `tools/check_repo.py` fails when no job reports a check the ruleset requires.
-Whether a first-time contributor's workflow run needs approval is a repository setting, not part of the file.
+The rules are `.github/rulesets/main.json`, changed by a pull request like any other file. GitHub does not read the file: an
+administrator applies it to the repository after the merge. `tools/check_repo.py` fails when the ruleset requires a check
+that no job reports.

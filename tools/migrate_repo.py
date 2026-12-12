@@ -10,7 +10,7 @@ one is renamed with --rename (module names and C++ namespace). What moves where:
 
     src/**                   modules/<lib>/src/**
     include/**               include/**                       (the collection's one include root)
-    tests/**                 modules/<lib>/tests/tests/**     (test data keeps its relative path)
+    tests/**                 modules/<lib>/tests/**           (test data keeps its relative path)
     tests/<p>/mcpp.toml      a nested test project, its dependency rewritten to the collection
     templates/<t>/           templates/<lib>/ (the default one) or templates/<lib>-<t>/
     upstream/**              upstreams/<lib>/**               (documents.json becomes upstream.toml)
@@ -153,11 +153,11 @@ def main() -> int:
             if path.is_file() and target.exists():
                 raise SystemExit(f"include/{path.relative_to(clone / 'include')}: exists already")
         copy_tree(clone / "include", ROOT / "include", rename, macro_map)
-    copy_tree(clone / "tests", module_dir / "tests" / "tests", rename, macro_map)
+    copy_tree(clone / "tests", module_dir / "tests", rename, macro_map)
 
     # Nested test projects: their dependency on the repository becomes the collection's.
     nested = []
-    for sub in sorted((module_dir / "tests" / "tests").glob("*/mcpp.toml")):
+    for sub in sorted((module_dir / "tests").glob("*/mcpp.toml")):
         text = sub.read_text(encoding="utf-8")
         relative = Path(*[".."] * len(sub.parent.relative_to(ROOT).parts)).as_posix()
         match = re.search(r'^"?(?:[\w.]+\.)?mwrap\.' + lib + r'"?\s*=\s*(\{.*\}|".*")\s*$', text, flags=re.M)
@@ -181,9 +181,8 @@ def main() -> int:
                       f"cxxflags = {toml_value(manifest['build']['cxxflags'])}", ""]
     if dev:
         lines += ["", "[dev-dependencies]", *(f"{k} = {toml_value(v)}" for k, v in dev.items())]
-    if nested or manifest.get("test"):
-        lines += ["", "[test]", "# Not the nested projects' sources: each is a test project of its own.",
-                  'discover = ["tests/*.cpp"]']
+    lines += ["", "[test]", "# The sources are beside this manifest; a directory with a manifest of its own is another project.",
+              'discover = ["*.cpp"]']
     (module_dir / "tests" / "mcpp.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Templates: one directory per library (its default) or <lib>-<name>.

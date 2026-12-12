@@ -94,7 +94,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
   所以从 mcpp-index 接管一个包，意味着放弃它的更新机器人，逐个包决定。
 - **闭合。** 本仓库的测试把 `compat` 重定向到 `mcpp/index`（`[indices]`），测的就是发布出去的描述符。重定向会遮住整个命名空间，
   所以工程解析到的所有包都要在那里；`tools/compat_index.py check` 管着这一点。
-- **有测试。** 在这里新写的描述符有头文件测试（`modules/<lib>/tests/tests/compat/`）；从 mcpp-index 接管的
+- **有测试。** 在这里新写的描述符有头文件测试（`modules/<lib>/tests/compat/`）；从 mcpp-index 接管的
   （`mcpp/index/owned.toml`）可以没有。
 
 ## 给 agent 用

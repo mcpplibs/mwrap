@@ -61,7 +61,7 @@ descriptors"); the tests of every built-in library redirect `compat` to that dir
   https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md. The file is `<name>.lua`, `namespace = "compat"`,
   starts with `-- SPDX-License-Identifier: CC0-1.0`, has no `extensions.autoupdate`, takes the archive from the upstream's own release
   address with its SHA-256, and passes `mcpp xpkg parse mcpp/index/pkgs/compat/<name>.lua`. Add its header test, a nested project
-  `modules/<lib>/tests/tests/compat/` that depends on `compat.<name>` only and `#include`s the upstream header (see
+  `modules/<lib>/tests/compat/` that depends on `compat.<name>` only and `#include`s the upstream header (see
   `modules/<lib>/tests/mcpp.toml` for the `[indices]` entry, five `../` from a nested project).
 - `python3 tools/compat_index.py check` (also inside `check_repo.py`) says what is missing or wrong. A compat package that is too
   complex for a descriptor (vendored sources, `build.mcpp`, patches, a generated configuration) means the library is not built in:
@@ -103,7 +103,7 @@ repository or its index entries; archiving it is a separate step after the merge
 
 ## 5. Tests
 
-- `modules/<lib>/tests/tests/*.cpp` are mtest's (docs/contributing.md, "Tests"; guide
+- `modules/<lib>/tests/*.cpp` are mtest's (docs/contributing.md, "Tests"; guide
   https://github.com/mcpp-community/mtest/blob/main/lib/docs/writing-tests.md): `import mcpplibs.mtest;`, one `UTest` object for
   each behaviour (no `main`, no macros), `expect(eq(a, b))` and `expect(fatal(...))`, the group in a `tag{...}`. Never GoogleTest
   (`check_repo.py` refuses it), never a hand-written `main` that counts failures. `[dev-dependencies] mcpplibs.mtest = "0.11.6"`

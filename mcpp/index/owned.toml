@@ -1,4 +1,4 @@
-# Descriptors adopted from mcpp-index, as they were: their header tests (modules/<lib>/tests/tests/compat/) are optional.
+# Descriptors adopted from mcpp-index, as they were: their header tests (modules/<lib>/tests/compat/) are optional.
 # A descriptor written here, for a library that has no compat package yet, is not listed and must have one.
 adopted = [
     "abseil",
