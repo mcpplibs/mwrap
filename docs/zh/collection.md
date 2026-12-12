@@ -79,6 +79,24 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 - 一个程序不能同时链接集合的 `mcpplibs.mwrap.<lib>` 和同名的旧包：同名的两个模块会被拒绝。程序从旧包换到集合的
   feature 要一步换完。
 
+## compat 描述符
+
+内置库运行在 `compat.<lib>` 上，它是索引里的一个包。集合需要的 compat 包的描述符（feature 的 `[feature-deps]`、测试工程和模板
+用到的，以及这些描述符依赖的）写在本仓库的 [`mcpp/index/pkgs/compat/<名>.lua`](../../mcpp/index/README.md)，mcpp-index 在
+`pkgs/mwrap-compat/` 下提供它们的一份拷贝。
+
+- **一个身份。** 包在任何地方都是 `compat.<名>`：不加前缀，也没有集合自己的命名空间。同一个库有两个身份，会让一个程序里
+  出现两份实现。
+- **在这里写。** 这些包的问题和 PR 都提到本仓库；mcpp-index 里的拷贝不手改（它的 `SYNC.toml` 记录目录的哈希，那边有 lint 守着）。
+  通常改动先到这里，随下一个 mwrap 版本进入 mcpp-index；仓库管理员在特殊情况下可以直接改那边的拷贝，之后同样的改动也要
+  做到这里（[贡献](contributing.md#把-mwrap-新版本提交到-mcpp-index)）。
+- **没有自动更新。** 这里的描述符不带 `extensions.autoupdate`：版本随集合的锁定版本手动移动，mcpp-index 里没有东西会改它。
+  所以从 mcpp-index 接管一个包，意味着放弃它的更新机器人，逐个包决定。
+- **闭合。** 本仓库的测试把 `compat` 重定向到 `mcpp/index`（`[indices]`），测的就是发布出去的描述符。重定向会遮住整个命名空间，
+  所以工程解析到的所有包都要在那里；`tools/compat_index.py check` 管着这一点。
+- **有测试。** 在这里新写的描述符有头文件测试（`modules/<lib>/tests/tests/compat/`）；从 mcpp-index 接管的
+  （`mcpp/index/owned.toml`）可以没有。
+
 ## 给 agent 用
 
 集合以 [skill.md](../skill.md) 回答 `mcpp info mcpplibs.mwrap --agent-skill-doc`（`[package] agent_skill_doc`，

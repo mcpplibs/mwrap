@@ -68,6 +68,22 @@ class Select(unittest.TestCase):
                      "docs/branch-protection.md", ".agents/skills/mwrap-maintainer-activity/SKILL.md"):
             self.assertEqual(chosen([path]), {"core": False, "modules": [], "spec": False}, path)
 
+    def test_a_compat_descriptor_selects_the_libraries_that_need_it(self):
+        users = {"zlib": {"cjson", "lz4"}}.get
+        self.assertEqual(select(["mcpp/index/pkgs/compat/zlib.lua"], MODULES, BASE, BASE, compat_users=users)["modules"],
+                         ["cjson", "lz4"])
+
+    def test_a_compat_descriptor_nobody_needs_selects_everything(self):
+        users = {}.get
+        self.assertEqual(select(["mcpp/index/pkgs/compat/ghost.lua"], MODULES, BASE, BASE, compat_users=users)["modules"],
+                         MODULES)
+        self.assertEqual(chosen(["mcpp/index/pkgs/compat/ghost.lua"])["modules"], MODULES)
+
+    def test_the_index_contract_selects_everything_and_its_notes_nothing(self):
+        self.assertEqual(chosen(["mcpp/index/index.toml"])["modules"], MODULES)
+        self.assertEqual(chosen(["mcpp/index/README.md", "mcpp/index/owned.toml"]),
+                         {"core": False, "modules": [], "spec": False})
+
     def test_the_specification_selects_the_mirror_check(self):
         self.assertEqual(chosen(["spec/mwrap.md"]), {"core": False, "modules": [], "spec": True})
 

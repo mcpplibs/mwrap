@@ -9,3 +9,7 @@ cxxflags = ["-Wno-expose-global-module-tu-local"]
 
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["godot_cpp"] }
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

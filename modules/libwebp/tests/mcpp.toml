@@ -12,3 +12,7 @@ compat.gtest = "1.15.2"
 [test]
 # Not the nested projects' sources: each is a test project of its own.
 discover = ["tests/*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

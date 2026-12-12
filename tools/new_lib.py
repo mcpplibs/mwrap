@@ -59,7 +59,9 @@ def write(path: Path, text: str) -> None:
     print(f"wrote {path.relative_to(ROOT)}")
 
 
-def tests(lib: str, comment: str) -> None:
+def tests(lib: str, comment: str, indices: bool = False) -> None:
+    redirect = ('\n# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.\n'
+                '[indices]\ncompat = { path = "../../../mcpp/index" }\n') if indices else ""
     write(ROOT / "modules" / lib / "tests" / "mcpp.toml", f"""# The tests of the {lib} feature: a consumer of the collection, by path.{comment}
 [package]
 name    = "{lib}-tests"
@@ -67,7 +69,7 @@ version = "0.0.0"
 
 [dependencies]
 mcpplibs.mwrap = {{ path = "../../..", features = ["{lib}"] }}
-""")
+{redirect}""")
     write(ROOT / "modules" / lib / "tests" / "tests" / f"{lib}_test.cpp", f"""// TODO: exercise a real contract of the library through the module (see modules/cjson/tests).
 import mcpplibs.mwrap.{lib};
 
@@ -133,7 +135,7 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
                    f'sha256 = "{hashlib.sha256(target.read_bytes()).hexdigest()}"']
     write(ROOT / "upstreams" / lib / "upstream.toml", "\n".join(record) + "\n")
     surface_toml(lib, arguments, inline_upstream=False)
-    tests(lib, "")
+    tests(lib, "", indices=True)
     add_feature(lib, f'{{ sources = ["modules/{lib}/src/*.cppm"] }}', f'compat.{lib} = "{arguments.compat_version}"')
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "builtin",
                  "upstream": arguments.upstream or arguments.compat_version,
@@ -141,6 +143,9 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
                  "maintainers": arguments.maintainer or None,
                  "associate-maintainers": arguments.associate_maintainer or None})
     surface.skeleton(lib, f"mcpplibs.mwrap.{lib}")
+    if not (ROOT / "mcpp" / "index" / "pkgs" / "compat" / f"{lib}.lua").is_file():
+        print(f"compat.{lib} has no descriptor in mcpp/index/pkgs/compat/: write {lib}.lua there (a header test goes in "
+              f"modules/{lib}/tests/tests/compat/), or `python3 tools/compat_index.py adopt {lib} --index <mcpp-index checkout>`")
 
 
 def standalone(lib: str, arguments: argparse.Namespace, listed: dict | None) -> None:

@@ -9,3 +9,7 @@ mcpplibs.mwrap = { path = "../../..", features = ["dr_libs"] }
 [dev-dependencies]
 compat.gtest = "1.15.2"
 compat.miniaudio = "0.11.25"
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

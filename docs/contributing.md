@@ -7,8 +7,8 @@ Start with a repository of your own if you have none: `<owner>/<lib>-m`, package
 it is. To bring a library into the collection, open an issue (the add-a-library form), then one pull request that closes it. The
 library [has to be known and fit](collection.md#how-a-library-joins); stars are a reference, not a check, and an upstream that
 ships modules goes to mcpp-index. The pull request's author reviews it by hand at least once, whoever wrote it, runs the tests
-locally and says so in a comment. Then pick the way in: **a new built-in library** when `compat.<lib>` exists in mcpp-index and
-the wrapper is only module units and macro mappings; **an existing wrapper**, the organization's or a personal one, brought in
+locally and says so in a comment. Then pick the way in: **a new built-in library** when the wrapper is only module units and macro mappings over a
+`compat.<lib>` package (in [mcpp/index](../mcpp/index/README.md), or written there with the library); **an existing wrapper**, the organization's or a personal one, brought in
 from its repository; **a complex library**, which stays a repository of its own and is only listed.
 
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
@@ -29,8 +29,8 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ### The Thousand Libraries Plan
 
 [The plan](../README.md) welcomes spare agent quota: when your weekly quota is about to reset and would go unused, give an agent
-the skill above and a well-known C or C++ library that mcpp-index already packages as `compat.<lib>`. The rules are the same as for
-any library:
+the skill above and a well-known C or C++ library. The rules are the same as for any library, and a `compat.<lib>` package that
+mcpp-index lacks is written in the same pull request:
 
 - Look at `catalog.toml` and the open issues and pull requests first, so that two agents do not write the same library; one issue
   and one pull request per library.
@@ -45,8 +45,8 @@ repository installs them; CI does the same), and, for the export audit, Clang fr
 
 ## A built-in library
 
-1. Start it. The archive and its SHA-256 are those of the `compat.<lib>` descriptor in mcpp-index;
-   paths are inside the archive.
+1. Start it. The archive and its SHA-256 are those of the `compat.<lib>` descriptor ([mcpp/index](../mcpp/index/README.md),
+   or mcpp-index's); paths are inside the archive.
 
    ```sh
    python3 tools/new_lib.py builtin yyjson --title yyjson --category rpc \
@@ -84,10 +84,48 @@ repository installs them; CI does the same), and, for the export audit, Clang fr
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]` and writes the key out, `mcpplibs.mwrap = { version =
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
 5. `python3 tools/gen_umbrella.py` (the umbrella module `mcpplibs.mwrap` re-exports each feature's module), then
-   `python3 tools/check_repo.py` and `python3 tools/gen_readme.py` (it writes the README tables of both languages
+   `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
    CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
    and Windows, and nothing else.
+
+### The compat descriptor
+
+A built-in library runs on `compat.<lib>`. The descriptors the collection needs live in `mcpp/index/pkgs/compat/<name>.lua`
+([how, and why they are here](collection.md#the-compat-descriptors)). When the library needs a package that is not there:
+
+- one that mcpp-index has: `python3 tools/compat_index.py adopt <name> --index <mcpp-index checkout>` copies it with what it depends on
+  (without `extensions.autoupdate`, with the licence line) and you list it in `mcpp/index/owned.toml`; first the package has to be
+  moved to the mirror directory of mcpp-index (a change there: `git mv`, no `extensions.autoupdate`), so that it has one owner;
+- one that nobody has: write `mcpp/index/pkgs/compat/<name>.lua` after the descriptors of mcpp-index
+  ([schema](https://github.com/mcpplibs/mcpp-index/blob/main/docs/repository-and-schema.md),
+  [examples](https://github.com/mcpplibs/mcpp-index/blob/main/docs/descriptor-examples.md),
+  [its skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md),
+  [identity](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)), check it with
+  `mcpp xpkg parse mcpp/index/pkgs/compat/<name>.lua`, and add its header test: a nested project
+  `modules/<lib>/tests/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
+  descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
+
+`python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
+descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
+descriptor is `compat.<name>` in `<name>.lua`, starts with the licence line and has no `extensions.autoupdate`.
+
+## Submitting a mwrap version to mcpp-index
+
+The compat descriptors go with it, in the same pull request, and a person opens it:
+
+```sh
+python3 tools/compat_index.py sync --index <mcpp-index checkout> --version <mwrap version> \
+  --sha256 <SHA-256 of the archive of the tag v<version>>
+```
+
+It copies `mcpp/index/pkgs/compat/` to the mirror directory of mcpp-index (`pkgs/mwrap-compat/`; only added or changed files,
+a deletion is refused), writes its `SYNC.toml` (the version and a hash of the directory), and adds the version to `pkgs/m/mwrap.lua`
+(without `extensions.autoupdate`). Read the diff, run mcpp-index's lints on it, open the pull request. The mirror is never edited
+there by hand, and problems and pull requests about a compat package are sent to this repository. A repository administrator may, in
+a special case, change the mirror in mcpp-index directly: the pull request updates `SYNC.toml` (the hash, and `hotfix = "<why>"`);
+`python3 tools/compat_index.py check --index <checkout>` then fails until the change is made in `mcpp/index` too, and the next sync
+takes `--acknowledge-hotfix`.
 
 ## An existing wrapper
 

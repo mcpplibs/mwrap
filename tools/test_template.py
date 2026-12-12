@@ -63,6 +63,9 @@ def main() -> int:
             return 1
         lines[matches[0]] = (f"{identity} = {{ path = {json.dumps(ROOT.as_posix())}, "
                              f"features = {json.dumps(dependency['features'])} }}")
+        # The collection's compat packages come from this checkout, as in the library's own tests; the template itself
+        # (templates/<lib>) does not carry this, a user's project resolves them from the published index.
+        lines += ["", "[indices]", f"compat = {{ path = {json.dumps((ROOT / 'mcpp' / 'index').as_posix())} }}"]
         manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         how = special.get(name, {})
         run = [mcpp, "run", *(["--", *how["run-args"]] if how.get("run-args") else [])]

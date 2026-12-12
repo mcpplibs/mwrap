@@ -6,7 +6,9 @@ tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
 library, anything else in the manifest tests everything. A change to the core tests or the
 collection's own template (templates/quickstart) tests the core package. A change to the shared machinery (src/, the pinned tools,
-the workflows and actions, the scripts the workflow runs) tests everything. Documents test nothing, and neither do the
+the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml) tests everything.
+A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
+directly or through another descriptor, in their features or in their test projects. Documents test nothing, and neither do the
 templates of issues and pull requests, CODEOWNERS and the rulesets under .github/ (tools/check_repo.py holds those).
 The export audit runs for the libraries tested that have a surface.toml, and for all of them when tools/surface.py changes.
 
@@ -31,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change here can change the result of every library's tests.
-EVERYTHING = (".xlings.json", "src/", ".github/workflows/", ".github/actions/", "tools/test_module.py", "tools/test_template.py",
+EVERYTHING = (".xlings.json", "src/", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
               "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 AUDIT_TOOL = ("tools/surface.py",)
@@ -82,7 +84,28 @@ def manifest_changes(old_text: str | None, new_text: str | None, modules: list[s
     return touched
 
 
-def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None) -> dict:
+COMPAT = "mcpp/index/pkgs/compat/"
+
+
+def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
+    """The libraries that need `compat.<name>`, or None when none does (then a change tests everything)."""
+    import compat_index
+    reached = compat_index.users(name, compat_index.owned())
+    needs: dict[str, set[str]] = {}
+    manifest = tomllib.loads((ROOT / "mcpp.toml").read_text(encoding="utf-8"))
+    for feature, table in manifest.get("feature-deps", {}).items():
+        owner = feature_module(feature, modules)
+        if owner and isinstance(table, dict):
+            needs.setdefault(owner, set()).update(compat_index.manifest_compat(table))
+    for path in sorted((ROOT / "modules").glob("*/tests/**/mcpp.toml")):
+        owner = path.relative_to(ROOT).parts[1]
+        needs.setdefault(owner, set()).update(compat_index.manifest_compat(tomllib.loads(path.read_text(encoding="utf-8"))))
+    found = {library for library, names in needs.items() if names & reached}
+    return found or None
+
+
+def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None,
+           compat_users=None) -> dict:
     core = False
     spec = False
     everything = False
@@ -92,6 +115,12 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
             spec = True
         elif path.startswith(EVERYTHING):
             everything = True
+        elif path.startswith(COMPAT) and path.endswith(".lua"):
+            libraries = compat_users(Path(path).stem) if compat_users else None
+            if libraries is None:
+                everything = True
+            else:
+                chosen |= set(libraries)
         elif path == "mcpp.toml":
             touched = manifest_changes(old_manifest, new_manifest, modules)
             if touched is None:
@@ -168,6 +197,7 @@ def main() -> int:
                 changed_paths, modules,
                 _git("show", f"{arguments.base}:mcpp.toml"),
                 manifest.read_text(encoding="utf-8") if manifest.is_file() else None,
+                compat_users=lambda name: compat_libraries(name, modules),
             )
 
     with_audit = [m for m in modules if (ROOT / "modules" / m / "surface.toml").is_file()]

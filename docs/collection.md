@@ -100,6 +100,27 @@ Each built-in library records `migrated-from = "<repo>@<tag>"`. After the move:
   name together: two modules of one name are refused. A program moves from the old package to the
   collection's feature in one step.
 
+## The compat descriptors
+
+A built-in library runs on `compat.<lib>`, a package of the index. The descriptors of the compat packages the collection needs (its
+features' `[feature-deps]`, its test projects and templates, and whatever those descriptors depend on) are written in this repository,
+in [`mcpp/index/pkgs/compat/<name>.lua`](../mcpp/index/README.md), and mcpp-index serves a copy of them from `pkgs/mwrap-compat/`.
+
+- **One identity.** A package is `compat.<name>` everywhere: no prefix, no namespace of the collection's own. Two identities of one
+  library would put two implementations into one program.
+- **Written here.** Problems and pull requests about these packages come to this repository; the copy in mcpp-index is not edited by
+  hand (its `SYNC.toml` records a hash of the directory, and a lint there holds it). Normally a change goes here first and reaches
+  mcpp-index with the next mwrap version; a repository administrator may, in a special case, change the copy there directly, and the
+  change is then made here too ([contributing](contributing.md#submitting-a-mwrap-version-to-mcpp-index)).
+- **No automatic updates.** A descriptor here has no `extensions.autoupdate`: its version moves with the collection's pins, by hand,
+  and nothing in mcpp-index changes it. Taking a package over from mcpp-index therefore means giving up its update bot, and is
+  decided package by package.
+- **Closed.** The tests of this repository redirect `compat` to `mcpp/index` (`[indices]`), so that what is tested is the descriptor
+  that ships. A redirect hides the whole namespace, so everything a project resolves has to be there; `tools/compat_index.py check`
+  holds that.
+- **Tested.** A descriptor written here has a header test (`modules/<lib>/tests/tests/compat/`); the ones adopted from mcpp-index
+  (`mcpp/index/owned.toml`) may have one.
+
 ## For agents
 
 The collection answers `mcpp info mcpplibs.mwrap --agent-skill-doc` with [skill.md](skill.md) (`[package]

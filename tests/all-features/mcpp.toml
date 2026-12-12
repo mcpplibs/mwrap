@@ -18,3 +18,7 @@ mcpplibs.mwrap = { path = "../..", features = [
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
     "sqlite3"
 ] }
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../mcpp/index" }

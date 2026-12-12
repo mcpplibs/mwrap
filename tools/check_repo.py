@@ -16,6 +16,8 @@
 - src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
   every built-in library on at once except those listed, each with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
+- mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
+  test project of a built-in library redirects `compat` to it (tools/compat_index.py);
 - .github/CODEOWNERS is what the catalog's maintainers say (tools/gen_codeowners.py), and the repository maintainers
   are the ones docs/maintainers.md names, and the ruleset names the check the workflow reports;
 - the catalog names known categories and kinds, and each library once; a built-in library has a maintainer or an
@@ -406,6 +408,9 @@ def main() -> int:
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
     check_review(load_toml(ROOT / "catalog.toml"))
+    import compat_index
+    for problem in compat_index.check(parse=True):
+        error(problem)
     for message in errors:
         print(f"error: {message}", file=sys.stderr)
     if not errors:

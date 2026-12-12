@@ -5,8 +5,8 @@
 还没有自己的仓库的话先建一个：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`
 （[skill `mwrap-new-wrapper`](../../.agents/skills/mwrap-new-wrapper/SKILL.md) 让 AI 来建），可以直接提交到 mcpp-index。要把库加入集合，
 先开 issue（"添加库"表单），再提一个关闭它的 PR。库要[知名且合适](collection.md#库怎样加入)；star 是参考，不是检查，上游已有模块的
-直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：mcpp-index 里已有
-`compat.<lib>`、封装只是模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
+直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：封装只是 `compat.<lib>`
+之上的模块单元和宏映射（包在 [mcpp/index](../../mcpp/index/README.md) 里，或随库写在那里）的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
 保持独立仓库，集合**只列出**。
 
 工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
@@ -25,7 +25,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 ### 千库计划
 
 [千库计划](../../README.zh.md)欢迎用 agent 的闲置额度来加库：周额度快要重置、用不完的时候，让 agent 按上面的 skill，
-把一个知名的、mcpp-index 里已有 `compat.<lib>` 的 C 或 C++ 库封装成模块。每个库的做法和别的库一样，规则不变：
+把一个知名的 C 或 C++ 库封装成模块；mcpp-index 里没有它的 `compat.<lib>` 时，描述符写在同一个 PR 里。每个库的做法和别的库一样，规则不变：
 
 - 先看 `catalog.toml`、打开的 issue 和 PR，避免两个 agent 写同一个库；一个库一个 issue、一个 PR。
 - skill 的收录判断说"不收"，就停下，不提交。
@@ -34,7 +34,7 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 
 ## 内置库
 
-1. 建骨架。归档和它的 SHA-256 取自 mcpp-index 中 `compat.<lib>` 的描述符；路径是归档内的路径。
+1. 建骨架。归档和它的 SHA-256 取自 `compat.<lib>` 的描述符（[mcpp/index](../../mcpp/index/README.md)，或 mcpp-index 的）；路径是归档内的路径。
 
    ```sh
    python3 tools/new_lib.py builtin yyjson --title yyjson --category rpc \
@@ -64,9 +64,45 @@ GCC and Clang, and prepare the pull request; if not, say why and stop.
 
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
-   `python3 tools/check_repo.py` 和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
+   `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
+
+### compat 描述符
+
+内置库运行在 `compat.<lib>` 上。集合需要的描述符放在 `mcpp/index/pkgs/compat/<名>.lua`
+（[为什么放在这里、怎么用](collection.md#compat-描述符)）。库需要一个不在那里的包时：
+
+- mcpp-index 有它：`python3 tools/compat_index.py adopt <名> --index <mcpp-index 检出>` 把它连同依赖复制过来
+  （去掉 `extensions.autoupdate`，加上许可行），并列进 `mcpp/index/owned.toml`；先要在 mcpp-index 里把这个包移到镜像目录
+  （`git mv`，不带 `extensions.autoupdate`），让它只有一个归属；
+- 谁都没有：参照 mcpp-index 的描述符写 `mcpp/index/pkgs/compat/<名>.lua`
+  （[模式](https://github.com/mcpplibs/mcpp-index/blob/main/docs/repository-and-schema.md)、
+  [示例](https://github.com/mcpplibs/mcpp-index/blob/main/docs/descriptor-examples.md)、
+  [它的 skill](https://github.com/mcpplibs/mcpp-index/blob/main/.agents/skills/add-mcpp-index-package/SKILL.md)、
+  [身份规则](https://github.com/mcpp-community/mcpp/blob/main/docs/specs/package-identity.md)），用
+  `mcpp xpkg parse mcpp/index/pkgs/compat/<名>.lua` 检查，并补上它的头文件测试：嵌套工程
+  `modules/<lib>/tests/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
+  清单里有和库自己的测试一样的 `[indices]`。
+
+`python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
+（测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有
+`extensions.autoupdate`。
+
+## 把 mwrap 新版本提交到 mcpp-index
+
+compat 描述符随它一起，在同一个 PR 里，由人来开：
+
+```sh
+python3 tools/compat_index.py sync --index <mcpp-index 检出> --version <mwrap 版本> \
+  --sha256 <tag v<版本> 的归档的 SHA-256>
+```
+
+它把 `mcpp/index/pkgs/compat/` 复制到 mcpp-index 的镜像目录（`pkgs/mwrap-compat/`；只写新增或改变的文件，拒绝删除），写它的
+`SYNC.toml`（版本和目录哈希），并把这个版本加进 `pkgs/m/mwrap.lua`（不带 `extensions.autoupdate`）。读 diff，运行 mcpp-index
+的 lint，开 PR。镜像在那边从不手改，compat 包的问题和 PR 提到本仓库。仓库管理员在特殊情况下可以直接在 mcpp-index 里改镜像：
+PR 更新 `SYNC.toml`（哈希，以及 `hotfix = "<原因>"`）；`python3 tools/compat_index.py check --index <检出>` 在同样的改动也进入
+`mcpp/index` 之前一直失败，之后的第一次同步要带 `--acknowledge-hotfix`。
 
 ## 迁入已有的封装
 
