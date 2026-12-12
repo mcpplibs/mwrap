@@ -192,7 +192,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 </details>
 
 <details>
-<summary>大模型推理与工具 · 1</summary>
+<summary>大模型基础设施 · 1</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|

@@ -196,7 +196,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
 </details>
 
 <details>
-<summary>LLM inference and tooling · 1</summary>
+<summary>LLM infrastructure · 1</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|

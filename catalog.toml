@@ -84,8 +84,8 @@ zh = "图像"
 
 [[category]]
 id = "llm"
-en = "LLM inference and tooling"
-zh = "大模型推理与工具"
+en = "LLM infrastructure"
+zh = "大模型基础设施"
 
 [[category]]
 id = "math"

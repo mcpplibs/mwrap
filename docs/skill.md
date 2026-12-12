@@ -77,7 +77,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Geometry, physics and animation: `box2d`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `slint`
 - Images: `libpng`, `libwebp`, `stb`, `wuffs`
-- LLM inference and tooling: `llamacpp`
+- LLM infrastructure: `llamacpp`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Parsing and data formats: `cjson`
 - Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
