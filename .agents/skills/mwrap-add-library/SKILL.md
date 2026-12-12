@@ -38,7 +38,8 @@ checks an agent has to make and the traps already met.
 `python3 tools/new_lib.py builtin <lib> …` (options in its `--help` and in docs/contributing.md); a complex library is listed, not
 scaffolded: add its `catalog.toml` entry and run `python3 tools/gen_readme.py`.
 Run it from the repository root. With the xlings toolchain as `cc`, the preprocessor may lack a
-sysroot; set `CC=/usr/bin/gcc` (or any system C compiler) for `new_lib.py` and `surface.py`.
+sysroot; the audit's tool is Clang from xlings (`xlings install xim:llvm`; CI sets `CC=clang CXX=clang++`), or set
+`CC=/usr/bin/gcc` (any system C compiler) for a C library in `new_lib.py` and `surface.py`.
 
 ## 3. Builtin: finish the surface
 

@@ -9,8 +9,7 @@
 `compat.<lib>`、封装只是模块单元和宏映射的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
 保持独立仓库，集合**只列出**。
 
-工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做），
-以及 C 预处理器（`$CC`，或 `cc`）。
+工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
 
 ## 用 Agent
 
@@ -22,6 +21,16 @@ Read .agents/skills/mwrap-add-library/SKILL.md in https://github.com/mcpplibs/mw
 whether <library> is admitted to the collection. If it is, add it as a built-in library, test it with
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
+
+### 千库计划
+
+[千库计划](../../README.zh.md)欢迎用 agent 的闲置额度来加库：周额度快要重置、用不完的时候，让 agent 按上面的 skill，
+把一个知名的、mcpp-index 里已有 `compat.<lib>` 的 C 或 C++ 库封装成模块。每个库的做法和别的库一样，规则不变：
+
+- 先看 `catalog.toml`、打开的 issue 和 PR，避免两个 agent 写同一个库；一个库一个 issue、一个 PR。
+- skill 的收录判断说"不收"，就停下，不提交。
+- 提交之前，作者本人把全部内容读一遍，并在本地用 GCC 和 Clang 跑过测试；无论谁写的，这是 [PR 模板](../../.github/pull_request_template.md)要作者确认的。
+- 规则不适用的地方，写在 PR 的 Deviations 一节，不要悄悄绕过。
 
 ## 内置库
 

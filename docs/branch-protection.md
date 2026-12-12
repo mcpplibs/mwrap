@@ -31,7 +31,7 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
 
-The export audit is its own job: a C library is read by the runner's `cc`, a C++ library by Clang's AST (`clang++`, or `$CXX`).
+The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
 
 ## Try it on your fork first
 

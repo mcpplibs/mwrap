@@ -1,5 +1,11 @@
 # mwrap
 
+> [!TIP]
+> **千库计划 · The Thousand Libraries Plan：1000+ 个知名 C 和 C++ 库的 C++23 模块封装。** 欢迎开发者用 agent 的闲置额度参与：
+> 周额度快要重置、用不完的时候，让 agent 按[加库 skill](.agents/skills/mwrap-add-library/SKILL.md)，
+> 把一个 mcpp-index 里已有 `compat.<lib>` 的知名库，按[仓库规范](docs/zh/contributing.md#千库计划)准备成 PR。
+> 一个库一个 PR，提交之前你要把全部内容读一遍，无论谁写的。
+
 > `import mcpplibs.mwrap;` - 知名 C 和 C++ 库的 C++23 模块封装：zlib、SQLite、Lua、libpng、Dear ImGui 等。
 
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)

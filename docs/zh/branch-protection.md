@@ -30,7 +30,7 @@
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
 
-导出审计是单独的 job：C 库由 runner 的 `cc` 读，C++ 库由 Clang 的 AST（`clang++`，或 `$CXX`）读。
+导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
 
 ## 先在 fork 上试
 

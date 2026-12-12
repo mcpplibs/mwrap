@@ -12,7 +12,8 @@ the wrapper is only module units and macro mappings; **an existing wrapper**, th
 from its repository; **a complex library**, which stays a repository of its own and is only listed.
 
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
-same), and a C preprocessor (`$CC`, or `cc`).
+same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+`cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 ## With an Agent
 
@@ -25,8 +26,22 @@ whether <library> is admitted to the collection. If it is, add it as a built-in 
 GCC and Clang, and prepare the pull request; if not, say why and stop.
 ```
 
+### The Thousand Libraries Plan
+
+[The plan](../README.md) welcomes spare agent quota: when your weekly quota is about to reset and would go unused, give an agent
+the skill above and a well-known C or C++ library that mcpp-index already packages as `compat.<lib>`. The rules are the same as for
+any library:
+
+- Look at `catalog.toml` and the open issues and pull requests first, so that two agents do not write the same library; one issue
+  and one pull request per library.
+- If the skill's admission check says no, stop and do not submit.
+- Before it is submitted, the author reads all of it and has run the tests locally with GCC and Clang, whoever wrote it: that is what
+  [the pull request template](../.github/pull_request_template.md) asks the author to confirm.
+- A rule that does not fit is a Deviation in the pull request, not something to work around quietly.
+
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the
-repository installs them; CI does the same), and a C preprocessor (`$CC`, or `cc`).
+repository installs them; CI does the same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+`cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 ## A built-in library
 
