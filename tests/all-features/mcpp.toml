@@ -1,6 +1,9 @@
 # Every built-in library of the collection on at once, imported through the umbrella module
 # (`import mcpplibs.mwrap;`), to find names and headers that clash. A consumer, by path.
-# Nothing is left out: xxhash beside lz4 and zstd needed mcpp-index#1017, imgui needed mcpp 2026.12.12.1.
+# spdlog is the one exception: compat.spdlog and compat.libvpx are both 1.17.0, and the provider
+# installs the wrong payload for one of them here (fork CI run 49062239552, all four legs). The
+# reason is also in tools/check_repo.py's ALL_FEATURES_EXCLUDED; spdlog's own tests and audit run.
+# xxhash beside lz4 and zstd needed mcpp-index#1017, imgui needed mcpp 2026.12.12.1.
 [package]
 name    = "all-features"
 version = "0.0.0"
@@ -16,7 +19,7 @@ mcpplibs.mwrap = { path = "../..", features = [
     "libwebp-demux", "libwebp-mux", "wuffs", "libvpx", "opus", "miniaudio", "dr_libs", "lua",
     "quickjs_ng", "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "imgui",
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
-    "sqlite3", "stb", "spdlog", "spdlog-std-format"
+    "sqlite3", "stb"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

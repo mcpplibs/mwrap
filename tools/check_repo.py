@@ -104,7 +104,13 @@ def load_toml_json(path: Path) -> dict:
 
 README_LINES = 150
 # Features tests/all-features leaves out, and why (also stated in its mcpp.toml).
-ALL_FEATURES_EXCLUDED: dict[str, str] = {}
+ALL_FEATURES_EXCLUDED: dict[str, str] = {
+    "spdlog": "compat.spdlog and compat.libvpx are both 1.17.0, and the provider installs the wrong "
+              "payload for one of them in this project (fork CI run 49062239552, all four legs); "
+              "spdlog's own tests and audit run on four legs. Remove when the provider keeps two "
+              "compat packages at one version apart",
+    "spdlog-std-format": "implies spdlog, excluded above for the same reason",
+}
 
 
 def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
