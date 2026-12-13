@@ -114,22 +114,23 @@ flowchart LR
 
 **Wrap: a module over the upstream header, the macros beside it.** The upstream header stays in the global module fragment and
 `export using` re-exports its names unchanged, so the library's own documentation still applies. A named module cannot export a
-macro: constants and types are mapped into `macros::`, function-like macros stay in a header.
+macro: constants and types are mapped into `macros::`, function-like macros stay in a header, for the libraries that have any.
 
 ```mermaid
 flowchart TB
   UH["zlib.h"]:::prov
   G["names<br/>export using"]:::mod
   K["constants, types<br/>macros::"]:::macro
-  X["function-like macros<br/>macros.hpp"]:::macro
+  X["function-like macros<br/>macros.hpp<br/>optional"]:::macroOpt
   YOU["import mcpplibs.mwrap.zlib"]:::user
   UH --> G --> YOU
   UH --> K --> YOU
-  UH --> X --> YOU
+  UH -.-> X -.-> YOU
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff
   classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
   classDef mod fill:#0d9488,stroke:#115e59,color:#fff
   classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef macroOpt fill:#ea580c,stroke:#9a3412,color:#fff,stroke-dasharray:5 3
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```

@@ -107,22 +107,23 @@ flowchart LR
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
 ```
 
-**封装：模块罩在上游头文件上，宏放在旁边。** 上游头文件留在全局模块片段里，用 `export using` 原样重新导出它的名字，所以库自己的文档仍然适用。具名模块不能导出宏：常量和类型映射到 `macros::`，函数式宏留在头文件里。
+**封装：模块罩在上游头文件上，宏放在旁边。** 上游头文件留在全局模块片段里，用 `export using` 原样重新导出它的名字，所以库自己的文档仍然适用。具名模块不能导出宏：常量和类型映射到 `macros::`，函数式宏留在头文件里（库里有才需要）。
 
 ```mermaid
 flowchart TB
   UH["zlib.h"]:::prov
   G["名字<br/>export using"]:::mod
   K["常量、类型<br/>macros::"]:::macro
-  X["函数式宏<br/>macros.hpp"]:::macro
+  X["函数式宏<br/>macros.hpp<br/>可选"]:::macroOpt
   YOU["import mcpplibs.mwrap.zlib"]:::user
   UH --> G --> YOU
   UH --> K --> YOU
-  UH --> X --> YOU
+  UH -.-> X -.-> YOU
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff
   classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
   classDef mod fill:#0d9488,stroke:#115e59,color:#fff
   classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef macroOpt fill:#ea580c,stroke:#9a3412,color:#fff,stroke-dasharray:5 3
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
