@@ -43,7 +43,12 @@ labels `ai`, `ai-and-human`, `human` on every pull request and issue, from the `
 agent's commit trailer, and answers the comments `/human`, `/ai`, `/ai-and-human` and `/reviewed` of the author (or of a person who
 can write to the repository). A pull request taken out of draft by its author is the same confirmation as `/reviewed`: the bot
 records the commit and the state of `CI`, and `ai` becomes `ai-and-human`. It runs from `main`, never runs a pull request's code,
-and blocks nothing: the labels are for transparency ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
+and blocks nothing (an agent's pull request opened ready, not as a draft, gets one comment saying that it is not confirmed yet): the labels are for transparency ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
+
+The event is `pull_request_target`, which GitHub blocks by default in public repositories ("default policy for `pull_request_target`").
+Until an Actions policy permits it, every run ends in `startup_failure` with no job and no pull request is labelled. A repository
+admin sets it once: Settings → Actions → Policies, an event policy whose event rules include `pull_request_target`, scoped to this
+repository. The workflow stays safe for it: it checks out `main` and never runs the pull request's code.
 
 ## Try it on your fork first
 

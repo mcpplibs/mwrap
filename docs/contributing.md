@@ -15,6 +15,11 @@ The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings inst
 same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
 `cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
+A library's pull request does not usually touch `.xlings.json`: it pins the mcpp and Python of every job, so a change to it makes CI
+test every library on four legs. When it has to change (a dependency such as mtest requires a newer mcpp), list it in the pull
+request's section "Outside the library" with the reason (the error, the version that requires it) and what ran with the new pin; a
+pull request of its own is better still. The same holds for `tools/`, `.github/` and `docs/`.
+
 ## With an Agent
 
 The procedure below, with the checks an agent has to make and the traps already met, is
@@ -51,6 +56,9 @@ repository.
 - A pull request made with an agent is a **draft**, with `Agent:` and `Model:` in its description (the template has the lines; an
   issue form asks for them). The bot labels it from them, or from an agent's commit trailer: `ai`. `human` is for work written by
   a person, `ai-and-human` for work a person reviewed and accepts. The labels are transparency, not a gate.
+- The description follows [the template](../.github/pull_request_template.md), in its layout: a section for each topic, one fact per
+  bullet, what ran as checkboxes, long output under `<details>`; a table for what is outside the library and for what is not done as the
+  rules say (both optional: leave the section out when there is none). Paragraphs of prose are not a description.
 - The author confirms by reading all of it, looking at CI, and taking the pull request out of draft ("Ready for review"), or by
   commenting `/reviewed`. The bot records the commit and the state of CI, and `ai` becomes `ai-and-human`. A code owner then reviews
   ([review and CI](branch-protection.md)).

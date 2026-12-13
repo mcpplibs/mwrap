@@ -15,6 +15,8 @@ How a label is chosen (docs/contributing.md, "Who made it"):
 - the body of the pull request or issue names the agent and the model (`Agent:` and `Model:`; the issue forms ask for
   them), or says `none`; or a commit carries an agent's trailer (`Co-Authored-By: Claude ...`). That sets `ai` or `human`,
   once, when no authorship label exists yet. A body that says nothing gets a reminder and no label.
+- an agent's pull request that is opened ready (not a draft) gets a comment saying so: it is not confirmed until its author
+  takes it out of draft or comments `/reviewed`.
 - the author (or anyone who can write to the repository) comments `/human`, `/ai` or `/ai-and-human` to set it by hand.
 - the author comments `/reviewed`, or takes a draft pull request out of draft ("Ready for review"): that is the person's
   confirmation that they read the change and saw the state of CI, and `ai` becomes `ai-and-human`.
@@ -48,6 +50,10 @@ NONE = {"", "none", "no", "n/a", "na", "-", "—", "human", "me", "myself", "no 
 REMINDER = ("Which agent and model made this, if any? Add a line `Agent: <name, or none>` and `Model: <id, or none>` to the "
             "description, or comment `/human`, `/ai` or `/ai-and-human`. The label is for transparency; nothing is refused for it.")
 
+NOT_DRAFT = ("This pull request is made with an agent (label `ai`) but is not a draft, so nobody has confirmed it yet. An agent opens a "
+             "draft (`gh pr ready <number> --undo` puts this one back). The author then reads all of it, looks at CI, and takes it out of "
+             "draft (\"Ready for review\") or comments `/reviewed`: that is the confirmation, and `ai` becomes `ai-and-human`.")
+
 
 @dataclass
 class Plan:
@@ -59,9 +65,11 @@ class Plan:
 
 def field_value(text: str, name: str) -> str | None:
     """The value of `Agent:` / `**Agent**: x` / `- Agent: x` in a body, or of a `### Agent` heading of an issue form;
-    None when the body does not have it."""
+    None when the body does not have it. The field may start a line or follow a short label and a `·` or `|`
+    (`**Who made it**: Agent: x  ·  Model: y`, the form older descriptions use); the value ends at the next `·`, `|` or line end."""
     text = text or ""
-    line = re.search(rf"^[ \t>*_-]*{name}[ \t]*[*_]*[ \t]*:[ \t]*[*_]*(.*)$", text, re.IGNORECASE | re.MULTILINE)
+    line = re.search(rf"(?:^|[·|])[ \t>*_-]*(?:[^\n:·|]{{0,40}}:[ \t]*)?{name}[ \t]*[*_]*[ \t]*:[ \t]*[*_]*([^\n·|]*)",
+                     text, re.IGNORECASE | re.MULTILINE)
     if line:
         return line.group(1).strip(" \t*_`")
     heading = re.search(rf"^###[ \t]+{name}[ \t]*\n+(.*?)(?:\n###|\Z)", text, re.IGNORECASE | re.MULTILINE | re.DOTALL)
@@ -114,7 +122,7 @@ def plan(event: dict) -> Plan:
     """The decision. `event` is plain data:
     name        pull_request_target | issues | issue_comment
     action      opened, edited, reopened, synchronize, ready_for_review, created
-    is_pr, body, labels, author, sender (who caused the event), sender_is_bot
+    is_pr, draft, body, labels, author, sender (who caused the event), sender_is_bot
     comment, commenter, association                       (issue_comment)
     commit_messages                                       (a pull request)
     head, ci                                              (ready_for_review: the head commit and the state of the `CI` check)
@@ -153,7 +161,9 @@ def plan(event: dict) -> Plan:
         evidence = "ai"
     if evidence is None:
         return Plan(comment=REMINDER) if event.get("action") == "opened" else Plan()
-    return Plan(add=[evidence])
+    opened = event.get("action") in ("opened", "reopened")
+    # An agent's pull request that was opened ready: say once that the confirmation has not happened.
+    return Plan(add=[evidence], comment=NOT_DRAFT if evidence == "ai" and event.get("is_pr") and opened and not event.get("draft", True) else None)
 
 
 def confirmation(person: str, head: str | None, ci: str | None, how: str) -> str:
@@ -187,7 +197,7 @@ def context(name: str, payload: dict, repo: str) -> dict:
     event = {
         "name": name, "action": payload.get("action"), "is_pr": is_pr,
         "body": item.get("body") or "", "labels": [label["name"] for label in item.get("labels", [])],
-        "author": item["user"]["login"], "sender": payload["sender"]["login"],
+        "draft": bool(item.get("draft")), "author": item["user"]["login"], "sender": payload["sender"]["login"],
         "sender_is_bot": payload["sender"].get("type") == "Bot",
     }
     if name == "issue_comment":

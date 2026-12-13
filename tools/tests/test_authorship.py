@@ -5,12 +5,12 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from authorship import Plan, command, declared, field_value, plan, trailers_ai  # noqa: E402
+from authorship import NOT_DRAFT, Plan, command, declared, field_value, plan, trailers_ai  # noqa: E402
 
 
 def pr(**kw):
     base = {"name": "pull_request_target", "action": "opened", "is_pr": True, "body": "", "labels": [], "author": "dev",
-            "sender": "dev", "sender_is_bot": False, "commit_messages": []}
+            "sender": "dev", "sender_is_bot": False, "commit_messages": [], "draft": True}
     return base | kw
 
 
@@ -31,6 +31,24 @@ class Declared(unittest.TestCase):
     def test_the_placeholder_of_the_template_is_not_a_declaration(self):
         self.assertIsNone(declared("Agent: <name, or none>"))  # left as it was: nobody said
 
+    def test_the_inline_form_of_older_descriptions(self):
+        body = "**Who made it**: Agent: Claude Code  \u00b7  Model: deepseek-flash"
+        self.assertEqual(field_value(body, "Agent"), "Claude Code")
+        self.assertEqual(field_value(body, "Model"), "deepseek-flash")
+        self.assertEqual(declared(body), "ai")
+        self.assertEqual(declared("**Who made it**: Agent: none  \u00b7  Model: none"), "human")
+        self.assertEqual(declared("Agent: none | Model: none"), "human")
+
+    def test_the_lines_of_the_template(self):
+        self.assertEqual(declared("## Who made it\n- Agent: Claude Code\n- Model: x"), "ai")
+        self.assertEqual(declared("## Who made it\n- Agent: none\n- Model: none"), "human")
+
+    def test_the_pull_request_template_as_it_stands_says_nothing(self):
+        template = (Path(__file__).resolve().parents[2] / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        self.assertIsNone(declared(template))  # placeholders: nobody said
+        self.assertEqual(declared(template.replace("<name, or none>", "Codex").replace("<id, or none>", "x")), "ai")
+        self.assertEqual(declared(template.replace("<name, or none>", "none").replace("<id, or none>", "none")), "human")
+
     def test_silence_is_none(self):
         self.assertIsNone(declared("a body that says nothing"))
         self.assertIsNone(declared(""))
@@ -49,6 +67,18 @@ class Trailers(unittest.TestCase):
 
     def test_a_person_is_not_an_agent(self):
         self.assertFalse(trailers_ai(["x\n\nCo-Authored-By: Ada Lovelace <ada@example.org>", "plain"]))
+
+
+class NotADraft(unittest.TestCase):
+    def test_an_agents_pull_request_opened_ready_is_told_once(self):
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False)), Plan(add=["ai"], comment=NOT_DRAFT))
+        self.assertEqual(plan(pr(body="x", draft=False, commit_messages=["x\n\nCo-Authored-By: Claude"])), Plan(add=["ai"], comment=NOT_DRAFT))
+
+    def test_a_draft_a_person_and_a_push_are_not(self):
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=True)), Plan(add=["ai"]))
+        self.assertEqual(plan(pr(body="Agent: none", draft=False)), Plan(add=["human"]))
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False, action="synchronize", labels=["ai"])), Plan())
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False, action="edited")), Plan(add=["ai"]))
 
 
 class Command(unittest.TestCase):

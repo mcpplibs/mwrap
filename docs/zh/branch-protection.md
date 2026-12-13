@@ -40,8 +40,12 @@
 [`authorship.yml`](../../.github/workflows/authorship.yml)（逻辑在 [`tools/authorship.py`](../../tools/authorship.py)）给每个 PR 和 issue 打上
 `ai`、`ai-and-human`、`human` 之一：依据描述里的 `Agent:`、`Model:` 两行，或 agent 的提交署名；并响应作者（或有写权限的人）的评论
 `/human`、`/ai`、`/ai-and-human`、`/reviewed`。作者把 PR 从 draft 点成 ready，与 `/reviewed` 同样算确认：机器人记下提交和 `CI` 的状态，
-`ai` 变成 `ai-and-human`。它在 `main` 上运行，从不运行 PR 的代码，也不拦任何事：标签是透明度
+`ai` 变成 `ai-and-human`。它在 `main` 上运行，从不运行 PR 的代码，也不拦任何事（agent 做的 PR 一开始就是 ready 而不是 draft，会收到一条评论，说明它还没有被确认）：标签是透明度
 （见[贡献](contributing.md#谁做的谁验收)）。
+
+触发事件是 `pull_request_target`。GitHub 在公开仓库默认拦截它（"default policy for `pull_request_target`"）；没有 Actions 策略允许它时，每次运行都以
+`startup_failure` 结束、没有任何 job，也没有 PR 被打上标签。仓库管理员设置一次：Settings → Actions → Policies，建一个事件规则含 `pull_request_target` 的策略，
+范围选本仓库。工作流本身是安全的：它检出 `main`，从不运行 PR 的代码。
 
 ## 先在 fork 上试
 
