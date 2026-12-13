@@ -77,34 +77,34 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
 
 ```mermaid
 flowchart LR
-  subgraph USE["你的项目"]
+  subgraph USE["① 你的项目"]
     direction TB
-    M["mcpp.toml<br/>features = [zlib]"]:::user
-    C["import mcpplibs.mwrap"]:::user
+    M["mcpp.toml<br/>features = [zlib, lz4]"]:::user
+    C["import mcpplibs.mwrap;<br/>或 import mcpplibs.mwrap.zlib;"]:::user
   end
-  subgraph MW["mwrap"]
+  subgraph MW["② mwrap：一个包，每个库一个 feature"]
     direction TB
-    F["feature<br/>MCPP_FEATURE_ZLIB"]:::feat
-    U["总模块"]:::feat
-    L["mcpplibs.mwrap.zlib"]:::mod
-    H["macros.hpp"]:::macro
+    F["打开 feature → MCPP_FEATURE_ZLIB"]:::feat
+    U["总模块 mcpplibs.mwrap<br/>重新导出每个已打开的 feature"]:::feat
+    L["modules/‹lib›/src/*.cppm<br/>mcpplibs.mwrap.zlib · .lz4 · …"]:::mod
+    H["include/mwrap/‹lib›/macros.hpp"]:::macro
   end
-  subgraph PR["提供者"]
+  subgraph PR["③ 提供者"]
     direction TB
-    P["compat.zlib"]:::prov
-    UP["上游"]:::prov
+    P["compat.‹lib› package<br/>上游归档 + SHA-256"]:::prov
+    UP["上游头文件和源码<br/>原样不动"]:::prov
   end
-  M --> F --> U --> L
+  M --> F
+  F --> U --> L
+  F -->|"feature 依赖"| P --> UP
+  L -->|"全局模块片段"| UP
   C --> U
-  C -.-> H
-  F -->|"依赖"| P --> UP
-  L --> UP
+  C -.->|"函数式宏"| H
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff
   classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
   classDef mod fill:#0d9488,stroke:#115e59,color:#fff
   classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
-  classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
 
 **封装：模块罩在上游头文件上，宏放在旁边。** 上游头文件留在全局模块片段里，用 `export using` 原样重新导出它的名字，所以库自己的文档仍然适用。具名模块不能导出宏：常量和类型映射到 `macros::`，函数式宏留在头文件里。
@@ -131,20 +131,20 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  A["上游头文件"]:::prov
-  S["Clang<br/>起草"]:::mod
-  D["草稿<br/>.cppm"]:::mod
-  AI["AI agent<br/>补全 · 测试"]:::feat
-  K["Clang<br/>导出审计"]:::mod
-  CI["CI<br/>4 个 leg"]:::macro
-  P["人验收"]:::human
+  A["上游库<br/>头文件 + 发布归档"]:::prov
+  S["surface.py skeleton<br/>Clang：预处理器（C）、AST（C++）"]:::tool
+  D["草稿<br/>‹lib›.cppm · macros.cppm"]:::mod
+  AI["AI agent<br/>审草稿 · 补缺口 · 测试 · 模板"]:::ai
+  K["导出审计：surface.py check<br/>每个公开名字：已导出、已映射、<br/>已保留，或写明原因跳过"]:::tool
+  CI["四个 leg 的 CI<br/>GCC · Clang · macOS · Windows<br/>只测改动涉及的库"]:::ci
+  P["人读完<br/>ai → ai-and-human，code owner，合入"]:::human
   A --> S --> D --> AI --> K --> CI --> P
   K -.->|"缺名字"| AI
-  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
-  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
-  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
-  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef tool fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef ai fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
 

@@ -82,34 +82,34 @@ costs nothing, its module is not built and its `compat.*` package is not fetched
 
 ```mermaid
 flowchart LR
-  subgraph USE["Your project"]
+  subgraph USE["① Your project"]
     direction TB
-    M["mcpp.toml<br/>features = [zlib]"]:::user
-    C["import mcpplibs.mwrap"]:::user
+    M["mcpp.toml<br/>features = [zlib, lz4]"]:::user
+    C["import mcpplibs.mwrap;<br/>or import mcpplibs.mwrap.zlib;"]:::user
   end
-  subgraph MW["mwrap"]
+  subgraph MW["② mwrap: one package, one feature per library"]
     direction TB
-    F["feature<br/>MCPP_FEATURE_ZLIB"]:::feat
-    U["umbrella module"]:::feat
-    L["mcpplibs.mwrap.zlib"]:::mod
-    H["macros.hpp"]:::macro
+    F["feature on → MCPP_FEATURE_ZLIB"]:::feat
+    U["umbrella module mcpplibs.mwrap<br/>re-exports each feature that is on"]:::feat
+    L["modules/‹lib›/src/*.cppm<br/>mcpplibs.mwrap.zlib · .lz4 · …"]:::mod
+    H["include/mwrap/‹lib›/macros.hpp"]:::macro
   end
-  subgraph PR["Provider"]
+  subgraph PR["③ Provider"]
     direction TB
-    P["compat.zlib"]:::prov
-    UP["upstream"]:::prov
+    P["compat.‹lib› package<br/>upstream archive + SHA-256"]:::prov
+    UP["upstream headers and sources<br/>unchanged"]:::prov
   end
-  M --> F --> U --> L
+  M --> F
+  F --> U --> L
+  F -->|"feature-deps"| P --> UP
+  L -->|"global module fragment"| UP
   C --> U
-  C -.-> H
-  F -->|"deps"| P --> UP
-  L --> UP
+  C -.->|"function-like macros"| H
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff
   classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
   classDef mod fill:#0d9488,stroke:#115e59,color:#fff
   classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
-  classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
 
 **Wrap: a module over the upstream header, the macros beside it.** The upstream header stays in the global module fragment and
@@ -140,20 +140,20 @@ no home. A person confirms the pull request before a code owner merges it.
 
 ```mermaid
 flowchart LR
-  A["upstream headers"]:::prov
-  S["Clang<br/>draft"]:::mod
-  D["drafts<br/>.cppm"]:::mod
-  AI["AI agent<br/>complete · test"]:::feat
-  K["Clang<br/>export audit"]:::mod
-  CI["CI<br/>4 legs"]:::macro
-  P["a person accepts"]:::human
+  A["upstream library<br/>headers + release archive"]:::prov
+  S["surface.py skeleton<br/>Clang: preprocessor (C), AST (C++)"]:::tool
+  D["drafts<br/>‹lib›.cppm · macros.cppm"]:::mod
+  AI["AI agent<br/>review · fill gaps · tests · template"]:::ai
+  K["export audit: surface.py check<br/>every public name is exported, mapped,<br/>kept or skipped with a reason"]:::tool
+  CI["CI on four legs<br/>GCC · Clang · macOS · Windows<br/>what the change touches"]:::ci
+  P["a person reads it<br/>ai → ai-and-human, code owner, merge"]:::human
   A --> S --> D --> AI --> K --> CI --> P
-  K -.->|"name missing"| AI
-  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
-  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
-  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
-  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  K -.->|"a name is missing"| AI
   classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef tool fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef ai fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
 
