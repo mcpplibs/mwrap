@@ -121,6 +121,7 @@ Loop on `python3 tools/surface.py check <lib>` until it passes. Never edit an ex
 | Trap | What to do |
 |---|---|
 | `mcpp run` after `mcpp build --toolchain X` rebuilds with the default toolchain | `tools/test_all_features.py --toolchain X`, or pass it to both |
+| two compat packages whose archive URLs end in the same name (`v1.17.0.tar.gz`) in one project unpack each other's files, by timing (openxlings/xlings#769; a `?query` does not help) | leave the library out of `tests/all-features` with the reason in `ALL_FEATURES_EXCLUDED`; its own tests are not affected |
 | a push cancels the running CI and dismisses an approval | gather the changes first, push once |
 | a mapped macro that the header does not define under `defines` | the audit says nothing, the compiler does: take it out of the module |
 | a function that does not validate its input (`stbtt_InitFont`) crashes on junk | test with well-formed data only; say so in the library's README |

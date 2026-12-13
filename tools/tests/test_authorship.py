@@ -5,12 +5,12 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from authorship import Plan, command, declared, field_value, plan, trailers_ai  # noqa: E402
+from authorship import NOT_DRAFT, Plan, command, declared, field_value, plan, trailers_ai  # noqa: E402
 
 
 def pr(**kw):
     base = {"name": "pull_request_target", "action": "opened", "is_pr": True, "body": "", "labels": [], "author": "dev",
-            "sender": "dev", "sender_is_bot": False, "commit_messages": []}
+            "sender": "dev", "sender_is_bot": False, "commit_messages": [], "draft": True}
     return base | kw
 
 
@@ -67,6 +67,18 @@ class Trailers(unittest.TestCase):
 
     def test_a_person_is_not_an_agent(self):
         self.assertFalse(trailers_ai(["x\n\nCo-Authored-By: Ada Lovelace <ada@example.org>", "plain"]))
+
+
+class NotADraft(unittest.TestCase):
+    def test_an_agents_pull_request_opened_ready_is_told_once(self):
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False)), Plan(add=["ai"], comment=NOT_DRAFT))
+        self.assertEqual(plan(pr(body="x", draft=False, commit_messages=["x\n\nCo-Authored-By: Claude"])), Plan(add=["ai"], comment=NOT_DRAFT))
+
+    def test_a_draft_a_person_and_a_push_are_not(self):
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=True)), Plan(add=["ai"]))
+        self.assertEqual(plan(pr(body="Agent: none", draft=False)), Plan(add=["human"]))
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False, action="synchronize", labels=["ai"])), Plan())
+        self.assertEqual(plan(pr(body="Agent: Claude Code", draft=False, action="edited")), Plan(add=["ai"]))
 
 
 class Command(unittest.TestCase):
