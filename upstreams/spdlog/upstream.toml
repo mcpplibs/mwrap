@@ -1,0 +1,18 @@
+# Where modules/spdlog comes from; tools/check_repo.py checks the documents below.
+name     = "spdlog"
+version  = "1.17.0"
+license  = "MIT"
+source   = "https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz"
+sha256   = "d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744"
+provider = "compat.spdlog@1.17.0"
+note     = "Nothing of spdlog is vendored: the implementation comes from compat.spdlog 1.17.0, which mcpp downloads from the checksummed archive at build time. Only the upstream README and LICENSE are retained here, byte-for-byte."
+
+[[document]]
+path   = "spdlog/README.md"
+source = "https://github.com/gabime/spdlog/blob/v1.17.0/README.md"
+sha256 = "d6ea8fd52d4e3194edf0b1cead3f55e9cd75130a192d52e9cd9aae87c1aa5254"
+
+[[document]]
+path   = "spdlog/LICENSE"
+source = "https://github.com/gabime/spdlog/blob/v1.17.0/LICENSE"
+sha256 = "d678c20826e1392578508e1c78649a1e3c31bda05ef4388d967dbd654461b140"

@@ -1,0 +1,10 @@
+// {{project.name}} — a minimal console logger over mcpplibs.mwrap.spdlog
+import std;
+import mcpplibs.mwrap.spdlog;
+
+int main() {
+    spdlog::set_pattern("[%H:%M:%S] [%l] %v");
+    spdlog::info("hello {}", "{{project.name}}");
+    spdlog::shutdown();
+    return 0;
+}

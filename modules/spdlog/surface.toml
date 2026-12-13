@@ -1,0 +1,100 @@
+# The export audit (tools/surface.py check spdlog): the public headers of the archive that
+# upstreams/spdlog/upstream.toml records. Clang reads the declarations of the spdlog namespace
+# (spdlog::details is not interface); the macros are checked by its preprocessor.
+lang     = "c++"
+std      = "c++23"
+headers = [
+    "spdlog-1.17.0/include/spdlog/common.h",
+    "spdlog-1.17.0/include/spdlog/spdlog.h",
+    "spdlog-1.17.0/include/spdlog/logger.h",
+    "spdlog-1.17.0/include/spdlog/formatter.h",
+    "spdlog-1.17.0/include/spdlog/pattern_formatter.h",
+    "spdlog-1.17.0/include/spdlog/async.h",
+    "spdlog-1.17.0/include/spdlog/async_logger.h",
+    "spdlog-1.17.0/include/spdlog/mdc.h",
+    "spdlog-1.17.0/include/spdlog/stopwatch.h",
+    "spdlog-1.17.0/include/spdlog/sinks/sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/base_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/stdout_sinks.h",
+    "spdlog-1.17.0/include/spdlog/sinks/stdout_color_sinks.h",
+    "spdlog-1.17.0/include/spdlog/sinks/basic_file_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/rotating_file_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/daily_file_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/hourly_file_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/ostream_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/null_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/callback_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/dist_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/dup_filter_sink.h",
+    "spdlog-1.17.0/include/spdlog/sinks/ringbuffer_sink.h",
+]
+include  = ["spdlog-1.17.0/include"]
+namespaces         = ["spdlog"]
+exclude-namespaces = ["spdlog::details"]
+prefixes = ["SPDLOG_"]
+defines  = []
+
+[skip]
+# This first revision exports the function/class API and no macros: a named module cannot export a macro. The
+# logging statements and configuration macros are recorded here with their reason; a later revision can add
+# mcpplibs::mwrap::spdlog::macros and <mwrap/spdlog/macros.hpp>.
+SPDLOG_TRACE        = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_DEBUG        = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_INFO         = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_WARN         = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_ERROR        = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_CRITICAL     = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_CALL  = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_TRACE = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_DEBUG = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_INFO  = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_WARN  = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_ERROR = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_CRITICAL = "a logging statement macro (source location, compile-time level); not mapped in this revision"
+SPDLOG_LOGGER_CATCH = "an exception-handling part of the logging statement macros; not mapped in this revision"
+
+SPDLOG_ACTIVE_LEVEL      = "a compile-time level selector; not mapped in this revision"
+SPDLOG_LEVEL_TRACE       = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_DEBUG       = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_INFO        = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_WARN        = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_ERROR       = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_CRITICAL    = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_OFF         = "a compile-time level constant; not mapped in this revision"
+SPDLOG_LEVEL_NAMES       = "a table of level names; not mapped in this revision"
+SPDLOG_LEVEL_NAME_TRACE   = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_DEBUG   = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_INFO    = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_WARNING = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_ERROR   = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_CRITICAL = "a level name constant; not mapped in this revision"
+SPDLOG_LEVEL_NAME_OFF      = "a level name constant; not mapped in this revision"
+SPDLOG_SHORT_LEVEL_NAMES  = "a table of short level names; not mapped in this revision"
+
+SPDLOG_VERSION   = "a compile-time version constant; not mapped in this revision"
+SPDLOG_VER_MAJOR = "a compile-time version constant; not mapped in this revision"
+SPDLOG_VER_MINOR = "a compile-time version constant; not mapped in this revision"
+SPDLOG_VER_PATCH = "a compile-time version constant; not mapped in this revision"
+
+SPDLOG_BUF_TO_STRING = "a formatting helper; not mapped in this revision"
+SPDLOG_CATCH_STD     = "an implementation helper of the statement macros; not mapped in this revision"
+SPDLOG_CONSTEXPR     = "an implementation qualifier; not mapped in this revision"
+SPDLOG_CONSTEXPR_FUNC = "an implementation qualifier; not mapped in this revision"
+SPDLOG_DEPRECATED    = "an implementation attribute; not mapped in this revision"
+SPDLOG_EOL           = "the platform line ending; not mapped in this revision"
+SPDLOG_FILENAME_T    = "a filename-literal helper; not mapped in this revision"
+SPDLOG_FMT_RUNTIME   = "a formatting helper; not mapped in this revision"
+SPDLOG_FMT_STRING    = "a formatting helper; not mapped in this revision"
+SPDLOG_FOLDER_SEPS   = "a path separator constant; not mapped in this revision"
+SPDLOG_FUNCTION      = "an implementation helper for source locations; not mapped in this revision"
+SPDLOG_INLINE        = "an implementation qualifier; not mapped in this revision"
+SPDLOG_NOEXCEPT      = "an implementation qualifier; not mapped in this revision"
+SPDLOG_THROW         = "an implementation helper of the statement macros; not mapped in this revision"
+SPDLOG_TO_VERSION    = "a version-encoding helper; not mapped in this revision"
+SPDLOG_TRY           = "an implementation helper of the statement macros; not mapped in this revision"
+
+# Declarations that are not interface: implementation details of the exported types.
+"spdlog::async_factory_impl" = "the implementation behind the exported async_factory alias"
+"spdlog::remove_cvref_t"     = "an internal type trait of the formatting overloads"
+"spdlog::handle_flag_"       = "an internal formatter helper (trailing underscore)"
+"spdlog::fmt_lib"            = "a namespace alias; a using-declaration cannot export a namespace, and the fmt types are reached through the functions"

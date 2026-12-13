@@ -814,3 +814,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "2026.12.11"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "spdlog"
+title                 = "spdlog"
+summary               = "A fast C++ logging library with async loggers and portable sinks"
+summary_zh            = "快速、支持异步与可移植 sink 的 C++ 日志库"
+homepage              = "https://github.com/gabime/spdlog"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.17.0"
+associate-maintainers = ["yizhinailong"]

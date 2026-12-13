@@ -1,0 +1,3 @@
+[template]
+description  = "Minimal console app that logs through mcpplibs.mwrap.spdlog"
+post_message = "Next: cd into the project, then `mcpp run` (or `mcpp build`)."
