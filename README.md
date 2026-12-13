@@ -22,6 +22,102 @@ still applies. Nothing is on by default, and `import mcpplibs.mwrap;` brings in 
 are built into this repository and tested with GCC and Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) stays
 a repository of its own and is listed here.
 
+## How it works
+
+<details open>
+<summary>Architecture and principles</summary>
+
+**Use: a feature turns a library on.** A program depends on one package and names the libraries it wants; a feature that is off
+costs nothing, its module is not built and its `compat.*` package is not fetched.
+
+```mermaid
+flowchart LR
+  subgraph USE["① Your project"]
+    direction TB
+    M["mcpp.toml<br/>features = [zlib, lz4]"]:::user
+    C["import mcpplibs.mwrap;<br/>or import mcpplibs.mwrap.zlib;"]:::user
+  end
+  subgraph MW["② mwrap: one package, one feature per library"]
+    direction TB
+    F["feature on → MCPP_FEATURE_ZLIB"]:::feat
+    U["umbrella module mcpplibs.mwrap<br/>re-exports each feature that is on"]:::feat
+    L["modules/‹lib›/src/*.cppm<br/>mcpplibs.mwrap.zlib · .lz4 · …"]:::mod
+    H["include/mwrap/‹lib›/macros.hpp"]:::macro
+  end
+  subgraph PR["③ Provider"]
+    direction TB
+    P["compat.‹lib› package<br/>upstream archive + SHA-256"]:::prov
+    UP["upstream headers and sources<br/>unchanged"]:::prov
+  end
+  M --> F
+  F --> U --> L
+  F -->|"feature-deps"| P --> UP
+  L -->|"global module fragment"| UP
+  C --> U
+  C -.->|"function-like macros"| H
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+```
+
+**Wrap: a module over the upstream header, the macros beside it.** The upstream header stays in the global module fragment and
+`export using` re-exports its names unchanged, so the library's own documentation still applies. A named module cannot export a
+macro: constants and types are mapped into `macros::`, function-like macros stay in a header.
+
+```mermaid
+flowchart LR
+  UH["upstream header<br/>zlib.h"]:::prov
+  subgraph MOD["mcpplibs.mwrap.zlib: zlib.cppm"]
+    direction TB
+    G["global module fragment<br/>#include ‹zlib.h›"]:::mod
+    E["export using ::deflate, ::z_stream, …<br/>names, types and namespaces unchanged"]:::mod
+    G --> E
+  end
+  subgraph MAC["macros: a named module cannot export one"]
+    direction TB
+    K["constants and types: macros.cppm<br/>mcpplibs::mwrap::zlib::macros::Z_OK"]:::macro
+    X["function-like macros: macros.hpp<br/>#include ‹mwrap/zlib/macros.hpp›<br/>before the import"]:::macro
+  end
+  YOU["your code<br/>import mcpplibs.mwrap.zlib;<br/>deflate(…) as in upstream's docs"]:::user
+  UH --> G
+  UH --> K
+  UH --> X
+  E --> YOU
+  K --> YOU
+  X --> YOU
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+```
+
+**Make: Clang reads, an agent writes, Clang checks, a person accepts.** The drafts come from the headers; an AI agent (or a person)
+completes them with tests and a template; the export audit reads the headers again with Clang and fails when a public name has
+no home. A person confirms the pull request before a code owner merges it.
+
+```mermaid
+flowchart LR
+  A["upstream library<br/>headers + release archive"]:::prov
+  S["surface.py skeleton<br/>Clang: preprocessor (C), AST (C++)"]:::tool
+  D["drafts<br/>‹lib›.cppm · macros.cppm"]:::mod
+  AI["AI agent<br/>review · fill gaps · tests · template"]:::ai
+  K["export audit: surface.py check<br/>every public name is exported, mapped,<br/>kept or skipped with a reason"]:::tool
+  CI["CI on four legs<br/>GCC · Clang · macOS · Windows<br/>what the change touches"]:::ci
+  P["a person reads it<br/>ai → ai-and-human, code owner, merge"]:::human
+  A --> S --> D --> AI --> K --> CI --> P
+  K -.->|"a name is missing"| AI
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef tool fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef ai fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef human fill:#16a34a,stroke:#166534,color:#fff
+```
+
+</details>
+
 ## Quick start
 
 ```toml

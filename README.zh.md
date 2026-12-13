@@ -19,6 +19,97 @@
 上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
 大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库，在这里列出。
 
+## 工作原理
+
+<details open>
+<summary>架构与原理</summary>
+
+**使用：用 feature 打开库。** 程序依赖一个包，按名字打开要用的库；没打开的 feature 没有任何开销：它的模块不会被构建，对应的 `compat.*` 包也不会被下载。
+
+```mermaid
+flowchart LR
+  subgraph USE["① 你的项目"]
+    direction TB
+    M["mcpp.toml<br/>features = [zlib, lz4]"]:::user
+    C["import mcpplibs.mwrap;<br/>或 import mcpplibs.mwrap.zlib;"]:::user
+  end
+  subgraph MW["② mwrap：一个包，每个库一个 feature"]
+    direction TB
+    F["打开 feature → MCPP_FEATURE_ZLIB"]:::feat
+    U["总模块 mcpplibs.mwrap<br/>重新导出每个已打开的 feature"]:::feat
+    L["modules/‹lib›/src/*.cppm<br/>mcpplibs.mwrap.zlib · .lz4 · …"]:::mod
+    H["include/mwrap/‹lib›/macros.hpp"]:::macro
+  end
+  subgraph PR["③ 提供者"]
+    direction TB
+    P["compat.‹lib› package<br/>上游归档 + SHA-256"]:::prov
+    UP["上游头文件和源码<br/>原样不动"]:::prov
+  end
+  M --> F
+  F --> U --> L
+  F -->|"feature 依赖"| P --> UP
+  L -->|"全局模块片段"| UP
+  C --> U
+  C -.->|"函数式宏"| H
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+```
+
+**封装：模块罩在上游头文件上，宏放在旁边。** 上游头文件留在全局模块片段里，用 `export using` 原样重新导出它的名字，所以库自己的文档仍然适用。具名模块不能导出宏：常量和类型映射到 `macros::`，函数式宏留在头文件里。
+
+```mermaid
+flowchart LR
+  UH["上游头文件<br/>zlib.h"]:::prov
+  subgraph MOD["mcpplibs.mwrap.zlib: zlib.cppm"]
+    direction TB
+    G["全局模块片段<br/>#include ‹zlib.h›"]:::mod
+    E["export using ::deflate, ::z_stream, …<br/>名字、类型、命名空间都不变"]:::mod
+    G --> E
+  end
+  subgraph MAC["宏：具名模块不能导出宏"]
+    direction TB
+    K["常量和类型：macros.cppm<br/>mcpplibs::mwrap::zlib::macros::Z_OK"]:::macro
+    X["函数式宏：macros.hpp<br/>#include ‹mwrap/zlib/macros.hpp›<br/>写在 import 之前"]:::macro
+  end
+  YOU["你的代码<br/>import mcpplibs.mwrap.zlib;<br/>deflate(…) 与上游文档一致"]:::user
+  UH --> G
+  UH --> K
+  UH --> X
+  E --> YOU
+  K --> YOU
+  X --> YOU
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+```
+
+**制作：Clang 读，agent 写，Clang 查，人验收。** 草稿从头文件生成；AI agent（或人）补全并写测试和模板；导出审计再用 Clang 读一遍头文件，有公开名字没有归宿就失败。PR 由人确认后，才轮到 code owner 合入。
+
+```mermaid
+flowchart LR
+  A["上游库<br/>头文件 + 发布归档"]:::prov
+  S["surface.py skeleton<br/>Clang：预处理器（C）、AST（C++）"]:::tool
+  D["草稿<br/>‹lib›.cppm · macros.cppm"]:::mod
+  AI["AI agent<br/>审草稿 · 补缺口 · 测试 · 模板"]:::ai
+  K["导出审计：surface.py check<br/>每个公开名字：已导出、已映射、<br/>已保留，或写明原因跳过"]:::tool
+  CI["四个 leg 的 CI<br/>GCC · Clang · macOS · Windows<br/>只测改动涉及的库"]:::ci
+  P["人读完<br/>ai → ai-and-human，code owner，合入"]:::human
+  A --> S --> D --> AI --> K --> CI --> P
+  K -.->|"缺名字"| AI
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef tool fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef ai fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef human fill:#16a34a,stroke:#166534,color:#fff
+```
+
+</details>
+
 ## 快速开始
 
 ```toml
