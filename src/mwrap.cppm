@@ -132,6 +132,9 @@ export import mcpplibs.mwrap.sqlite3;
 #ifdef MCPP_FEATURE_STB
 export import mcpplibs.mwrap.stb;
 #endif
+#ifdef MCPP_FEATURE_SPDLOG
+export import mcpplibs.mwrap.spdlog;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

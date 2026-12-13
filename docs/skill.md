@@ -78,11 +78,12 @@ Turn on by name, `features = ["<feature>", ...]`:
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `slint`
 - Images: `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
+- Logging, testing and tooling: `spdlog`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Parsing and data formats: `cjson`
 - Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
-- Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`
+- Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `spdlog-std-format`
 
 In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.md4c`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.basis_universal`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.manifold`, `mcpplibs.mwrap.meshoptimizer`, `mcpplibs.mwrap.cgltf`, `mcpplibs.mwrap.recastnavigation`, `mcpplibs.mwrap.acl`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
 

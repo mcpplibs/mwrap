@@ -72,7 +72,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.13.1
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 53 个库，16 个分类：内置 33 个，独立仓库 20 个（复杂的封装）；其中 35 个已是集合的 feature。模块名链接到其代码。
+共 54 个库，17 个分类：内置 34 个，独立仓库 20 个（复杂的封装）；其中 36 个已是集合的 feature。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -197,6 +197,15 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.13.1
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | llama.cpp | `llamacpp` | C/C++ 大语言模型推理 | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m) | [b10069](https://github.com/ggml-org/llama.cpp) |
+
+</details>
+
+<details>
+<summary>日志、测试与开发工具 · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| spdlog | `spdlog` | 快速、支持异步与可移植 sink 的 C++ 日志库 | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 
 </details>
 

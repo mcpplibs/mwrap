@@ -76,7 +76,7 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.13.1
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-53 libraries in 16 categories: 33 built in, 20 in repositories of their own (the complex ones); 35 are features of the collection so far. A module links to its code.
+54 libraries in 17 categories: 34 built in, 20 in repositories of their own (the complex ones); 36 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -201,6 +201,15 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.13.1
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | llama.cpp | `llamacpp` | LLM inference in C/C++ | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m) | [b10069](https://github.com/ggml-org/llama.cpp) |
+
+</details>
+
+<details>
+<summary>Logging, testing and tooling · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| spdlog | `spdlog` | A fast C++ logging library with async loggers and portable sinks | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 
 </details>
 
