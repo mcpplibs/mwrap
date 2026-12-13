@@ -5,7 +5,7 @@
 // not defined it, with the constants it names read from mcpplibs::mwrap::zstd::macros
 // and NULL written nullptr.
 // The upstream header included after this one redefines these macros.
-// Written by tools/generate.py.
+// Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 #ifndef MWRAP_ZSTD_MACROS_HPP
 #define MWRAP_ZSTD_MACROS_HPP
 

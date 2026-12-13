@@ -1,5 +1,5 @@
 // Every function that mcpplibs.mwrap.zstd exports, by address: the program links only
-// where compat.zstd defines each one. Written by tools/generate.py.
+// where compat.zstd defines each one. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 import std;
 import mcpplibs.mwrap.zstd;
 import mcpplibs.mtest;

@@ -1,7 +1,6 @@
 // Each constant and type of mcpplibs.mwrap.zstd.macros equals its macro. A macro
 // expands even in a qualified name, so the values of the headers are taken under other
-// names and the macros undefined before the mapped names are used. Written by
-// tools/generate.py.
+// names and the macros undefined before the mapped names are used. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 #include <zstd.h>
 #include <zstd_errors.h>
 

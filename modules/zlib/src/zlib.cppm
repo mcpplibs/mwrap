@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.zlib --- zlib 1.3.2 as a C++ module. Every exported name is
 // the upstream entity of the headers below, unchanged, in the global namespace where
 // upstream declares it; the root also re-exports the macro mapping. The implementation
-// is compat.zlib 1.3.2. Written by tools/generate.py from the headers.
+// is compat.zlib 1.3.2. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 module;
 #include <zlib.h>
 

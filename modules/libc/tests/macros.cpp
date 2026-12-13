@@ -1,7 +1,6 @@
 // Each mapping of mcpplibs.mwrap.libc.macros equals its macro, where the target defines
 // it. A macro expands even in a qualified name, so the values of the headers are taken
-// under other names and the macros undefined before the mapped names are used. Written
-// by tools/generate.py.
+// under other names and the macros undefined before the mapped names are used. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 #include <errno.h>
 #include <fenv.h>
 #include <float.h>

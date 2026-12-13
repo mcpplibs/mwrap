@@ -2,7 +2,7 @@
 // Annex B) under their own names in mcpplibs::mwrap::libc::macros, wherever the target's
 // C library defines them: a constant expression as an `inline constexpr` equal to the
 // macro; anything else (errno, stdout, MB_CUR_MAX …) as a function returning the
-// macro's expression. Written by tools/generate.py from tools/iso_c.toml.
+// macro's expression. Generated once by tools/generate.py of the wrapper this came from, from its tools/iso_c.toml; edited by hand here.
 module;
 #include <errno.h>
 #include <fenv.h>
