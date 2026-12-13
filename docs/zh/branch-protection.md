@@ -43,6 +43,10 @@
 `ai` 变成 `ai-and-human`。它在 `main` 上运行，从不运行 PR 的代码，也不拦任何事：标签是透明度
 （见[贡献](contributing.md#谁做的谁验收)）。
 
+触发事件是 `pull_request_target`。GitHub 在公开仓库默认拦截它（"default policy for `pull_request_target`"）；没有 Actions 策略允许它时，每次运行都以
+`startup_failure` 结束、没有任何 job，也没有 PR 被打上标签。仓库管理员设置一次：Settings → Actions → Policies，建一个事件规则含 `pull_request_target` 的策略，
+范围选本仓库。工作流本身是安全的：它检出 `main`，从不运行 PR 的代码。
+
 ## 先在 fork 上试
 
 同一个工作流可以在 fork 上、用你自己的 runner 跑。在 fork 上启用 Actions，推送分支，然后：

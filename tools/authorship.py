@@ -59,9 +59,11 @@ class Plan:
 
 def field_value(text: str, name: str) -> str | None:
     """The value of `Agent:` / `**Agent**: x` / `- Agent: x` in a body, or of a `### Agent` heading of an issue form;
-    None when the body does not have it."""
+    None when the body does not have it. The field may start a line or follow a short label and a `·` or `|`
+    (`**Who made it**: Agent: x  ·  Model: y`, the form older descriptions use); the value ends at the next `·`, `|` or line end."""
     text = text or ""
-    line = re.search(rf"^[ \t>*_-]*{name}[ \t]*[*_]*[ \t]*:[ \t]*[*_]*(.*)$", text, re.IGNORECASE | re.MULTILINE)
+    line = re.search(rf"(?:^|[·|])[ \t>*_-]*(?:[^\n:·|]{{0,40}}:[ \t]*)?{name}[ \t]*[*_]*[ \t]*:[ \t]*[*_]*([^\n·|]*)",
+                     text, re.IGNORECASE | re.MULTILINE)
     if line:
         return line.group(1).strip(" \t*_`")
     heading = re.search(rf"^###[ \t]+{name}[ \t]*\n+(.*?)(?:\n###|\Z)", text, re.IGNORECASE | re.MULTILINE | re.DOTALL)
