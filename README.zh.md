@@ -61,24 +61,16 @@ flowchart LR
 **封装：模块罩在上游头文件上，宏放在旁边。** 上游头文件留在全局模块片段里，用 `export using` 原样重新导出它的名字，所以库自己的文档仍然适用。具名模块不能导出宏：常量和类型映射到 `macros::`，函数式宏留在头文件里。
 
 ```mermaid
-flowchart LR
+flowchart TB
   UH["上游头文件<br/>zlib.h"]:::prov
-  subgraph MOD["mcpplibs.mwrap.zlib: zlib.cppm"]
-    direction TB
-    G["全局模块片段<br/>#include ‹zlib.h›"]:::mod
-    E["export using ::deflate, ::z_stream, …<br/>名字、类型、命名空间都不变"]:::mod
-    G --> E
-  end
-  subgraph MAC["宏：具名模块不能导出宏"]
-    direction TB
-    K["常量和类型：macros.cppm<br/>mcpplibs::mwrap::zlib::macros::Z_OK"]:::macro
-    X["函数式宏：macros.hpp<br/>#include ‹mwrap/zlib/macros.hpp›<br/>写在 import 之前"]:::macro
-  end
+  G["名字：zlib.cppm<br/>全局模块片段<br/>export using ::deflate, ::z_stream, …<br/>原样不变"]:::mod
+  K["常量和类型<br/>macros.cppm<br/>macros::Z_OK"]:::macro
+  X["函数式宏<br/>macros.hpp<br/>写在 import 之前"]:::macro
   YOU["你的代码<br/>import mcpplibs.mwrap.zlib;<br/>deflate(…) 与上游文档一致"]:::user
-  UH --> G
-  UH --> K
-  UH --> X
-  E --> YOU
+  UH -->|"export using"| G
+  UH -->|"映射"| K
+  UH -->|"保留为宏"| X
+  G --> YOU
   K --> YOU
   X --> YOU
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff

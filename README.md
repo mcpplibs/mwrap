@@ -67,24 +67,16 @@ flowchart LR
 macro: constants and types are mapped into `macros::`, function-like macros stay in a header.
 
 ```mermaid
-flowchart LR
+flowchart TB
   UH["upstream header<br/>zlib.h"]:::prov
-  subgraph MOD["mcpplibs.mwrap.zlib: zlib.cppm"]
-    direction TB
-    G["global module fragment<br/>#include ‹zlib.h›"]:::mod
-    E["export using ::deflate, ::z_stream, …<br/>names, types and namespaces unchanged"]:::mod
-    G --> E
-  end
-  subgraph MAC["macros: a named module cannot export one"]
-    direction TB
-    K["constants and types: macros.cppm<br/>mcpplibs::mwrap::zlib::macros::Z_OK"]:::macro
-    X["function-like macros: macros.hpp<br/>#include ‹mwrap/zlib/macros.hpp›<br/>before the import"]:::macro
-  end
+  G["names: zlib.cppm<br/>global module fragment<br/>export using ::deflate, ::z_stream, …<br/>unchanged"]:::mod
+  K["constants and types<br/>macros.cppm<br/>macros::Z_OK"]:::macro
+  X["function-like macros<br/>macros.hpp<br/>included before the import"]:::macro
   YOU["your code<br/>import mcpplibs.mwrap.zlib;<br/>deflate(…) as in upstream's docs"]:::user
-  UH --> G
-  UH --> K
-  UH --> X
-  E --> YOU
+  UH -->|"export using"| G
+  UH -->|"mapped"| K
+  UH -->|"kept as macros"| X
+  G --> YOU
   K --> YOU
   X --> YOU
   classDef user fill:#2563eb,stroke:#1e40af,color:#fff
