@@ -22,6 +22,56 @@ still applies. Nothing is on by default, and `import mcpplibs.mwrap;` brings in 
 are built into this repository and tested with GCC and Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) stays
 a repository of its own and is listed here.
 
+## Quick start
+
+```toml
+[dependencies]
+mcpplibs.mwrap = { version = "2026.12.14.1", features = ["zlib", "lz4", "cjson"] }
+```
+
+```cpp
+import mcpplibs.mwrap;               // every library whose feature is on
+// or one by one: with several libraries on, this keeps their names apart
+// import mcpplibs.mwrap.zlib;
+// import mcpplibs.mwrap.lz4;
+```
+
+<details open>
+<summary>Learn or use with an Agent</summary>
+
+mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`, mcpp 2026.12.6.1 or later).
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
+current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
+I want to know or do before you change anything.
+```
+
+</details>
+
+<details>
+<summary>Templates</summary>
+
+Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
+
+```sh
+mcpp new app --template mcpplibs.mwrap@2026.12.14.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.14.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
+```
+
+</details>
+
+<details>
+<summary>Libraries of their own · the old packages</summary>
+
+- A complex library (opencv, ffmpeg, boost, ...) stays a repository of its own and is only listed in the tables above, with no
+  feature: `mcpp info <package> --agent-skill-doc` prints its own sheet, which says how to depend on it.
+- The built-in libraries that had repositories of their own (zlib-m, lua-m, ...) moved here; their published
+  packages stay installable, but a program uses the package or the feature of a library, not both.
+
+</details>
+
 ## How it works
 
 <details open>
@@ -107,56 +157,6 @@ flowchart LR
   classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
-
-</details>
-
-## Quick start
-
-```toml
-[dependencies]
-mcpplibs.mwrap = { version = "2026.12.14.1", features = ["zlib", "lz4", "cjson"] }
-```
-
-```cpp
-import mcpplibs.mwrap;               // every library whose feature is on
-// or one by one: with several libraries on, this keeps their names apart
-// import mcpplibs.mwrap.zlib;
-// import mcpplibs.mwrap.lz4;
-```
-
-<details open>
-<summary>Learn or use with an Agent</summary>
-
-mcpp prints the collection's own sheet for an agent (`[package] agent_skill_doc`, mcpp 2026.12.6.1 or later).
-
-```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
-current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
-I want to know or do before you change anything.
-```
-
-</details>
-
-<details>
-<summary>Templates</summary>
-
-Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
-
-```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.14.1            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.14.1:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
-```
-
-</details>
-
-<details>
-<summary>Libraries of their own · the old packages</summary>
-
-- A complex library (opencv, ffmpeg, boost, ...) stays a repository of its own and is only listed in the tables above, with no
-  feature: `mcpp info <package> --agent-skill-doc` prints its own sheet, which says how to depend on it.
-- The built-in libraries that had repositories of their own (zlib-m, lua-m, ...) moved here; their published
-  packages stay installable, but a program uses the package or the feature of a library, not both.
 
 </details>
 

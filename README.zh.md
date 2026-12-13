@@ -19,6 +19,55 @@
 上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
 大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库，在这里列出。
 
+## 快速开始
+
+```toml
+[dependencies]
+mcpplibs.mwrap = { version = "2026.12.14.1", features = ["zlib", "lz4", "cjson"] }
+```
+
+```cpp
+import mcpplibs.mwrap;               // every library whose feature is on
+// or one by one: with several libraries on, this keeps their names apart
+// import mcpplibs.mwrap.zlib;
+// import mcpplibs.mwrap.lz4;
+```
+
+<details open>
+<summary>用 Agent 了解或使用</summary>
+
+mcpp 会打印集合写给 agent 的 sheet（`[package] agent_skill_doc`，需要 mcpp 2026.12.6.1 或更新）。
+
+```text
+Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
+current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
+I want to know or do before you change anything.
+```
+
+</details>
+
+<details>
+<summary>Template</summary>
+
+每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
+
+```sh
+mcpp new app --template mcpplibs.mwrap@2026.12.14.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.14.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
+```
+
+</details>
+
+<details>
+<summary>独立仓库的库 · 旧包</summary>
+
+- 复杂的库（opencv、ffmpeg、boost 等）保持独立仓库，只在上面的表格里列出，没有 feature：`mcpp info <包> --agent-skill-doc`
+  会打印它自己的 sheet，里面写明怎么依赖。
+- 原来有独立仓库的内置库（zlib-m、lua-m 等）已迁入这里，已发布的包仍可安装；同一个库，程序用旧包或用 feature，二选一。
+
+</details>
+
 ## 工作原理
 
 <details open>
@@ -99,55 +148,6 @@ flowchart LR
   classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
   classDef human fill:#16a34a,stroke:#166534,color:#fff
 ```
-
-</details>
-
-## 快速开始
-
-```toml
-[dependencies]
-mcpplibs.mwrap = { version = "2026.12.14.1", features = ["zlib", "lz4", "cjson"] }
-```
-
-```cpp
-import mcpplibs.mwrap;               // every library whose feature is on
-// or one by one: with several libraries on, this keeps their names apart
-// import mcpplibs.mwrap.zlib;
-// import mcpplibs.mwrap.lz4;
-```
-
-<details open>
-<summary>用 Agent 了解或使用</summary>
-
-mcpp 会打印集合写给 agent 的 sheet（`[package] agent_skill_doc`，需要 mcpp 2026.12.6.1 或更新）。
-
-```text
-Run `mcpp info mcpplibs.mwrap --agent-skill-doc` to learn mwrap, then look at the project in the
-current directory. Tell me what mwrap can do for it (libraries, features, templates), and ask what
-I want to know or do before you change anything.
-```
-
-</details>
-
-<details>
-<summary>Template</summary>
-
-每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
-
-```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.14.1            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.14.1:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
-```
-
-</details>
-
-<details>
-<summary>独立仓库的库 · 旧包</summary>
-
-- 复杂的库（opencv、ffmpeg、boost 等）保持独立仓库，只在上面的表格里列出，没有 feature：`mcpp info <包> --agent-skill-doc`
-  会打印它自己的 sheet，里面写明怎么依赖。
-- 原来有独立仓库的内置库（zlib-m、lua-m 等）已迁入这里，已发布的包仍可安装；同一个库，程序用旧包或用 feature，二选一。
 
 </details>
 
