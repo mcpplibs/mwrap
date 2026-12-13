@@ -23,7 +23,7 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.12.2", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.13.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -52,9 +52,9 @@ I want to know or do before you change anything.
 每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.12.2            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.12.2:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.12.2
+mcpp new app --template mcpplibs.mwrap@2026.12.13.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.13.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.13.1
 ```
 
 </details>
