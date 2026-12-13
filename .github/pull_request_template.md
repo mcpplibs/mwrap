@@ -25,12 +25,19 @@ Tick what ran; leave the rest open and say why. macOS and Windows are CI's.
 Ran on: <OS, mcpp version, toolchains>
 
 ## Checklist
-- [ ] One library, one pull request; no `.xlings.json`, `tools/`, `.github/` or `docs/` change (each is its own pull request: it tests everything)
+- [ ] One library, one pull request
 - [ ] Opened as a draft if an agent made it
-- [ ] The rules are met, or each deviation is below
 
-## Deviations
-`none`, or one row each, of [the rules](../docs/contributing.md#when-a-rule-does-not-fit):
+<!-- Optional sections. Delete the ones that do not apply. -->
+
+## Outside the library (optional)
+Only when the pull request has to change something that is not this library's: `.xlings.json` (it tests every library), `tools/`, `.github/`, `docs/`.
+
+| File | Why it cannot wait | What ran with it |
+|---|---|---|
+
+## Deviations (optional)
+A rule not followed, per [the rules](../docs/contributing.md#when-a-rule-does-not-fit):
 
 | Rule | Reason | What covers it | Until |
 |---|---|---|---|

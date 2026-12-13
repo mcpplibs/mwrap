@@ -11,8 +11,8 @@
 
 工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
 
-**加库的 PR 不改 `.xlings.json`。** 它锁定每个 job 的 mcpp 和 Python，改它会让 CI 在四个 leg 上测试全部库。只有等不得的理由才改（例如 mtest 等依赖要求更新的 mcpp；
-库需要的某个已修复的缺陷），并且单独开一个 PR，写明理由（报错、要求它的版本）和用新版本跑过什么；加库的 PR 再 rebase 到它上面。`tools/`、`.github/`、`docs/` 同理。
+加库的 PR 一般不改 `.xlings.json`：它锁定每个 job 的 mcpp 和 Python，改它会让 CI 在四个 leg 上测试全部库。必须改时（例如 mtest 等依赖要求更新的 mcpp），
+在 PR 描述的"Outside the library"一节单独列出，写明理由（报错、要求它的版本）和用新版本跑过什么；单独开一个 PR 更好。`tools/`、`.github/`、`docs/` 同理。
 
 ## 用 Agent
 
@@ -44,7 +44,7 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
 
 - 用 agent 做的 PR 是 **draft**，描述里写 `Agent:` 和 `Model:`（模板里有这两行，issue 表单也会问）。机器人据此或据 agent 的提交署名打上 `ai`；
   `human` 是纯人工，`ai-and-human` 是人审过并接受的。标签是透明度，不是门槛。
-- 描述按[模板](../../.github/pull_request_template.md)的版式写：每个主题一节，每条事实一个要点，跑过什么用复选框，偏离用表格，长输出放进 `<details>`。大段文字不是描述。
+- 描述按[模板](../../.github/pull_request_template.md)的版式写：每个主题一节，每条事实一个要点，跑过什么用复选框，长输出放进 `<details>`；库以外的改动、没按规则做的地方各用一张表（都是可选的，没有就不写这一节）。大段文字不是描述。
 - 作者读完全部内容、看过 CI，把 PR 从 draft 点成 "Ready for review"，或评论 `/reviewed`，就是确认。机器人记下提交和 CI 状态，`ai` 变成 `ai-and-human`；
   然后由 code owner 审（见[审阅与 CI](branch-protection.md)）。
 - 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 macOS 和 Windows 上再跑一遍。

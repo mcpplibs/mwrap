@@ -20,9 +20,9 @@ confirmation for them.
 - One library, one pull request. Branch each from `origin/main` (`git fetch && git switch -c add-<lib> origin/main`), never from
   another pull request's branch. Start the next library when the previous pull request's CI is green; if an earlier one merged,
   rebase and re-run `gen_umbrella.py` and `gen_readme.py` instead of resolving the generated blocks by hand.
-- A change to `tools/`, `.github/`, `docs/` or **`.xlings.json`** that you find necessary is its own pull request: it tests everything.
-  Never bump `.xlings.json` (the mcpp pin) in a library's pull request; if a new pin is needed, that pull request names the reason
-  (the error, the version that requires it) and what ran with it, and the library's one is rebased on it.
+- A change to `tools/`, `.github/`, `docs/` or `.xlings.json` that you find necessary is its own pull request: it tests everything.
+  Leave `.xlings.json` (the mcpp pin) alone in a library's pull request; if a new pin is truly needed, say so in the section
+  "Outside the library" of the description: the error, the version that requires it, what ran with it.
 - At the end, give the person one table: library, issue, pull request link, draft or ready, CI state, and what they have to review.
 
 ## 1. Decide before writing anything
@@ -108,8 +108,8 @@ Loop on `python3 tools/surface.py check <lib>` until it passes. Never edit an ex
   `gen_umbrella.py` write. Add `summary` and `summary_zh` to the catalog entry, `modules/<lib>/README.md`, the `source` URLs of
   `upstreams/<lib>/upstream.toml`, and the library in `tests/all-features/mcpp.toml` (or its reason in `ALL_FEATURES_EXCLUDED`).
 - Open a **draft** pull request (`gh pr create --draft`) with the template, keeping its layout: `Closes #<issue>`, one section per topic,
-  one fact per bullet, what ran as ticked checkboxes (tick only what ran), deviations as a table, long output under `<details>`; no
-  paragraphs of prose. `Agent:` and `Model:` are two lines (the bot labels it `ai`; a commit trailer of an agent does the same).
+  one fact per bullet, what ran as ticked checkboxes (tick only what ran), long output under `<details>`, the optional tables
+  "Outside the library" and "Deviations" only when there is something to say; no paragraphs of prose. `Agent:` and `Model:` are two lines (the bot labels it `ai`; a commit trailer of an agent does the same).
   Do not tick, and do not write, the person's confirmation.
 - CI selects the library, the core and the umbrella (tools/select_modules.py); wait until the check `CI` is green on the head commit,
   fix what is yours, say what is not (a failure that is already on `main` is its own pull request).
