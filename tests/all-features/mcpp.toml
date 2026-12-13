@@ -1,8 +1,8 @@
 # Every built-in library of the collection on at once, imported through the umbrella module
 # (`import mcpplibs.mwrap;`), to find names and headers that clash. A consumer, by path.
-# spdlog is the one exception: compat.spdlog and compat.libvpx are both 1.17.0, and the provider
-# installs the wrong payload for one of them here (fork CI run 49062239552, all four legs). The
-# reason is also in tools/check_repo.py's ALL_FEATURES_EXCLUDED; spdlog's own tests and audit run.
+# spdlog is the one exception: compat.spdlog and compat.libvpx are both 1.17.0, and with both on the
+# provider installs one package's payload under the other's directory, so neither's headers resolve.
+# The reason is also in tools/check_repo.py's ALL_FEATURES_EXCLUDED; spdlog's own tests and audit run.
 # xxhash beside lz4 and zstd needed mcpp-index#1017, imgui needed mcpp 2026.12.12.1.
 [package]
 name    = "all-features"
