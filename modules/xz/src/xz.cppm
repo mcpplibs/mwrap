@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.xz --- liblzma of XZ Utils 5.8.3 as a C++ module. Every exported name is
 // the upstream entity of the headers below, unchanged, in the global namespace where
 // upstream declares it; the root also re-exports the macro mapping. The implementation
-// is compat.xz 5.8.3. Written by tools/generate.py from the headers.
+// is compat.xz 5.8.3. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 module;
 #ifndef LZMA_API_STATIC
 #define LZMA_API_STATIC

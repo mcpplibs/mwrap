@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.zstd --- Zstandard 1.5.7 as a C++ module. Every exported name is
 // the upstream entity of the headers below, unchanged, in the global namespace where
 // upstream declares it; the root also re-exports the macro mapping. The implementation
-// is compat.zstd 1.5.7. Written by tools/generate.py from the headers.
+// is compat.zstd 1.5.7. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 module;
 #include <zstd.h>
 #include <zstd_errors.h>

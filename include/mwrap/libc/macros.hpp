@@ -9,7 +9,7 @@
 // Those headers also define object-like macros, and which ones differs between C libraries
 // (the Windows CRT's <stddef.h> defines errno; macOS's headers bring MB_CUR_MAX and NAN).
 // Each object-like macro of ISO C is undefined after them, so that the unit names it as
-// mcpplibs::mwrap::libc::macros does on every target. Written by tools/generate.py.
+// mcpplibs::mwrap::libc::macros does on every target. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 #ifndef MWRAP_LIBC_MACROS_HPP
 #define MWRAP_LIBC_MACROS_HPP
 

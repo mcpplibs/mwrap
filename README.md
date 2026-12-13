@@ -72,6 +72,94 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.14.1
 
 </details>
 
+## How it works
+
+<details open>
+<summary>Architecture and principles</summary>
+
+**Use: a feature turns a library on.** A program depends on one package and names the libraries it wants; a feature that is off
+costs nothing, its module is not built and its `compat.*` package is not fetched.
+
+```mermaid
+flowchart LR
+  subgraph USE["① Your project"]
+    direction TB
+    M["mcpp.toml<br/>features = [zlib, lz4]"]:::user
+    C["import mcpplibs.mwrap;<br/>or import mcpplibs.mwrap.zlib;"]:::user
+  end
+  subgraph MW["② mwrap: one package, one feature per library"]
+    direction TB
+    F["feature on → MCPP_FEATURE_ZLIB"]:::feat
+    U["umbrella module mcpplibs.mwrap<br/>re-exports each feature that is on"]:::feat
+    L["modules/‹lib›/src/*.cppm<br/>mcpplibs.mwrap.zlib · .lz4 · …"]:::mod
+    H["include/mwrap/‹lib›/macros.hpp"]:::macro
+  end
+  subgraph PR["③ Provider"]
+    direction TB
+    P["compat.‹lib› package<br/>upstream archive + SHA-256"]:::prov
+    UP["upstream headers and sources<br/>unchanged"]:::prov
+  end
+  M --> F
+  F --> U --> L
+  F -->|"feature-deps"| P --> UP
+  L -->|"global module fragment"| UP
+  C --> U
+  C -.->|"function-like macros"| H
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+```
+
+**Wrap: a module over the upstream header, the macros beside it.** The upstream header stays in the global module fragment and
+`export using` re-exports its names unchanged, so the library's own documentation still applies. A named module cannot export a
+macro: constants and types are mapped into `macros::`, function-like macros stay in a header, for the libraries that have any.
+
+```mermaid
+flowchart TB
+  UH["zlib.h"]:::prov
+  G["names<br/>export using"]:::mod
+  K["constants, types<br/>macros::"]:::macro
+  X["function-like macros<br/>macros.hpp<br/>optional"]:::macroOpt
+  YOU["import mcpplibs.mwrap.zlib"]:::user
+  UH --> G --> YOU
+  UH --> K --> YOU
+  UH -.-> X -.-> YOU
+  classDef user fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef feat fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef macro fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef macroOpt fill:#ea580c,stroke:#9a3412,color:#fff,stroke-dasharray:5 3
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef human fill:#16a34a,stroke:#166534,color:#fff
+```
+
+**Make: Clang reads, an agent writes, Clang checks, a person accepts.** The drafts come from the headers; an AI agent (or a person)
+completes them with tests and a template; the export audit reads the headers again with Clang and fails when a public name has
+no home. A person confirms the pull request before a code owner merges it.
+
+```mermaid
+flowchart LR
+  A["upstream library<br/>headers + release archive"]:::prov
+  S["surface.py skeleton<br/>Clang: preprocessor (C), AST (C++)"]:::tool
+  D["drafts<br/>‹lib›.cppm · macros.cppm"]:::mod
+  AI["AI agent<br/>review · fill gaps · tests · template"]:::ai
+  K["export audit: surface.py check<br/>every public name is exported, mapped,<br/>kept or skipped with a reason"]:::tool
+  CI["CI on four legs<br/>GCC · Clang · macOS · Windows<br/>what the change touches"]:::ci
+  P["a person reads it<br/>ai → ai-and-human, code owner, merge"]:::human
+  A --> S --> D --> AI --> K --> CI --> P
+  K -.->|"a name is missing"| AI
+  classDef prov fill:#475569,stroke:#1e293b,color:#fff
+  classDef tool fill:#2563eb,stroke:#1e40af,color:#fff
+  classDef mod fill:#0d9488,stroke:#115e59,color:#fff
+  classDef ai fill:#7c3aed,stroke:#5b21b6,color:#fff
+  classDef ci fill:#ea580c,stroke:#9a3412,color:#fff
+  classDef human fill:#16a34a,stroke:#166534,color:#fff
+```
+
+</details>
+
 ## Libraries
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->

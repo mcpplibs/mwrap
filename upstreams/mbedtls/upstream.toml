@@ -7,7 +7,7 @@ source   = "https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/mbedtls-3.6.8.
 sha256   = "245c192db137c25224b02f72c06f77144d1f2f29823648a022e20fc159b45260"
 provider = "compat.mbedtls@3.6.8"
 migrated-from = "mcpplibs/mbedtls-m@mwrap-3.6.8.1"
-note     = "Nothing of Mbed TLS is vendored: the library is compat.mbedtls 3.6.8's, from the same tag. Its README and license are retained here. tools/generate.py reads the headers of the compat.mbedtls package mcpp resolved, so the export list is audited against the library that is linked."
+note     = "Nothing of Mbed TLS is vendored: the library is compat.mbedtls 3.6.8's, from the same tag. Its README and license are retained here. tools/surface.py check reads the headers of the upstream archive, so the export list is audited against the library that is linked."
 
 [[document]]
 path   = "mbedtls/README.md"

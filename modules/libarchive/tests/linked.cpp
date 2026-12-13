@@ -1,5 +1,5 @@
 // Every function that mcpplibs.mwrap.libarchive exports, by address: the program links only
-// where compat.libarchive defines each one. Written by tools/generate.py.
+// where compat.libarchive defines each one. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 import std;
 import mcpplibs.mwrap.libarchive;
 import mcpplibs.mtest;

@@ -7,7 +7,7 @@ source   = "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.
 sha256   = "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
 provider = "compat.xz@5.8.3"
 migrated-from = "mcpplibs/xz-m@mwrap-5.8.3.2"
-note     = "Nothing of XZ Utils is vendored: liblzma is compat.xz 5.8.3's, from the same tarball, and the macros of include/mwrap/xz/macros.hpp are upstream's definitions, written out by tools/generate.py. Its README and licenses are retained here. The conformance run decodes the release's tests/files with compat.xz, from the tarball downloaded at test time."
+note     = "Nothing of XZ Utils is vendored: liblzma is compat.xz 5.8.3's, from the same tarball, and the macros of include/mwrap/xz/macros.hpp are upstream's definitions, written out by tools/generate.py of the wrapper it came from. Its README and licenses are retained here. The conformance run decodes the release's tests/files with compat.xz, from the tarball downloaded at test time."
 
 [[document]]
 path   = "xz/README"
