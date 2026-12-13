@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.zlib.macros --- the macros of the headers that are a constant or a
 // type, under their original names in mcpplibs::mwrap::zlib::macros, each equal to
 // the macro where the module is built (a named module cannot export a macro). The
-// other macros are in <mwrap/zlib/macros.hpp>. Written by tools/generate.py.
+// other macros are in <mwrap/zlib/macros.hpp>. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 module;
 #include <zlib.h>
 

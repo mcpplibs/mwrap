@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.xz.macros --- the macros of the headers that are a constant or a
 // type, under their original names in mcpplibs::mwrap::xz::macros, each equal to
 // the macro where the module is built (a named module cannot export a macro). The
-// other macros are in <mwrap/xz/macros.hpp>. Written by tools/generate.py.
+// other macros are in <mwrap/xz/macros.hpp>. Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 module;
 #ifndef LZMA_API_STATIC
 #define LZMA_API_STATIC

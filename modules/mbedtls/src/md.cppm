@@ -1,7 +1,7 @@
 // mcpplibs.mwrap.mbedtls.md --- the generic message-digest and HMAC API of <mbedtls/md.h> as a C++ module. Every
 // exported name is the upstream entity of that header, unchanged, in the global
 // namespace where upstream declares it. The implementation is compat.mbedtls.
-// Written by tools/generate.py from the header; do not edit by hand.
+// Generated once by tools/generate.py of the wrapper this came from; edited by hand here.
 //
 // Two forms, both measured with clang 23: an unscoped enum's enumerators reach
 // an importer through `using enum`; an opaque handle (`typedef struct X X;`,
