@@ -1,0 +1,17 @@
+# Where modules/tinygltf comes from. tools/check_repo.py checks the documents below.
+name     = "TinyGLTF"
+version  = "3.1.0"
+license  = "MIT"
+source   = "https://github.com/syoyo/tinygltf/archive/refs/tags/v3.1.0.tar.gz"
+sha256   = "6e3043d1353d31daa4a06b17606bc9f4c46bf8f047bddffe1a63a6a79446182e"
+provider = "compat.tinygltf@3.1.0"
+
+[[document]]
+path   = "tinygltf/LICENSE"
+source = "https://github.com/syoyo/tinygltf/blob/v3.1.0/LICENSE"
+sha256 = "2ae461f8c8b78ed77c14e9c3b7e353ba277e44cb3dbfb5a6d380f76f2ae081a2"
+
+[[document]]
+path   = "tinygltf/README.md"
+source = "https://github.com/syoyo/tinygltf/blob/v3.1.0/README.md"
+sha256 = "22f30f66276b0848cb934b966692a9fd3f5b828bc3a0157bbf3e177dc0dbc88a"

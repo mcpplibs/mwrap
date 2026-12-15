@@ -1,0 +1,76 @@
+// {{project.name}} — glTF 2.0 parsing, strict validation and GLB round-trip through
+// import mcpplibs.mwrap.tinygltf.
+import std;
+import mcpplibs.mwrap.tinygltf;
+
+namespace m = mcpplibs::mwrap::tinygltf::macros;
+
+int main() {
+    constexpr std::string_view kGltf = R"json({
+      "asset": { "version": "2.0", "generator": "{{project.name}}" },
+      "scene": 0,
+      "scenes": [{ "name": "DemoScene", "nodes": [0] }],
+      "nodes": [{ "name": "TriangleNode", "mesh": 0 }],
+      "meshes": [{
+        "name": "Triangle",
+        "primitives": [{ "mode": 4, "attributes": { "POSITION": 0 } }]
+      }],
+      "buffers": [{
+        "byteLength": 36,
+        "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }],
+      "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": 36, "target": 34962 }],
+      "accessors": [{
+        "bufferView": 0,
+        "componentType": 5126,
+        "count": 3,
+        "type": "VEC3",
+        "min": [0.0, 0.0, 0.0],
+        "max": [0.0, 0.0, 0.0]
+      }]
+    })json";
+
+    tinygltf3::Model model;
+    tinygltf3::ErrorStack errors;
+
+    tg3_parse_options popts{};
+    tg3_parse_options_init(&popts);
+    popts.strictness = TG3_STRICT;
+
+    if (tinygltf3::parse(model, errors,
+                         reinterpret_cast<const std::uint8_t*>(kGltf.data()),
+                         kGltf.size(), "", &popts) != TG3_OK) {
+        std::println("parse failed ({} diagnostic(s))", errors.count());
+        return 1;
+    }
+
+    std::println("parsed glTF {} — mesh '{}', {} vertices (stride {} bytes)",
+                 std::string_view(model->asset.version.data, model->asset.version.len),
+                 std::string_view(model->meshes[0].name.data, model->meshes[0].name.len),
+                 model->accessors[0].count,
+                 tg3_accessor_byte_stride(&model->accessors[0], &model->buffer_views[0]));
+
+    tg3_write_options wopts{};
+    tg3_write_options_init(&wopts);
+    wopts.write_binary = 1;
+    std::uint8_t* glb = nullptr;
+    std::uint64_t glb_size = 0;
+
+    if (tg3_write_to_memory(model.get(), errors.get(), &glb, &glb_size, &wopts) != TG3_OK) {
+        std::println("GLB serialization failed");
+        return 1;
+    }
+
+    tinygltf3::Model reloaded;
+    tg3_error_code reload_err = tinygltf3::parse(reloaded, errors, glb, glb_size);
+    tg3_write_free(glb, &wopts);
+    if (reload_err != TG3_OK) {
+        std::println("GLB reload failed");
+        return 1;
+    }
+
+    std::println("GLB round-trip OK ({} bytes, {} mesh, mode {})",
+                 glb_size, reloaded->meshes_count,
+                 reloaded->meshes[0].primitives[0].mode == m::TG3_MODE_TRIANGLES ? "TRIANGLES" : "OTHER");
+    return 0;
+}
