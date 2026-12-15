@@ -1,0 +1,24 @@
+// {{project.name}} — a minimal JSON serialization round trip over mcpplibs.mwrap.glaze
+import std;
+import mcpplibs.mwrap.glaze;
+
+struct AppConfig {
+    std::string name = "{{project.name}}";
+    int version = 1;
+};
+
+int main() {
+    AppConfig src{};
+    auto json = glz::write_json(src);
+    if (!json) {
+        std::println("write_json failed");
+        return 1;
+    }
+    AppConfig dst{};
+    if (auto ec = glz::read_json(dst, *json)) {
+        std::println("{}", glz::format_error(ec, *json));
+        return 1;
+    }
+    std::println("{}", *json);
+    return 0;
+}

@@ -155,7 +155,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 54 个库，17 个分类：内置 34 个，独立仓库 20 个（复杂的封装）；其中 36 个已是集合的 feature。模块名链接到其代码。
+共 55 个库，17 个分类：内置 35 个，独立仓库 20 个（复杂的封装）；其中 37 个已是集合的 feature。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -334,10 +334,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>序列化与 RPC · 2</summary>
+<summary>序列化与 RPC · 3</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Glaze | `glaze` | 高性能 C++23 序列化、反射与 RPC 库（JSON、BEVE、CBOR、MessagePack、TOML、YAML） | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
 | gRPC |  | 基于 HTTP/2 与 Protocol Buffers 的 RPC | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | Protocol Buffers |  | Protocol Buffers 序列化 | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
 

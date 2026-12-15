@@ -1,0 +1,3 @@
+[template]
+description  = "Minimal C++23 app serializing structs with mcpplibs.mwrap.glaze"
+post_message = "Next: cd into the project, then `mcpp run` (or `mcpp build`)."
