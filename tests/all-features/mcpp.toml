@@ -19,7 +19,7 @@ mcpplibs.mwrap = { path = "../..", features = [
     "libwebp-demux", "libwebp-mux", "wuffs", "libvpx", "opus", "miniaudio", "dr_libs", "lua",
     "quickjs_ng", "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "imgui",
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
-    "sqlite3", "stb"
+    "sqlite3", "stb", "glaze"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

@@ -135,6 +135,9 @@ export import mcpplibs.mwrap.stb;
 #ifdef MCPP_FEATURE_SPDLOG
 export import mcpplibs.mwrap.spdlog;
 #endif
+#ifdef MCPP_FEATURE_GLAZE
+export import mcpplibs.mwrap.glaze;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

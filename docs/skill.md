@@ -82,6 +82,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Parsing and data formats: `cjson`
 - Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
+- Serialization and RPC: `glaze`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
 - Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `spdlog-std-format`
 
