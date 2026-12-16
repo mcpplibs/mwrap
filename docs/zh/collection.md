@@ -78,8 +78,9 @@ opencv-m 和 ffmpeg-m 是典型的独立仓库；`jolt`、`sdl3`、`libjpeg_turb
 
 ## 简单的官方仓库已迁入
 
-组织下不复杂的封装按各自的发布 tag 迁进了本仓库（28 个），个人试点 `Sunrisepeak/sqlite3-m` 一起迁入；20 个复杂的
-保留独立仓库。每个内置库都记有 `migrated-from = "<repo>@<tag>"`。迁入之后：
+组织下不复杂的封装按各自的发布 tag 迁进了本仓库（28 个），个人试点 `Sunrisepeak/sqlite3-m` 一起迁入；A 档低复杂度的
+封装（`cgltf`、`meshoptimizer`、`manifold`、`basis_universal`、`md4c`、`acl`）随后按上面的复杂度规则迁入，
+剩余 14 个 B、C 档封装保持独立仓库。每个内置库都记有 `migrated-from = "<repo>@<tag>"`。迁入之后：
 
 - 迁走的仓库归档（只读），已发布的包 `mcpplibs.mwrap.<lib>` 留在 mcpp-index，按原有版本照常可装；
 - 这些封装此后在本仓库维护，通过集合交付给使用者；

@@ -58,9 +58,13 @@ def compat_record(index: Path, name: str, version: str) -> dict:
     found = compat_descriptor(index, name)
     text = found.read_text(encoding="utf-8")
     licenses = re.search(r"licenses\s*=\s*\{([^}]*)\}", text)
-    block = text[text.index(f'["{version}"]'):] if f'["{version}"]' in text else ""
-    url = re.search(r'GLOBAL\s*=\s*"([^"]+)"', block[:800]) or re.search(r'url\s*=\s*"([^"]+)"', block[:800])
-    sha = re.search(r'sha256\s*=\s*"([0-9a-f]{64})"', block[:1200])
+    key = f'["{version}"]'
+    block = ""
+    if key in text:
+        start = text.index("{", text.index(key) + len(key))
+        block = text[start:compat_index.block_end(text, start)]
+    url = re.search(r'GLOBAL\s*=\s*"([^"]+)"', block) or re.search(r'url\s*=\s*"([^"]+)"', block)
+    sha = re.search(r'sha256\s*=\s*"([0-9a-f]{64})"', block)
     if not (url and sha):
         raise SystemExit(f"compat.{name}@{version}: no url/sha256 in {found}")
     return {"package": f"compat.{name}", "version": version, "source": url.group(1), "sha256": sha.group(1),
@@ -254,6 +258,7 @@ def main() -> int:
         compat[main_name] = version
     record = [f"# Where modules/{lib} comes from. Migrated from {repo} at {tag}; tools/check_repo.py checks",
               "# the documents below."]
+    main_descriptor = ""
     if main_name:
         if not compat[main_name]:
             compat[main_name] = version
@@ -262,8 +267,8 @@ def main() -> int:
                    f'license  = {json.dumps(main["license"])}', f'source   = "{main["source"]}"',
                    f'sha256   = "{main["sha256"]}"', f'provider = "{main["package"]}@{main["version"]}"']
         # A compat descriptor may depend on another shipped archive (acl builds on rtm).
-        text = compat_descriptor(arguments.index, main_name).read_text(encoding="utf-8")
-        for name in sorted(compat_index.dependencies(text)):
+        main_descriptor = compat_descriptor(arguments.index, main_name).read_text(encoding="utf-8")
+        for name in sorted(compat_index.dependencies(main_descriptor)):
             if name != main_name and name in shipped and name not in extra:
                 extra.append(name)
     else:
@@ -274,9 +279,9 @@ def main() -> int:
     if documents_json.get("pruning"):
         record.append(f'note     = {json.dumps(documents_json["pruning"], ensure_ascii=False)}')
     for name in extra:
-        text = compat_descriptor(arguments.index, name).read_text(encoding="utf-8")
-        found = re.search(rf'\["compat\.{re.escape(name)}"\]\s*=\s*"([^"]+)"', text)
-        other = compat_record(arguments.index, name, found.group(1) if found else version)
+        found = re.search(rf'\["compat\.{re.escape(name)}"\]\s*=\s*"([^"]+)"', main_descriptor)
+        other_version = found.group(1) if found else version
+        other = compat_record(arguments.index, name, other_version)
         record += ["", "[[archive]]", f'name     = "{name}"', f'version  = "{other["version"]}"',
                    f'license  = {json.dumps(other["license"])}', f'source   = "{other["source"]}"',
                    f'sha256   = "{other["sha256"]}"', f'provider = "{other["package"]}@{other["version"]}"']

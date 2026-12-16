@@ -62,6 +62,9 @@ mwrap 仓库的三项职责：
 | 内置 | mwrap 仓库 `modules/<lib>/` 等 | 无独立包，是 `mcpplibs.mwrap` 的一部分 | 随 mwrap 总版本；上游版本锁定在 `upstreams/<lib>/` | mwrap 包自己的源码 |
 | 独立仓库 | `mcpplibs/<lib>-m`（只能在 mcpplibs 组织下） | `mcpplibs.mwrap.<lib>` | 跟随上游版本（现规范不变） | 独立包 |
 
+> 判据修订：本节“出现即复杂”的判定已由 `2026-12-17-a-tier-migration-and-cn-mirror.md` 第 1 节的阈值判据取代
+> （低复杂度、可由 compat 描述符表达的小封装归内置；B/C 档保持独立 `-m`）。下面的表保留为历史记录。
+
 分界：**除非复杂，一律内置**。复杂指以下任一种：
 
 | 判定 | 例子 |
@@ -200,6 +203,10 @@ mwrap 的核心目标是对 C 和 C++ 的基础设施做模块化支持，所以
 经评审合入的 PR 加入的库即为已认证；候选只在需要先测试再决定时使用（`new_lib.py --candidate`）。
 
 ### 6.5 迁入、毕业与退出
+
+> 判据修订见 `2026-12-17-a-tier-migration-and-cn-mirror.md`：A 档低复杂度封装（cgltf、meshoptimizer、manifold、
+> basis_universal、md4c、acl）按该方案迁入内置，普通迁移 PR 的 compat 描述符保持单一上游 URL，CN 镜像由维护者
+> 单独维护；B/C 档保持独立仓库。
 
 - **迁入**（独立仓库 → 内置）：不复杂的独立仓库按发布 tag 迁进 mwrap，此后在这里维护。原仓库归档（只读），已发布的包
   留在索引、照常可装（见 6.6）。

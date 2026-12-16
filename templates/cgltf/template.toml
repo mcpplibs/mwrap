@@ -1,0 +1,3 @@
+[template]
+description  = "Parse a glTF document and list its meshes with import mcpplibs.mwrap.cgltf"
+post_message = "Run `mcpp run`, or `mcpp run -- <file.gltf|file.glb>` for your own asset."

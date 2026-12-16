@@ -141,6 +141,24 @@ export import mcpplibs.mwrap.glaze;
 #ifdef MCPP_FEATURE_TINYGLTF
 export import mcpplibs.mwrap.tinygltf;
 #endif
+#ifdef MCPP_FEATURE_MD4C
+export import mcpplibs.mwrap.md4c;
+#endif
+#ifdef MCPP_FEATURE_CGLTF
+export import mcpplibs.mwrap.cgltf;
+#endif
+#ifdef MCPP_FEATURE_MESHOPTIMIZER
+export import mcpplibs.mwrap.meshoptimizer;
+#endif
+#ifdef MCPP_FEATURE_MANIFOLD
+export import mcpplibs.mwrap.manifold;
+#endif
+#ifdef MCPP_FEATURE_BASIS_UNIVERSAL
+export import mcpplibs.mwrap.basis_universal;
+#endif
+#ifdef MCPP_FEATURE_ACL
+export import mcpplibs.mwrap.acl;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

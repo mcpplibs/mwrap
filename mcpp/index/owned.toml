@@ -23,6 +23,7 @@ adopted = [
     "libwebp",
     "lua",
     "lz4",
+    "md4c",
     "mbedtls",
     "mimalloc",
     "miniaudio",

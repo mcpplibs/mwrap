@@ -1,0 +1,12 @@
+manifold-m: C++ module wrapper
+Copyright (c) 2026 mcpp-community contributors
+
+The wrapper contributions are licensed under the Apache License, Version 2.0.
+Upstream code, copied interfaces and dependencies retain their original
+licenses and copyright notices. Manifold is Copyright The Manifold Authors
+(upstream/manifold/AUTHORS) and is distributed under the Apache License,
+Version 2.0; its vendored sources and public headers, with its README, LICENSE
+and AUTHORS, are retained in upstream/manifold/. The linear algebra header
+(include/manifold/linalg.h) derives from linalg.h by Sterling Orsten, released
+into the public domain (the Unlicense), as its own notice says. Provenance and
+checksums are recorded in upstream/documents.json.

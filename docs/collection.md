@@ -105,8 +105,10 @@ result ([contributing](contributing.md#who-made-it-and-who-accepts-it)).
 ## The simple official repositories moved in
 
 The organization's wrappers that are not complex were brought in at their release tags (28 of
-them), and the personal pilot `Sunrisepeak/sqlite3-m` with them; 20 complex ones stay standalone.
-Each built-in library records `migrated-from = "<repo>@<tag>"`. After the move:
+them), and the personal pilot `Sunrisepeak/sqlite3-m` with them; the A-tier low-complexity wrappers
+(`cgltf`, `meshoptimizer`, `manifold`, `basis_universal`, `md4c`, `acl`) followed under the
+complexity rule above, leaving 14 wrappers standalone at the B and C tiers. Each built-in library
+records `migrated-from = "<repo>@<tag>"`. After the move:
 
 - the moved repositories are archived (read-only), and their published packages
   `mcpplibs.mwrap.<lib>` stay in mcpp-index, installable, at the versions they have;

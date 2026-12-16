@@ -1,0 +1,25 @@
+# Where modules/meshoptimizer comes from. Migrated from mcpplibs/meshoptimizer-m at mwrap-1.3.1; tools/check_repo.py checks
+# the documents below.
+name     = "meshoptimizer"
+version  = "1.3"
+license  = "MIT"
+source   = "https://github.com/zeux/meshoptimizer/archive/refs/tags/v1.3.tar.gz"
+sha256   = "ca4f47d451201593904b9e3067fa54b65db94bc34ab5173864950862b748a145"
+provider = "compat.meshoptimizer@1.3"
+migrated-from = "mcpplibs/meshoptimizer-m@mwrap-1.3.1"
+note     = "Only the library (src/) with the README and the license; the demo, gltfpack (gltf/), the JavaScript and Rust bindings, tools and extern/ are not vendored."
+
+[[document]]
+path   = "meshoptimizer/README.md"
+source = "https://github.com/zeux/meshoptimizer/blob/v1.3/README.md"
+sha256 = "6edcb11eff0761a4fb196219cf1270c68b4abe1ea5535665843200c32712adb6"
+
+[[document]]
+path   = "meshoptimizer/LICENSE.md"
+source = "https://github.com/zeux/meshoptimizer/blob/v1.3/LICENSE.md"
+sha256 = "f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/meshoptimizer-m/blob/mwrap-1.3.1/NOTICE"
+sha256 = "2792cd858b1f5ca55ecd906a5ffa2d1d166c2d7101209f314eea4d1f42d9262c"
