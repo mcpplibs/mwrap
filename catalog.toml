@@ -657,11 +657,10 @@ summary    = "Robust mesh Boolean operations"
 summary_zh = "稳健的网格布尔运算"
 homepage   = "https://github.com/elalish/manifold"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.manifold"
-version    = "3.5.5.1"
+kind       = "builtin"
 upstream   = "3.5.5"
-repo       = "mcpplibs/manifold-m"
+migrated-from = "mcpplibs/manifold-m@mwrap-3.5.5.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "meshoptimizer"

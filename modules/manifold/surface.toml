@@ -1,0 +1,23 @@
+# The export audit (tools/surface.py check manifold): the public headers of the archive that
+# upstreams/manifold/upstream.toml records, read by Clang's AST.
+lang     = "c++"
+std      = "c++23"
+headers  = ["manifold-3.5.5/include/manifold/manifold.h", "manifold-3.5.5/include/manifold/polygon.h"]
+include  = ["manifold-3.5.5/include"]
+defines  = ["MANIFOLD_PAR=-1"]
+namespaces         = ["manifold", "manifold::math", "linalg"]
+exclude-namespaces = ["linalg::detail"]
+
+[skip]
+"linalg::identity" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"linalg::neg_one_to_one" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"linalg::neg_z" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"linalg::pos_z" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"linalg::zero_to_one" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::DEFAULT_ANGLE" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::DEFAULT_LENGTH" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::DEFAULT_SEGMENTS" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::kHalfPi" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::kPi" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::kTwoPi" = "internal-linkage constant re-declared in mcpplibs::mwrap::manifold"
+"manifold::la" = "namespace alias declared inside export namespace manifold"

@@ -1,0 +1,30 @@
+# Where modules/manifold comes from. Migrated from mcpplibs/manifold-m at mwrap-3.5.5.1; tools/check_repo.py checks
+# the documents below.
+name     = "Manifold"
+version  = "3.5.5"
+license  = "Apache-2.0"
+source   = "https://github.com/elalish/manifold/archive/refs/tags/v3.5.5.tar.gz"
+sha256   = "e4542acaa8852e7151928a78f908711bf30f4da5132c0f735f1ba739997e19d1"
+provider = "compat.manifold@3.5.5"
+migrated-from = "mcpplibs/manifold-m@mwrap-3.5.5.1"
+note     = "Only the library (src/*.cpp, src/*.h, include/manifold/) with the README, LICENSE and AUTHORS. Not vendored: src/cross_section/ and include/manifold/cross_section.h (CrossSection needs Clipper2; the backend without it is a stub in this release), the C, Python and WebAssembly bindings, extras, samples, tests and their models, the build scripts."
+
+[[document]]
+path   = "manifold/README.md"
+source = "https://github.com/elalish/manifold/blob/v3.5.5/README.md"
+sha256 = "3865bbf147e2c6c38c1aa1d0707c4101991537e35f3ff49ed85326b59e9436a9"
+
+[[document]]
+path   = "manifold/LICENSE"
+source = "https://github.com/elalish/manifold/blob/v3.5.5/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "manifold/AUTHORS"
+source = "https://github.com/elalish/manifold/blob/v3.5.5/AUTHORS"
+sha256 = "074a43d4b1626a34a0a14a036d00100524dd463604b2570c4d76c7baa63608f3"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/manifold-m/blob/mwrap-3.5.5.1/NOTICE"
+sha256 = "a142936d8596e8780c339dc4bff4cef9d1616f9dc7922c4466b82f325dcea1e5"
