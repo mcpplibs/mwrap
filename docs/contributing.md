@@ -7,9 +7,12 @@ Start with a repository of your own if you have none: `<owner>/<lib>-m`, package
 it is. To bring a library into the collection, open an issue (the add-a-library form), then one pull request that closes it. The
 library [has to be known and fit](collection.md#how-a-library-joins); stars are a reference, not a check, and an upstream that
 ships modules goes to mcpp-index. The pull request's author reviews it by hand at least once, whoever wrote it, runs the tests
-locally and says so in a comment. Then pick the way in: **a new built-in library** when the wrapper is only module units and macro mappings over a
-`compat.<lib>` package (in [mcpp/index](../mcpp/index/README.md), or written there with the library); **an existing wrapper**, the organization's or a personal one, brought in
-from its repository; **a complex library**, which stays a repository of its own and is only listed.
+locally and says so in a comment. Then pick the way in: **a new built-in library** when the wrapper is module units, macro mappings and at most a
+small adaptation source over a `compat.<lib>` package (in [mcpp/index](../mcpp/index/README.md), or written there
+with the library), with a small upstream compatibility patch under `modules/<lib>/patches/` attached to the
+feature's dependency edge (`patches`/`patch_root`, mcpp 2026.11+) when one is needed; **an existing wrapper**, the
+organization's or a personal one, brought in from its repository; **a complex library**, which stays a
+repository of its own and is only listed.
 
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
 same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
@@ -132,6 +135,22 @@ A built-in library runs on `compat.<lib>`. The descriptors the collection needs 
   `modules/<lib>/tests/compat/` that depends on `compat.<name>` alone and `#include`s the upstream header (what the
   descriptor builds, linked and called), with the same `[indices]` entry as the library's own tests.
 
+A built-in wrapper may carry a small adaptation C/C++ translation unit under `modules/<lib>/src/` (listed in the
+feature's `sources`) and one small upstream compatibility patch under `modules/<lib>/patches/`, attached to the
+dependency edge:
+
+```toml
+[feature-deps.acl]
+compat.acl = { version = "2.1.0",
+               patches = ["modules/acl/patches/0001-move-deprecated-attribute.patch"],
+               patch_root = "acl-2.1.0" }
+```
+
+`patch_root` names the directory inside the compat source that paths in the patch are relative to; a patch whose
+files are named from the package's root needs none. The patch is a unified diff applied by mcpp to the verified
+source, so the same bytes are one variant; a program cannot reach both the patched and the unpatched compat package.
+Its header test `modules/<lib>/tests/compat/` declares the same patch on its own dependency edge when it needs it.
+
 In a descriptor written here: `url` is one string, the upstream's own archive (no `{ GLOBAL, CN }` table: a maintainer adds the CN mirror,
 gitcode `mcpp-res`, from time to time, as [mcpp-index's cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) says);
 no `extensions.autoupdate`; an upstream with no tag or release is pinned to a commit archive and versioned by its date
@@ -196,7 +215,8 @@ takes `--acknowledge-hotfix`.
 
 ## An existing wrapper
 
-A wrapper that has a repository of its own and is not complex moves in at a release tag:
+A wrapper that has a repository of its own and is not complex (including one that kept upstream sources or a port
+directory: those become the compat descriptor and module-side adaptation sources or patches) moves in at a release tag:
 
 ```sh
 git clone --depth 1 --branch mwrap-1.3.2.1 https://github.com/mcpplibs/zlib-m.git /tmp/zlib-m

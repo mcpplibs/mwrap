@@ -19,7 +19,9 @@ What it writes (it refuses to touch a library that exists):
 
 - builtin      modules/<lib>/{surface.toml, tests/}, upstreams/<lib>/upstream.toml and the
                --document files copied from the unpacked archive, then the drafts of
-               src/<lib>.cppm and src/macros.cppm (tools/surface.py skeleton);
+               src/<lib>.cppm and src/macros.cppm (tools/surface.py skeleton); --source-file
+               adds a module-side source to the feature, and --patch / --patch-root put
+               mcpp's dependency-edge patch fields on [feature-deps.<lib>];
 - standalone   modules/<lib>/tests/;
 
 and for both the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry in
@@ -155,7 +157,16 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
     write(ROOT / "upstreams" / lib / "upstream.toml", "\n".join(record) + "\n")
     surface_toml(lib, arguments, inline_upstream=False)
     tests(lib, "", indices=True)
-    add_feature(lib, f'{{ sources = ["modules/{lib}/src/*.cppm"] }}', f'compat.{lib} = "{arguments.compat_version}"')
+    sources = [f"modules/{lib}/src/*.cppm", *(f"modules/{lib}/src/{s}" for s in arguments.source_file)]
+    patch = arguments.patch
+    if patch:
+        fields = {"version": arguments.compat_version, "patches": patch}
+        if arguments.patch_root:
+            fields["patch_root"] = arguments.patch_root
+        dependency = f"compat.{lib} = {{ " + ", ".join(f"{k} = {toml_list(v) if isinstance(v, list) else json.dumps(v)}" for k, v in fields.items()) + " }"
+    else:
+        dependency = f'compat.{lib} = "{arguments.compat_version}"'
+    add_feature(lib, f'{{ sources = {toml_list(sources)} }}', dependency)
     add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "builtin",
                  "upstream": arguments.upstream or arguments.compat_version,
                  "status": "candidate" if arguments.candidate else None,
@@ -195,8 +206,9 @@ def main() -> int:
                         help="builtin: tested here before the decision to admit it (status = candidate)")
     parser.add_argument("--std", help="builtin, a C++ library: the language standard Clang reads the headers in")
     for option in ("--header", "--include", "--prefix", "--document", "--maintainer", "--associate-maintainer",
-                   "--namespace", "--exclude-namespace"):
+                   "--namespace", "--exclude-namespace", "--source-file", "--patch"):
         parser.add_argument(option, action="append", default=[])
+    parser.add_argument("--patch-root", help="builtin: patch_root for the dependency edge")
     arguments = parser.parse_args()
     lib = arguments.lib
     if not MODULE_NAME.match(lib):

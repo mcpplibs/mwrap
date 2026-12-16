@@ -34,11 +34,13 @@ confirmation for them.
 - The upstream's own contribution policy (for example one that refuses AI-made contributions) binds what is sent to that
   upstream, not this wrapper: a wrapper keeps the upstream's licence and notices and does not change its code. Do not carry such a
   policy into this repository; just send nothing to the upstream on the person's behalf.
-- Kind: **builtin** (the default: module units and macro mappings over `compat.<lib>`), **standalone** (complex: vendored sources,
-  `build.mcpp`, patches, build-time tools, target-dependent dependencies; a repository of its own, only listed by a `catalog.toml`
-  entry + `python3 tools/gen_readme.py`), or an existing wrapper brought in with `tools/migrate_repo.py <lib> --clone <checkout at
-  mwrap-<version>> --index <mcpp-index>` (`--rename <owner>.mwrap=mcpplibs.mwrap` for a personal one; then `migrated-from`,
-  maintainers, templates asking for `features = ["<lib>"]`).
+- Kind: **builtin** (the default: module units, macro mappings and at most a small adaptation source over `compat.<lib>`; a
+  small upstream compatibility patch goes under `modules/<lib>/patches/` and is attached to the feature's dependency edge with
+  `patches`/`patch_root`), **standalone** (complex: implementation cannot be a compat descriptor — `build.mcpp` generation,
+  build-time tools or plugins, behaviour-changing port or patch set, target-dependent dependencies, or a CI-dominating matrix; a
+  repository of its own, only listed by a `catalog.toml` entry + `python3 tools/gen_readme.py`), or an existing wrapper brought in
+  with `tools/migrate_repo.py <lib> --clone <checkout at mwrap-<version>> --index <mcpp-index>` (`--rename
+  <owner>.mwrap=mcpplibs.mwrap` for a personal one; then `migrated-from`, maintainers, templates asking for `features = ["<lib>"]`).
 - The name is the upstream's short name, `[a-z][a-z0-9_]*`, never reused. An issue first (the add-a-library form), then one pull
   request that closes it. The associate maintainer is the human who submits, never you.
 
@@ -72,7 +74,11 @@ in `owned.toml`; taking it over ends its update bot, so say so in the pull reque
   define the macro again (a late link error). A header whose implementation half is in the same file (`stb_vorbis.c`) needs its
   header-only switch in the global fragment of both `.cppm` files and in `defines` of `surface.toml`.
 - A header that turns its API into `dllimport` or function pointers without a define rules the library out on Windows until the
-  descriptor handles it. Too complex for a descriptor (vendored sources, `build.mcpp`, patches): not built in, stop and say so.
+  descriptor handles it. Too complex for a descriptor (`build.mcpp` generation, build-time tools or plugins, a behaviour-changing
+  port or patch set, target-dependent dependencies): not built in, stop and say so. A small upstream compatibility patch is not
+  that: put it under `modules/<lib>/patches/` and attach it to `[feature-deps.<lib>]` with `patches`/`patch_root` (mcpp 2026.11+).
+- CN mirrors are maintainer resource maintenance, not a gate of an add-a-library pull request: keep the descriptor's `url` one
+  upstream string and do not write a `{ GLOBAL, CN }` table. The maintainer adds the mirror later (docs/maintainers.md).
 
 ## 4. Finish the surface
 

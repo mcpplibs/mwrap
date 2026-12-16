@@ -36,23 +36,33 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import ROOT, load_toml  # noqa: E402
+from mwrap_repo import MTEST_VERSION, ROOT, load_toml  # noqa: E402
+import compat_index  # noqa: E402
 
 LIB_FILES = (".cppm", ".cpp", ".c", ".hpp", ".h", ".inc", ".in")
 
 
+def compat_descriptor(index: Path, name: str) -> Path:
+    candidates = [ROOT / "mcpp" / "index" / "pkgs" / "compat" / f"{name}.lua",
+                  index / "pkgs" / "compat" / f"{name}.lua",
+                  index / "pkgs" / "mwrap-compat" / f"{name}.lua"]
+    candidates += sorted((index / "pkgs").glob(f"*/compat.{name}.lua"))
+    for found in candidates:
+        if found.is_file():
+            return found
+    raise SystemExit(f"compat.{name}: no descriptor in mcpp/index or {index}")
+
+
 def compat_record(index: Path, name: str, version: str) -> dict:
     """source, sha256 and license of compat.<name>@<version> from its descriptor."""
-    found = list(index.glob(f"pkgs/*/compat.{name}.lua"))
-    if not found:
-        raise SystemExit(f"compat.{name}: no descriptor in {index}")
-    text = found[0].read_text(encoding="utf-8")
+    found = compat_descriptor(index, name)
+    text = found.read_text(encoding="utf-8")
     licenses = re.search(r"licenses\s*=\s*\{([^}]*)\}", text)
     block = text[text.index(f'["{version}"]'):] if f'["{version}"]' in text else ""
     url = re.search(r'GLOBAL\s*=\s*"([^"]+)"', block[:800]) or re.search(r'url\s*=\s*"([^"]+)"', block[:800])
     sha = re.search(r'sha256\s*=\s*"([0-9a-f]{64})"', block[:1200])
     if not (url and sha):
-        raise SystemExit(f"compat.{name}@{version}: no url/sha256 in {found[0]}")
+        raise SystemExit(f"compat.{name}@{version}: no url/sha256 in {found}")
     return {"package": f"compat.{name}", "version": version, "source": url.group(1), "sha256": sha.group(1),
             "license": " AND ".join(re.findall(r'"([^"]+)"', licenses.group(1))) if licenses else ""}
 
@@ -154,6 +164,8 @@ def main() -> int:
                 raise SystemExit(f"include/{path.relative_to(clone / 'include')}: exists already")
         copy_tree(clone / "include", ROOT / "include", rename, macro_map)
     copy_tree(clone / "tests", module_dir / "tests", rename, macro_map)
+    if (clone / "patches").is_dir():
+        copy_tree(clone / "patches", module_dir / "patches", rename, {})
 
     # Nested test projects: their dependency on the repository becomes the collection's.
     nested = []
@@ -179,8 +191,9 @@ def main() -> int:
         # The repository's [build] cxxflags reached its own tests too (box2d: -ffp-contract=off).
         lines[5:5] = ["[build]", "# The repository's [build] cxxflags, which reached its tests too.",
                       f"cxxflags = {toml_value(manifest['build']['cxxflags'])}", ""]
-    if dev:
-        lines += ["", "[dev-dependencies]", *(f"{k} = {toml_value(v)}" for k, v in dev.items())]
+    kept = {k: v for k, v in dev.items() if k != "compat.gtest" and not k.endswith(".gtest")}
+    lines += ["", "[dev-dependencies]", *(f"{k} = {toml_value(v)}" for k, v in kept.items()),
+              f'mcpplibs.mtest = "{MTEST_VERSION}"']
     lines += ["", "[test]", "# The sources are beside this manifest; a directory with a manifest of its own is another project.",
               'discover = ["*.cpp"]']
     (module_dir / "tests" / "mcpp.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -215,8 +228,10 @@ def main() -> int:
         shutil.rmtree(upstream_dir)
     documents_json = json.loads((clone / "upstream" / "documents.json").read_text(encoding="utf-8")) \
         if (clone / "upstream" / "documents.json").is_file() else {"documents": []}
+    documents = {d["path"] for d in documents_json.get("documents", [])}
     for path in sorted((clone / "upstream").rglob("*")):
-        if path.is_file() and path.name != "documents.json":
+        relative = path.relative_to(clone).as_posix()
+        if path.is_file() and relative in documents:
             target = upstream_dir / path.relative_to(clone / "upstream")
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
@@ -225,18 +240,32 @@ def main() -> int:
               for k, v in deps.items() if k.startswith("compat.")}
     norm = lambda s: s.replace("-", "_")  # noqa: E731
     main_name = next((n for n in compat if norm(n) == lib), None)
+    if main_name is None and (ROOT / "mcpp" / "index" / "pkgs" / "compat" / f"{lib}.lua").is_file():
+        main_name = lib
+        compat.setdefault(lib, package.get("metadata", {}).get("mwrap", {}).get("upstream-version") or "")
     shipped = {Path(d["path"]).parts[1] for d in documents_json["documents"] if len(Path(d["path"]).parts) > 2}
     extra = [n for n in compat if n != main_name and n in shipped]
     catalog = load_toml(ROOT / "catalog.toml")
     entry = next((e for e in catalog.get("library", []) if e["name"] == lib), {})
     version = arguments.upstream or entry.get("upstream") or package.get("metadata", {}).get("mwrap", {}).get("upstream-version")
+    # A compat descriptor written in this repository may be what this library builds on even
+    # when the old wrapper listed no dependency (it vendored the sources).
+    if main_name and not compat.get(main_name):
+        compat[main_name] = version
     record = [f"# Where modules/{lib} comes from. Migrated from {repo} at {tag}; tools/check_repo.py checks",
               "# the documents below."]
     if main_name:
+        if not compat[main_name]:
+            compat[main_name] = version
         main = compat_record(arguments.index, main_name, compat[main_name])
         record += [f'name     = {json.dumps(entry.get("title", lib))}', f'version  = "{version}"',
                    f'license  = {json.dumps(main["license"])}', f'source   = "{main["source"]}"',
                    f'sha256   = "{main["sha256"]}"', f'provider = "{main["package"]}@{main["version"]}"']
+        # A compat descriptor may depend on another shipped archive (acl builds on rtm).
+        text = compat_descriptor(arguments.index, main_name).read_text(encoding="utf-8")
+        for name in sorted(compat_index.dependencies(text)):
+            if name != main_name and name in shipped and name not in extra:
+                extra.append(name)
     else:
         record += [f'name     = {json.dumps(entry.get("title", lib))}', f'version  = "{version}"',
                    'license  = "NONE"', f'source   = {json.dumps(documents_json.get("upstream", ""))}',
@@ -245,7 +274,9 @@ def main() -> int:
     if documents_json.get("pruning"):
         record.append(f'note     = {json.dumps(documents_json["pruning"], ensure_ascii=False)}')
     for name in extra:
-        other = compat_record(arguments.index, name, compat[name])
+        text = compat_descriptor(arguments.index, name).read_text(encoding="utf-8")
+        found = re.search(rf'\["compat\.{re.escape(name)}"\]\s*=\s*"([^"]+)"', text)
+        other = compat_record(arguments.index, name, found.group(1) if found else version)
         record += ["", "[[archive]]", f'name     = "{name}"', f'version  = "{other["version"]}"',
                    f'license  = {json.dumps(other["license"])}', f'source   = "{other["source"]}"',
                    f'sha256   = "{other["sha256"]}"', f'provider = "{other["package"]}@{other["version"]}"']
@@ -262,13 +293,25 @@ def main() -> int:
     upstream_dir.mkdir(parents=True, exist_ok=True)
     (upstream_dir / "upstream.toml").write_text("\n".join(record) + "\n", encoding="utf-8")
 
-    # The root manifest: the feature, its sub-features, its dependencies.
+    # The root manifest: the feature, its sub-features, its dependencies. Only the wrapper's
+    # own units under src/ stay in the feature; implementation sources belong to compat.
     build = manifest.get("build", {})
-    base = {"sources": [f"modules/{lib}/{s}" for s in build.get("sources", ["src/*.cppm"])]}
+    base_sources = [f"modules/{lib}/{s}" for s in build.get("sources", ["src/*.cppm"]) if s.startswith("src/")]
+    base = {"sources": base_sources}
     if build.get("cxxflags"):
         base["flags"] = [{"glob": f"modules/{lib}/src/**", "cxxflags": build["cxxflags"]}]
     block = [f"{lib} = {toml_value(base)}"]
     block += [f"{lib}-{f} = {toml_value(feature_body(lib, body, features))}" for f, body in features.items()]
+    if (module_dir / "patches").is_dir() and main_name and compat.get(main_name):
+        patch_files = sorted(p.relative_to(ROOT).as_posix() for p in (module_dir / "patches").glob("*.patch"))
+        if patch_files:
+            main_dep = deps.get(f"compat.{main_name}")
+            if isinstance(main_dep, str):
+                deps[f"compat.{main_name}"] = {
+                    "version": main_dep,
+                    "patches": patch_files,
+                    "patch_root": f"{main_name}-{compat[main_name]}",
+                }
     deps_block = [f"[feature-deps.{lib}]", *(f"{k} = {toml_value(v)}" for k, v in deps.items())] if deps else []
     root = ROOT / "mcpp.toml"
     text = root.read_text(encoding="utf-8")

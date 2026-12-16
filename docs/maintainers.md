@@ -19,7 +19,7 @@ The collection is kept up by its contributors; this page is the way in.
 |---|---|
 | [@Sunrisepeak](https://github.com/Sunrisepeak) | specification, tools, CI, admission, releases |
 
-The repository maintainer also does the periodic work no developer is asked to do: adds the CN mirrors of the descriptors, and reads the issue the weekly full run opens when it fails.
+The repository maintainer also does the periodic work no developer is asked to do: adds the CN mirrors of the descriptors, and reads the issue the weekly full run opens when it fails. CN mirror maintenance is separate from adding or migrating a library: library pull requests keep the descriptor's plain upstream URL, and the maintainer uploads the same archive to gitcode `mcpp-res` with gitany (`python3 tools/cn_mirror.py plan <lib>@<version>` builds the plan and verifies the digest; `verify` checks the uploaded bytes) and then updates that version entry to `{ GLOBAL, CN }` with the next revision comment. The account used has write access to the `mcpp-res` organization; writes are rehearsed with `gitany mirror --dry-run` first.
 
 A standalone library is maintained in its own repository, `mcpplibs/<lib>-m`, by that repository's maintainers; the rest of this
 page is about the built-in libraries.

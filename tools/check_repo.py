@@ -396,6 +396,41 @@ def check_pin(name: str, entry: dict, pinned: object) -> None:
                   f"the catalog lists {entry.get('version')!r}")
 
 
+def check_patch_edges(feature: str, owner: str, table: dict, modules: list[str]) -> None:
+    """A dependency edge may carry `patches` and `patch_root` (mcpp 2026.11+): its files live
+    under the module's own patches/ directory, named relative to the root manifest."""
+    for key, value in dependency_keys(table).items():
+        if not isinstance(value, dict) or not ({"patches", "patch_root"} & value.keys()):
+            continue
+        where = f"mcpp.toml: [feature-deps.{feature}] {key}"
+        if "patch_root" in value and "patches" not in value:
+            error(f"{where}: patch_root without patches")
+        patches = value.get("patches")
+        if patches is not None:
+            if not isinstance(patches, list) or not patches or not all(isinstance(p, str) and p for p in patches):
+                error(f"{where}: patches must be a non-empty array of paths")
+            else:
+                for patch in patches:
+                    path = Path(patch)
+                    if path.is_absolute():
+                        error(f"{where}: patch {patch!r} must be relative to the root manifest")
+                        continue
+                    resolved = (ROOT / path).resolve()
+                    try:
+                        inside = resolved.relative_to(ROOT.resolve()).as_posix()
+                    except ValueError:
+                        error(f"{where}: patch {patch!r} leaves the repository")
+                        continue
+                    if not inside.startswith(f"modules/{owner}/patches/"):
+                        error(f"{where}: patch {patch!r} must be under modules/{owner}/patches/")
+                    if not resolved.is_file():
+                        error(f"{where}: patch {patch!r} does not exist")
+        root = value.get("patch_root")
+        if root is not None:
+            if not isinstance(root, str) or not root or Path(root).is_absolute() or ".." in Path(root).parts:
+                error(f"{where}: patch_root must be a relative directory inside the package source")
+
+
 def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
     """modules/<lib>/ by kind:
 
@@ -448,6 +483,7 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
         for pattern in (body.get("sources", []) if isinstance(body, dict) else []):
             if not pattern.startswith(f"modules/{owner}/"):
                 error(f"mcpp.toml: feature {feature!r} takes sources outside modules/{owner}/: {pattern}")
+        check_patch_edges(feature, owner, feature_deps.get(feature, {}), modules)
     for name, entry in libraries.items():
         if entry.get("kind") == "builtin" and name not in modules:
             error(f"catalog.toml: {name!r} is built in but modules/{name}/ does not exist")
