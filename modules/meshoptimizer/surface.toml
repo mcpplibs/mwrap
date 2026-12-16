@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check meshoptimizer): the public header of the archive that
+# upstreams/meshoptimizer/upstream.toml records. The C preprocessor sees the C part; the three
+# names the header adds under __cplusplus (the meshopt_Allocator class and the two inline
+# quantizers) are exported too and listed under extra.
+headers  = ["meshoptimizer-1.3/src/meshoptimizer.h"]
+include  = ["meshoptimizer-1.3/src"]
+prefixes = ["meshopt_", "MESHOPTIMIZER_"]
+extra    = ["meshopt_Allocator", "meshopt_quantizeSnorm", "meshopt_quantizeUnorm"]
+
+[skip]
+MESHOPTIMIZER_EXPERIMENTAL = "declaration macro (MESHOPTIMIZER_API under another name), not an interface"

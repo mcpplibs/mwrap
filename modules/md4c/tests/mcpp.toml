@@ -1,0 +1,18 @@
+# The tests of md4c, migrated from mcpplibs/md4c-m at mwrap-0.5.3.1: a consumer of the collection, by path.
+[package]
+name    = "md4c-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["md4c"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

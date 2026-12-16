@@ -164,7 +164,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-56 libraries in 17 categories: 36 built in, 20 in repositories of their own (the complex ones); 38 are features of the collection so far. A module links to its code.
+56 libraries in 17 categories: 42 built in, 14 in repositories of their own (the complex ones); 44 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -246,12 +246,12 @@ flowchart LR
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
-| Animation Compression Library |  | Animation clip compression | [`import mcpplibs.mwrap.acl;`](https://github.com/mcpplibs/acl-m) | [2.1.0](https://github.com/nfrechette/acl) |
+| Animation Compression Library | `acl` | Animation clip compression | [`import mcpplibs.mwrap.acl;`](modules/acl/src/acl.cppm) | [2.1.0](https://github.com/nfrechette/acl) |
 | Box2D | `box2d` | 2D rigid-body physics | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
-| cgltf |  | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](https://github.com/mcpplibs/cgltf-m) | [1.15](https://github.com/jkuhlmann/cgltf) |
+| cgltf | `cgltf` | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](modules/cgltf/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
 | Jolt Physics |  | Multithreaded 3D rigid-body physics | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
-| Manifold |  | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m) | [3.5.5](https://github.com/elalish/manifold) |
-| meshoptimizer |  | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m) | [1.3](https://github.com/zeux/meshoptimizer) |
+| Manifold | `manifold` | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](modules/manifold/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
+| meshoptimizer | `meshoptimizer` | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](modules/meshoptimizer/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
 | Recast & Detour |  | Navigation meshes and pathfinding | [`import mcpplibs.mwrap.recastnavigation;`](https://github.com/mcpplibs/recastnavigation-m) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
 | TinyGLTF | `tinygltf` | C11 glTF 2.0 loader and writer with arena allocation and strict validation | [`import mcpplibs.mwrap.tinygltf;`](modules/tinygltf/src/tinygltf.cppm) | [3.1.0](https://github.com/syoyo/tinygltf) |
 
@@ -275,7 +275,7 @@ flowchart LR
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
-| Basis Universal |  | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](https://github.com/mcpplibs/basis-universal-m) | [2.50](https://github.com/BinomialLLC/basis_universal) |
+| Basis Universal | `basis_universal` | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
 | libjpeg-turbo |  | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libwebp | `libwebp` | Encoding and decoding WebP images | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
@@ -327,7 +327,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | cJSON | `cjson` | An ultralightweight JSON parser and printer | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
-| MD4C |  | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](https://github.com/mcpplibs/md4c-m) | [0.5.3](https://github.com/mity/md4c) |
+| MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 
 </details>
 

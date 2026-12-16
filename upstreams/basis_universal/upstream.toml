@@ -1,0 +1,35 @@
+# Where modules/basis_universal comes from. Migrated from mcpplibs/basis-universal-m at mwrap-2.50.1; tools/check_repo.py checks
+# the documents below.
+name     = "Basis Universal"
+version  = "2.50"
+license  = "Apache-2.0 AND BSD-3-Clause"
+source   = "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v2_50.tar.gz"
+sha256   = "216e49e1f4213d4bfa4afaa07527e16bac28533dddd444197d3aa19230ac130c"
+provider = "compat.basis_universal@2.50"
+migrated-from = "mcpplibs/basis-universal-m@mwrap-2.50.1"
+note     = "Only the transcoder (transcoder/) and the Zstandard decoder upstream ships beside it (zstd/zstddeclib.c with zstd.h, zstd_errors.h and its LICENSE), with the README, LICENSE and NOTICE. The package builds compat.zstd 1.5.7 instead of compiling zstddeclib.c, so linking basis_universal with compat.zstd has one set of ZSTD symbols. Not vendored: the encoder (encoder/), the whole of Zstandard in one file (zstd/zstd.c: the encoder's), the command line tool, the C, Python and WebAssembly bindings, the WebGL and shader samples, the test files (three small KTX2 files of test_files/ are in tests/data), the build scripts."
+
+[[document]]
+path   = "basis_universal/README.md"
+source = "https://github.com/BinomialLLC/basis_universal/blob/v2_50/README.md"
+sha256 = "2e1dded1105e7c26dcdb9732307b255a8a745fc79cc4381733cf8a9fdf21960c"
+
+[[document]]
+path   = "basis_universal/LICENSE"
+source = "https://github.com/BinomialLLC/basis_universal/blob/v2_50/LICENSE"
+sha256 = "065fcf48d6af21c0b75e23be5ed5753aee75c892e1c2cf178fa6736305614a5c"
+
+[[document]]
+path   = "basis_universal/NOTICE"
+source = "https://github.com/BinomialLLC/basis_universal/blob/v2_50/NOTICE"
+sha256 = "a710c77f53231533f19fbc00e04a7109077f2dec74232b62a96f2ac1a1c04c85"
+
+[[document]]
+path   = "basis_universal/zstd/LICENSE"
+source = "https://github.com/BinomialLLC/basis_universal/blob/v2_50/zstd/LICENSE"
+sha256 = "2c1a7fa704df8f3a606f6fc010b8b5aaebf403f3aeec339a12048f1ba7331a0b"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/basis-universal-m/blob/mwrap-2.50.1/NOTICE"
+sha256 = "d05c6bf253069dec6c2fd17b7e13a4ba40cdb9ca4a1716ee42a558f7770e896f"

@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check md4c): the public headers of the archive that
+# upstreams/md4c/upstream.toml records.
+headers  = ["md4c-release-0.5.3/src/md4c.h", "md4c-release-0.5.3/src/md4c-html.h"]
+include  = ["md4c-release-0.5.3/src"]
+prefixes = ["MD_", "md_"]
+
+[skip]

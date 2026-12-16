@@ -309,11 +309,10 @@ summary    = "CommonMark and GFM Markdown parsing"
 summary_zh = "CommonMark 与 GFM Markdown 解析"
 homepage   = "https://github.com/mity/md4c"
 category   = "parsing"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.md4c"
-version    = "0.5.3.1"
+kind       = "builtin"
 upstream   = "0.5.3"
-repo       = "mcpplibs/md4c-m"
+migrated-from = "mcpplibs/md4c-m@mwrap-0.5.3.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name        = "utf8proc"
@@ -383,11 +382,10 @@ summary    = "Supercompressed GPU textures (KTX2, .basis)"
 summary_zh = "超压缩 GPU 纹理（KTX2、.basis）"
 homepage   = "https://github.com/BinomialLLC/basis_universal"
 category   = "image"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.basis_universal"
-version    = "2.50.1"
+kind       = "builtin"
 upstream   = "2.50"
-repo       = "mcpplibs/basis-universal-m"
+migrated-from = "mcpplibs/basis-universal-m@mwrap-2.50.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "opencv"
@@ -657,11 +655,10 @@ summary    = "Robust mesh Boolean operations"
 summary_zh = "稳健的网格布尔运算"
 homepage   = "https://github.com/elalish/manifold"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.manifold"
-version    = "3.5.5.1"
+kind       = "builtin"
 upstream   = "3.5.5"
-repo       = "mcpplibs/manifold-m"
+migrated-from = "mcpplibs/manifold-m@mwrap-3.5.5.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "meshoptimizer"
@@ -670,11 +667,10 @@ summary    = "Mesh optimization for GPU rendering"
 summary_zh = "面向 GPU 渲染的网格优化"
 homepage   = "https://github.com/zeux/meshoptimizer"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.meshoptimizer"
-version    = "1.3.1"
+kind       = "builtin"
 upstream   = "1.3"
-repo       = "mcpplibs/meshoptimizer-m"
+migrated-from = "mcpplibs/meshoptimizer-m@mwrap-1.3.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "cgltf"
@@ -683,11 +679,10 @@ summary    = "Single-file glTF 2.0 loading and writing"
 summary_zh = "单文件 glTF 2.0 读写"
 homepage   = "https://github.com/jkuhlmann/cgltf"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.cgltf"
-version    = "1.15"
+kind       = "builtin"
 upstream   = "1.15"
-repo       = "mcpplibs/cgltf-m"
+migrated-from = "mcpplibs/cgltf-m@mwrap-1.15"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "recastnavigation"
@@ -709,11 +704,10 @@ summary    = "Animation clip compression"
 summary_zh = "动画片段压缩"
 homepage   = "https://github.com/nfrechette/acl"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.acl"
-version    = "2.1.0"
+kind       = "builtin"
 upstream   = "2.1.0"
-repo       = "mcpplibs/acl-m"
+migrated-from = "mcpplibs/acl-m@mwrap-2.1.0"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "sdl3"

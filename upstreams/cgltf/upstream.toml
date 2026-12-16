@@ -1,0 +1,25 @@
+# Where modules/cgltf comes from. Migrated from mcpplibs/cgltf-m at mwrap-1.15; tools/check_repo.py checks
+# the documents below.
+name     = "cgltf"
+version  = "1.15"
+license  = "MIT"
+source   = "https://github.com/jkuhlmann/cgltf/archive/refs/tags/v1.15.tar.gz"
+sha256   = "84e352092e5cd6aab7f66de62ddb66beb5e6f18d412ca9d12950d7a55bfef25a"
+provider = "compat.cgltf@1.15"
+migrated-from = "mcpplibs/cgltf-m@mwrap-1.15"
+note     = "The two headers (cgltf.h, cgltf_write.h) with the README and the license; upstream's tests and fuzzing harness are not vendored."
+
+[[document]]
+path   = "cgltf/README.md"
+source = "https://github.com/jkuhlmann/cgltf/blob/v1.15/README.md"
+sha256 = "2d0c3896305afea67de1bc06a041cea4bb9adadb506bf0b3efb0222bba8ccdc9"
+
+[[document]]
+path   = "cgltf/LICENSE"
+source = "https://github.com/jkuhlmann/cgltf/blob/v1.15/LICENSE"
+sha256 = "f619925f80ef862497aaf8e8155ef218fa6a2190055129523ca3df9119a9ba95"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/cgltf-m/blob/mwrap-1.15/NOTICE"
+sha256 = "c0e3299317fb03a262d9213872d9d02b583ed156a5cc0166fafc216f96d298ae"

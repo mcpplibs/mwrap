@@ -36,6 +36,10 @@
 - 不收复杂 compat 包（vendored 源码、`build.mcpp`、补丁、再生成流水线）：对应的库仍是独立仓库。
 - 不在本文规定千库计划的候选清单与认领方式。
 
+> 规则修订见 `2026-12-17-a-tier-migration-and-cn-mirror.md` 第 1 节：允许上游归档 + `sources` globs +
+> `generated_files` 的内置描述符（可含小适配源），禁止总包 `build.mcpp`、再生成流水线与 patch 型 `install()`；
+> 上游补丁走 mcpp 依赖边 `patches`/`patch_root`，补丁文件放在模块库侧 `modules/<lib>/patches/`。
+
 ## 3. 现状与实测
 
 ### 3.1 引擎行为（mcpp 2026.12.9.1）

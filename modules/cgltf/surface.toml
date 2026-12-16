@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check cgltf): the public headers of the archive that
+# upstreams/cgltf/upstream.toml records.
+headers  = ["cgltf-1.15/cgltf.h", "cgltf-1.15/cgltf_write.h"]
+include  = ["cgltf-1.15"]
+prefixes = ["cgltf_", "CGLTF_"]
+
+[skip]

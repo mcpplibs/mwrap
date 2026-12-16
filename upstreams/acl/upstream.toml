@@ -1,0 +1,43 @@
+# Where modules/acl comes from. Migrated from mcpplibs/acl-m at mwrap-2.1.0; tools/check_repo.py checks
+# the documents below.
+name     = "Animation Compression Library"
+version  = "2.1.0"
+license  = "MIT"
+source   = "https://github.com/nfrechette/acl/archive/refs/tags/v2.1.0.tar.gz"
+sha256   = "0ac8473cd30eb768bae1ef58558e3088242d6fef81f727ce7b5ff5af9be74fce"
+provider = "compat.acl@2.1.0"
+migrated-from = "mcpplibs/acl-m@mwrap-2.1.0"
+note     = "Only the headers (ACL's includes/acl, RTM's includes/rtm) with each README and LICENSE: ACL v2.1.0 pins RTM v2.2.0 (external/rtm). Not vendored: the tests, tools, documents, test data, CMake files, and ACL's other external dependencies (catch2, sjson-cpp, the benchmark). acl/io is vendored but not part of the module (it needs sjson-cpp)."
+
+[[archive]]
+name     = "rtm"
+version  = "2.2.0"
+license  = "MIT"
+source   = "https://github.com/nfrechette/rtm/archive/refs/tags/v2.2.0.tar.gz"
+sha256   = "e627c46de1895b78eee63612ce4e5ade3af28e040edab6ec6f6521366b4e8b9b"
+provider = "compat.rtm@2.2.0"
+
+[[document]]
+path   = "acl/README.md"
+source = "https://github.com/nfrechette/acl/blob/v2.1.0/README.md"
+sha256 = "c3e51c3fdf0c13fe8db437a0bc31215d1af3b4df9d4fe1c58499271c33dfb9ec"
+
+[[document]]
+path   = "acl/LICENSE"
+source = "https://github.com/nfrechette/acl/blob/v2.1.0/LICENSE"
+sha256 = "f706403ad318029b593c6acdfc98d3ba8dbdf501e61e466bc417ed68af11599e"
+
+[[document]]
+path   = "rtm/README.md"
+source = "https://github.com/nfrechette/rtm/blob/v2.2.0/README.md"
+sha256 = "cd547868265d1ee332a6626929140e56d827b16ba90c274faac3da19d3eb1d6d"
+
+[[document]]
+path   = "rtm/LICENSE"
+source = "https://github.com/nfrechette/rtm/blob/v2.2.0/LICENSE"
+sha256 = "f436784db9587c7ce9b3453a8e95bb3d95bca31f7dc7c59f4148bfc54c0bde61"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/acl-m/blob/mwrap-2.1.0/NOTICE"
+sha256 = "67d6a9f484955b43b0c99ceea8091bd7d5d62b996a33eb5c2fd1e072af1217fa"

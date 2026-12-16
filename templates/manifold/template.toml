@@ -1,0 +1,3 @@
+[template]
+description  = "Cut a hole through a cube and measure what is left with import mcpplibs.mwrap.manifold"
+post_message = "Run `mcpp run`."

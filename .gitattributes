@@ -1,3 +1,6 @@
 # Preserve upstream document bytes and original whitespace on every platform.
 upstreams/*/** -text -whitespace
 upstreams/*/upstream.toml text whitespace
+# Patch files reach mcpp's exact patch applier from the checkout: keep their LF line endings on
+# Windows too, where a CRLF checkout would make every hunk fail against LF upstream sources.
+modules/*/patches/*.patch text eol=lf

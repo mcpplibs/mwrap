@@ -1,0 +1,25 @@
+// A cube with a round hole through it and a ball on top: three solids, two
+// booleans, and what is left measured and read back as a mesh, through
+// import mcpplibs.mwrap.manifold.
+import std;
+import mcpplibs.mwrap.manifold;
+
+using manifold::Manifold;
+using manifold::vec3;
+
+int main() {
+    const Manifold cube = Manifold::Cube(vec3(2.0), true);
+    const Manifold hole = Manifold::Cylinder(4.0, 0.5, 0.5, 48, true);
+    const Manifold ball = Manifold::Sphere(0.75, 48).Translate(vec3(0.0, 0.0, 1.0));
+    const Manifold part = (cube - hole) + ball;
+    if (part.Status() != Manifold::Error::NoError) {
+        std::println("not a solid");
+        return 1;
+    }
+    const manifold::MeshGL mesh = part.GetMeshGL();
+    const manifold::Box box = part.BoundingBox();
+    std::println("cube {:.3f} - hole + ball = {:.3f} (volume), {:.3f} (surface), genus {}", cube.Volume(), part.Volume(), part.SurfaceArea(), part.Genus());
+    std::println("{} vertices, {} triangles, from {:.2f} to {:.2f} in height", mesh.NumVert(), mesh.NumTri(), box.min.z, box.max.z);
+    std::println("cut at the middle: {} loops", part.Slice(0.0).size());
+    return 0;
+}
