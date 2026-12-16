@@ -302,6 +302,10 @@ def main() -> int:
         base["flags"] = [{"glob": f"modules/{lib}/src/**", "cxxflags": build["cxxflags"]}]
     block = [f"{lib} = {toml_value(base)}"]
     block += [f"{lib}-{f} = {toml_value(feature_body(lib, body, features))}" for f, body in features.items()]
+    if main_name:
+        if not compat.get(main_name):
+            compat[main_name] = version
+        deps.setdefault(f"compat.{main_name}", compat[main_name])
     if (module_dir / "patches").is_dir() and main_name and compat.get(main_name):
         patch_files = sorted(p.relative_to(ROOT).as_posix() for p in (module_dir / "patches").glob("*.patch"))
         if patch_files:
