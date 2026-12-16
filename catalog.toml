@@ -683,11 +683,10 @@ summary    = "Single-file glTF 2.0 loading and writing"
 summary_zh = "单文件 glTF 2.0 读写"
 homepage   = "https://github.com/jkuhlmann/cgltf"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.cgltf"
-version    = "1.15"
+kind       = "builtin"
 upstream   = "1.15"
-repo       = "mcpplibs/cgltf-m"
+migrated-from = "mcpplibs/cgltf-m@mwrap-1.15"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "recastnavigation"

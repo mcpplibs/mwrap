@@ -1,0 +1,10 @@
+cgltf-m: C++ module wrapper
+Copyright (c) 2026 mcpp-community contributors
+
+The wrapper contributions are licensed under the Apache License, Version 2.0.
+Upstream code, copied interfaces and dependencies retain their original
+licenses and copyright notices. cgltf is Copyright (c) 2018-2021 Johannes
+Kuhlmann and is distributed under the MIT license (it embeds jsmn, Copyright
+(c) 2010 Serge A. Zaitsev, MIT); its original README and license are retained
+in upstream/cgltf/, together with the two vendored headers. Provenance and
+checksums are recorded in upstream/documents.json.

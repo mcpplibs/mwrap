@@ -164,7 +164,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-56 libraries in 17 categories: 36 built in, 20 in repositories of their own (the complex ones); 38 are features of the collection so far. A module links to its code.
+56 libraries in 17 categories: 37 built in, 19 in repositories of their own (the complex ones); 39 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -248,7 +248,7 @@ flowchart LR
 |---|---|---|---|---|
 | Animation Compression Library |  | Animation clip compression | [`import mcpplibs.mwrap.acl;`](https://github.com/mcpplibs/acl-m) | [2.1.0](https://github.com/nfrechette/acl) |
 | Box2D | `box2d` | 2D rigid-body physics | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
-| cgltf |  | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](https://github.com/mcpplibs/cgltf-m) | [1.15](https://github.com/jkuhlmann/cgltf) |
+| cgltf | `cgltf` | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](modules/cgltf/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
 | Jolt Physics |  | Multithreaded 3D rigid-body physics | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
 | Manifold |  | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer |  | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m) | [1.3](https://github.com/zeux/meshoptimizer) |

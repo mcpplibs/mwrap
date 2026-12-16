@@ -155,7 +155,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 56 个库，17 个分类：内置 36 个，独立仓库 20 个（复杂的封装）；其中 38 个已是集合的 feature。模块名链接到其代码。
+共 56 个库，17 个分类：内置 37 个，独立仓库 19 个（复杂的封装）；其中 39 个已是集合的 feature。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -239,7 +239,7 @@ flowchart LR
 |---|---|---|---|---|
 | Animation Compression Library |  | 动画片段压缩 | [`import mcpplibs.mwrap.acl;`](https://github.com/mcpplibs/acl-m) | [2.1.0](https://github.com/nfrechette/acl) |
 | Box2D | `box2d` | 二维刚体物理 | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
-| cgltf |  | 单文件 glTF 2.0 读写 | [`import mcpplibs.mwrap.cgltf;`](https://github.com/mcpplibs/cgltf-m) | [1.15](https://github.com/jkuhlmann/cgltf) |
+| cgltf | `cgltf` | 单文件 glTF 2.0 读写 | [`import mcpplibs.mwrap.cgltf;`](modules/cgltf/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
 | Jolt Physics |  | 多线程三维刚体物理 | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
 | Manifold |  | 稳健的网格布尔运算 | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer |  | 面向 GPU 渲染的网格优化 | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m) | [1.3](https://github.com/zeux/meshoptimizer) |

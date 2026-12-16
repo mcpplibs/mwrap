@@ -1,0 +1,55 @@
+// A glTF document — the one below, or the file named on the command line —
+// parsed, its buffers loaded, and each mesh's primitives listed, through
+// import mcpplibs.mwrap.cgltf.
+import std;
+import mcpplibs.mwrap.cgltf;
+
+namespace {
+
+// A triangle whose buffer is in the document itself.
+constexpr std::string_view built_in = R"({
+  "asset": {"version": "2.0"},
+  "scene": 0,
+  "scenes": [{"nodes": [0]}],
+  "nodes": [{"name": "a triangle", "mesh": 0}],
+  "meshes": [{"name": "tri", "primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+  "buffers": [{"byteLength": 44, "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAABAAIAAAA="}],
+  "bufferViews": [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}],
+  "accessors": [
+    {"bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3", "min": [0, 0, 0], "max": [1, 1, 0]},
+    {"bufferView": 1, "componentType": 5123, "count": 3, "type": "SCALAR"}
+  ]
+})";
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    const cgltf_options options{};
+    cgltf_data* data = nullptr;
+    const cgltf_result parsed = argc > 1 ? cgltf_parse_file(&options, argv[1], &data) : cgltf_parse(&options, built_in.data(), built_in.size(), &data);
+    if (parsed != cgltf_result_success) {
+        std::println("not a glTF document (cgltf_result {})", static_cast<int>(parsed));
+        return 1;
+    }
+    if (cgltf_load_buffers(&options, data, argc > 1 ? argv[1] : nullptr) != cgltf_result_success || cgltf_validate(data) != cgltf_result_success) {
+        std::println("its buffers could not be loaded, or do not hold what its accessors say");
+        cgltf_free(data);
+        return 1;
+    }
+    std::println("glTF {}: {} scenes, {} nodes, {} meshes, {} materials", data->asset.version ? data->asset.version : "?", data->scenes_count, data->nodes_count, data->meshes_count,
+                 data->materials_count);
+    for (cgltf_size mesh = 0; mesh < data->meshes_count; ++mesh)
+        for (cgltf_size part = 0; part < data->meshes[mesh].primitives_count; ++part) {
+            const cgltf_primitive& primitive = data->meshes[mesh].primitives[part];
+            const cgltf_accessor* positions = cgltf_find_accessor(&primitive, cgltf_attribute_type_position, 0);
+            std::println("  mesh {} \"{}\" primitive {}: {} vertices, {} indices", mesh, data->meshes[mesh].name ? data->meshes[mesh].name : "", part, positions ? positions->count : 0,
+                         primitive.indices ? primitive.indices->count : 0);
+            if (positions && positions->count) {
+                std::array<cgltf_float, 3> first{};
+                cgltf_accessor_read_float(positions, 0, first.data(), 3);
+                std::println("    its first corner: ({}, {}, {})", first[0], first[1], first[2]);
+            }
+        }
+    cgltf_free(data);
+    return 0;
+}
