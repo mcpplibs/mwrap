@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check tinygltf).
+headers  = ["tinygltf-3.1.0/tiny_gltf_v3.h"]
+include  = ["tinygltf-3.1.0"]
+prefixes = ["tg3_", "TG3_", "TINYGLTF3_"]
+
+[skip]
+TINYGLTF3_ASSERT  = "build-time assertion hook of tiny_gltf_v3.c, not part of the consumer API"
+TINYGLTF3_MALLOC  = "build-time allocator hook of tiny_gltf_v3.c, not part of the consumer API"
+TINYGLTF3_REALLOC = "build-time allocator hook of tiny_gltf_v3.c, not part of the consumer API"
+TINYGLTF3_FREE    = "build-time allocator hook of tiny_gltf_v3.c, not part of the consumer API"

@@ -138,6 +138,9 @@ export import mcpplibs.mwrap.spdlog;
 #ifdef MCPP_FEATURE_GLAZE
 export import mcpplibs.mwrap.glaze;
 #endif
+#ifdef MCPP_FEATURE_TINYGLTF
+export import mcpplibs.mwrap.tinygltf;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

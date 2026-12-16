@@ -1,0 +1,3 @@
+[template]
+description  = "glTF 2.0 parsing, strict validation and GLB round-trip with import mcpplibs.mwrap.tinygltf"
+post_message = "Run `mcpp run` to parse an inline glTF 2.0 triangle, validate it strictly, and round-trip it through GLB."

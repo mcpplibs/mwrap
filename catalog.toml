@@ -836,3 +836,14 @@ category              = "rpc"
 kind                  = "builtin"
 upstream              = "9.1.0"
 associate-maintainers = ["FarnaHerry"]
+
+[[library]]
+name                  = "tinygltf"
+title                 = "TinyGLTF"
+summary               = "C11 glTF 2.0 loader and writer with arena allocation and strict validation"
+summary_zh            = "纯 C11 实现的 glTF 2.0 读写库，支持内存池分配与严格校验"
+homepage              = "https://github.com/syoyo/tinygltf"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "3.1.0"
+associate-maintainers = ["simewei"]

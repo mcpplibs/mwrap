@@ -81,6 +81,8 @@ stb         = { sources = ["modules/stb/src/*.cppm"] }
 spdlog      = { sources = ["modules/spdlog/src/*.cppm"] }
 spdlog-std-format = { implies = ["spdlog"], defines = ["SPDLOG_USE_STD_FORMAT"] }
 glaze       = { sources = ["modules/glaze/src/*.cppm"] }
+tinygltf    = { sources = ["modules/tinygltf/src/*.cppm"] }
+tinygltf-fs = { implies = ["tinygltf"], forward = ["compat.tinygltf/fs"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -200,6 +202,9 @@ compat.spdlog = "1.17.0"
 
 [feature-deps.glaze]
 compat.glaze = "9.1.0"
+
+[feature-deps.tinygltf]
+compat.tinygltf = { version = "3.1.0", default-features = false }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

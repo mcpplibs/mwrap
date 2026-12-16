@@ -164,7 +164,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-55 libraries in 17 categories: 35 built in, 20 in repositories of their own (the complex ones); 37 are features of the collection so far. A module links to its code.
+56 libraries in 17 categories: 36 built in, 20 in repositories of their own (the complex ones); 38 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -242,7 +242,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Geometry, physics and animation · 7</summary>
+<summary>Geometry, physics and animation · 8</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -253,6 +253,7 @@ flowchart LR
 | Manifold |  | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](https://github.com/mcpplibs/manifold-m) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer |  | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](https://github.com/mcpplibs/meshoptimizer-m) | [1.3](https://github.com/zeux/meshoptimizer) |
 | Recast & Detour |  | Navigation meshes and pathfinding | [`import mcpplibs.mwrap.recastnavigation;`](https://github.com/mcpplibs/recastnavigation-m) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
+| TinyGLTF | `tinygltf` | C11 glTF 2.0 loader and writer with arena allocation and strict validation | [`import mcpplibs.mwrap.tinygltf;`](modules/tinygltf/src/tinygltf.cppm) | [3.1.0](https://github.com/syoyo/tinygltf) |
 
 </details>
 
