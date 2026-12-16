@@ -37,10 +37,13 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 | 内置 | 本仓库：`modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>*` | 一个 feature：编译 `modules/<lib>/src` 的模块单元，实现是 `compat.<lib>` |
 | 独立仓库 | 自己的仓库，`mcpplibs/<lib>-m`（包 `mcpplibs.mwrap.<lib>`）或开发者的 `<owner>/<lib>-m` | 只列出（README 表格、sheet）；只有 slint 和 llamacpp 是 feature，是这条规则之前接的 |
 
-除非封装复杂，库都内置。复杂指以下任一种：vendor 了上游源码、有 `build.mcpp`（生成、适配）、有补丁或 port 层、
-需要构建期工具或插件、依赖随目标平台不同，或者规模和 feature 矩阵大到会主导集合的 CI。opencv-m 和 ffmpeg-m 是
-典型的独立仓库。独立仓库的包版本跟随上游（规范的规则）；内置库的上游版本锁定在 `upstreams/<lib>/upstream.toml`，
-随集合发版变动。
+除非封装复杂，库都内置。判据是封装的维护面，而不是某类文件是否出现：如果实现可以由 `compat.<lib>` 描述符承担
+（上游 release 归档、source globs、flags、generated files，至多一个小 install 钩子），封装本身只保留模块单元、宏映射和
+`modules/<lib>/src/` 下的小适配源码，不需要 `build.mcpp`、构建期工具或插件、大的平台矩阵，也不在封装里放改变行为的补丁，
+就不算复杂。一处小的上游兼容补丁可以放在 `modules/<lib>/patches/`，通过 mcpp 的依赖边 `patches`/`patch_root`
+（mcpp 2026.11+）挂到 feature 上。集合的 CI 成本也计入判断：构建或 feature 矩阵会主导 CI 的封装保持独立。
+opencv-m 和 ffmpeg-m 是典型的独立仓库；`jolt`、`sdl3`、`libjpeg_turbo`、`onnxruntime`、`nanobind` 按各自档位保持独立。
+独立仓库的包版本跟随上游（规范的规则）；内置库的上游版本锁定在 `upstreams/<lib>/upstream.toml`，随集合发版变动。
 
 内置库是一个 feature 加一个模块名；独立仓库的库是它自己的包，自带 sheet（`mcpp info <包> --agent-skill-doc`）。
 
@@ -50,11 +53,12 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 （[skill `mwrap-new-wrapper`](../../.agents/skills/mwrap-new-wrapper/SKILL.md) 可以让 AI 完成）。它独立维护，也可以直接提交到 mcpp-index。
 集合收下面这些库。star 数只是评审的参考，从不做检查。
 
-- **不复杂的**（`compat.<lib>` 之上的模块单元和宏映射）：在本仓库写成内置库（`tools/new_lib.py builtin`），或把已有的封装，
+- **不复杂的**（`compat.<lib>` 之上的模块单元、宏映射和小适配源码；需要一处小的上游兼容修复时，补丁放在
+  `modules/<lib>/patches/` 并挂到依赖边上）：在本仓库写成内置库（`tools/new_lib.py builtin`），或把已有的封装，
   无论是组织的还是个人的 `<owner>.mwrap.<lib>`，迁进来（`tools/migrate_repo.py`：模块名改为 `mcpplibs.mwrap.<lib>`，此后由集合维护，
   原仓库和它已发布的包不动）。
-- **复杂的**（vendor 了上游源码、有 `build.mcpp`、有补丁或 port 层、需要构建期工具或插件、依赖随目标平台不同，或者矩阵大到会主导
-  CI，任一种）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护。集合只**列出**它（README 表格、sheet）：不内置、不接成 feature、
+- **复杂的**（实现无法用 compat 描述符表达：`build.mcpp` 生成、构建期工具或插件、改变行为的 port 或补丁集、依赖随目标平台不同，
+  或者规模与 feature 矩阵会主导 CI）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护。集合只**列出**它（README 表格、sheet）：不内置、不接成 feature、
   不重导出，所以没有版本跨仓库。每个这样的仓库提供自己的 sheet（`docs/skill.md`），用 `mcpp info <包> --agent-skill-doc` 查看。
   slint 和 llamacpp 两个 feature 是这条规则之前接的，保留；不再新增。
 

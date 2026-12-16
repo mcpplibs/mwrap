@@ -43,12 +43,20 @@ templates are `templates/<lib>` and `templates/<lib>-<name>`:
 | builtin | this repository: `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>*` | a feature: compiles the units of `modules/<lib>/src` over `compat.<lib>` |
 | standalone | a repository of its own, `mcpplibs/<lib>-m` (package `mcpplibs.mwrap.<lib>`) or a developer's `<owner>/<lib>-m` | listed (README tables, the sheet); only slint and llamacpp are features, from before this rule |
 
-A library is built in unless its wrapper is complex. Complex means any of: vendored upstream
-sources, a `build.mcpp` (generation, adaptation), patches or a port layer, build-time tools or
-plugins, dependencies that differ by target, or a size and feature matrix that would dominate the
-collection's CI. opencv-m and ffmpeg-m are the typical standalone wrappers. A standalone wrapper's
-package version follows upstream (the specification's rule); a built-in library's upstream version
-is a pin in `upstreams/<lib>/upstream.toml`, moved by a collection release.
+A library is built in unless its wrapper is complex. The decision is about the wrapper's
+maintenance surface, not the presence of a file kind: a wrapper is not complex when its
+implementation can be a `compat.<lib>` descriptor (the upstream release archive, source globs,
+flags, generated files and at most a small install hook), the wrapper keeps only module units,
+macro mappings and a small adaptation source under `modules/<lib>/src/`, and it needs no
+`build.mcpp`, build-time tool or plugin, no large platform matrix and no behaviour-changing
+patches in the wrapper. A small upstream compatibility patch may live under
+`modules/<lib>/patches/` and be attached to the feature's dependency edge with mcpp's
+`patches`/`patch_root` (mcpp 2026.11+). The collection's CI cost is part of the judgement: a
+wrapper whose build or feature matrix would dominate it stays standalone. opencv-m and ffmpeg-m
+are the typical standalone wrappers; `jolt`, `sdl3`, `libjpeg_turbo`, `onnxruntime` and
+`nanobind` stay standalone at their tier. A standalone wrapper's package version follows
+upstream (the specification's rule); a built-in library's upstream version is a pin in
+`upstreams/<lib>/upstream.toml`, moved by a collection release.
 
 A built-in library is a feature and a module name. A standalone library is its own package, which ships its own sheet (`mcpp info <package> --agent-skill-doc`).
 
@@ -59,13 +67,15 @@ README, sheet and CI ([the skill `mwrap-new-wrapper`](../.agents/skills/mwrap-ne
 maintained independently and may be submitted to mcpp-index as it is. The collection is for the libraries below. Stars are a
 reference for the reviewers, never a check.
 
-- **Not complex** (module units and macro mappings over `compat.<lib>`): written here (`tools/new_lib.py builtin`), or an
-  existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`, moved in (`tools/migrate_repo.py`: the module
-  names become `mcpplibs.mwrap.<lib>`, the collection maintains it from then on, the original repository and its packages are
-  not touched).
-- **Complex** (any of: vendored sources, `build.mcpp`, patches or a port layer, build-time tools or plugins, dependencies
-  that differ by target, a matrix that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained
-  there. The collection only **lists** it (the README tables, the sheet): no built-in copy, no feature, no re-export, so no
+- **Not complex** (module units, macro mappings and small adaptation sources over `compat.<lib>`, with a
+  dependency-edge patch under `modules/<lib>/patches/` when one small upstream compatibility fix is needed):
+  written here (`tools/new_lib.py builtin`), or an existing wrapper, the organization's or a personal
+  `<owner>.mwrap.<lib>`, moved in (`tools/migrate_repo.py`: the module names become `mcpplibs.mwrap.<lib>`,
+  the collection maintains it from then on, the original repository and its packages are not touched).
+- **Complex** (the implementation cannot be a compat descriptor: `build.mcpp` generation, build-time tools or
+  plugins, a behaviour-changing port or patch set, target-dependent dependencies, or a size and feature matrix
+  that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained there. The
+  collection only **lists** it (the README tables, the sheet): no built-in copy, no feature, no re-export, so no
   version crosses repositories. Each such repository ships a sheet (`docs/skill.md`), and `mcpp info <package> --agent-skill-doc`
   prints it. Two features, slint and llamacpp, were wired before this rule and stay; no new one is.
 

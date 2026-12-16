@@ -105,6 +105,20 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
   `modules/<lib>/tests/compat/`，只依赖 `compat.<名>`，`#include` 上游头文件（描述符构建出的东西，链接并调用），
   清单里有和库自己的测试一样的 `[indices]`。
 
+内置封装可以在 `modules/<lib>/src/` 下带少量适配 C/C++ 翻译单元（列进 feature 的 `sources`），也可以把一处小的上游兼容补丁放在
+`modules/<lib>/patches/`，挂到依赖边上：
+
+```toml
+[feature-deps.acl]
+compat.acl = { version = "2.1.0",
+               patches = ["modules/acl/patches/0001-move-deprecated-attribute.patch"],
+               patch_root = "acl-2.1.0" }
+```
+
+`patch_root` 是补丁路径在 compat 源码中相对的目录；如果补丁从包根命名文件就不需要。补丁是 mcpp 对已校验源码应用的 unified diff，
+同一组字节是同一个 variant；一个程序不能同时到达打了补丁和没打补丁的 compat 包。头文件测试 `modules/<lib>/tests/compat/` 需要时
+在它自己的依赖边上声明同一个补丁。
+
 本仓库写的描述符里：`url` 只写一个字符串，即上游自己的归档（不写 `{ GLOBAL, CN }` 表：CN 镜像，即 gitcode `mcpp-res`，由维护者不定期按
 [mcpp-index 的 cn-mirror](https://github.com/mcpplibs/mcpp-index/blob/main/docs/cn-mirror.md) 添加）；不写 `extensions.autoupdate`；
 没有 tag 或 release 的上游，固定到提交归档，版本取提交日期（[详情](collection.md#没有-tag-的上游)）。
@@ -162,7 +176,7 @@ PR 更新 `tools/mwrap-compat/SYNC.toml`（哈希，以及 `hotfix = "<原因>"`
 
 ## 迁入已有的封装
 
-有自己仓库、又不复杂的封装，按某个发布 tag 迁入：
+有自己仓库、又不复杂的封装（包括曾经 vendor 了上游源码或带 port 目录的：这些变为 compat 描述符和模块侧适配源码或补丁），按某个发布 tag 迁入：
 
 ```sh
 git clone --depth 1 --branch mwrap-1.3.2.1 https://github.com/mcpplibs/zlib-m.git /tmp/zlib-m

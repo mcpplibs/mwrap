@@ -18,7 +18,10 @@
 |---|---|
 | [@Sunrisepeak](https://github.com/Sunrisepeak) | 规范、工具、CI、收录裁定、发布 |
 
-仓库维护者还做不要求开发者做的定期工作：给描述符添加 CN 镜像、查看每周全量运行失败时开出的 issue。
+仓库维护者还做不要求开发者做的定期工作：给描述符添加 CN 镜像、查看每周全量运行失败时开出的 issue。CN 镜像维护与加库、迁库分开：
+加库 PR 里描述符仍写纯上游 URL，维护者用 gitany 把同一份归档上传到 gitcode `mcpp-res`（
+`python3 tools/cn_mirror.py plan <lib>@<version>` 生成计划并校验摘要，`verify` 校验上传后的字节），然后更新该版本条目为
+`{ GLOBAL, CN }` 并递增 `revision` 写编号注释。使用的账号对 `mcpp-res` 组织有写权限；写操作先用 `gitany mirror --dry-run` 预演。
 
 独立仓库库由其仓库的维护者在 `mcpplibs/<lib>-m` 维护；本页其余部分讲内置库。
 
