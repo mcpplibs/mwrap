@@ -670,11 +670,10 @@ summary    = "Mesh optimization for GPU rendering"
 summary_zh = "面向 GPU 渲染的网格优化"
 homepage   = "https://github.com/zeux/meshoptimizer"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.meshoptimizer"
-version    = "1.3.1"
+kind       = "builtin"
 upstream   = "1.3"
-repo       = "mcpplibs/meshoptimizer-m"
+migrated-from = "mcpplibs/meshoptimizer-m@mwrap-1.3.1"
+maintainers = ["Sunrisepeak"]
 
 [[library]]
 name       = "cgltf"

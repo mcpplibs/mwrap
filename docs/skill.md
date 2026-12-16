@@ -74,7 +74,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Cryptography and hashing: `mbedtls`, `xxhash`
 - Databases: `sqlite3`
-- Geometry, physics and animation: `box2d`, `tinygltf`
+- Geometry, physics and animation: `box2d`, `meshoptimizer`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `slint`
 - Images: `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
@@ -86,7 +86,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
 - Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `spdlog-std-format`, `tinygltf-fs`
 
-In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.md4c`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.basis_universal`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.manifold`, `mcpplibs.mwrap.meshoptimizer`, `mcpplibs.mwrap.cgltf`, `mcpplibs.mwrap.recastnavigation`, `mcpplibs.mwrap.acl`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
+In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.md4c`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.basis_universal`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.manifold`, `mcpplibs.mwrap.cgltf`, `mcpplibs.mwrap.recastnavigation`, `mcpplibs.mwrap.acl`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
 
 <!-- features:end -->
 

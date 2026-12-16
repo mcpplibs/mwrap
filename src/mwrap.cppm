@@ -141,6 +141,9 @@ export import mcpplibs.mwrap.glaze;
 #ifdef MCPP_FEATURE_TINYGLTF
 export import mcpplibs.mwrap.tinygltf;
 #endif
+#ifdef MCPP_FEATURE_MESHOPTIMIZER
+export import mcpplibs.mwrap.meshoptimizer;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {
