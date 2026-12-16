@@ -4,6 +4,8 @@
 `.basis` textures into pixels or a GPU's own compressed format.
 The implementation is `compat.basis_universal@2.50`, built from the upstream release with
 `-ffp-contract=off -DBASISD_SUPPORT_ASTC_HIGHER_OPAQUE_QUALITY=1` (every format and Zstandard on).
+The Zstandard decoder is `compat.zstd` 1.5.7, the same version upstream bundles, so a program can link
+`basis_universal` and `zstd` together without duplicate ZSTD symbols.
 Upstream record: [upstreams/basis_universal](../../upstreams/basis_universal/upstream.toml).
 
 | Feature | What it adds |

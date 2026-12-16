@@ -7,7 +7,7 @@ source   = "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v2_
 sha256   = "216e49e1f4213d4bfa4afaa07527e16bac28533dddd444197d3aa19230ac130c"
 provider = "compat.basis_universal@2.50"
 migrated-from = "mcpplibs/basis-universal-m@mwrap-2.50.1"
-note     = "Only the transcoder (transcoder/) and the Zstandard decoder upstream ships beside it (zstd/zstddeclib.c with zstd.h, zstd_errors.h and its LICENSE), with the README, LICENSE and NOTICE. Not vendored: the encoder (encoder/), the whole of Zstandard in one file (zstd/zstd.c: the encoder's), the command line tool, the C, Python and WebAssembly bindings, the WebGL and shader samples, the test files (three small KTX2 files of test_files/ are in tests/data), the build scripts."
+note     = "Only the transcoder (transcoder/) and the Zstandard decoder upstream ships beside it (zstd/zstddeclib.c with zstd.h, zstd_errors.h and its LICENSE), with the README, LICENSE and NOTICE. The package builds compat.zstd 1.5.7 instead of compiling zstddeclib.c, so linking basis_universal with compat.zstd has one set of ZSTD symbols. Not vendored: the encoder (encoder/), the whole of Zstandard in one file (zstd/zstd.c: the encoder's), the command line tool, the C, Python and WebAssembly bindings, the WebGL and shader samples, the test files (three small KTX2 files of test_files/ are in tests/data), the build scripts."
 
 [[document]]
 path   = "basis_universal/README.md"

@@ -6,6 +6,8 @@
 --
 -- Built with every format, KTX2 and Zstandard on, floating-point contraction off, and the larger
 -- ASTC table for opaque blocks on everywhere so one file gives the same bytes on every target.
+-- The Zstandard decoder is compat.zstd 1.5.7 (the version upstream bundles) rather than the
+-- archive's zstddeclib.c, so linking basis_universal beside compat.zstd has one set of ZSTD symbols.
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -34,9 +36,9 @@ package = {
         import_std   = false,
         c_standard   = "c99",
         include_dirs = { "*" },
-        sources      = { "*/transcoder/basisu_transcoder.cpp", "*/zstd/zstddeclib.c" },
+        sources      = { "*/transcoder/basisu_transcoder.cpp" },
         cxxflags     = { "-ffp-contract=off", "-DBASISD_SUPPORT_ASTC_HIGHER_OPAQUE_QUALITY=1" },
         targets      = { ["basis_universal"] = { kind = "lib" } },
-        deps         = { },
+        deps         = { ["compat.zstd"] = "1.5.7" },
     },
 }
