@@ -19,6 +19,10 @@ HEADER = """
 #define LIB_VERSION 3
 #define LIB_SQUARE(x) ((x) * (x))
 #define OTHER_MACRO 1
+struct apiTag {};
+void* operator new(decltype(sizeof(0)), apiTag);
+enum apiState { API_OK, API_ERROR };
+#include "dependency.h"
 namespace lib {
 inline namespace v1 { struct widget {}; }
 class logger {};
@@ -53,6 +57,7 @@ class Declarations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.scratch = tempfile.TemporaryDirectory()
+        (Path(cls.scratch.name) / "dependency.h").write_text("void apiForeign();\n", encoding="utf-8")
         (Path(cls.scratch.name) / "lib.h").write_text(HEADER, encoding="utf-8")
         cls.names = surface.header_names(Path(cls.scratch.name), CONFIG)
 
@@ -90,6 +95,12 @@ class Declarations(unittest.TestCase):
         self.assertEqual(self.names.get("LIB_VERSION"), "macro")
         self.assertEqual(self.names.get("LIB_SQUARE"), "function-macro")
         self.assertNotIn("OTHER_MACRO", self.names)
+
+    def test_global_cpp_names_come_from_the_listed_headers(self):
+        config = dict(CONFIG, namespaces=[""], prefixes=[])
+        names = surface.header_names(Path(self.scratch.name), config)
+        self.assertEqual(set(names), {"apiTag", "apiState", "API_OK", "API_ERROR", "operator new"})
+        self.assertEqual(surface.exported_names("\n".join(surface.cxx_exports(names, {})), True), set(names))
 
     def test_the_skeleton_exports_each_namespace(self):
         text = "\n".join(surface.cxx_exports(self.names, {"lib::counter": "a reason"}))

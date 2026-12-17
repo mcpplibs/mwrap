@@ -159,6 +159,18 @@ export import mcpplibs.mwrap.basis_universal;
 #ifdef MCPP_FEATURE_ACL
 export import mcpplibs.mwrap.acl;
 #endif
+#ifdef MCPP_FEATURE_RECASTNAVIGATION
+export import mcpplibs.mwrap.recastnavigation;
+#endif
+#ifdef MCPP_FEATURE_RECASTNAVIGATION_CROWD
+export import mcpplibs.mwrap.recastnavigation.crowd;
+#endif
+#ifdef MCPP_FEATURE_RECASTNAVIGATION_TILECACHE
+export import mcpplibs.mwrap.recastnavigation.tilecache;
+#endif
+#ifdef MCPP_FEATURE_RECASTNAVIGATION_DEBUG_UTILS
+export import mcpplibs.mwrap.recastnavigation.debug_utils;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

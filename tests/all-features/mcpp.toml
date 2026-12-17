@@ -20,7 +20,8 @@ mcpplibs.mwrap = { path = "../..", features = [
     "quickjs_ng", "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "imgui",
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
     "sqlite3", "stb", "glaze", "tinygltf", "tinygltf-fs", "md4c",
-    "cgltf", "meshoptimizer", "manifold", "basis_universal", "acl"
+    "cgltf", "meshoptimizer", "manifold", "basis_universal", "acl",
+    "recastnavigation", "recastnavigation-crowd", "recastnavigation-tilecache", "recastnavigation-debug-utils"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

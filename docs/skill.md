@@ -74,7 +74,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Cryptography and hashing: `mbedtls`, `xxhash`
 - Databases: `sqlite3`
-- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `manifold`, `meshoptimizer`, `tinygltf`
+- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `manifold`, `meshoptimizer`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `slint`
 - Images: `basis_universal`, `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
@@ -84,9 +84,9 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
-- Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `spdlog-std-format`, `tinygltf-fs`
+- Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`
 
-In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.recastnavigation`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
+In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
 
 <!-- features:end -->
 
