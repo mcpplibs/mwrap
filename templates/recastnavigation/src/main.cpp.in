@@ -1,0 +1,89 @@
+// 20 米见方的地面。墙沿 x = 0 从 z = -10 延伸到 z = 6，角色需要绕过墙尾。
+import std;
+import mcpplibs.mwrap.recastnavigation;
+
+int main() {
+    constexpr float vertices[] = {
+        -10, 0, -10, -10, 0, 10, 10, 0, 10, 10, 0, -10,
+        -0.2f, 0, -10, -0.2f, 2, -10, 0.2f, 2, -10, 0.2f, 0, -10,
+        -0.2f, 0, 6, -0.2f, 2, 6, 0.2f, 2, 6, 0.2f, 0, 6
+    };
+    constexpr int triangles[] = {
+        0, 1, 2, 0, 2, 3,  5, 9, 10, 5, 10, 6,  4, 8, 9, 4, 9, 5,
+        7, 6, 10, 7, 10, 11,  8, 11, 10, 8, 10, 9
+    };
+    constexpr int vertex_count = std::size(vertices) / 3;
+    constexpr int triangle_count = std::size(triangles) / 3;
+    constexpr float cell_size = 0.2f, cell_height = 0.1f;
+    constexpr int height = 20, climb = 4, radius = 2;  // 换算成米分别是 2、0.4、0.4。
+
+    // Recast 把三角形转成高度场，再给角色留出贴墙行走的空间。
+    rcContext context;
+    float low[3], high[3];
+    int width, depth;
+    rcCalcBounds(vertices, vertex_count, low, high);
+    rcCalcGridSize(low, high, cell_size, &width, &depth);
+    rcHeightfield solid;
+    if (!rcCreateHeightfield(&context, solid, width, depth, low, high, cell_size, cell_height)) return 1;
+    unsigned char areas[triangle_count]{};
+    rcMarkWalkableTriangles(&context, 45, vertices, vertex_count, triangles, triangle_count, areas);
+    if (!rcRasterizeTriangles(&context, vertices, vertex_count, triangles, areas, triangle_count, solid, climb)) return 1;
+    rcFilterLowHangingWalkableObstacles(&context, climb, solid);
+    rcFilterLedgeSpans(&context, height, climb, solid);
+    rcFilterWalkableLowHeightSpans(&context, height, solid);
+
+    rcCompactHeightfield compact;
+    rcContourSet contours;
+    rcPolyMesh mesh;
+    if (!rcBuildCompactHeightfield(&context, height, climb, solid, compact) ||
+        !rcErodeWalkableArea(&context, radius, compact) ||
+        !rcBuildDistanceField(&context, compact) ||
+        !rcBuildRegions(&context, compact, 0, 64, 400) ||
+        !rcBuildContours(&context, compact, 1.3f, 60, contours) ||
+        !rcBuildPolyMesh(&context, contours, 6, mesh)) return 1;
+    std::fill_n(mesh.flags, mesh.npolys, 1);
+
+    // 把可走的多边形交给 Detour。
+    dtNavMeshCreateParams params{};
+    params.verts = mesh.verts;
+    params.vertCount = mesh.nverts;
+    params.polys = mesh.polys;
+    params.polyAreas = mesh.areas;
+    params.polyFlags = mesh.flags;
+    params.polyCount = mesh.npolys;
+    params.nvp = mesh.nvp;
+    params.walkableHeight = height * cell_height;
+    params.walkableRadius = radius * cell_size;
+    params.walkableClimb = climb * cell_height;
+    rcVcopy(params.bmin, mesh.bmin);
+    rcVcopy(params.bmax, mesh.bmax);
+    params.cs = cell_size;
+    params.ch = cell_height;
+    params.buildBvTree = true;
+
+    unsigned char* data = nullptr;
+    int bytes = 0;
+    if (!dtCreateNavMeshData(&params, &data, &bytes)) return 1;
+    std::unique_ptr<unsigned char, decltype(&dtFree)> storage(data, dtFree);
+    dtNavMesh navmesh;
+    dtNavMeshQuery query;
+    if (dtStatusFailed(navmesh.init(data, bytes, 0)) || dtStatusFailed(query.init(&navmesh, 2048))) return 1;
+
+    // 把起终点投到网格上，找出连通的多边形，再取路径拐点。
+    dtQueryFilter filter;
+    const float extents[] = {1, 2, 1}, from[] = {-5, 0, -5}, to[] = {5, 0, -5};
+    dtPolyRef start{}, end{}, path[256];
+    float start_at[3], end_at[3];
+    if (dtStatusFailed(query.findNearestPoly(from, extents, &filter, &start, start_at)) || !start ||
+        dtStatusFailed(query.findNearestPoly(to, extents, &filter, &end, end_at)) || !end) return 1;
+    int count = 0, corner_count = 0;
+    float corners[3 * 16];
+    if (dtStatusFailed(query.findPath(start, end, start_at, end_at, &filter, path, &count, 256)) ||
+        !count || path[count - 1] != end) return 1;
+    if (dtStatusFailed(query.findStraightPath(start_at, end_at, path, count, corners, nullptr, nullptr, &corner_count, 16))) return 1;
+
+    std::println("绕墙路径（x，z）");
+    for (int i = 0; i < corner_count; ++i)
+        std::println("  ({:.2f}, {:.2f})", corners[3 * i], corners[3 * i + 2]);
+    return corner_count >= 3 ? 0 : 1;
+}

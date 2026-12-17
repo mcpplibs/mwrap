@@ -691,11 +691,10 @@ summary    = "Navigation meshes and pathfinding"
 summary_zh = "导航网格与寻路"
 homepage   = "https://github.com/recastnavigation/recastnavigation"
 category   = "geometry"
-kind       = "standalone"
-package    = "mcpplibs.mwrap.recastnavigation"
-version    = "1.6.0.2"
+kind       = "builtin"
 upstream   = "1.6.0"
-repo       = "mcpplibs/recastnavigation-m"
+migrated-from = "mcpplibs/recastnavigation-m@mwrap-1.6.0.2"
+associate-maintainers = ["simewei"]
 
 [[library]]
 name       = "acl"

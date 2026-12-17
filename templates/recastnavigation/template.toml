@@ -1,0 +1,3 @@
+[template]
+description  = "用 Recast 生成导航网格，用 Detour 找到绕过墙壁的路径。"
+post_message = "运行 `mcpp run` 查看路径拐点。"

@@ -20,7 +20,7 @@ by Clang's AST, the macros by its preprocessor):
 
     lang               = "c++"
     std                = "c++23"                  # the default of a C++ library
-    namespaces         = ["spdlog"]               # declarations of these namespaces and theirs
+    namespaces         = ["spdlog"]               # use "" for global declarations in the listed headers
     exclude-namespaces = ["spdlog::details"]      # inside them, what is not interface
     prefixes           = ["SPDLOG_"]              # macros only
 
@@ -276,7 +276,7 @@ def walk_namespace(node: dict, scope: list[str], config: dict, names: dict[str, 
 
     def add(name: str, kind: str) -> None:
         if name and inside(here, roots):
-            names.setdefault(f"{here}::{name}", kind)
+            names.setdefault("::".join([*scope, name]), kind)
 
     for child in node.get("inner", []):
         kind, name = child.get("kind"), child.get("name", "")
@@ -322,8 +322,19 @@ def cxx_declarations(archive: Path, config: dict) -> dict[str, str]:
             if index >= len(text):
                 break
             node, index = decoder.raw_decode(text, index)
-            # a nested match (`top::detail::x`) is also printed on its own: only the namespace itself is walked
-            if node.get("kind") == "NamespaceDecl" and node.get("name") == top and not node.get("isImplicit"):
+            if not top and node.get("kind") == "TranslationUnitDecl":
+                # Clang omits a repeated filename. Keep globals of the public headers, excluding system includes.
+                headers = {(archive / h).as_posix() for h in config["headers"]}
+                file = None
+                members = []
+                for child in node.get("inner", []):
+                    loc = child.get("loc", {})
+                    file = loc.get("expansionLoc", loc).get("file", file)
+                    if file in headers:
+                        members.append(child)
+                walk_namespace({"inner": members}, [], config, names)
+            # A nested match (`top::detail::x`) is also printed on its own: only the namespace itself is walked.
+            elif node.get("kind") == "NamespaceDecl" and node.get("name") == top and not node.get("isImplicit"):
                 walk_namespace(node, [top], config, names)
     return names
 
@@ -380,7 +391,7 @@ def exported_names(text: str, cxx: bool) -> set[str]:
         elif word.endswith("{"):
             stack.append(word.startswith("export") or any(stack))
         elif token.group(2) and (token.group(1) or any(stack)):
-            names.add(re.sub(r"operator\s+", "operator", token.group(2)))
+            names.add(re.sub(r"operator\s+(?=[^\w\s])", "operator", token.group(2)))
     return names
 
 

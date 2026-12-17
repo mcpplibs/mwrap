@@ -89,6 +89,10 @@ meshoptimizer = { sources = ["modules/meshoptimizer/src/*.cppm"], flags = [{ glo
 manifold = { sources = ["modules/manifold/src/*.cppm"], flags = [{ glob = "modules/manifold/src/**", cxxflags = ["-DMANIFOLD_PAR=-1", "-ffp-contract=off"] }] }
 basis_universal = { sources = ["modules/basis_universal/src/*.cppm"], flags = [{ glob = "modules/basis_universal/src/**", cxxflags = ["-ffp-contract=off", "-DBASISD_SUPPORT_ASTC_HIGHER_OPAQUE_QUALITY=1"] }] }
 acl = { sources = ["modules/acl/src/*.cppm"], flags = [{ glob = "modules/acl/src/**", cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math", "-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"] }] }
+recastnavigation = { sources = ["modules/recastnavigation/src/*.cppm"] }
+recastnavigation-crowd = { sources = ["modules/recastnavigation/src/crowd/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/crowd"] }
+recastnavigation-tilecache = { sources = ["modules/recastnavigation/src/tilecache/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/tilecache"] }
+recastnavigation-debug-utils = { sources = ["modules/recastnavigation/src/debug_utils/*.cppm"], implies = ["recastnavigation-tilecache"], forward = ["compat.recastnavigation/debug-utils"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -229,6 +233,9 @@ compat.basis_universal = "2.50"
 
 [feature-deps.acl]
 compat.acl = { version = "2.1.0", patches = ["modules/acl/patches/0001-move-deprecated-attribute.patch"], patch_root = "acl-2.1.0" }
+
+[feature-deps.recastnavigation]
+compat.recastnavigation = "1.6.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

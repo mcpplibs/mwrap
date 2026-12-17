@@ -1,0 +1,39 @@
+lang = "c++"
+namespaces = [""]
+prefixes = ["rc", "dt", "RC_", "DT_", "DU_"]
+headers = [
+    "recastnavigation-1.6.0/Detour/Include/DetourAlloc.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourAssert.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourCommon.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourMath.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourNavMesh.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourNavMeshBuilder.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourNavMeshQuery.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourNode.h",
+    "recastnavigation-1.6.0/Detour/Include/DetourStatus.h",
+    "recastnavigation-1.6.0/Recast/Include/Recast.h",
+    "recastnavigation-1.6.0/Recast/Include/RecastAlloc.h",
+    "recastnavigation-1.6.0/Recast/Include/RecastAssert.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourCrowd.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourLocalBoundary.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourObstacleAvoidance.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourPathCorridor.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourPathQueue.h",
+    "recastnavigation-1.6.0/DetourCrowd/Include/DetourProximityGrid.h",
+    "recastnavigation-1.6.0/DetourTileCache/Include/DetourTileCache.h",
+    "recastnavigation-1.6.0/DetourTileCache/Include/DetourTileCacheBuilder.h",
+    "recastnavigation-1.6.0/DebugUtils/Include/DebugDraw.h",
+    "recastnavigation-1.6.0/DebugUtils/Include/DetourDebugDraw.h",
+    "recastnavigation-1.6.0/DebugUtils/Include/RecastDebugDraw.h",
+    "recastnavigation-1.6.0/DebugUtils/Include/RecastDump.h",
+]
+include = [
+    "recastnavigation-1.6.0/Recast/Include",
+    "recastnavigation-1.6.0/Detour/Include",
+    "recastnavigation-1.6.0/DetourCrowd/Include",
+    "recastnavigation-1.6.0/DetourTileCache/Include",
+    "recastnavigation-1.6.0/DebugUtils/Include",
+]
+
+[skip]
+duDebugDrawHeightfieldLayersRegions = "RecastDebugDraw.h declares this function but DebugUtils 1.6.0 has no definition"

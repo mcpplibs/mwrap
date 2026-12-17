@@ -33,6 +33,7 @@ adopted = [
     "opusfile",
     "pocketpy",
     "quickjs-ng",
+    "recastnavigation",
     "sheenbidi",
     "sqlite3",
     "spdlog",

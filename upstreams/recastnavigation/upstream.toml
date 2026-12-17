@@ -1,0 +1,22 @@
+name     = "Recast & Detour"
+version  = "1.6.0"
+license  = "Zlib"
+source   = "https://github.com/recastnavigation/recastnavigation/archive/refs/tags/v1.6.0.tar.gz"
+sha256   = "d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074"
+provider = "compat.recastnavigation@1.6.0"
+migrated-from = "mcpplibs/recastnavigation-m@mwrap-1.6.0.2"
+
+[[document]]
+path   = "recastnavigation/README.md"
+source = "https://github.com/recastnavigation/recastnavigation/blob/v1.6.0/README.md"
+sha256 = "5010e42a0023eacb8049641e471ae2cba27bf6d285c34a13e927b54ea7c5a9f2"
+
+[[document]]
+path   = "recastnavigation/License.txt"
+source = "https://github.com/recastnavigation/recastnavigation/blob/v1.6.0/License.txt"
+sha256 = "ffad87821cce7cfd3be00b63ffadd01b04e83a4c6a0bcc68f06362ffd42d705e"
+
+[[document]]
+path   = "NOTICE-wrapper"
+source = "https://github.com/mcpplibs/recastnavigation-m/blob/mwrap-1.6.0.2/NOTICE"
+sha256 = "397bbb5adfaefb7b5c2eac9a76d1b0df3dfd5f7ec6c8188e2aab5ab0cf682ec8"
