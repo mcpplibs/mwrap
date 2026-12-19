@@ -25,21 +25,36 @@
 
 | 工具 | 改动 |
 |---|---|
-| `check_repo.py` | 独立库：目录只能有 `README.md`（和可选的 `tests/`），README 要写包、仓库、feature、模块，不写版本、不留 TODO；组织的独立库必须有目录、feature 和钉住的版本；个人仓库不能有目录；`version` 对组织的独立库必填 |
-| `test_module.py` | 没有 `tests/mcpp.toml` 的独立库：建一个依赖 mwrap（路径）并打开该 feature 的消费者工程，`mcpp resolve`，找出名不对应发布的钉子；`NOT_ON` 跳过该平台没有的包（grpc 的包没有 Windows 条目） |
-| `new_lib.py standalone` | 写 README（带 TODO，`check_repo` 拒绝没补完的）、feature 和钉子，不再写会失败的测试存根；个人仓库拒绝 |
+| `check_repo.py` | 独立库：目录只能有 `README.md`（和可选的 `tests/`），README 要写包、仓库、feature、模块和每个子 feature，不写版本、不留 TODO；子 feature 只能是 `{ implies, forward }`，且不再有自己的 `[feature-deps]`；全 feature 测试把独立库的子 feature 一并排除；组织的独立库必须有目录、feature 和钉住的版本；个人仓库不能有目录；`version` 对组织的独立库必填 |
+| `test_module.py` | 没有 `tests/mcpp.toml` 的独立库：建一个依赖 mwrap（路径）并打开该 feature 和它全部子 feature 的消费者工程，`mcpp resolve`，找出名不对应发布的钉子和转发到包里没有的 feature（mcpp 只给 warning，这里算失败）；有测试工程的独立库（slint、llamacpp）也先做这一步；`NOT_ON` 跳过该平台没有的包（grpc 的包没有 Windows 条目） |
+| `new_lib.py standalone` | 写 README（带 TODO，`check_repo` 拒绝没补完的）、feature 和钉子，`--sub-feature <name>` 写子 feature，不再写会失败的测试存根；个人仓库拒绝 |
 | `gen_readme.py` | feature 列链接到 `modules/<lib>/README.md`；sheet 里分出「独立 feature」和「只列出」 |
 | `select_modules.py` | 不改：README 或钉子变化选中该库，矩阵里的 `test_module.py` 走解析 |
 
-## 3. 取舍
+## 3. 包自己的 feature、reexport（实测）
+
+- **直接 import**：打开 feature 后，程序可以直接 `import mcpplibs.mwrap.<lib>;`（只开 `libjpeg_turbo` 的程序实测，不经 umbrella、不需要 `reexport`），
+  也可以经 `import mcpplibs.mwrap;`。
+- **`reexport` 只管构建规则**：protobuf 的 `codegen` 把 `protogen` 交给使用方的 `build.mcpp`。钉子边不写 `reexport`：使用方的
+  `import protogen;` 报 `no build dependency provides it`；写 `reexport = true`：生成 `addressbook.pb`，往返序列化通过。grpc 的 `grpcgen`、slint 的规则
+  同形，也写了（构建这两条未实测）。
+- **包自己的 feature**：沿用内置库子 feature 的语义，镜像成 `<lib>-<name> = { implies = ["<lib>"], forward = ["mcpplibs.mwrap.<lib>/<name>"] }`，
+  钉子仍只有 `[feature-deps.<lib>]` 一份（实测：打开 `protobuf-gzip` 后依赖里出现 `compat.zlib`）。使用方不能在 feature 列表里写 `dep/feature`（只给 warning，不生效）；
+  自己再依赖一份包可以合并，但版本不同时被判为 `irreconcilable versions`（锁不会被悄悄绕开），要写版本号、`"mcpplibs.mwrap"` 要加引号。
+- **镜像范围**：opencv 的模块与编解码器（21 个）、protobuf 的 3 个、grpc 的 `codegen`。不镜像：llamacpp 的后端（`backend-metal` 在别的平台上 mcpp 解析时 build.mcpp 就中止；
+  vulkan 随平台与硬件）、opencv 的平台后端与 `simd`/`unifont`、`dnn-onnxruntime`（它要的 onnxruntime 与集合锁定的 `onnxruntime` 版本不同，同时打开报
+  `irreconcilable versions`）、nanobind 的 `tests`、boost 的 120 个。
+- **校验**：转发到包里没有的 feature，mcpp 只给 warning、退出码 0；`test_module.py` 把这条 warning 当失败，`check_repo` 检查子 feature 的形式和 README 是否写出它们。
+- **已知冲突**：`grpc` 与 `c_ares` 同时打开，`compat.c-ares` 报 `irreconcilable versions`（grpc-m 钉 1.34.5，集合的 `c_ares` 是 1.34.9）；要 grpc-m 发一个修订，README 写明。
+
+## 4. 取舍
 
 - **不在 CI 构建这 11 个库**：opencv、ffmpeg、boost、grpc 的构建会主导矩阵；它们的仓库自己的 CI 构建并测试。mwrap 侧保证的是：钉子指向索引里存在的发布，
   在每个平台上能解析，且 13 个 feature 同时打开能解析；umbrella 与一个独立 feature 一起构建过（libjpeg_turbo）。
-- **feature 只带包的默认 feature**：包自己的 feature（opencv 的各模块、protobuf 的 `gzip`/`upb`/`codegen`、boost 的各库）依赖这个包本身打开。
-  这与 slint、llamacpp 一致，不在 mwrap 里重复声明。
+- **`<lib>` 只带包的默认 feature**：包自己的 feature 按第 3 节的规则镜像成子 feature，不镜像的（平台后端、调优、版本对不上的、boost 的一族）依赖包本身打开。
 - **全部 feature 打开的测试（`tests/all-features`）仍不含独立库**：它们的构建太大。
 
-## 4. 未包含（另行）
+## 5. 未包含（另行）
 
 - `spec/`（与 mcpp-index 的 `docs/` 逐字节相同）里还写着集合「不接成 feature」：要在 mcpp-index 的 `docs/mwrap.md`（及 zh）改，
   再同步到这里；本 PR 不动。

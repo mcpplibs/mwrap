@@ -8,8 +8,9 @@
                        [--include DIR ...] --document PATH [--document PATH ...]
                        [--associate-maintainer LOGIN | --maintainer LOGIN]
                        [--candidate]
-    new_lib.py standalone <lib> [--title T --category C --version V --upstream U]
-                       (the options only for a wrapper the catalog does not list yet)
+    new_lib.py standalone <lib> [--title T --category C --version V --upstream U] [--sub-feature NAME ...]
+                       (the options only for a wrapper the catalog does not list yet; --sub-feature mirrors a feature of the
+                       package, `<lib>-NAME`, which implies <lib> and forwards to the package's NAME)
 
 A built-in library is wrapped here; a standalone one is a complex wrapper of its own repository
 mcpplibs/<lib>-m (vendored sources, build.mcpp, patches, build-time tools), kept there and forwarded
@@ -26,7 +27,8 @@ What it writes (it refuses to touch a library that exists):
                mcpp's dependency-edge patch fields on [feature-deps.<lib>];
 - standalone   modules/<lib>/README.md (the package, its repository, the feature; fill in what a user of the feature
                must know) and the feature `<lib> = []` with [feature-deps.<lib>] pinned to --version (or the
-               catalog's version for a wrapper it lists already); a test project is optional, by hand;
+               catalog's version for a wrapper it lists already), and a sub-feature `<lib>-NAME` for each --sub-feature;
+               a test project is optional, by hand;
 
 and for both the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry in
 catalog.toml (a standalone wrapper the catalog lists already keeps its entry; --candidate marks
@@ -106,6 +108,17 @@ def add_feature(lib: str, body: str, deps: str) -> None:
     text = text[:anchor].rstrip("\n") + f"\n\n[feature-deps.{lib}]\n{deps}\n" + text[anchor:]
     path.write_text(text, encoding="utf-8")
     print(f"added the feature {lib} to mcpp.toml")
+
+
+def add_subfeature(lib: str, package: str, name: str) -> None:
+    """`<lib>-<name>`: the package's own feature of that name, which implies the library and forwards to the package."""
+    path = ROOT / "mcpp.toml"
+    text = path.read_text(encoding="utf-8")
+    features_end = text.index("\n\n", text.index("[features]"))
+    feature = f"{lib}-{name}"
+    text = text[:features_end] + f'\n{feature} = {{ implies = ["{lib}"], forward = ["{package}/{name}"] }}' + text[features_end:]
+    path.write_text(text, encoding="utf-8")
+    print(f"added the sub-feature {feature} to mcpp.toml")
 
 
 def add_catalog(fields: dict[str, object]) -> None:
@@ -189,10 +202,10 @@ repository, [{repo}](https://github.com/{repo}), as the package `{package}`. Thi
 only forwards the dependency.
 
 - Turn it on: `features = ["{lib}"]`. The feature depends on the package at the release that `[feature-deps.{lib}]`
-  of [mcpp.toml](../../mcpp.toml) pins, so each version of the collection locks one release of it.
+  of [mcpp.toml](../../mcpp.toml) pins, so each version of the collection locks one release of it.{subfeatures}
 - Use it: `import mcpplibs.mwrap.{lib};` (`import mcpplibs.mwrap;` re-exports it while the feature is on).
-- Its documentation, tests, upstream record, own features and other releases are in the repository; a program that wants
-  another release depends on `{package}` itself.
+- Its documentation, tests, upstream record, other releases and the features of its own that the collection does not mirror are
+  in the repository; a program that wants one of those depends on `{package}` itself.
 - TODO what a user of the feature must know: a platform it lacks (then NOT_ON in tools/mwrap_repo.py), a license, a feature
   of the package that is not on by default. Name no version: the pin is the one place.
 
@@ -207,14 +220,21 @@ def standalone(lib: str, arguments: argparse.Namespace, listed: dict | None) -> 
     if repo.split("/")[0].lower() != "mcpplibs":
         raise SystemExit(f"{repo} is a developer's repository: the collection lists it (a catalog entry, no feature) and "
                          "locks the version only of a repository of mcpplibs")
+    sub_text = ""
+    if arguments.sub_feature:
+        names = ", ".join(f"`{lib}-{n}`" for n in arguments.sub_feature)
+        sub_text = (f"\n- The package's own features are the sub-features {names}: each turns on the package's feature of the\n"
+                    "  same name. TODO say what each is for.")
     write(ROOT / "modules" / lib / "README.md",
           STANDALONE_README.format(lib=lib, title=(listed or {}).get("title") or arguments.title, repo=repo,
-                                   package=f"mcpplibs.mwrap.{lib}"))
+                                   package=f"mcpplibs.mwrap.{lib}", subfeatures=sub_text))
     if re.fullmatch(r"\d+(\.\d+)*", version):
         pin = f'mcpplibs.mwrap.{lib} = "{version}"'
     else:  # mcpp --strict refuses a version string that is not a range: pin the release tag
         pin = f'mcpplibs.mwrap.{lib} = {{ git = "https://github.com/{repo}.git", tag = "mwrap-{version}" }}'
     add_feature(lib, "[]", pin)
+    for name in arguments.sub_feature:
+        add_subfeature(lib, f"mcpplibs.mwrap.{lib}", name)
     if listed is None:
         add_catalog({"name": lib, "title": arguments.title, "category": arguments.category, "kind": "standalone",
                      "package": f"mcpplibs.mwrap.{lib}", "version": version,
@@ -233,7 +253,7 @@ def main() -> int:
                         help="builtin: tested here before the decision to admit it (status = candidate)")
     parser.add_argument("--std", help="builtin, a C++ library: the language standard Clang reads the headers in")
     for option in ("--header", "--include", "--prefix", "--document", "--maintainer", "--associate-maintainer",
-                   "--namespace", "--exclude-namespace", "--source-file", "--patch"):
+                   "--namespace", "--exclude-namespace", "--source-file", "--patch", "--sub-feature"):
         parser.add_argument(option, action="append", default=[])
     parser.add_argument("--patch-root", help="builtin: patch_root for the dependency edge")
     arguments = parser.parse_args()

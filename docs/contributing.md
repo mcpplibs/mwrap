@@ -249,6 +249,9 @@ with its sheet, `docs/skill.md`, and a release `mwrap-<version>` in mcpp-index. 
   `python3 tools/test_module.py <lib>`, which resolves a program that turns the feature on; a test project in `modules/<lib>/tests/`
   is optional (slint and llamacpp have one that builds a program). The feature only forwards the dependency, so a new
   release of the repository is a pull request that moves the pin and the catalog's `version`.
+  A feature of the package itself that users ask for one by one is mirrored with `--sub-feature <name>` (the sub-feature
+  `<lib>-<name>`), a package that hands a build rule to a consumer's `build.mcpp` takes `reexport = true` on the pin, and
+  [the rules for both](collection.md#a-standalone-librarys-own-features) say what is mirrored and what is not.
 - **A developer's own repository** (`<owner>/<lib>-m`): only the catalog entry (no `version`) and `python3 tools/gen_readme.py`: the
   README tables and the sheet list it. The collection locks a version only of a repository the organization maintains.
 

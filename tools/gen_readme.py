@@ -120,7 +120,9 @@ def skill_block(catalog: dict, features: set[str]) -> str:
                   "dependency, at the release this version of the collection locks): "
                   + ", ".join(f"`{e['name']}`" for e in sorted(standalone, key=lambda e: e["name"])) + ". "
                   "`mcpp info <package> --agent-skill-doc` prints a package's own sheet and how to use it; the package is "
-                  "`mcpplibs.mwrap.<feature>`, and a program that wants another release depends on it directly."]
+                  "`mcpplibs.mwrap.<feature>`. A feature of the package itself that the collection mirrors is the sub-feature `<feature>-<name>` "
+                  "(in the list above, and in modules/<feature>/README.md); a program that wants another release, or a feature "
+                  "that is not mirrored, depends on the package directly."]
     waiting = [e for e in libraries if e["name"] not in features]
     if waiting:
         lines += ["", "Listed, not features (a developer's own repository, which the collection does not lock): depend on the "

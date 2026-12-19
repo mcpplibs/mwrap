@@ -10,7 +10,8 @@
   deployed beside programs (runtime.deploy);
 - a standalone library is a repository <owner>/<...>-m; one of the mcpplibs organization is a feature of the
   collection, which pins the package version the catalog lists (or that version's release tag), and
-  the repository of a developer is listed only;
+  the repository of a developer is listed only; a feature of such a package that the collection mirrors is
+  the sub-feature `<lib>-<name>`, which implies `<lib>` and forwards to the package's `<name>` and nothing else;
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
   the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
@@ -125,7 +126,9 @@ def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
         return
     dependency = load_toml(path).get("dependencies", {}).get("mcpplibs", {}).get("mwrap", {})
     on = set(dependency.get("features", [])) if isinstance(dependency, dict) else set()
-    standalone = {name for name, entry in libraries.items() if entry["kind"] == "standalone"}
+    modules = module_names()
+    standalone = {f for f in manifest.get("features", {})
+                  if libraries.get(feature_module(f, modules) or "", {}).get("kind") == "standalone"}
     wanted = {f for f in manifest.get("features", {}) if f != "default" and f not in standalone} - set(ALL_FEATURES_EXCLUDED)
     if on != wanted:
         error("tests/all-features: features differ from mcpp.toml's built-in ones "
@@ -470,10 +473,10 @@ def is_ours(entry: dict) -> bool:
     return entry.get("repo", "").split("/")[0].lower() == "mcpplibs"
 
 
-def standalone_readme_problems(name: str, entry: dict, text: str) -> list[str]:
+def standalone_readme_problems(name: str, entry: dict, text: str, subfeatures: tuple[str, ...] = ()) -> list[str]:
     """The README of a standalone feature says what a reader of the collection needs and nothing the repository owns: the
-    package and its repository, and the feature. It names no version (the pin of mcpp.toml is the one place: a copy
-    here is a second one to forget)."""
+    package and its repository, the feature and the sub-features that mirror the package's own (each by name: this is where
+    a reader finds them). It names no version (the pin of mcpp.toml is the one place: a copy here is a second one to forget)."""
     problems = []
     if "TODO" in text:
         problems.append("is not finished (a TODO is left: what the library is, what a user of the feature must know)")
@@ -485,9 +488,27 @@ def standalone_readme_problems(name: str, entry: dict, text: str) -> list[str]:
                          (f"`import mcpplibs.mwrap.{name};`", "the module, as a consumer imports it")):
         if what and needle not in text:
             problems.append(f"{needle} is missing ({what})")
+    for feature in subfeatures:
+        if f"`{feature}`" not in text:
+            problems.append(f"`{feature}` is missing (a sub-feature the README names, as the package's feature "
+                            f"`{feature.removeprefix(name + '-')}`)")
     version = entry.get("version")
     if version and re.search(rf"(?<!\w)(?<!\d\.){re.escape(version)}(?!\w)(?!\.\d)", text):
         problems.append(f"names the version {version}: the pin of mcpp.toml and the catalog say which release this is")
+    return problems
+
+
+def subfeature_problems(lib: str, entry: dict, feature: str, body: object, deps: object) -> list[str]:
+    """A feature `<lib>-<name>` of a standalone library mirrors the package's feature `<name>`: it implies `<lib>` and forwards
+    to `<package>/<name>`, and nothing else, so the pin stays once, in [feature-deps.<lib>], and cannot disagree with itself."""
+    name = feature.removeprefix(lib + "-")
+    wanted = {"implies": [lib], "forward": [f"{entry.get('package')}/{name}"]}
+    problems = []
+    if body != wanted:
+        problems.append(f'a sub-feature of the standalone library {lib!r} is `{{ implies = ["{lib}"], '
+                        f'forward = ["{entry.get("package")}/{name}"] }}`, and nothing else')
+    if deps:
+        problems.append(f"[feature-deps.{feature}]: the package is pinned once, by [feature-deps.{lib}]")
     return problems
 
 
@@ -547,7 +568,8 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
             if not readme.is_file():
                 error(f"{where}/README.md is missing (what the library is, its package and repository)")
             else:
-                for problem in standalone_readme_problems(name, entry, readme.read_text(encoding="utf-8")):
+                mirrored = tuple(sorted(f for f in features if f != name and feature_module(f, modules) == name))
+                for problem in standalone_readme_problems(name, entry, readme.read_text(encoding="utf-8"), mirrored):
                     error(f"{where}/README.md: {problem}")
             check_pin(name, entry, deps.get(entry.get("package", "")))
     for feature, body in features.items():
@@ -558,6 +580,10 @@ def check_modules(manifest: dict, libraries: dict[str, dict]) -> None:
         for pattern in (body.get("sources", []) if isinstance(body, dict) else []):
             if not pattern.startswith(f"modules/{owner}/"):
                 error(f"mcpp.toml: feature {feature!r} takes sources outside modules/{owner}/: {pattern}")
+        mirrored_entry = libraries.get(owner, {})
+        if feature != owner and mirrored_entry.get("kind") == "standalone":
+            for problem in subfeature_problems(owner, mirrored_entry, feature, body, feature_deps.get(feature)):
+                error(f"mcpp.toml: feature {feature!r}: {problem}")
         check_patch_edges(feature, owner, feature_deps.get(feature, {}), modules)
     for name, entry in libraries.items():
         if entry.get("kind") == "builtin" and name not in modules:

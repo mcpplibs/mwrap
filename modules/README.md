@@ -8,10 +8,11 @@ library comes from (the entry's `kind`):
 | Kind | `modules/<lib>/` | Root manifest |
 |---|---|---|
 | builtin | `src/<lib>.cppm` and the other units, `tests/`, `README.md`, `surface.toml` (the export audit; a migrated library gets one); the upstream record in [`upstreams/<lib>/`](../upstreams/README.md), the macros that stay macros in `include/mwrap/<lib>/`, the templates in `templates/<lib>[-<name>]/` | `<lib> = { sources = ["modules/<lib>/src/*.cppm", ...] }`, `[feature-deps.<lib>] compat.<lib> = "<version>"`; the documents are deployed by the glob `upstreams/*/**` |
-| standalone | `README.md` (what it is, the package, the repository, anything a user of the feature must know); `tests/` only when the collection builds a program with the feature (slint, llamacpp) | `<lib> = []`, `[feature-deps.<lib>] mcpplibs.mwrap.<lib> = "<version>"` (or the `mwrap-<version>` tag by `git`), the release the collection locks |
+| standalone | `README.md` (what it is, the package, the repository, its sub-features, anything a user of the feature must know); `tests/` only when the collection builds a program with the feature (slint, llamacpp) | `<lib> = []`, `[feature-deps.<lib>] mcpplibs.mwrap.<lib> = "<version>"` (or the `mwrap-<version>` tag by `git`; `reexport = true` when the package hands a build rule to a consumer), the release the collection locks; a mirrored feature of the package, `<lib>-<name> = { implies = ["<lib>"], forward = ["mcpplibs.mwrap.<lib>/<name>"] }` |
 
 A standalone library is a complex wrapper of its own repository under the organization,
-`mcpplibs/<lib>-m`, kept there: the directory holds no source, and the feature only forwards the package. Everything
+`mcpplibs/<lib>-m`, kept there: the directory holds no source, and the feature only forwards the package; [which of the
+package's own features are mirrored](../docs/collection.md#a-standalone-librarys-own-features) is one rule for all. Everything
 else is built in. A developer's own `<owner>/<lib>-m` has no directory: the catalog lists it.
 
 A sub-feature of a library is `<lib>-<name>` and takes its units from a subdirectory of

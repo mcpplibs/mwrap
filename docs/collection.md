@@ -65,6 +65,32 @@ and nothing else, and the package ships its own sheet (`mcpp info <package> --ag
 is maintained: the collection forwards the dependency, it does not copy, build or own the code. The feature brings
 the package as its default features say; one of the package's own features is turned on by depending on the package.
 
+## A standalone library's own features
+
+A `-m` repository may have features of its own (opencv's modules, protobuf's `codegen`, llama.cpp's backends). The collection treats
+them by the rule it has for a built-in library's sub-features (`cjson-utils`, `libwebp-demux`):
+
+- `<lib>` is the package at the locked release with its **default** features. A default feature is already on, so it is not mirrored.
+- A feature `<name>` of the package that the collection mirrors is the sub-feature `<lib>-<name>`, the package's name unchanged:
+  `opencv-dnn = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/dnn"] }`. It implies `<lib>`, forwards to the package's feature
+  and has nothing else (no sources, no `[feature-deps.<lib>-<name>]`), so the package is pinned once, in `[feature-deps.<lib>]`.
+  `tools/check_repo.py` holds the form, and the library's README names each sub-feature.
+- Mirrored: the capability switches a user asks for one by one (OpenCV's modules and codecs, protobuf's `gzip`, `upb` and `codegen`).
+  Not mirrored, and reached by depending on the package itself at the locked version (the key `"mcpplibs.mwrap"` quoted; another version is
+  refused as irreconcilable): back ends chosen by platform or hardware (llama.cpp's `backend-metal` is for macOS, and mcpp stops the
+  resolve elsewhere), tuning and test-only features, a feature whose own dependencies cannot meet the collection's (opencv's
+  `dnn-onnxruntime` asks for an onnxruntime other than the `onnxruntime` feature's), and a family too large to list (Boost's 120).
+  The README says what is left out and why.
+- `reexport = true` on `[feature-deps.<lib>]` when the package hands a build rule or tool to the `build.mcpp` of whoever depends on it
+  (protobuf's `protogen`, grpc's `grpcgen`, slint's rule): without it a rule stops at the collection (measured on protobuf: a consumer's
+  `import protogen;` fails with "no build dependency provides it"; with it the generated module builds and runs). Nothing else needs it:
+  with the feature on, a program `import`s `mcpplibs.mwrap.<lib>` directly, or through `import mcpplibs.mwrap;`.
+- `tools/test_module.py <lib>` resolves a program with the feature and all its sub-features on. mcpp answers a sub-feature that forwards
+  to a feature the package lacks with a warning and exit status 0, so the tool fails on that warning.
+- A release of the package that adds, renames or drops a feature is a pull request that moves the pin and the sub-features together.
+- Two libraries that need different releases of one dependency cannot be on together (grpc's c-ares and the `c_ares` feature's): the
+  package moves to the collection's release, and until then its README says so.
+
 ## How a library joins
 
 A developer starts with a repository of their own, `<owner>/<lib>-m`, package `<owner>.mwrap.<lib>`, with the specification's layout,

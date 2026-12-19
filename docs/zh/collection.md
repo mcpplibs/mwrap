@@ -50,6 +50,27 @@ feature 依赖这个包（`[feature-deps.<lib>]` 钉一个发布），`modules/<
 包自带 sheet（`mcpp info <包> --agent-skill-doc`）。封装留在维护它的地方：集合只转发依赖，不复制、不构建、不拥有代码。
 feature 带来的是包的默认 feature；要打开包自己的某个 feature，直接依赖这个包。
 
+## 独立仓库自己的 feature
+
+`-m` 仓库自己可能有 feature（opencv 的模块、protobuf 的 `codegen`、llama.cpp 的后端）。集合用内置库子 feature（`cjson-utils`、`libwebp-demux`）
+的同一条规则处理：
+
+- `<lib>` 是锁定的发布加上包的**默认** feature。默认 feature 本来就开着，不镜像。
+- 集合镜像的包 feature `<name>` 是子 feature `<lib>-<name>`，名字不改：
+  `opencv-dnn = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/dnn"] }`。它隐含 `<lib>`，转发到包的 feature，别的什么都没有
+  （没有 sources，没有 `[feature-deps.<lib>-<name>]`），所以包只在 `[feature-deps.<lib>]` 钉一次。`tools/check_repo.py` 检查这个形式，库的 README 写出每个子 feature。
+- 镜像的是使用者逐项要的能力开关（OpenCV 的模块和编解码器，protobuf 的 `gzip`、`upb`、`codegen`）。不镜像、直接依赖包本身（锁定的版本；
+  键 `"mcpplibs.mwrap"` 加引号；版本不同会被判为无法调和）的有：按平台或硬件选择的后端（llama.cpp 的 `backend-metal` 只给 macOS，别处 mcpp 在解析时就停下）、
+  调优和仅测试的 feature、自己的依赖与集合对不上的 feature（opencv 的 `dnn-onnxruntime` 要的 onnxruntime 与 `onnxruntime` feature 锁定的不同）、
+  以及大到列不完的一族（Boost 的 120 个）。README 写明漏掉了哪些、为什么。
+- 包把构建规则或工具交给依赖它的人的 `build.mcpp` 时（protobuf 的 `protogen`、grpc 的 `grpcgen`、slint 的规则），`[feature-deps.<lib>]` 要写
+  `reexport = true`：不写，规则停在集合这一层（在 protobuf 上实测：使用方的 `import protogen;` 报 "no build dependency provides it"；写了，生成的模块能构建运行）。
+  除此之外都不需要：feature 打开后，程序可以直接 `import mcpplibs.mwrap.<lib>;`，也可以经 `import mcpplibs.mwrap;`。
+- `tools/test_module.py <lib>` 解析一个打开该 feature 和所有子 feature 的程序。子 feature 转发到包里没有的 feature 时，mcpp 只给 warning、退出码 0，
+  所以工具把这条 warning 当失败。
+- 包的新发布增加、改名或删掉 feature，就在一个 PR 里同时移动钉住的版本和子 feature。
+- 需要同一个依赖不同发布的两个库不能同时打开（grpc 的 c-ares 与 `c_ares` feature 的）：等包升到集合的发布；在那之前 README 写明。
+
 ## 库怎样加入
 
 开发者先从自己的仓库开始：`<owner>/<lib>-m`，包 `<owner>.mwrap.<lib>`，按规范的仓库布局、README、sheet 与 CI

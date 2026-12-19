@@ -204,6 +204,8 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
   钉住的版本只有一处。然后运行 `python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py` 和
   `python3 tools/test_module.py <lib>`（它解析一个打开该 feature 的程序）；`modules/<lib>/tests/` 里的测试工程可选
   （slint 和 llamacpp 有，会构建程序）。feature 只转发依赖，所以仓库发了新版，就提一个 PR 移动钉住的版本和目录的 `version`。
+  使用者逐项要的包 feature，用 `--sub-feature <name>` 镜像成子 feature `<lib>-<name>`；包把构建规则交给使用方 `build.mcpp` 的，钉子要写
+  `reexport = true`；镜像什么、不镜像什么，见[这套规则](collection.md#独立仓库自己的-feature)。
 - **开发者自己的仓库**（`<owner>/<lib>-m`）：只加目录条目（不带 `version`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet
   就会列出它。集合只锁定组织维护的仓库的版本。
 

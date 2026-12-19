@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
 from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
-                        standalone_readme_problems, workflow_jobs)
+                        standalone_readme_problems, subfeature_problems, workflow_jobs)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -154,6 +154,46 @@ class StandaloneReadme(unittest.TestCase):
         self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README + "\nIt is OpenSSL 3.5.9.\n")), 1)
         # a longer version, or another number, is not the pin
         self.assertEqual(standalone_readme_problems("openssl", OPENSSL, README + "\nOpenSSL 3.5.90 and 13.5.9.\n"), [])
+
+    def test_a_sub_feature_the_readme_does_not_name_is_refused(self):
+        self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README, ("openssl-fips",))), 1)
+        self.assertEqual(standalone_readme_problems("openssl", OPENSSL, README + "\n`openssl-fips`\n", ("openssl-fips",)), [])
+
+
+PROTOBUF = {"name": "protobuf", "kind": "standalone", "package": "mcpplibs.mwrap.protobuf"}
+MIRROR = {"implies": ["protobuf"], "forward": ["mcpplibs.mwrap.protobuf/gzip"]}
+
+
+class StandaloneSubFeature(unittest.TestCase):
+    def test_the_package_s_feature_of_that_name_is_the_whole_of_it(self):
+        self.assertEqual(subfeature_problems("protobuf", PROTOBUF, "protobuf-gzip", MIRROR, None), [])
+
+    def test_a_name_with_a_hyphen_keeps_it(self):
+        entry = {"package": "mcpplibs.mwrap.opencv"}
+        body = {"implies": ["opencv"], "forward": ["mcpplibs.mwrap.opencv/imgcodecs-jpeg"]}
+        self.assertEqual(subfeature_problems("opencv", entry, "opencv-imgcodecs-jpeg", body, None), [])
+
+    def test_it_forwards_to_the_feature_of_its_own_name_and_nothing_else(self):
+        for body in (MIRROR | {"forward": ["mcpplibs.mwrap.protobuf/upb"]},
+                     MIRROR | {"forward": ["compat.protobuf/gzip"]},
+                     MIRROR | {"implies": []},
+                     MIRROR | {"sources": ["modules/protobuf/src/*.cppm"]},
+                     MIRROR | {"defines": ["X"]},
+                     {}, []):
+            self.assertEqual(len(subfeature_problems("protobuf", PROTOBUF, "protobuf-gzip", body, None)), 1, body)
+
+    def test_the_pin_is_once(self):
+        self.assertEqual(len(subfeature_problems("protobuf", PROTOBUF, "protobuf-gzip", MIRROR,
+                                                 {"mcpplibs.mwrap.protobuf": "35.1.1"})), 1)
+
+    def test_the_manifest_of_this_repository_keeps_to_it(self):
+        from check_repo import load_toml, check_modules, errors
+        errors.clear()
+        check_modules(load_toml(ROOT / "mcpp.toml"),
+                      {e["name"]: e for e in load_toml(ROOT / "catalog.toml")["library"]})
+        self.assertEqual([e for e in errors if "sub-feature" in e], [])
+        errors.clear()
+
 
 if __name__ == "__main__":
     unittest.main()
