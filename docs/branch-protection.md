@@ -34,6 +34,22 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
 | every Monday, on `main` (a schedule) | everything; a failure opens or updates the issue labelled `weekly-run` |
+| every Sunday, on `main` (a schedule), and a change to what a listed library is built from | the libraries of [`tools/openkal_members.toml`](../tools/openkal_members.toml) on openkal, in `openkal.yml`: not a required check, see below; a failure of the Sunday run opens or updates the issue labelled `openkal-run` |
+
+### openkal
+
+[`openkal.yml`](../.github/workflows/openkal.yml) builds each listed library's own test project for `x86_64-openkal` and runs the image with `okrun`
+on an `ubuntu-24.04` runner (`mcpp test --target x86_64-openkal --platform openkal-platform@<version>`). It is **not** a required check:
+the ruleset names `CI` of `ci.yml` only, and openkal moves faster than this repository (its platform changes version every few weeks; mcpp-index
+measures it the same way, as a label and not as a condition of merging).
+
+- [`tools/openkal_members.toml`](../tools/openkal_members.toml) holds `[members]`, the libraries that pass, and `[not_yet]`, the ones that do not, each
+  with the first error it gave. `tools/check_repo.py` holds the names to the built-in libraries. A library in neither table is not measured yet; an
+  add-a-library pull request does not have to touch the file. A red run of a member is a regression of that library, of its descriptor, or of the pinned platform.
+- The platform is pinned in the workflow (`OPENKAL_PLATFORM`): the one the pinned mcpp ships names openkal 0.26.2, while mtest's `mcpplibs.os` asks for 0.27.1 or later.
+- What it covers that mcpp-index's `openkal-compat` does not: the C++23 module of each wrapper (macros, `import std` over openkal's libc++), and a descriptor of this
+  repository on the day it changes here, not at the next release sync.
+- A pull request tests the listed libraries it touches; the workflow's own files, the pins and the tools select every listed library. A manual run takes `all` or library names.
 
 The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
 
