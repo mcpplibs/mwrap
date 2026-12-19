@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
-from check_repo import discover_problems, maintainer_problems, workflow_jobs  # noqa: E402
+from check_repo import discover_problems, maintainer_problems, openkal_problems, workflow_jobs  # noqa: E402
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -85,6 +85,33 @@ class TestDiscovery(unittest.TestCase):
 
     def test_another_pattern_is_not_the_layout(self):
         self.assertEqual(len(discover_problems({"test": {"discover": ["tests/*.cpp"]}})), 1)
+
+
+class OpenkalMembers(unittest.TestCase):
+    BUILTIN = {"zlib", "lz4", "c_ares"}
+
+    def test_a_listed_library_is_fine(self):
+        data = {"members": {"zlib": "compression"}, "not_yet": {"c_ares": "-lpthread"}}
+        self.assertEqual(openkal_problems(data, self.BUILTIN), [])
+
+    def test_a_name_that_is_not_a_builtin_library_is_refused(self):
+        self.assertEqual(len(openkal_problems({"members": {"nope": "x"}}, self.BUILTIN)), 1)
+
+    def test_a_library_is_in_one_table(self):
+        data = {"members": {"zlib": "x"}, "not_yet": {"zlib": "y"}}
+        self.assertEqual(len(openkal_problems(data, self.BUILTIN)), 1)
+
+    def test_a_value_is_a_text(self):
+        self.assertEqual(len(openkal_problems({"members": {"zlib": ""}}, self.BUILTIN)), 1)
+        self.assertEqual(len(openkal_problems({"members": {"zlib": 1}}, self.BUILTIN)), 1)
+
+    def test_the_file_of_this_repository_is_well_formed(self):
+        import tomllib
+        from check_repo import load_toml
+        catalog = load_toml(ROOT / "catalog.toml")["library"]
+        builtin = {entry["name"] for entry in catalog if entry["kind"] == "builtin"}
+        data = tomllib.loads((ROOT / "tools" / "openkal_members.toml").read_text(encoding="utf-8"))
+        self.assertEqual(openkal_problems(data, builtin), [])
 
 
 if __name__ == "__main__":

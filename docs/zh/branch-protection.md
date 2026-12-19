@@ -33,6 +33,19 @@
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
 | 每周一对 `main`（定时） | 全部；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue |
+| 每周日对 `main`（定时），以及改动了某个已列出库的构建来源 | [`tools/openkal_members.toml`](../../tools/openkal_members.toml) 里的库，在 `openkal.yml` 中跑 openkal：不是必过检查，见下；周日的运行失败会开一个或更新已有的、带 `openkal-run` 标签的 issue |
+
+### openkal
+
+[`openkal.yml`](../../.github/workflows/openkal.yml) 在 `ubuntu-24.04` 上为 `x86_64-openkal` 构建每个已列出库自己的测试项目,并用 `okrun` 运行镜像
+(`mcpp test --target x86_64-openkal --platform openkal-platform@<版本>`)。它**不是**必过检查:ruleset 只要求 `ci.yml` 的 `CI`,而 openkal 比本仓库变得快
+(它的平台每隔几周换一个版本;mcpp-index 也是这样测量它的,当作一个标签,而不是合入的条件)。
+
+- [`tools/openkal_members.toml`](../../tools/openkal_members.toml) 有 `[members]`(通过的库)和 `[not_yet]`(还没通过的库,附第一条错误)。`tools/check_repo.py` 保证名字都是内置库。
+  两张表里都没有的库表示还没测量;add-a-library 的 PR 不必改这个文件。已列成员的运行变红,说明该库、它的描述符或固定的平台出现了回归。
+- 平台版本固定在工作流里(`OPENKAL_PLATFORM`):固定的 mcpp 自带的平台指向 openkal 0.26.2,而 mtest 的 `mcpplibs.os` 要求 0.27.1 及以上。
+- 它覆盖了 mcpp-index 的 `openkal-compat` 没有覆盖的:每个封装的 C++23 模块(宏、openkal 的 libc++ 上的 `import std`),以及本仓库的描述符在这里被改动的当天,而不是下一次发布同步时。
+- 一个 PR 只测它碰到的已列出的库;工作流自己的文件、固定版本和工具的改动会选中所有已列出的库。手动运行可以填 `all` 或库名。
 
 导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
 

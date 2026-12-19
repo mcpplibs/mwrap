@@ -134,6 +134,36 @@ def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
 
 
 
+def openkal_problems(data: dict, builtin: set[str]) -> list[str]:
+    """tools/openkal_members.toml: [members] and [not_yet] name built-in libraries, each in one table, each with a text."""
+    problems: list[str] = []
+    tables = {name: data.get(name, {}) for name in ("members", "not_yet")}
+    for name, table in tables.items():
+        if not isinstance(table, dict):
+            problems.append(f"tools/openkal_members.toml: [{name}] is not a table")
+            tables[name] = {}
+    for name, table in tables.items():
+        for library, text in table.items():
+            if library not in builtin:
+                problems.append(f"tools/openkal_members.toml: [{name}] names {library!r}, which is not a built-in library")
+            if not isinstance(text, str) or not text.strip():
+                problems.append(f"tools/openkal_members.toml: [{name}] {library}: the value is the reason or the description, a text")
+    for library in sorted(set(tables["members"]) & set(tables["not_yet"])):
+        problems.append(f"tools/openkal_members.toml: {library!r} is in [members] and in [not_yet]")
+    return problems
+
+
+def check_openkal(libraries: dict[str, dict]) -> None:
+    """The libraries the openkal workflow tests (.github/workflows/openkal.yml), and the ones that do not pass yet."""
+    path = ROOT / "tools" / "openkal_members.toml"
+    if not path.is_file():
+        error("tools/openkal_members.toml is missing (the libraries .github/workflows/openkal.yml tests)")
+        return
+    builtin = {name for name, entry in libraries.items() if entry["kind"] == "builtin"}
+    for problem in openkal_problems(load_toml(path), builtin):
+        error(problem)
+
+
 def check_review(catalog: dict) -> None:
     """Who reviews (docs/branch-protection.md): CODEOWNERS, the repository maintainers, the ruleset's required check."""
     import gen_codeowners
@@ -510,6 +540,7 @@ def main() -> int:
     libraries = check_catalog(load_toml(ROOT / "catalog.toml"))
     check_modules(manifest, libraries)
     check_umbrella(manifest, libraries)
+    check_openkal(libraries)
     check_review(load_toml(ROOT / "catalog.toml"))
     check_github_yaml()
     check_tests()
