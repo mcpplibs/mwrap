@@ -12,7 +12,7 @@ small adaptation source over a `compat.<lib>` package (in [mcpp/index](../mcpp/i
 with the library), with a small upstream compatibility patch under `modules/<lib>/patches/` attached to the
 feature's dependency edge (`patches`/`patch_root`, mcpp 2026.11+) when one is needed; **an existing wrapper**, the
 organization's or a personal one, brought in from its repository; **a complex library**, which stays a
-repository of its own and is only listed.
+repository of its own, listed and, when it is the organization's, forwarded as a feature.
 
 The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
 same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
@@ -235,13 +235,25 @@ what the tool reports: a test that includes a file outside `tests/` (box2d's exa
 it beside the test. examples/ and conformance/ of the repository stay there. Once the pull request
 is merged, the old repository is archived; its published packages are not touched.
 
-## A complex library: listed only
+## A complex library: kept in its repository, forwarded as a feature
 
 Create the repository under the specification first (`mcpplibs/<lib>-m`, or your own `<owner>/<lib>-m`; the skill above),
-with its sheet, `docs/skill.md`. Then add its entry to `catalog.toml` (`kind = "standalone"`, `package`, `repo`, `title`,
-`category`, `summary`, `summary_zh`, `homepage`, `upstream`) and run `python3 tools/gen_readme.py`: the README tables and the
-sheet list it. It is not built in, wired as a feature or re-exported, so no version crosses repositories. slint and llamacpp
-were wired as features before this rule (`tools/new_lib.py standalone`) and stay; no new one is.
+with its sheet, `docs/skill.md`, and a release `mwrap-<version>` in mcpp-index. It is not built in: it stays maintained there.
+
+- **Under `mcpplibs`**: `python3 tools/new_lib.py standalone <lib> --title T --category C --version V --upstream U` writes
+  `modules/<lib>/README.md`, the feature `<lib> = []`, `[feature-deps.<lib>]` pinned to release `V` (a numeric version, or the
+  `mwrap-<version>` tag of the repository by `git` when it is not numeric) and the catalog entry (`kind = "standalone"`,
+  `package`, `repo`, `version`, `title`, `category`, `summary`, `summary_zh`, `homepage`, `upstream`). Fill in the README
+  (what the library is, anything a user of the feature must know: a platform it lacks, a license); it names no version, because the
+  pin is the one place. Then `python3 tools/gen_umbrella.py`, `python3 tools/gen_readme.py` and
+  `python3 tools/test_module.py <lib>`, which resolves a program that turns the feature on; a test project in `modules/<lib>/tests/`
+  is optional (slint and llamacpp have one that builds a program). The feature only forwards the dependency, so a new
+  release of the repository is a pull request that moves the pin and the catalog's `version`.
+  A feature of the package itself that users ask for one by one is mirrored with `--sub-feature <name>` (the sub-feature
+  `<lib>-<name>`), a package that hands a build rule to a consumer's `build.mcpp` takes `reexport = true` on the pin, and
+  [the rules for both](collection.md#a-standalone-librarys-own-features) say what is mirrored and what is not.
+- **A developer's own repository** (`<owner>/<lib>-m`): only the catalog entry (no `version`) and `python3 tools/gen_readme.py`: the
+  README tables and the sheet list it. The collection locks a version only of a repository the organization maintains.
 
 ### A C++ library
 
@@ -279,8 +291,8 @@ application issue once there is a record of maintaining it and of writing about 
 ## Rules that CI holds you to
 
 - `tools/check_repo.py`: the directory, the feature, the catalog entry and the upstream record
-  agree; a standalone library is `mcpplibs/<...>-m` and is pinned at the catalog's version (or its
-  `mwrap-<version>` tag); every upstream document is deployed; a template names its library; a built-in library has a maintainer or an
+  agree; a standalone library is `<owner>/<...>-m`, and one of `mcpplibs` is a feature with a README under `modules/` and
+  is pinned at the catalog's version (or its `mwrap-<version>` tag); every upstream document is deployed; a template names its library; a built-in library has a maintainer or an
   associate maintainer, each a GitHub login in one list only; `.github/CODEOWNERS` is what the catalog's maintainers say
   (`tools/gen_codeowners.py`); the ruleset requires a check a job reports.
 - `tools/surface.py check <lib>` (CI: the libraries a change tests that have a `surface.toml`): every public name of the headers

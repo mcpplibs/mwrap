@@ -36,7 +36,11 @@ copy of the same implementation.
 - Macros: a constant becomes a `constexpr` in `<owner>::mwrap::<lib>::macros` under its own name, a computing macro a function that
   evaluates each argument once; a macro that must stay one (token pasting, stringification, loops, conditionals) is in
   `<mwrap/<lib>/macros.hpp>`, included before the import. Test the macro and its mapping separately.
-- Features: lower-case kebab-case, additive, upstream's vocabulary (`dnn`, `imgcodecs-png`, `highgui-gtk3`).
+- Features: lower-case kebab-case, additive, upstream's vocabulary (`dnn`, `imgcodecs-png`, `highgui-gtk3`). Under `mcpplibs` the
+  collection mirrors the capability switches as `<lib>-<name>` (it forwards to your feature of that name, so a rename is a breaking change
+  there), and leaves platform- or hardware-chosen back ends and tuning knobs to a direct dependency on your package. Keep a feature's own
+  dependencies on the same release of a shared package as the collection pins (two releases of one dependency cannot be on together), and
+  say in the sheet which features hand a build rule to the consumer's `build.mcpp` (`reexport = true` in your manifest).
 - Version: the upstream's, plus at most one numeric revision from 1 (`5.0.0`, `5.0.0.1`); release tag `mwrap-<version>`.
 
 ## 4. README, sheet, templates, tests

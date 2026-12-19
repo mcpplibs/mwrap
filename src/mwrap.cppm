@@ -30,6 +30,39 @@ export import mcpplibs.mwrap.slint;
 #ifdef MCPP_FEATURE_LLAMACPP
 export import mcpplibs.mwrap.llamacpp;
 #endif
+#ifdef MCPP_FEATURE_OPENSSL
+export import mcpplibs.mwrap.openssl;
+#endif
+#ifdef MCPP_FEATURE_LIBJPEG_TURBO
+export import mcpplibs.mwrap.libjpeg_turbo;
+#endif
+#ifdef MCPP_FEATURE_OPENCV
+export import mcpplibs.mwrap.opencv;
+#endif
+#ifdef MCPP_FEATURE_FFMPEG
+export import mcpplibs.mwrap.ffmpeg;
+#endif
+#ifdef MCPP_FEATURE_NANOBIND
+export import mcpplibs.mwrap.nanobind;
+#endif
+#ifdef MCPP_FEATURE_PROTOBUF
+export import mcpplibs.mwrap.protobuf;
+#endif
+#ifdef MCPP_FEATURE_GRPC
+export import mcpplibs.mwrap.grpc;
+#endif
+#ifdef MCPP_FEATURE_BOOST
+export import mcpplibs.mwrap.boost;
+#endif
+#ifdef MCPP_FEATURE_JOLT
+export import mcpplibs.mwrap.jolt;
+#endif
+#ifdef MCPP_FEATURE_SDL3
+export import mcpplibs.mwrap.sdl3;
+#endif
+#ifdef MCPP_FEATURE_ONNXRUNTIME
+export import mcpplibs.mwrap.onnxruntime;
+#endif
 #ifdef MCPP_FEATURE_ZLIB
 export import mcpplibs.mwrap.zlib;
 #endif

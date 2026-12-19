@@ -38,7 +38,12 @@ confirmation for them.
   small upstream compatibility patch goes under `modules/<lib>/patches/` and is attached to the feature's dependency edge with
   `patches`/`patch_root`), **standalone** (complex: implementation cannot be a compat descriptor — `build.mcpp` generation,
   build-time tools or plugins, behaviour-changing port or patch set, target-dependent dependencies, or a CI-dominating matrix; a
-  repository of its own, only listed by a `catalog.toml` entry + `python3 tools/gen_readme.py`), or an existing wrapper brought in
+  repository of its own, maintained there and never built in: `mcpplibs/<lib>-m` is forwarded as a feature by
+  `python3 tools/new_lib.py standalone <lib> ... [--sub-feature <name> ...]` (`modules/<lib>/README.md`, the feature, the pin of the
+  release the collection locks; the package's own features that users ask for one by one become `<lib>-<name> = { implies, forward }`
+  and nothing else, a package that hands a build rule to a consumer's `build.mcpp` takes `reexport = true` on the pin: the rule is in
+  docs/collection.md, "A standalone library's own features"; resolve with `python3 tools/test_module.py <lib>`),
+  a developer's own `<owner>/<lib>-m` is only listed by a `catalog.toml` entry + `python3 tools/gen_readme.py`), or an existing wrapper brought in
   with `tools/migrate_repo.py <lib> --clone <checkout at mwrap-<version>> --index <mcpp-index>` (`--rename
   <owner>.mwrap=mcpplibs.mwrap` for a personal one; then `migrated-from`, maintainers, templates asking for `features = ["<lib>"]`).
 - The name is the upstream's short name, `[a-z][a-z0-9_]*`, never reused. An issue first (the add-a-library form), then one pull

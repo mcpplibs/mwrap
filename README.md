@@ -20,7 +20,7 @@ Each library is one feature of one package. Turn it on and `import mcpplibs.mwra
 wrapper puts the library's own headers behind a C++23 module, and every upstream name stays, so the library's own documentation
 still applies. Nothing is on by default, and `import mcpplibs.mwrap;` brings in every library whose feature is on. Most wrappers
 are built into this repository and tested with GCC and Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) stays
-a repository of its own and is listed here.
+a repository of its own, where it is maintained, and its feature here only forwards it.
 
 ## Quick start
 
@@ -65,8 +65,11 @@ mcpp new --list-templates mcpplibs.mwrap@2026.12.18.2
 <details>
 <summary>Libraries of their own · the old packages</summary>
 
-- A complex library (opencv, ffmpeg, boost, ...) stays a repository of its own and is only listed in the tables above, with no
-  feature: `mcpp info <package> --agent-skill-doc` prints its own sheet, which says how to depend on it.
+- A complex library (opencv, ffmpeg, boost, ...) stays a repository of its own, maintained there (`mcpplibs/<lib>-m`), and is not built
+  in: its feature only forwards the package, pinned to one release by each version of the collection
+  (`features = ["opencv"]`, then `import mcpplibs.mwrap.opencv;`; [modules/opencv](modules/opencv/README.md)).
+  `mcpp info <package> --agent-skill-doc` prints its own sheet; a program that wants another release, or a feature of the
+  package itself, depends on the package directly.
 - The built-in libraries that had repositories of their own (zlib-m, lua-m, ...) moved here; their published
   packages stay installable, but a program uses the package or the feature of a library, not both.
 
@@ -164,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-57 libraries in 18 categories: 44 built in, 13 in repositories of their own (the complex ones); 46 are features of the collection so far. A module links to its code.
+57 libraries in 18 categories: 44 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -181,7 +184,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | dr_libs | `dr_libs` | Single-file decoders for WAV, FLAC and MP3 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
-| FFmpeg |  | Decoding, encoding and muxing audio and video | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
+| FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | Decoding, encoding and muxing audio and video | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
 | libvpx | `libvpx` | VP8 and VP9 video coding | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | miniaudio | `miniaudio` | Audio playback, capture and decoding in one library | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | Opus | `opus` | The Opus speech and audio codec | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
@@ -194,7 +197,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Abseil | `abseil` | Google's C++ common libraries | [`import mcpplibs.mwrap.abseil;`](modules/abseil/src/abseil.cppm) | [20250512.1](https://github.com/abseil/abseil-cpp) |
-| Boost |  | Peer-reviewed portable C++ libraries | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
+| Boost | [`boost`](modules/boost/README.md) | Peer-reviewed portable C++ libraries | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 
 </details>
@@ -217,7 +220,7 @@ flowchart LR
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
-| OpenCV |  | Computer vision and image processing | [`import mcpplibs.mwrap.opencv;`](https://github.com/mcpplibs/opencv-m) | [5.0.0](https://github.com/opencv/opencv) |
+| OpenCV | [`opencv`](modules/opencv/README.md) | Computer vision and image processing | [`import mcpplibs.mwrap.opencv;`](https://github.com/mcpplibs/opencv-m) | [5.0.0](https://github.com/opencv/opencv) |
 
 </details>
 
@@ -227,7 +230,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Mbed TLS | `mbedtls` | Compact TLS and cryptography for embedded use | [`import mcpplibs.mwrap.mbedtls;`](modules/mbedtls/src/mbedtls.cppm) | [3.6.8](https://github.com/Mbed-TLS/mbedtls) |
-| OpenSSL |  | TLS and general-purpose cryptography | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
+| OpenSSL | [`openssl`](modules/openssl/README.md) | TLS and general-purpose cryptography | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
 | xxHash | `xxhash` | Extremely fast non-cryptographic hashing | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
 
 </details>
@@ -249,7 +252,7 @@ flowchart LR
 | Animation Compression Library | `acl` | Animation clip compression | [`import mcpplibs.mwrap.acl;`](modules/acl/src/acl.cppm) | [2.1.0](https://github.com/nfrechette/acl) |
 | Box2D | `box2d` | 2D rigid-body physics | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
 | cgltf | `cgltf` | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](modules/cgltf/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
-| Jolt Physics |  | Multithreaded 3D rigid-body physics | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
+| Jolt Physics | [`jolt`](modules/jolt/README.md) | Multithreaded 3D rigid-body physics | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
 | Manifold | `manifold` | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](modules/manifold/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer | `meshoptimizer` | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](modules/meshoptimizer/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
 | Recast & Detour | `recastnavigation` | Navigation meshes and pathfinding | [`import mcpplibs.mwrap.recastnavigation;`](modules/recastnavigation/src/recastnavigation.cppm) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
@@ -265,8 +268,8 @@ flowchart LR
 | AccessKit | `accesskit` | Cross-platform UI accessibility | [`import mcpplibs.mwrap.accesskit;`](modules/accesskit/src/accesskit.cppm) | [0.23.1](https://github.com/AccessKit/accesskit-c) |
 | Dear ImGui | `imgui` | Immediate-mode GUI | [`import mcpplibs.mwrap.imgui;`](modules/imgui/src/imgui.cppm) | [1.92.8](https://github.com/ocornut/imgui) |
 | godot-cpp | `godot_cpp` | C++ bindings for Godot GDExtension | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
-| SDL 3 |  | Windows, input, audio and graphics across platforms | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
-| Slint | `slint` | Declarative native GUI toolkit | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
+| SDL 3 | [`sdl3`](modules/sdl3/README.md) | Windows, input, audio and graphics across platforms | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
+| Slint | [`slint`](modules/slint/README.md) | Declarative native GUI toolkit | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 
 </details>
 
@@ -276,7 +279,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Basis Universal | `basis_universal` | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
-| libjpeg-turbo |  | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
+| libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libwebp | `libwebp` | Encoding and decoding WebP images | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
 | stb | `stb` | Single-file image, font, Vorbis, DXT, rect-pack and noise libraries | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
@@ -289,7 +292,7 @@ flowchart LR
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
-| llama.cpp | `llamacpp` | LLM inference in C/C++ | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m) | [b10069](https://github.com/ggml-org/llama.cpp) |
+| llama.cpp | [`llamacpp`](modules/llamacpp/README.md) | LLM inference in C/C++ | [`import mcpplibs.mwrap.llamacpp;`](https://github.com/mcpplibs/llama.cpp-m) | [b10069](https://github.com/ggml-org/llama.cpp) |
 
 </details>
 
@@ -307,7 +310,7 @@ flowchart LR
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
-| ONNX Runtime |  | ONNX model inference | [`import mcpplibs.mwrap.onnxruntime;`](https://github.com/mcpplibs/onnxruntime-m) | [1.25.1](https://github.com/microsoft/onnxruntime) |
+| ONNX Runtime | [`onnxruntime`](modules/onnxruntime/README.md) | ONNX model inference | [`import mcpplibs.mwrap.onnxruntime;`](https://github.com/mcpplibs/onnxruntime-m) | [1.25.1](https://github.com/microsoft/onnxruntime) |
 
 </details>
 
@@ -346,7 +349,7 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Lua | `lua` | The embeddable Lua language | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
-| nanobind |  | Small, fast Python bindings for C++ | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m) | [3.1.0](https://github.com/wjakob/nanobind) |
+| nanobind | [`nanobind`](modules/nanobind/README.md) | Small, fast Python bindings for C++ | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m) | [3.1.0](https://github.com/wjakob/nanobind) |
 | PocketPy | `pocketpy` | A lightweight embeddable Python interpreter | [`import mcpplibs.mwrap.pocketpy;`](modules/pocketpy/src/pocketpy.cppm) | [2.2.0](https://github.com/pocketpy/pocketpy) |
 | QuickJS-ng | `quickjs_ng` | A small embeddable JavaScript engine | [`import mcpplibs.mwrap.quickjs_ng;`](modules/quickjs_ng/src/quickjs_ng.cppm) | [0.17.0](https://github.com/quickjs-ng/quickjs) |
 
@@ -358,8 +361,8 @@ flowchart LR
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Glaze | `glaze` | Fast C++23 serialization, reflection and RPC (JSON, BEVE, CBOR, MessagePack, TOML, YAML) | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
-| gRPC |  | RPC over HTTP/2 with Protocol Buffers | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
-| Protocol Buffers |  | Protocol Buffers serialization | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
+| gRPC | [`grpc`](modules/grpc/README.md) | RPC over HTTP/2 with Protocol Buffers | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
+| Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers serialization | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
 
 </details>
 
@@ -386,7 +389,7 @@ request that closes it, reviewed by hand by its author ([the rules](docs/collect
 
 - a new built-in wrapper (its `compat.<lib>` package is in [mcpp/index](mcpp/index/README.md), or is written there with it): `python3 tools/new_lib.py builtin <lib> ...`
 - an existing wrapper, the organization's or a personal `<owner>.mwrap.<lib>`: `python3 tools/migrate_repo.py <lib> ...`
-- a complex wrapper stays a repository of its own and is only listed: a `catalog.toml` entry
+- a complex wrapper stays a repository of its own (`mcpplibs/<lib>-m`) and is forwarded as a feature: `python3 tools/new_lib.py standalone <lib> ...` (a developer's own repository is only listed: a `catalog.toml` entry)
 
 The steps and the checks are in [docs/contributing.md](docs/contributing.md). Or give an agent this:
 

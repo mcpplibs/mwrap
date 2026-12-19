@@ -38,8 +38,47 @@ cjson       = { sources = ["modules/cjson/src/*.cppm"] }
 cjson-utils = { sources = ["modules/cjson/src/utils/*.cppm"], implies = ["cjson"] }
 lz4         = { sources = ["modules/lz4/src/*.cppm"] }
 utf8proc    = { sources = ["modules/utf8proc/src/*.cppm"] }
+# A standalone library (its own repository, mcpplibs/<lib>-m) has no source here: its feature only brings
+# the package, which [feature-deps.<lib>] pins to the release this version of the collection lists.
 slint       = []
 llamacpp    = []
+openssl     = []
+libjpeg_turbo = []
+opencv      = []
+ffmpeg      = []
+nanobind    = []
+protobuf    = []
+grpc        = []
+boost       = []
+jolt        = []
+sdl3        = []
+onnxruntime = []
+# A feature of a standalone package that the collection mirrors is the sub-feature `<lib>-<name>`: it implies `<lib>` and forwards to the
+# package's feature `<name>`, and nothing else; the pin stays once, in [feature-deps.<lib>] (docs/collection.md, "A standalone library's own features").
+opencv-calib = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/calib"] }
+opencv-dnn = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/dnn"] }
+opencv-features = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/features"] }
+opencv-flann = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/flann"] }
+opencv-geometry = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/geometry"] }
+opencv-highgui = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/highgui"] }
+opencv-imgcodecs = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/imgcodecs"] }
+opencv-imgproc = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/imgproc"] }
+opencv-objdetect = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/objdetect"] }
+opencv-photo = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/photo"] }
+opencv-ptcloud = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/ptcloud"] }
+opencv-stereo = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/stereo"] }
+opencv-stitching = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/stitching"] }
+opencv-video = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/video"] }
+opencv-videoio = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/videoio"] }
+opencv-all-modules = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/all-modules"] }
+opencv-imgcodecs-jpeg = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/imgcodecs-jpeg"] }
+opencv-imgcodecs-png = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/imgcodecs-png"] }
+opencv-imgcodecs-webp = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/imgcodecs-webp"] }
+opencv-videoio-ffmpeg = { implies = ["opencv"], forward = ["mcpplibs.mwrap.opencv/videoio-ffmpeg"] }
+protobuf-gzip = { implies = ["protobuf"], forward = ["mcpplibs.mwrap.protobuf/gzip"] }
+protobuf-upb = { implies = ["protobuf"], forward = ["mcpplibs.mwrap.protobuf/upb"] }
+protobuf-codegen = { implies = ["protobuf"], forward = ["mcpplibs.mwrap.protobuf/codegen"] }
+grpc-codegen = { implies = ["grpc"], forward = ["mcpplibs.mwrap.grpc/codegen"] }
 zlib = { sources = ["modules/zlib/src/*.cppm"] }
 zstd = { sources = ["modules/zstd/src/*.cppm"] }
 xz = { sources = ["modules/xz/src/*.cppm"] }
@@ -108,12 +147,50 @@ compat.lz4 = "1.10.0"
 compat.utf8proc = "2.10.0"
 
 [feature-deps.slint]
-mcpplibs.mwrap.slint = "1.19.0.3"
+# reexport: the package hands its build rule (.slint files) to the build program of whoever depends on it, and a
+# dependency of this package must pass it on (docs/collection.md).
+mcpplibs.mwrap.slint = { version = "1.19.0.3", reexport = true }
 
 [feature-deps.llamacpp]
 # Pinned by its release tag: "b10069.2" is not a numeric version, and mcpp refuses a version
 # string that is not a range under --strict.
 mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git", tag = "mwrap-b10069.2" }
+
+[feature-deps.openssl]
+mcpplibs.mwrap.openssl = "3.5.9"
+
+[feature-deps.libjpeg_turbo]
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1"
+
+[feature-deps.opencv]
+mcpplibs.mwrap.opencv = "5.0.0.1"
+
+[feature-deps.ffmpeg]
+mcpplibs.mwrap.ffmpeg = "8.1.2.1"
+
+[feature-deps.nanobind]
+mcpplibs.mwrap.nanobind = "3.1.0"
+
+[feature-deps.protobuf]
+# reexport: `codegen` hands protogen to the build.mcpp of whoever depends on the package; without it a consumer of the
+# collection cannot `import protogen;` (measured: "no build dependency provides it").
+mcpplibs.mwrap.protobuf = { version = "35.1.1", reexport = true }
+
+[feature-deps.grpc]
+# reexport: `codegen` hands grpcgen and the plugin to the build.mcpp of whoever depends on the package.
+mcpplibs.mwrap.grpc = { version = "1.83.0.1", reexport = true }
+
+[feature-deps.boost]
+mcpplibs.mwrap.boost = "1.92.0"
+
+[feature-deps.jolt]
+mcpplibs.mwrap.jolt = "5.6.0"
+
+[feature-deps.sdl3]
+mcpplibs.mwrap.sdl3 = "3.4.18.1"
+
+[feature-deps.onnxruntime]
+mcpplibs.mwrap.onnxruntime = "1.25.1.1"
 
 [feature-deps.zlib]
 compat.zlib = "1.3.2"
