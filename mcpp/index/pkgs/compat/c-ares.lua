@@ -1471,6 +1471,15 @@ package = {
             -- configure/CMake, which is the same thing this package needs.
             ldflags = { "-lpthread" },
         },
+        -- AN OK IMAGE (openkal SPEC 12) NAMES NOTHING AT ITS LINK. Its C library supplies
+        -- threads, and openkal-musl ships no libpthread archive: an ok target otherwise
+        -- reads the `linux` block above, and `-lpthread` stopped the link with
+        -- `ld.lld: unable to find library -lpthread` (every test of mcpplibs.mwrap.c_ares
+        -- on x86_64-openkal; the 91 sources and the tests had compiled). c-ares itself
+        -- needs no pthread archive here: CARES_THREADS is off in the snapshots, and none
+        -- of the built objects names a pthread_* symbol. The key is written out: a block
+        -- with no key is read as no block (compat.mimalloc does the same).
+        openkal = { ldflags = {} },
         macosx = {
             -- Frozen configure snapshot, taken verbatim from gRPC 1.83.0's
             -- third_party/cares/config_darwin/ares_config.h. gRPC pins c-ares at this
