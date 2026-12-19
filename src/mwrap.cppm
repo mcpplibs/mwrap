@@ -171,6 +171,9 @@ export import mcpplibs.mwrap.recastnavigation.tilecache;
 #ifdef MCPP_FEATURE_RECASTNAVIGATION_DEBUG_UTILS
 export import mcpplibs.mwrap.recastnavigation.debug_utils;
 #endif
+#ifdef MCPP_FEATURE_C_ARES
+export import mcpplibs.mwrap.c_ares;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

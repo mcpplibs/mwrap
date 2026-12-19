@@ -80,6 +80,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `spdlog`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
+- Networking: `c_ares`
 - Parsing and data formats: `cjson`, `md4c`
 - Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`
