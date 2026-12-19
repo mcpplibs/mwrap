@@ -155,7 +155,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 56 个库，17 个分类：内置 43 个，独立仓库 13 个（复杂的封装）；其中 45 个已是集合的 feature。模块名链接到其代码。
+共 57 个库，18 个分类：内置 44 个，独立仓库 13 个（复杂的封装）；其中 46 个已是集合的 feature。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -309,6 +309,15 @@ flowchart LR
 |---|---|---|---|---|
 | mimalloc | `mimalloc` | 紧凑高效的通用内存分配器 | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | 快速的无锁多生产者多消费者队列 | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
+
+</details>
+
+<details>
+<summary>网络 · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
 
 </details>
 

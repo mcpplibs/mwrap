@@ -5,6 +5,7 @@ adopted = [
     "accesskit",
     "box2d",
     "bzip2",
+    "c-ares",
     "cjson",
     "concurrentqueue",
     "dr_libs",

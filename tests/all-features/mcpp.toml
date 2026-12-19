@@ -21,7 +21,8 @@ mcpplibs.mwrap = { path = "../..", features = [
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",
     "sqlite3", "stb", "glaze", "tinygltf", "tinygltf-fs", "md4c",
     "cgltf", "meshoptimizer", "manifold", "basis_universal", "acl",
-    "recastnavigation", "recastnavigation-crowd", "recastnavigation-tilecache", "recastnavigation-debug-utils"
+    "recastnavigation", "recastnavigation-crowd", "recastnavigation-tilecache", "recastnavigation-debug-utils",
+    "c_ares"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

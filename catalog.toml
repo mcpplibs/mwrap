@@ -840,3 +840,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "3.1.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "c_ares"
+title                 = "c-ares"
+summary               = "Asynchronous DNS resolver: queries, DNS message parsing and building, getaddrinfo"
+summary_zh            = "异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo"
+homepage              = "https://github.com/c-ares/c-ares"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.34.9"
+associate-maintainers = ["Sunrisepeak"]

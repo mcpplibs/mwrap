@@ -164,7 +164,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-56 libraries in 17 categories: 43 built in, 13 in repositories of their own (the complex ones); 45 are features of the collection so far. A module links to its code.
+57 libraries in 18 categories: 44 built in, 13 in repositories of their own (the complex ones); 46 are features of the collection so far. A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -318,6 +318,15 @@ flowchart LR
 |---|---|---|---|---|
 | mimalloc | `mimalloc` | A compact, fast general-purpose allocator | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | A fast lock-free multi-producer multi-consumer queue | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
+
+</details>
+
+<details>
+<summary>Networking · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| c-ares | `c_ares` | Asynchronous DNS resolver: queries, DNS message parsing and building, getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
 
 </details>
 

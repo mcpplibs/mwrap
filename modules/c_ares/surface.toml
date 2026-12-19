@@ -1,0 +1,23 @@
+# The export audit (tools/surface.py check c_ares): the public API of c-ares, <ares.h> with the headers it includes
+# (ares_version.h, ares_dns_record.h), as the archive that upstreams/c_ares/upstream.toml records ships them.
+# Two installed headers are not read:
+#   ares_dns.h      "made public due to legacy projects relying on it. Please do not use the macros within this
+#                   header": 45 byte-order helper macros that upstream means to remove (DNS_HEADER_*, DNS__16BIT, ...).
+#   ares_nameser.h  a portability layer over the system's <arpa/nameser.h>: it defines the ns_*, T_*, C_* names
+#                   only where the platform has none, so its surface differs from one operating system to the next.
+#                   The modern API of ares_dns_record.h (ARES_REC_TYPE_A, ARES_CLASS_IN, ...) covers the same ground.
+# ares_build.h is the generated probe of <sys/socket.h> and friends, not an interface.
+headers  = ["c-ares-1.34.9/include/ares.h", "c-ares-1.34.9/include/ares_dns_record.h", "c-ares-1.34.9/include/ares_version.h"]
+include  = ["c-ares-1.34.9/include"]
+prefixes = ["ares", "ARES", "CARES"]
+
+[skip]
+CARES_EXTERN = "the declaration macro of every function (export visibility; CARES_STATICLIB selects it), not an interface"
+CARES_DEPRECATED = "the deprecation attribute of declarations, not an interface"
+CARES_DEPRECATED_FOR = "the deprecation attribute of declarations, not an interface"
+CARES_GCC_VERSION = "a compiler probe that picks the deprecation attribute, not an interface"
+CARES_HAVE_SYS_SELECT_H = "a probe of ares_build.h for <sys/select.h>, set on some platforms only"
+CARES_HAVE_SYS_SOCKET_H = "a probe of ares_build.h for <sys/socket.h>, set on some platforms only"
+CARES_HAVE_SYS_TYPES_H = "a probe of ares_build.h for <sys/types.h>, set on some platforms only"
+CARES_TYPEOF_ARES_SOCKLEN_T = "the spelling of the type ares_socklen_t, which is exported"
+CARES_TYPEOF_ARES_SSIZE_T = "the spelling of the type ares_ssize_t, which is exported"
