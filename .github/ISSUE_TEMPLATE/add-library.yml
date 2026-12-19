@@ -42,7 +42,7 @@ body:
       description: "Complex means vendored sources, `build.mcpp`, patches, build-time tools or target-dependent dependencies"
       options:
         - Not complex (built in, over a compat.<lib> package)
-        - Complex (a repository of its own, only listed here)
+        - Complex (a repository of its own, forwarded here as a feature, or only listed for a developer's own)
     validations:
       required: true
   - type: input

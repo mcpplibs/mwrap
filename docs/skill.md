@@ -69,25 +69,27 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
-- Audio and video: `dr_libs`, `libvpx`, `miniaudio`, `opus`
-- Base libraries and runtime: `abseil`, `libc`
+- Audio and video: `dr_libs`, `ffmpeg`, `libvpx`, `miniaudio`, `opus`
+- Base libraries and runtime: `abseil`, `boost`, `libc`
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
-- Cryptography and hashing: `mbedtls`, `xxhash`
+- Computer vision: `opencv`
+- Cryptography and hashing: `mbedtls`, `openssl`, `xxhash`
 - Databases: `sqlite3`
-- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `manifold`, `meshoptimizer`, `recastnavigation`, `tinygltf`
-- GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `slint`
-- Images: `basis_universal`, `libpng`, `libwebp`, `stb`, `wuffs`
+- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `jolt`, `manifold`, `meshoptimizer`, `recastnavigation`, `tinygltf`
+- GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`
+- Images: `basis_universal`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `spdlog`
+- Machine learning runtimes: `onnxruntime`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Networking: `c_ares`
 - Parsing and data formats: `cjson`, `md4c`
-- Scripting and language bindings: `lua`, `pocketpy`, `quickjs_ng`
-- Serialization and RPC: `glaze`
+- Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
+- Serialization and RPC: `glaze`, `grpc`, `protobuf`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
 - Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`
 
-In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: `mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: `mcpplibs.mwrap.openssl`, `mcpplibs.mwrap.libjpeg_turbo`, `mcpplibs.mwrap.opencv`, `mcpplibs.mwrap.ffmpeg`, `mcpplibs.mwrap.nanobind`, `mcpplibs.mwrap.protobuf`, `mcpplibs.mwrap.grpc`, `mcpplibs.mwrap.boost`, `mcpplibs.mwrap.jolt`, `mcpplibs.mwrap.sdl3`, `mcpplibs.mwrap.onnxruntime`.
+Standalone features (complex wrappers, each kept in a repository of its own; the feature only forwards the dependency, at the release this version of the collection locks): `boost`, `ffmpeg`, `grpc`, `jolt`, `libjpeg_turbo`, `llamacpp`, `nanobind`, `onnxruntime`, `opencv`, `openssl`, `protobuf`, `sdl3`, `slint`. `mcpp info <package> --agent-skill-doc` prints a package's own sheet and how to use it; the package is `mcpplibs.mwrap.<feature>`, and a program that wants another release depends on it directly.
 
 <!-- features:end -->
 

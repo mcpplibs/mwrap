@@ -7,10 +7,11 @@
 
 The block is a short table of the featured libraries, open, then one folded table per
 category whose summary gives the category and how many libraries it has. A row is the library,
-its feature in the collection (empty while a standalone library is not wired in), one sentence
-on what it is for, its module `import mcpplibs.mwrap.<lib>;` linked to the root module's code
-(here, or in its own repository at the listed release) and the upstream version, linked to the
-upstream project.
+its feature in the collection (a standalone library's links to its README under modules/;
+empty for a library that is no feature: a developer's own repository, which is listed only),
+one sentence on what it is for, its module `import mcpplibs.mwrap.<lib>;` linked to the root
+module's code (here, or in its own repository) and the upstream version, linked to the upstream
+project.
 """
 
 from __future__ import annotations
@@ -29,17 +30,17 @@ SKILL_END = "<!-- features:end -->"
 TEXT = {
     "en": {
         "file": "README.md",
-        "count": "{libraries} libraries in {categories} categories: {builtin} built in, {standalone} in repositories "
-                 "of their own (the complex ones); {features} are features of the collection so far. A module "
-                 "links to its code.",
+        "count": "{libraries} libraries in {categories} categories: {builtin} built in, {standalone} standalone (the "
+                 "complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the "
+                 "release this version of the collection locks). A module links to its code.",
         "head": "| Library | Feature | Description | mwrap | Upstream |",
         "summary": "summary",
         "candidate": "candidate",
     },
     "zh": {
         "file": "README.zh.md",
-        "count": "共 {libraries} 个库，{categories} 个分类：内置 {builtin} 个，独立仓库 {standalone} 个（复杂的封装）；"
-                 "其中 {features} 个已是集合的 feature。模块名链接到其代码。",
+        "count": "共 {libraries} 个库，{categories} 个分类：内置 {builtin} 个，独立仓库 {standalone} 个（复杂的封装，"
+                 "各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。",
         "head": "| 库 | feature | 简介 | mwrap | 上游 |",
         "summary": "summary_zh",
         "candidate": "候选",
@@ -59,6 +60,8 @@ def row(entry: dict, text: dict, features: set[str]) -> str:
     """Library | feature | one sentence | `import mcpplibs.mwrap.<lib>;`, linked | upstream version, linked."""
     name = entry["name"]
     feature = f"`{name}`" if name in features else ""
+    if feature and entry["kind"] == "standalone":
+        feature = f"[{feature}](modules/{name}/README.md)"
     mwrap = f"[`import {entry.get('package') or 'mcpplibs.mwrap.' + name};`]({module_link(entry)})"
     if entry.get("status") == "candidate":
         mwrap += f" · {text['candidate']}"
@@ -86,8 +89,7 @@ def block(catalog: dict, language: str, features: set[str]) -> str:
     categories = [c for c in categories_in_order(catalog) if any(e["category"] == c["id"] for e in libraries)]
     count = text["count"].format(libraries=len(libraries), categories=len(categories),
                                  builtin=sum(e["kind"] == "builtin" for e in libraries),
-                                 standalone=sum(e["kind"] == "standalone" for e in libraries),
-                                 features=sum(e["name"] in features for e in libraries))
+                                 standalone=sum(e["kind"] == "standalone" for e in libraries))
     lines = [BEGIN, "", count, ""]
     lines += table([e for e in libraries if e.get("featured")], text, features)
     for category in categories:
@@ -100,7 +102,7 @@ def block(catalog: dict, language: str, features: set[str]) -> str:
 
 
 def skill_block(catalog: dict, features: set[str]) -> str:
-    """For an agent: the features by category, and the libraries that are not features yet."""
+    """For an agent: the features by category, which of them are standalone, and the libraries that are no feature."""
     libraries = catalog.get("library", [])
     lines = [SKILL_BEGIN, "", "Turn on by name, `features = [\"<feature>\", ...]`:", ""]
     for category in categories_in_order(catalog):
@@ -112,10 +114,17 @@ def skill_block(catalog: dict, features: set[str]) -> str:
     subs = sorted(f for f in features if f not in names)
     if subs:
         lines.append("- Sub-features: " + ", ".join(f"`{n}`" for n in subs))
+    standalone = [e for e in libraries if e["kind"] == "standalone" and e["name"] in features]
+    if standalone:
+        lines += ["", "Standalone features (complex wrappers, each kept in a repository of its own; the feature only forwards the "
+                  "dependency, at the release this version of the collection locks): "
+                  + ", ".join(f"`{e['name']}`" for e in sorted(standalone, key=lambda e: e["name"])) + ". "
+                  "`mcpp info <package> --agent-skill-doc` prints a package's own sheet and how to use it; the package is "
+                  "`mcpplibs.mwrap.<feature>`, and a program that wants another release depends on it directly."]
     waiting = [e for e in libraries if e["name"] not in features]
     if waiting:
-        lines += ["", "In repositories of their own, kept apart on purpose (no version crosses repositories), so not features: "
-                  "`mcpp info <package> --agent-skill-doc` prints each one's own sheet and how to use it. Packages: "
+        lines += ["", "Listed, not features (a developer's own repository, which the collection does not lock): depend on the "
+                  "package directly; `mcpp info <package> --agent-skill-doc` prints its sheet. Packages: "
                   + ", ".join(f"`{e.get('package') or 'mcpplibs.mwrap.' + e['name']}`" for e in waiting) + "."]
     lines += ["", SKILL_END]
     return "\n".join(lines)

@@ -8,10 +8,11 @@ library comes from (the entry's `kind`):
 | Kind | `modules/<lib>/` | Root manifest |
 |---|---|---|
 | builtin | `src/<lib>.cppm` and the other units, `tests/`, `README.md`, `surface.toml` (the export audit; a migrated library gets one); the upstream record in [`upstreams/<lib>/`](../upstreams/README.md), the macros that stay macros in `include/mwrap/<lib>/`, the templates in `templates/<lib>[-<name>]/` | `<lib> = { sources = ["modules/<lib>/src/*.cppm", ...] }`, `[feature-deps.<lib>] compat.<lib> = "<version>"`; the documents are deployed by the glob `upstreams/*/**` |
-| standalone | `tests/`, `README.md` | `<lib> = []`, `[feature-deps.<lib>] mcpplibs.mwrap.<lib> = "<version>"` (or the `mwrap-<version>` tag by `git`) |
+| standalone | `README.md` (what it is, the package, the repository, anything a user of the feature must know); `tests/` only when the collection builds a program with the feature (slint, llamacpp) | `<lib> = []`, `[feature-deps.<lib>] mcpplibs.mwrap.<lib> = "<version>"` (or the `mwrap-<version>` tag by `git`), the release the collection locks |
 
 A standalone library is a complex wrapper of its own repository under the organization,
-`mcpplibs/<lib>-m`; everything else is built in.
+`mcpplibs/<lib>-m`, kept there: the directory holds no source, and the feature only forwards the package. Everything
+else is built in. A developer's own `<owner>/<lib>-m` has no directory: the catalog lists it.
 
 A sub-feature of a library is `<lib>-<name>` and takes its units from a subdirectory of
 `src/` (for example `cjson-utils`, `modules/cjson/src/utils/`); it implies `<lib>`, and its units see
@@ -37,7 +38,7 @@ Commands (all of them are what CI runs):
 | `python3 tools/new_lib.py <kind> <lib> …` | starts a library: directory, feature, catalog entry, records, drafts |
 | `python3 tools/migrate_repo.py <lib> --clone … --index …` | brings in a wrapper that has a repository of its own |
 | `python3 tools/surface.py check <lib>` | every public name of the upstream headers is exported, mapped or skipped with a reason |
-| `python3 tools/test_module.py <lib>` | the library's tests, nested test projects and templates |
+| `python3 tools/test_module.py <lib>` | the library's tests, nested test projects and templates; for a standalone library without a test project, a program with the feature on is resolved |
 | `python3 tools/check_repo.py` | the directory, the feature, the catalog entry and the upstream record agree |
 
 The whole procedure is in [docs/contributing.md](../docs/contributing.md).

@@ -12,8 +12,10 @@
                        (the options only for a wrapper the catalog does not list yet)
 
 A built-in library is wrapped here; a standalone one is a complex wrapper of its own repository
-mcpplibs/<lib>-m (vendored sources, build.mcpp, patches, build-time tools). A wrapper that has a
-repository already, official or personal, is brought in with tools/migrate_repo.py instead.
+mcpplibs/<lib>-m (vendored sources, build.mcpp, patches, build-time tools), kept there and forwarded
+here as a feature. A wrapper that has a repository already, official or personal, is brought in with
+tools/migrate_repo.py instead. A developer's own <owner>/<lib>-m is only listed: a catalog entry, no
+feature (docs/contributing.md).
 
 What it writes (it refuses to touch a library that exists):
 
@@ -22,7 +24,9 @@ What it writes (it refuses to touch a library that exists):
                src/<lib>.cppm and src/macros.cppm (tools/surface.py skeleton); --source-file
                adds a module-side source to the feature, and --patch / --patch-root put
                mcpp's dependency-edge patch fields on [feature-deps.<lib>];
-- standalone   modules/<lib>/tests/;
+- standalone   modules/<lib>/README.md (the package, its repository, the feature; fill in what a user of the feature
+               must know) and the feature `<lib> = []` with [feature-deps.<lib>] pinned to --version (or the
+               catalog's version for a wrapper it lists already); a test project is optional, by hand;
 
 and for both the feature and [feature-deps.<lib>] in mcpp.toml and the [[library]] entry in
 catalog.toml (a standalone wrapper the catalog lists already keeps its entry; --candidate marks
@@ -30,9 +34,9 @@ a built-in one to be tested before the decision to admit it). A built-in library
 deployed by the root manifest's glob `upstreams/*/**`, with nothing to add. Paths of --header,
 --include and --document are inside the archive (for example cJSON-1.7.19/cJSON.h).
 
-Then: review the drafts, write the tests and a template (templates/<lib>/), run
-`python3 tools/surface.py check <lib>`, `python3 tools/test_module.py <lib>`,
-`python3 tools/check_repo.py` and `python3 tools/gen_readme.py`. docs/contributing.md is the
+Then: review the drafts, write the tests and a template (templates/<lib>/) of a built-in library, run
+`python3 tools/surface.py check <lib>` (built in), `python3 tools/test_module.py <lib>`,
+`python3 tools/gen_umbrella.py`, `python3 tools/check_repo.py` and `python3 tools/gen_readme.py`. docs/contributing.md is the
 whole procedure.
 """
 
@@ -178,14 +182,37 @@ def builtin(lib: str, arguments: argparse.Namespace) -> None:
               f"modules/{lib}/tests/compat/), or `python3 tools/compat_index.py adopt {lib} --index <mcpp-index checkout>`")
 
 
+STANDALONE_README = """# {lib}
+
+{title}: TODO one sentence on what it is. A standalone library: a complex wrapper that is kept, built and tested in its own
+repository, [{repo}](https://github.com/{repo}), as the package `{package}`. This collection holds none of its source: the feature
+only forwards the dependency.
+
+- Turn it on: `features = ["{lib}"]`. The feature depends on the package at the release that `[feature-deps.{lib}]`
+  of [mcpp.toml](../../mcpp.toml) pins, so each version of the collection locks one release of it.
+- Use it: `import mcpplibs.mwrap.{lib};` (`import mcpplibs.mwrap;` re-exports it while the feature is on).
+- Its documentation, tests, upstream record, own features and other releases are in the repository; a program that wants
+  another release depends on `{package}` itself.
+- TODO what a user of the feature must know: a platform it lacks (then NOT_ON in tools/mwrap_repo.py), a license, a feature
+  of the package that is not on by default. Name no version: the pin is the one place.
+
+This directory holds only this file.
+"""
+
+
 def standalone(lib: str, arguments: argparse.Namespace, listed: dict | None) -> None:
     """A complex wrapper of its own repository becomes a feature; the catalog may list it already."""
     version = arguments.version or (listed or {}).get("version")
-    tests(lib, f"\n# The library is the standalone package mcpplibs.mwrap.{lib}; the tests check the feature brings it.")
+    repo = (listed or {}).get("repo", f"mcpplibs/{lib}-m")
+    if repo.split("/")[0].lower() != "mcpplibs":
+        raise SystemExit(f"{repo} is a developer's repository: the collection lists it (a catalog entry, no feature) and "
+                         "locks the version only of a repository of mcpplibs")
+    write(ROOT / "modules" / lib / "README.md",
+          STANDALONE_README.format(lib=lib, title=(listed or {}).get("title") or arguments.title, repo=repo,
+                                   package=f"mcpplibs.mwrap.{lib}"))
     if re.fullmatch(r"\d+(\.\d+)*", version):
         pin = f'mcpplibs.mwrap.{lib} = "{version}"'
     else:  # mcpp --strict refuses a version string that is not a range: pin the release tag
-        repo = (listed or {}).get("repo", f"mcpplibs/{lib}-m")
         pin = f'mcpplibs.mwrap.{lib} = {{ git = "https://github.com/{repo}.git", tag = "mwrap-{version}" }}'
     add_feature(lib, "[]", pin)
     if listed is None:

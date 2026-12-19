@@ -361,7 +361,7 @@ mwrap（`import mcpplibs.mwrap.<lib>;`，链接到根模块的代码：内置的
 |---|---|---|
 | 新写内置封装 | `tools/new_lib.py builtin` | 上游记录、审计配置、测试工程、feature、名单记录，及由 `tools/surface.py skeleton` 从头文件生成的模块草稿；宏的处理（常量、函数、保留为宏、跳过并注明理由）由审计逐条列出 |
 | 迁入已有封装 | `tools/migrate_repo.py` | 按发布 tag 迁入单元、宏头文件、测试、模板、上游文档，清单变成 feature 与子 feature，上游记录取自 compat 描述符；个人封装用 `--rename` 改名 |
-| 接入独立仓库 | `tools/new_lib.py standalone` | 测试工程和 feature（依赖名单版本的包，非数字版本锁 tag） |
+| 接入独立仓库 | `tools/new_lib.py standalone` | README、feature（依赖名单版本的包，非数字版本锁 tag）；测试工程可选（2026-12-20 起，见 `2026-12-20-standalone-features.md`） |
 
 新写内置库的流程：
 
@@ -494,7 +494,7 @@ review 已确定：
 10. CI 环境由 xlings 管理（Python 3.13 由 `.xlings.json` 锁定）。
 11. 指导建议：鼓励开发者先自己建 `-m` 仓库（`<owner>.mwrap.<lib>`），按规范的布局与 README，独立维护，也可以提交到 mcpp-index。
 12. 收录到集合：不复杂；上游 1000+ star 或等量的知名度，或自己的 `-m` 仓库 100+ star 且上游只有头文件；上游已支持模块的直接进 mcpp-index。
-13. 复杂的封装默认保持独立仓库，集合只在 README 表格和 sheet 里列出（名单），不内置、不接成 feature、不重导出，没有版本跨仓库；每个 `-m` 仓库
+13. 【2026-12-20 起：组织的独立仓库接成只转发依赖的 feature，见 `2026-12-20-standalone-features.md`；个人仓库仍只列出】复杂的封装默认保持独立仓库，集合只在 README 表格和 sheet 里列出（名单），不内置、不接成 feature、不重导出，没有版本跨仓库；每个 `-m` 仓库
     提供标准的 `agent_skill_doc`（`mcpplibs` 下必须，其他推荐），用 `mcpp info <包> --agent-skill-doc` 查用法。slint、llamacpp 是此前接的，保留，不再新增。
     star 数只是参考，不做检查；名单也可以列个人的 `<owner>/<lib>-m`。20 个独立仓库目前都还没有 sheet，要各自补。
 14. 新增封装要有 issue 和 PR；PR 作者至少人工审核一次并留言确认，保证人与 AI 协作时作者知道内容并已在本地自检（issue 与 PR 模板、skill 都写了）。
@@ -509,7 +509,7 @@ review 已确定：
 5. 名单里独立仓库的版本会随其发版而落后于索引：当作锁定版本接受滞后，还是加一个定期同步的任务。
 6. 内置库的上游许可证无条件部署（未启用的库也部署）是否可接受；是否向 mcpp 提按 feature 部署的需求。
 7. 迁入库的 `surface.toml`（导出审计）补齐的顺序；原仓库的 examples/、conformance/ 是否迁入（例如做成模板或单独的检查）。
-8. （已定）不再把独立仓库接成 feature，只列出；slint、llamacpp 保留。
+8. （已定，2026-12-20 改为：`mcpplibs` 下的独立仓库都接成 feature，只转发依赖，版本随集合锁定；个人仓库只列出）~~不再把独立仓库接成 feature，只列出；slint、llamacpp 保留。~~
 
 ## 14. 分期
 

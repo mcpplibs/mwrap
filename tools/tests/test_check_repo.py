@@ -6,7 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
-from check_repo import discover_problems, maintainer_problems, openkal_problems, workflow_jobs  # noqa: E402
+from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
+                        standalone_readme_problems, workflow_jobs)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -113,6 +114,46 @@ class OpenkalMembers(unittest.TestCase):
         data = tomllib.loads((ROOT / "tools" / "openkal_members.toml").read_text(encoding="utf-8"))
         self.assertEqual(openkal_problems(data, builtin), [])
 
+
+
+OPENSSL = {"name": "openssl", "kind": "standalone", "package": "mcpplibs.mwrap.openssl", "repo": "mcpplibs/openssl-m",
+           "version": "3.5.9"}
+README = """# openssl
+
+OpenSSL. A standalone library, kept in [mcpplibs/openssl-m](https://github.com/mcpplibs/openssl-m), as the package
+`mcpplibs.mwrap.openssl`.
+
+- Turn it on: `features = ["openssl"]`.
+- Use it: `import mcpplibs.mwrap.openssl;`.
+"""
+
+
+class StandaloneReadme(unittest.TestCase):
+    def test_the_organizations_repository_is_a_feature_a_developers_is_listed_only(self):
+        self.assertTrue(is_ours(OPENSSL))
+        self.assertTrue(is_ours({"repo": "MCPPLIBS/x-m"}))
+        self.assertFalse(is_ours({"repo": "someone/x-m"}))
+        self.assertFalse(is_ours({}))
+
+    def test_a_readme_that_says_the_package_the_repository_the_feature_and_the_module_is_enough(self):
+        self.assertEqual(standalone_readme_problems("openssl", OPENSSL, README), [])
+
+    def test_each_thing_a_reader_needs_is_asked_for(self):
+        for gone in ("`mcpplibs.mwrap.openssl`", "https://github.com/mcpplibs/openssl-m", 'features = ["openssl"]',
+                     "`import mcpplibs.mwrap.openssl;`"):
+            self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README.replace(gone, "x"))), 1, gone)
+
+    def test_a_scaffold_left_unfinished_is_refused(self):
+        self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README + "\nTODO: say more.\n")), 1)
+
+    def test_the_first_line_names_the_library(self):
+        self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README.replace("# openssl", "# OpenSSL"))), 1)
+
+    def test_the_version_is_the_pins_not_the_readmes(self):
+        self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README + "\nOpenSSL 3.5.9 inside.\n")), 1)
+        self.assertEqual(len(standalone_readme_problems("openssl", OPENSSL, README + "\nIt is OpenSSL 3.5.9.\n")), 1)
+        # a longer version, or another number, is not the pin
+        self.assertEqual(standalone_readme_problems("openssl", OPENSSL, README + "\nOpenSSL 3.5.90 and 13.5.9.\n"), [])
 
 if __name__ == "__main__":
     unittest.main()

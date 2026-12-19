@@ -2,15 +2,16 @@
 # tools/check_repo.py holds the repository to. One [[library]] per library.
 #
 #   kind           builtin     wrapped in this repository: modules/<lib>/, upstreams/<lib>/, templates/<lib>*
-#                  standalone  a complex wrapper of its own repository, listed here and not built in: mcpplibs/<lib>-m,
-#                              package mcpplibs.mwrap.<lib>, or a developer's <owner>/<lib>-m, package
-#                              <owner>.mwrap.<lib> (vendored sources, build.mcpp, patches, build-time tools,
-#                              target-dependent dependencies); it ships its own sheet (docs/skill.md)
+#                  standalone  a complex wrapper of its own repository, never built in: mcpplibs/<lib>-m,
+#                              package mcpplibs.mwrap.<lib>, a feature that only forwards the package (modules/<lib>/
+#                              holds a README), or a developer's <owner>/<lib>-m, package <owner>.mwrap.<lib>, listed
+#                              only (vendored sources, build.mcpp, patches, build-time tools, target-dependent
+#                              dependencies); it ships its own sheet (docs/skill.md)
 #   summary        one sentence on what the library is for (summary_zh: the same in Chinese)
 #   homepage       the upstream project
 #   upstream       the upstream version the library wraps
-#   package        a standalone library's package; version: the version this collection lists (read only by a
-#                  feature wired before, slint and llamacpp)
+#   package        a standalone library's package; version: the release of it that the collection locks, the one
+#                  [feature-deps.<lib>] of mcpp.toml pins (required of a library of mcpplibs, which is a feature)
 #   migrated-from  a built-in library that was a repository of its own: the <repo>@<tag> it came from
 #   status         certified (the default): in the collection's next version
 #                  candidate: tested here, not yet admitted; a release refuses it
@@ -23,8 +24,8 @@
 #                  so that coming back is a comment, not a new application (docs/maintainers.md)
 #
 # A library is a feature of the collection when mcpp.toml declares it (every built-in library
-# does; a standalone one once it is wired in); the others are listed so that the collection names
-# every official wrapper.
+# does, and every standalone library of mcpplibs, which only forwards its package); a developer's
+# own repository is listed so that the collection names every official wrapper.
 #
 # Categories: `id`, and the title in English and Chinese. A category with no library is not shown (the READMEs and the
 # sheet list a category once it has one), so a category may wait for its first library; a library that fits none adds one in
@@ -520,7 +521,7 @@ homepage   = "https://github.com/protocolbuffers/protobuf"
 category   = "rpc"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.protobuf"
-version    = "35.1"
+version    = "35.1.1"
 upstream   = "35.1"
 repo       = "mcpplibs/protobuf-m"
 

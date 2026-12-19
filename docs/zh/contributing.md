@@ -7,7 +7,7 @@
 先开 issue（"添加库"表单），再提一个关闭它的 PR。库要[知名且合适](collection.md#库怎样加入)；star 是参考，不是检查，上游已有模块的
 直接进 mcpp-index。PR 作者至少人工审核一次，无论内容是谁写的，在本地运行测试并留言确认。再确定加入方式：封装只是 `compat.<lib>`
 之上的模块单元和宏映射（包在 [mcpp/index](../../mcpp/index/README.md) 里，或随库写在那里）的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
-保持独立仓库，集合**只列出**。
+保持独立仓库，集合列出它，组织的仓库还会以 feature 转发。
 
 工具需要 Python 3.13 和 mcpp，都锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
 
@@ -192,12 +192,20 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
 运行 `python3 tools/test_module.py <lib>`，并处理工具提示的问题：测试引用了 `tests/` 以外的文件时（如 box2d 的示例场景），
 要把文件放到测试旁边。原仓库的 examples/、conformance/ 留在原处。PR 合入后归档原仓库，已发布的包不动。
 
-## 复杂的库：只列出
+## 复杂的库：留在自己的仓库，以 feature 转发
 
-先按规范建仓库（`mcpplibs/<lib>-m`，或自己的 `<owner>/<lib>-m`；用上面的 skill），带上它的 sheet `docs/skill.md`。然后在
-`catalog.toml` 里加它的条目（`kind = "standalone"`、`package`、`repo`、`title`、`category`、`summary`、`summary_zh`、`homepage`、
-`upstream`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet 就会列出它。它不内置、不接成 feature、不重导出，所以没有
-版本跨仓库。slint 和 llamacpp 是这条规则之前接成 feature 的（`tools/new_lib.py standalone`），保留；不再新增。
+先按规范建仓库（`mcpplibs/<lib>-m`，或自己的 `<owner>/<lib>-m`；用上面的 skill），带上它的 sheet `docs/skill.md`，并在 mcpp-index 里发布
+`mwrap-<version>`。它不内置：仍在那里维护。
+
+- **`mcpplibs` 下的**：`python3 tools/new_lib.py standalone <lib> --title T --category C --version V --upstream U` 写出
+  `modules/<lib>/README.md`、feature `<lib> = []`、钉在发布 `V` 的 `[feature-deps.<lib>]`（数字版本；版本不是数字时，用仓库的
+  `mwrap-<version>` tag，以 `git` 写）和目录条目（`kind = "standalone"`、`package`、`repo`、`version`、`title`、`category`、`summary`、
+  `summary_zh`、`homepage`、`upstream`）。补完 README（库是什么、使用这个 feature 要知道的：缺哪个平台、许可证）；README 不写版本号，
+  钉住的版本只有一处。然后运行 `python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py` 和
+  `python3 tools/test_module.py <lib>`（它解析一个打开该 feature 的程序）；`modules/<lib>/tests/` 里的测试工程可选
+  （slint 和 llamacpp 有，会构建程序）。feature 只转发依赖，所以仓库发了新版，就提一个 PR 移动钉住的版本和目录的 `version`。
+- **开发者自己的仓库**（`<owner>/<lib>-m`）：只加目录条目（不带 `version`），运行 `python3 tools/gen_readme.py`：README 表格和 sheet
+  就会列出它。集合只锁定组织维护的仓库的版本。
 
 ### C++ 库
 

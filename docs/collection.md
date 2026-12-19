@@ -41,7 +41,7 @@ templates are `templates/<lib>` and `templates/<lib>-<name>`:
 | Kind | Where the wrapper is | In the collection |
 |---|---|---|
 | builtin | this repository: `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>*` | a feature: compiles the units of `modules/<lib>/src` over `compat.<lib>` |
-| standalone | a repository of its own, `mcpplibs/<lib>-m` (package `mcpplibs.mwrap.<lib>`) or a developer's `<owner>/<lib>-m` | listed (README tables, the sheet); only slint and llamacpp are features, from before this rule |
+| standalone | a repository of its own, `mcpplibs/<lib>-m` (package `mcpplibs.mwrap.<lib>`) or a developer's `<owner>/<lib>-m` | the organization's: a feature that only forwards the package, pinned to one release by the collection's version, with `modules/<lib>/README.md`; a developer's: listed (README tables, the sheet) |
 
 A library is built in unless its wrapper is complex. The decision is about the wrapper's
 maintenance surface, not the presence of a file kind: a wrapper is not complex when its
@@ -58,7 +58,12 @@ are the typical standalone wrappers; `jolt`, `sdl3`, `libjpeg_turbo`, `onnxrunti
 upstream (the specification's rule); a built-in library's upstream version is a pin in
 `upstreams/<lib>/upstream.toml`, moved by a collection release.
 
-A built-in library is a feature and a module name. A standalone library is its own package, which ships its own sheet (`mcpp info <package> --agent-skill-doc`).
+A built-in library is a feature and a module name. A standalone library of the organization is a feature too, and
+`import mcpplibs.mwrap.<lib>;` is the same line, but the module is its package's: the feature depends on the package
+(`[feature-deps.<lib>]` pins one release), `modules/<lib>/` holds a README (what it is, the package, the repository)
+and nothing else, and the package ships its own sheet (`mcpp info <package> --agent-skill-doc`). The wrapper stays where it
+is maintained: the collection forwards the dependency, it does not copy, build or own the code. The feature brings
+the package as its default features say; one of the package's own features is turned on by depending on the package.
 
 ## How a library joins
 
@@ -74,10 +79,12 @@ reference for the reviewers, never a check.
   the collection maintains it from then on, the original repository and its packages are not touched).
 - **Complex** (the implementation cannot be a compat descriptor: `build.mcpp` generation, build-time tools or
   plugins, a behaviour-changing port or patch set, target-dependent dependencies, or a size and feature matrix
-  that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained there. The
-  collection only **lists** it (the README tables, the sheet): no built-in copy, no feature, no re-export, so no
-  version crosses repositories. Each such repository ships a sheet (`docs/skill.md`), and `mcpp info <package> --agent-skill-doc`
-  prints it. Two features, slint and llamacpp, were wired before this rule and stay; no new one is.
+  that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained there, never built in.
+  The collection **lists** it (the README tables, the sheet) and, when the repository is the organization's, **forwards** it:
+  a feature `<lib>` whose only content is `[feature-deps.<lib>]`, the pin of the release the catalog names, and the
+  umbrella's re-export. Each such repository ships a sheet (`docs/skill.md`), and `mcpp info <package> --agent-skill-doc`
+  prints it. A developer's own `<owner>/<lib>-m` is only listed: the collection locks a version only of a repository the
+  organization maintains.
 
 Known: the upstream has about 1000 stars, or the standing of an older infrastructure project that is not on GitHub (packaged by
 Debian, vcpkg, Conan or Homebrew, a dependency of well-known projects); or the developer's own `-m` repository has about 100 stars
@@ -150,14 +157,20 @@ The sheet, the READMEs' prompts and the contribution prompt are English in both 
 ## Versions
 
 The collection has its own version, unrelated to any upstream version. Each version locks one list:
-the upstream pin of every built-in library (and the package version of slint and llamacpp, the two standalone features).
-`catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
+the upstream pin of every built-in library, and the release of the package every standalone feature depends on
+(`[feature-deps.<lib>]`, the catalog's `version`). `catalog.toml` at a release tag is that list. Everything admitted between two releases ships in the
 next one. The version is a calendar version written as mcpp's is, `YYYY.M.D.N`: the day of the release and its
 number that day, without zero padding (`2026.12.12.1`, then `2026.12.12.2` for a second release that day).
 Releases keep a fixed cadence and a freeze in which every library passes on Linux, macOS and Windows. *Proposed:* a library that
 fails at the freeze keeps its previous pin; a security fix may be released outside the cadence.
 
-A standalone library's version is its own repository's; the collection does not lock it.
+A standalone library keeps its repository's own versions (upstream-aligned, with a fourth number for a wrapper revision). The
+collection locks the one its feature pins: a program that depends on `mcpplibs.mwrap` at one version gets the same release of
+every standalone package every time, and moves to a newer release of it with a newer collection, or by depending on the package
+itself. A standalone repository's new release reaches the collection in a pull request that moves the pin (`mcpp.toml`
+and the catalog's `version`, which `tools/check_repo.py` holds equal) and ships with the next release of the collection.
+A feature of a standalone library is resolved by CI on each platform (`tools/test_module.py <lib>`), built and run
+when the library keeps a test project here (slint, llamacpp); the repository's own CI is what tests the library.
 
 ### An upstream with no tag
 

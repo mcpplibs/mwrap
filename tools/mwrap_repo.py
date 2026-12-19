@@ -17,8 +17,11 @@ STATUSES = ("certified", "candidate")
 MTEST_VERSION = "0.11.6"
 # What a test run does not hold a library to, and why (docs/contributing.md, "When a rule does not fit"). Each entry is a deviation
 # with a reason that ends: remove it when the reason does.
-#   NOT_ON:     the test project is not run on that platform. mtest's graph is openkal; on Windows glfw requires kernel-abi windows.
-NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's graph is openkal"}}
+#   NOT_ON:     the test project is not run on that platform (a standalone library with no test project: its feature is not
+#               resolved there). mtest's graph is openkal; on Windows glfw requires kernel-abi windows; the package of grpc has no
+#               Windows build in the index.
+NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's graph is openkal"},
+          "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"}}
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.
 REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 

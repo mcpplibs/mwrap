@@ -35,7 +35,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 | 类别 | 封装在哪里 | 在集合里 |
 |---|---|---|
 | 内置 | 本仓库：`modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>*` | 一个 feature：编译 `modules/<lib>/src` 的模块单元，实现是 `compat.<lib>` |
-| 独立仓库 | 自己的仓库，`mcpplibs/<lib>-m`（包 `mcpplibs.mwrap.<lib>`）或开发者的 `<owner>/<lib>-m` | 只列出（README 表格、sheet）；只有 slint 和 llamacpp 是 feature，是这条规则之前接的 |
+| 独立仓库 | 自己的仓库，`mcpplibs/<lib>-m`（包 `mcpplibs.mwrap.<lib>`）或开发者的 `<owner>/<lib>-m` | 组织的：一个只转发包的 feature，由集合版本锁定一个发布，附 `modules/<lib>/README.md`；开发者的：只列出（README 表格、sheet） |
 
 除非封装复杂，库都内置。判据是封装的维护面，而不是某类文件是否出现：如果实现可以由 `compat.<lib>` 描述符承担
 （上游 release 归档、source globs、flags、generated files，至多一个小 install 钩子），封装本身只保留模块单元、宏映射和
@@ -43,9 +43,12 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 就不算复杂。一处小的上游兼容补丁可以放在 `modules/<lib>/patches/`，通过 mcpp 的依赖边 `patches`/`patch_root`
 （mcpp 2026.11+）挂到 feature 上。集合的 CI 成本也计入判断：构建或 feature 矩阵会主导 CI 的封装保持独立。
 opencv-m 和 ffmpeg-m 是典型的独立仓库；`jolt`、`sdl3`、`libjpeg_turbo`、`onnxruntime`、`nanobind` 按各自档位保持独立。
-独立仓库的包版本跟随上游（规范的规则）；内置库的上游版本锁定在 `upstreams/<lib>/upstream.toml`，随集合发版变动。
+独立仓库的包版本跟随上游（规范的规则，封装修订加第四位）；内置库的上游版本锁定在 `upstreams/<lib>/upstream.toml`，随集合发版变动。
 
-内置库是一个 feature 加一个模块名；独立仓库的库是它自己的包，自带 sheet（`mcpp info <包> --agent-skill-doc`）。
+内置库是一个 feature 加一个模块名。组织的独立仓库的库也是一个 feature，`import mcpplibs.mwrap.<lib>;` 写法相同，但模块是它的包的：
+feature 依赖这个包（`[feature-deps.<lib>]` 钉一个发布），`modules/<lib>/` 只放一个 README（它是什么、包、仓库），
+包自带 sheet（`mcpp info <包> --agent-skill-doc`）。封装留在维护它的地方：集合只转发依赖，不复制、不构建、不拥有代码。
+feature 带来的是包的默认 feature；要打开包自己的某个 feature，直接依赖这个包。
 
 ## 库怎样加入
 
@@ -58,9 +61,9 @@ opencv-m 和 ffmpeg-m 是典型的独立仓库；`jolt`、`sdl3`、`libjpeg_turb
   无论是组织的还是个人的 `<owner>.mwrap.<lib>`，迁进来（`tools/migrate_repo.py`：模块名改为 `mcpplibs.mwrap.<lib>`，此后由集合维护，
   原仓库和它已发布的包不动）。
 - **复杂的**（实现无法用 compat 描述符表达：`build.mcpp` 生成、构建期工具或插件、改变行为的 port 或补丁集、依赖随目标平台不同，
-  或者规模与 feature 矩阵会主导 CI）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护。集合只**列出**它（README 表格、sheet）：不内置、不接成 feature、
-  不重导出，所以没有版本跨仓库。每个这样的仓库提供自己的 sheet（`docs/skill.md`），用 `mcpp info <包> --agent-skill-doc` 查看。
-  slint 和 llamacpp 两个 feature 是这条规则之前接的，保留；不再新增。
+  或者规模与 feature 矩阵会主导 CI）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护，不内置。集合**列出**它（README 表格、sheet），而且仓库属于组织时**转发**它：
+  一个 feature `<lib>`，内容只有 `[feature-deps.<lib>]`（钉住名单里的那个发布）和 umbrella 的重导出。每个这样的仓库提供自己的 sheet
+  （`docs/skill.md`），用 `mcpp info <包> --agent-skill-doc` 查看。开发者自己的 `<owner>/<lib>-m` 只列出：集合只锁定组织维护的仓库的版本。
 
 知名：上游约 1000 star，或有等量的知名度（不在 GitHub 上的老牌基础设施项目：被 Debian、vcpkg、Conan、Homebrew 收录，是知名项目的依赖）；
 或者开发者自己维护的 `-m` 仓库约 100 star，而上游当前只有头文件、不支持模块。上游已经提供 C++ 模块的，直接添加到 mcpp-index
@@ -114,11 +117,17 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 
 ## 版本
 
-集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本（以及 slint 和 llamacpp 两个独立仓库 feature 的包版本）。
+集合有自己的版本号，与任何上游版本无关。每个版本锁定一份名单：每个内置库的上游版本，以及每个独立仓库 feature 依赖的包的发布（`[feature-deps.<lib>]`，即目录的 `version`）。
 某个发布 tag 处的 `catalog.toml` 就是这份名单。两次发布之间收录的库随下一次发布。版本号与 mcpp 一样是日历版本
 `YYYY.M.D.N`：发布当天的日期加当天的序号，不补零（`2026.12.12.1`，同一天第二次发布是 `2026.12.12.2`）。
 固定节奏，发版前冻结，每个库在 Linux、macOS、Windows 上通过。提议：冻结时不通过的库保持上一版的锁定；
 安全修复可以不等周期。
+
+独立仓库的库保有它自己仓库的版本（跟随上游，封装修订加第四位）。集合锁定的是 feature 钉住的那一个：程序依赖某个版本的
+`mcpplibs.mwrap`，每次得到的每个独立包的发布都相同；要更新的发布，换更新的集合，或者直接依赖这个包。独立仓库发了新版，
+就提一个 PR 把钉住的版本移过去（`mcpp.toml` 和目录的 `version`，`tools/check_repo.py` 检查两者相等），随集合的下一次发布一起发出。
+独立库的 feature 由 CI 在每个平台上解析（`tools/test_module.py <lib>`）；在这里保留测试工程的库（slint、llamacpp）还会构建并运行；
+库本身由它自己仓库的 CI 测试。
 
 ### 没有 tag 的上游
 
