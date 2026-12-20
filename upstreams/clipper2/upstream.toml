@@ -1,0 +1,19 @@
+# Where modules/clipper2 comes from. Nothing of Clipper2 is vendored: the library is compat.clipper2 2.0.1's, from the
+# same release archive. Upstream archived its repository in October 2026; 2.0.1 (2025-12-19) is its last release.
+# tools/check_repo.py checks the documents below.
+name     = "Clipper2"
+version  = "2.0.1"
+license  = "BSL-1.0"
+source   = "https://github.com/AngusJohnson/Clipper2/archive/refs/tags/Clipper2_2.0.1.tar.gz"
+sha256   = "2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e"
+provider = "compat.clipper2@2.0.1"
+
+[[document]]
+path   = "clipper2/LICENSE"
+source = "https://github.com/AngusJohnson/Clipper2/blob/Clipper2_2.0.1/LICENSE"
+sha256 = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[[document]]
+path   = "clipper2/README.md"
+source = "https://github.com/AngusJohnson/Clipper2/blob/Clipper2_2.0.1/README.md"
+sha256 = "eb6c4c79db08eafcf1931b3843a13157f87424e1b2d2075f122a5b230a7178b3"

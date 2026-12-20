@@ -1,0 +1,21 @@
+# The export audit (tools/surface.py check clipper2): the public C++ API of Clipper2, <clipper2/clipper.h> (with the
+# core, engine, offset, rectclip and minkowski headers it includes) and <clipper2/clipper.triangulation.h>, as the
+# archive that upstreams/clipper2/upstream.toml records ships them. It is read with USINGZ, so that the names only
+# Clipper2Z has (the z callbacks) are audited too: src/usingz/ exports them, for the feature clipper2-usingz.
+# clipper.export.h, the C interface of upstream's DLL with its functions defined in the header, is not wrapped.
+lang     = "c++"
+std      = "c++23"
+headers  = ["Clipper2-Clipper2_2.0.1/CPP/Clipper2Lib/include/clipper2/clipper.h", "Clipper2-Clipper2_2.0.1/CPP/Clipper2Lib/include/clipper2/clipper.triangulation.h"]
+include  = ["Clipper2-Clipper2_2.0.1/CPP/Clipper2Lib/include"]
+defines  = ["USINGZ"]
+prefixes = ["CLIPPER2_"]
+namespaces         = ["Clipper2Lib"]
+exclude-namespaces = ["Clipper2Lib::detail", "Clipper2Lib::details"]
+
+[skip]
+"Clipper2Lib::CLIPPER2_MAX_DEC_PRECISION" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"
+"Clipper2Lib::precision_error_i" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"
+"Clipper2Lib::scale_error_i" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"
+"Clipper2Lib::non_pair_error_i" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"
+"Clipper2Lib::undefined_error_i" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"
+"Clipper2Lib::range_error_i" = "internal-linkage constant re-declared in mcpplibs::mwrap::clipper2"

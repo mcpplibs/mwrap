@@ -885,3 +885,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "clipper2"
+title                 = "Clipper2"
+summary               = "Polygon boolean operations, offsetting, rectangle clipping, Minkowski sums, triangulation (upstream archived; last release)"
+summary_zh            = "多边形的布尔运算、偏移、矩形裁剪、闵可夫斯基和与三角化（上游已归档，取其最后一版）"
+homepage              = "https://github.com/AngusJohnson/Clipper2"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.0.1"
+associate-maintainers = ["Sunrisepeak"]
