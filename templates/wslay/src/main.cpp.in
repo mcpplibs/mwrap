@@ -1,0 +1,88 @@
+// {{project.name}}: WebSocket (RFC 6455) with wslay through import mcpplibs.mwrap.wslay. A client and a server are
+// joined by two byte queues in memory; a real program reads and writes a socket in the two I/O callbacks instead.
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <deque>
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.wslay;
+
+namespace {
+
+struct Side {
+    std::string name;
+    std::deque<std::uint8_t>* in;
+    std::deque<std::uint8_t>* out;
+};
+
+wslay_event_callbacks callbacks() {
+    wslay_event_callbacks callbacks{};
+    callbacks.recv_callback = [](wslay_event_context_ptr context, std::uint8_t* buffer, std::size_t length, int, void* user) -> std::ptrdiff_t {
+        auto& side = *static_cast<Side*>(user);
+        if (side.in->empty()) {
+            wslay_event_set_error(context, WSLAY_ERR_WOULDBLOCK);  // nothing to read now: come back later
+            return -1;
+        }
+        const std::size_t count = std::min(length, side.in->size());
+        std::copy_n(side.in->begin(), count, buffer);
+        side.in->erase(side.in->begin(), side.in->begin() + static_cast<std::ptrdiff_t>(count));
+        return static_cast<std::ptrdiff_t>(count);
+    };
+    callbacks.send_callback = [](wslay_event_context_ptr, const std::uint8_t* data, std::size_t length, int, void* user) -> std::ptrdiff_t {
+        auto& side = *static_cast<Side*>(user);
+        side.out->insert(side.out->end(), data, data + length);
+        return static_cast<std::ptrdiff_t>(length);
+    };
+    callbacks.genmask_callback = [](wslay_event_context_ptr, std::uint8_t* buffer, std::size_t length, void*) -> int {
+        for (std::size_t at = 0; at < length; ++at) buffer[at] = static_cast<std::uint8_t>(0xa5 ^ at);  // use a random source in a real client
+        return 0;
+    };
+    callbacks.on_msg_recv_callback = [](wslay_event_context_ptr context, const wslay_event_on_msg_recv_arg* message, void* user) {
+        auto& side = *static_cast<Side*>(user);
+        if (message->opcode == WSLAY_TEXT_FRAME) {
+            const std::string text(reinterpret_cast<const char*>(message->msg), message->msg_length);
+            std::cout << side.name << " received: " << text << '\n';
+            if (side.name == "server") {  // the server echoes in upper case
+                std::string reply = text;
+                std::ranges::transform(reply, reply.begin(), [](char c) { return static_cast<char>(c >= 'a' && c <= 'z' ? c - 32 : c); });
+                wslay_event_msg echo{WSLAY_TEXT_FRAME, reinterpret_cast<const std::uint8_t*>(reply.data()), reply.size()};
+                wslay_event_queue_msg(context, &echo);
+            }
+        } else if (message->opcode == WSLAY_CONNECTION_CLOSE) {
+            std::cout << side.name << " received close, code " << message->status_code << '\n';
+        }
+    };
+    return callbacks;
+}
+
+}  // namespace
+
+int main() {
+    std::deque<std::uint8_t> to_server, to_client;
+    Side client_side{"client", &to_client, &to_server}, server_side{"server", &to_server, &to_client};
+    const wslay_event_callbacks event_callbacks = callbacks();
+    wslay_event_context_ptr client = nullptr, server = nullptr;
+    if (wslay_event_context_client_init(&client, &event_callbacks, &client_side) != 0 ||
+        wslay_event_context_server_init(&server, &event_callbacks, &server_side) != 0)
+        return 1;
+
+    for (const std::string text : {"hello", "frames are masked from a client"}) {
+        wslay_event_msg message{WSLAY_TEXT_FRAME, reinterpret_cast<const std::uint8_t*>(text.data()), text.size()};
+        wslay_event_queue_msg(client, &message);
+    }
+    wslay_event_queue_close(client, WSLAY_CODE_NORMAL_CLOSURE, nullptr, 0);
+
+    // Each side sends what it has queued and reads what has arrived, until both are done.
+    for (int round = 0; round < 8 && (wslay_event_want_read(client) || wslay_event_want_write(client)); ++round) {
+        wslay_event_send(client);
+        wslay_event_recv(server);
+        wslay_event_send(server);
+        wslay_event_recv(client);
+    }
+    const bool closed = wslay_event_get_close_received(client) && wslay_event_get_close_sent(server);
+    std::cout << (closed ? "closed cleanly" : "not closed") << '\n';
+    wslay_event_context_free(client);
+    wslay_event_context_free(server);
+    return closed ? 0 : 1;
+}
