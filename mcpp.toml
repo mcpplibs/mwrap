@@ -143,6 +143,7 @@ llhttp      = { sources = ["modules/llhttp/src/*.cppm"] }
 wslay       = { sources = ["modules/wslay/src/*.cppm"] }
 clipper2    = { sources = ["modules/clipper2/src/*.cppm"] }
 clipper2-usingz = { sources = ["modules/clipper2/src/usingz/*.cppm"], implies = ["clipper2"], forward = ["compat.clipper2/usingz"] }
+nanoflann   = { sources = ["modules/nanoflann/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -339,6 +340,9 @@ compat.wslay = "1.1.1"
 
 [feature-deps.clipper2]
 compat.clipper2 = { version = "2.0.1", patches = ["modules/clipper2/patches/0001-inline-linkage-for-modules.patch"], patch_root = "Clipper2-Clipper2_2.0.1" }
+
+[feature-deps.nanoflann]
+compat.nanoflann = "2.1.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

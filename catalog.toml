@@ -896,3 +896,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "2.0.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nanoflann"
+title                 = "nanoflann"
+summary               = "k-d trees for nearest-neighbour and radius search in any number of dimensions, header only"
+summary_zh            = "k-d 树：任意维度的最近邻与半径搜索，只有头文件"
+homepage              = "https://github.com/jlblancoc/nanoflann"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.1.1"
+associate-maintainers = ["Sunrisepeak"]
