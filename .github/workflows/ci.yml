@@ -207,10 +207,15 @@ jobs:
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
+      # --strict stops a build that reports a degradation. mcpp 2026.12.20.2 on Windows reports one for a project below a path
+      # dependency (this checkout): "whether D:/a/x lies within D:/a/x/tests/all-features/.mcpp/.xlings/data/xpkgs could not be
+      # read: asking about /a/x/tests/...: not found". Nothing is wrong with the build, so it is not strict there until mcpp is fixed.
       - name: Build and run the program that imports the umbrella module
         working-directory: tests/all-features
+        env:
+          STRICT: ${{ runner.os == 'Windows' && ' ' || '--strict' }}
         run: |
-          mcpp build --strict
+          mcpp build $STRICT
           mcpp run
 
   spec:

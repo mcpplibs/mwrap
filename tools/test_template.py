@@ -7,7 +7,7 @@ The rendering substitutes {{project.name}} and {{self.version}}; the manifest wr
 `mcpplibs.mwrap` (mcpp renders {{self.name}} bare, `mwrap`, for a package of the default namespace, while `mcpp add`
 writes the prefix). The rendered manifest must name the collection by its unquoted key, at this
 version; its features are kept and the version is replaced by `path = <this checkout>`. The
-project is rendered under target/templates/ (the mcpp is the one CI installs with setup-mcpp, or yours), built with --strict and run; tools/template_tests.toml
+project is rendered under target/templates/ (the mcpp is the one CI installs with setup-mcpp, or yours), built with --strict (not on Windows, see below) and run; tools/template_tests.toml
 names the templates that open a window (run under xvfb-run on Linux, built only elsewhere) or take
 arguments. $MCPP, or `mcpp` on PATH.
 """
@@ -75,7 +75,12 @@ def main() -> int:
                 run = ["xvfb-run", "-a", *run]
             else:
                 run = None  # a window and no virtual display here: built, not run
-        for command in ([mcpp, "build", "--strict"], run):
+        # --strict stops a build that reports a degradation. mcpp 2026.12.20.2 on Windows reports one for every project that lies
+        # below a path dependency (this checkout): "whether D:/a/x lies within D:/a/x/<project>/.mcpp/.xlings/data/xpkgs could
+        # not be read: asking about /a/x/<project>/...: not found" (the path is asked about without its drive letter). The
+        # answer is decided by the spelling of the paths and nothing changes; the build is not strict there until mcpp is fixed.
+        build = [mcpp, "build"] if sys.platform == "win32" else [mcpp, "build", "--strict"]
+        for command in (build, run):
             if command is None:
                 print(f"+ ({name}) not run: it opens a window, and this machine has no virtual display", flush=True)
                 continue
