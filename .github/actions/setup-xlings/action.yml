@@ -1,5 +1,5 @@
 name: Set up xlings
-description: Install xlings and the tools .xlings.json pins (mcpp, Python), and optionally one toolchain as mcpp's default.
+description: Install xlings and the mcpp that .xlings.json pins (mcpp-community/setup-mcpp), then the other tools it pins (Python), and optionally one toolchain as mcpp's default.
 inputs:
   toolchain:
     description: "<name>@<version>, for example gcc@16.2.0; empty for a job that compiles nothing"
@@ -8,26 +8,21 @@ inputs:
 runs:
   using: composite
   steps:
-    # Match the installer and xlings release to the provider bundled with mcpp 2026.12.13.1.
-    - name: Install Xlings (Linux/macOS)
-      if: runner.os != 'Windows'
+    # .xlings.json stays the one place that says which mcpp the repository is tested with (tools/check_repo.py reads it,
+    # and so does a developer's `xlings install`); the action installs that release, and the xlings that goes with it.
+    - name: Read the mcpp release of .xlings.json
+      id: pin
       shell: bash
-      env:
-        XLINGS_VERSION: "2026.12.5.3"
-        XLINGS_NON_INTERACTIVE: 1  # without it the installer reads /dev/tty
       run: |
-        curl -fsSL "https://raw.githubusercontent.com/openxlings/xlings/v${XLINGS_VERSION}/tools/other/quick_install.sh" | bash
-        echo "$HOME/.xlings/subos/current/bin" >> "$GITHUB_PATH"
+        version=$(sed -n 's/.*"xim:mcpp"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$GITHUB_WORKSPACE/.xlings.json")
+        [ -n "$version" ] || { echo "::error::.xlings.json pins no xim:mcpp"; exit 1; }
+        echo "mcpp=$version" >> "$GITHUB_OUTPUT"
 
-    - name: Install Xlings (Windows)
-      if: runner.os == 'Windows'
-      shell: pwsh
-      env:
-        XLINGS_VERSION: "2026.12.5.3"
-        XLINGS_NON_INTERACTIVE: 1
-      run: |
-        Invoke-RestMethod "https://raw.githubusercontent.com/openxlings/xlings/v${env:XLINGS_VERSION}/tools/other/quick_install.ps1" | Invoke-Expression
-        "$env:USERPROFILE\.xlings\subos\current\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+    # xlings and mcpp for the runner's own architecture: Linux, macOS and Windows, x86_64 and ARM64.
+    - name: Install xlings and mcpp (setup-mcpp)
+      uses: mcpp-community/setup-mcpp@v1
+      with:
+        version: ${{ steps.pin.outputs.mcpp }}
 
     - name: Install project tools (.xlings.json)
       shell: bash
