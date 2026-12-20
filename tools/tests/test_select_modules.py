@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from select_modules import PIN_CANARIES, audit, manifest_changes, select, umbrella_changes  # noqa: E402
+from select_modules import audit, manifest_changes, select, umbrella_changes  # noqa: E402
 
 MODULES = ["cjson", "lz4", "quickjs_ng"]
 BASE = """
@@ -61,12 +61,6 @@ class Select(unittest.TestCase):
         for path in ("src/mwrap.cppm", ".github/workflows/ci.yml", ".github/actions/setup-xlings/action.yml",
                      "tools/test_module.py"):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
-
-    def test_a_new_pin_selects_the_core_and_the_canaries(self):
-        got = chosen(["xlings.toml"])
-        self.assertEqual(got["core"], True)
-        self.assertEqual(got["modules"], sorted(set(PIN_CANARIES) & set(MODULES)))
-        self.assertLess(len(got["modules"]), len(MODULES))
 
     def test_what_reviews_and_templates_select_nothing(self):
         for path in (".github/ISSUE_TEMPLATE/add-library.md", ".github/ISSUE_TEMPLATE/maintainer-application.yml",

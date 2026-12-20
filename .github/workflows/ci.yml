@@ -50,7 +50,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      # xlings, mcpp (the action pins it) and Python (xlings.toml).
+      # xlings, mcpp and Python, at the releases the action pins.
       - uses: ./.github/actions/setup-xlings
 
       - name: The repository's records agree (version, modules, features, catalog, upstreams)

@@ -209,12 +209,12 @@ class PinnedMcpp(unittest.TestCase):
         pinned = pinned_mcpp(SETUP_ACTION.read_text(encoding="utf-8"))
         self.assertRegex(pinned, r"^\d{4}\.\d+\.\d+\.\d+$")
 
-    def test_xlings_toml_leaves_mcpp_to_the_action(self):
-        import tomllib
-        declared = tomllib.loads((ROOT / "xlings.toml").read_text(encoding="utf-8"))["dependencies"]
-        self.assertNotIn("mcpp", declared)
-        self.assertIn("python", declared)
-        self.assertFalse((ROOT / ".xlings.json").exists(), "xlings.toml replaced .xlings.json")
+    def test_the_checkout_declares_no_xlings_project(self):
+        """A directory with an xlings.toml (or .xlings.json) is an xlings project, and everything below it is in that project's
+        SubOS: what mcpp installs while it builds a library's tests would be written into the checkout, which is the path
+        dependency of those builds. The tools are installed by the action instead."""
+        for name in ("xlings.toml", ".xlings.json"):
+            self.assertFalse((ROOT / name).exists(), name)
 
 
 if __name__ == "__main__":
