@@ -28,7 +28,7 @@
 | `mcpp/index/pkgs/compat/<名>.lua` | 需要这个包的库（直接依赖，或通过别的描述符依赖；在 feature 里或测试工程里） |
 | `tests/`、`templates/quickstart/` | 核心包 |
 | `src/mwrap.cppm` 的生成块(伞模块:每个 feature 一项) | 条目有变化的库,以及 core(它的任务用全部库打开来构建伞模块);块以外的改动测试全部 |
-| `.xlings.json`（锁定的 Python） | core（它的 umbrella 作业用新工具在四个 leg 上一起构建各库，`tests/all-features` 排除的除外），以及 `zlib`、`cjson`、`sqlite3`、`abseil` 的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
+| `xlings.toml`（锁定的 Python） | core（它的 umbrella 作业用新工具在四个 leg 上一起构建各库，`tests/all-features` 排除的除外），以及 `zlib`、`cjson`、`sqlite3`、`abseil` 的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
 | `src/` 的其余部分、`.github/workflows/`、`.github/actions/`、`mcpp/index/index.toml`、工作流运行的脚本 | 全部 |
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |

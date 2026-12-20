@@ -50,7 +50,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Python and mcpp from .xlings.json.
+      # xlings, mcpp (the action pins it) and Python (xlings.toml).
       - uses: ./.github/actions/setup-xlings
 
       - name: The repository's records agree (version, modules, features, catalog, upstreams)

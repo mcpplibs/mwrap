@@ -9,9 +9,9 @@
 之上的模块单元和宏映射（包在 [mcpp/index](../../mcpp/index/README.md) 里，或随库写在那里）的，写成**新的内置库**；已有仓库的封装（组织的或个人的），**从原仓库迁入**；封装复杂的，
 保持独立仓库，集合列出它，组织的仓库还会以 feature 转发。
 
-工具需要 Python 3.13 和 mcpp。Python 锁定在 `.xlings.json` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；mcpp 是 `.github/actions/setup-xlings` 的 `mcpp` 输入所写的版本（CI 用 `mcpp-community/setup-mcpp` 安装，本地工作请装同一个版本）。导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
+工具需要 Python 3.13 和 mcpp。Python 锁定在 `xlings.toml` 里（在仓库里运行 `xlings install` 安装，CI 也这样做）；mcpp 是 `.github/actions/setup-xlings` 的 `mcpp` 输入所写的版本（CI 用 `mcpp-community/setup-mcpp` 安装，本地工作请装同一个版本）。导出审计还要 xlings 装的 Clang（`xlings install xim:llvm`；工具读 `$CC` 和 `$CXX`，没有就用 `cc` 和 `clang++`；CI 把它们设为 `clang` 和 `clang++`）。
 
-加库的 PR 一般不改 `.xlings.json` 和 `.github/actions/setup-xlings`：它们锁定每个 job 的 Python 和 mcpp，改它们会让 CI 在四个 leg 上测试全部库。必须改时（例如 mtest 等依赖要求更新的 mcpp），
+加库的 PR 一般不改 `xlings.toml` 和 `.github/actions/setup-xlings`：它们锁定每个 job 的 Python 和 mcpp，改它们会让 CI 在四个 leg 上测试全部库。必须改时（例如 mtest 等依赖要求更新的 mcpp），
 在 PR 描述的"Outside the library"一节单独列出，写明理由（报错、要求它的版本）和用新版本跑过什么；单独开一个 PR 更好。`tools/`、`.github/`、`docs/` 同理。
 
 ## 用 Agent

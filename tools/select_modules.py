@@ -7,7 +7,7 @@ A change to mcpp.toml is read by section: a library's own feature and feature-de
 library, anything else in the manifest tests everything. A change to the core tests or the
 collection's own template (templates/quickstart) tests the core package. A change to the umbrella module (src/mwrap.cppm) is read
 by block, as the manifest is: the block of a library's feature tests that library (and the core, whose job builds the umbrella with
-every library on); anything outside the generated block tests everything. A change to the pinned tools (.xlings.json) tests the core (its umbrella job builds every library with the new tools) and a few
+every library on); anything outside the generated block tests everything. A change to the pinned tools (xlings.toml) tests the core (its umbrella job builds every library with the new tools) and a few
 libraries, C and C++, small and large (PIN_CANARIES); the manual full run and the weekly run test the rest. A change to the shared machinery (the rest of src/,
 the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml) tests everything.
 A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
@@ -40,9 +40,9 @@ from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 # A change here can change the result of every library's tests.
 EVERYTHING = ("src/", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
               "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
-# A new pin of mcpp or Python (.xlings.json) tests the core, whose umbrella job builds every library with the new tools on four legs,
+# A new pin of Python (xlings.toml) tests the core, whose umbrella job builds every library with the new tools on four legs,
 # and these libraries' own tests: C and C++, small and large. A manual run of all libraries, and the weekly run on main, test the rest.
-PIN = ".xlings.json"
+PIN = "xlings.toml"
 PIN_CANARIES = ("zlib", "cjson", "sqlite3", "abseil")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 AUDIT_TOOL = ("tools/surface.py",)

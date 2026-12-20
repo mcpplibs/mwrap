@@ -209,10 +209,12 @@ class PinnedMcpp(unittest.TestCase):
         pinned = pinned_mcpp(SETUP_ACTION.read_text(encoding="utf-8"))
         self.assertRegex(pinned, r"^\d{4}\.\d+\.\d+\.\d+$")
 
-    def test_xlings_json_leaves_mcpp_to_the_action(self):
-        import json
-        pinned = json.loads((ROOT / ".xlings.json").read_text(encoding="utf-8"))["workspace"]
-        self.assertNotIn("xim:mcpp", pinned)
+    def test_xlings_toml_leaves_mcpp_to_the_action(self):
+        import tomllib
+        declared = tomllib.loads((ROOT / "xlings.toml").read_text(encoding="utf-8"))["dependencies"]
+        self.assertNotIn("mcpp", declared)
+        self.assertIn("python", declared)
+        self.assertFalse((ROOT / ".xlings.json").exists(), "xlings.toml replaced .xlings.json")
 
 
 if __name__ == "__main__":

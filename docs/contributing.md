@@ -14,12 +14,12 @@ feature's dependency edge (`patches`/`patch_root`, mcpp 2026.11+) when one is ne
 organization's or a personal one, brought in from its repository; **a complex library**, which stays a
 repository of its own, listed and, when it is the organization's, forwarded as a feature.
 
-The tools need Python 3.13 and mcpp. Python is pinned in `.xlings.json` (`xlings install` in the repository installs it; CI does the
+The tools need Python 3.13 and mcpp. Python is pinned in `xlings.toml` (`xlings install` in the repository installs it; CI does the
 same). mcpp is the release that the `mcpp` input of `.github/actions/setup-xlings` names (CI installs it with
 `mcpp-community/setup-mcpp`; install the same release to work locally). For the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
 `cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
-A library's pull request does not usually touch `.xlings.json` or `.github/actions/setup-xlings`: they pin the Python and the mcpp of every job, so a change to them makes CI
+A library's pull request does not usually touch `xlings.toml` or `.github/actions/setup-xlings`: they pin the Python and the mcpp of every job, so a change to them makes CI
 test every library on four legs. When it has to change (a dependency such as mtest requires a newer mcpp), list it in the pull
 request's section "Outside the library" with the reason (the error, the version that requires it) and what ran with the new pin; a
 pull request of its own is better still. The same holds for `tools/`, `.github/` and `docs/`.

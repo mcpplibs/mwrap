@@ -1,8 +1,8 @@
 name: Set up xlings
-description: Install xlings and mcpp (mcpp-community/setup-mcpp), then the tools .xlings.json pins (Python), and optionally one toolchain as mcpp's default.
+description: Install xlings and mcpp (mcpp-community/setup-mcpp), then the tools xlings.toml declares (Python), and optionally one toolchain as mcpp's default.
 inputs:
   # The one place that says which mcpp release this repository is tested with (tools/check_repo.py reads it). It is not in
-  # .xlings.json: a project that declares mcpp there is one whose mcpp the installed xlings looks for in the project, and
+  # xlings.toml: a project that declares mcpp there is one whose mcpp the installed xlings looks for in the project, and
   # setup-mcpp installs it for the user, so its own `mcpp --version` finds no project copy and stops.
   mcpp:
     description: "The mcpp release to install, for example 2026.12.20.2"
@@ -21,7 +21,7 @@ runs:
       with:
         version: ${{ inputs.mcpp }}
 
-    - name: Install project tools (.xlings.json)
+    - name: Install project tools (xlings.toml)
       shell: bash
       env:
         XLINGS_NON_INTERACTIVE: 1

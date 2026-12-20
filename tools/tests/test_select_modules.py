@@ -63,7 +63,7 @@ class Select(unittest.TestCase):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
 
     def test_a_new_pin_selects_the_core_and_the_canaries(self):
-        got = chosen([".xlings.json"])
+        got = chosen(["xlings.toml"])
         self.assertEqual(got["core"], True)
         self.assertEqual(got["modules"], sorted(set(PIN_CANARIES) & set(MODULES)))
         self.assertLess(len(got["modules"]), len(MODULES))

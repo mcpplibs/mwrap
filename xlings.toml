@@ -1,0 +1,5 @@
+# The tools xlings installs for this repository's own work and for CI (`xlings install`): Python, for tools/.
+# mcpp is not declared here: CI installs it with setup-mcpp (the `mcpp` input of .github/actions/setup-xlings), and a project
+# that declares mcpp is one whose mcpp the installed xlings looks for in the project, which setup-mcpp's own check does not find.
+[dependencies]
+python = "3.13.12"
