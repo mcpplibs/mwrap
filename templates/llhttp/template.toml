@@ -1,0 +1,3 @@
+[template]
+description  = "HTTP/1.1 with import mcpplibs.mwrap.llhttp: parse a request and a response, their headers and bodies, with callbacks"
+post_message = "Run `mcpp run`, or `mcpp run -- <file>` to parse a request saved in a file of your own. It opens no socket."
