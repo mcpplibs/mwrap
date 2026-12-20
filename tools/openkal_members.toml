@@ -36,6 +36,7 @@ godot_cpp = "C++ bindings for Godot GDExtension"
 spdlog = "A fast C++ logging library with async loggers and portable sinks"
 glaze = "Fast C++23 serialization, reflection and RPC (JSON, BEVE, CBOR, MessagePack, TOML, YAML)"
 tinygltf = "C11 glTF 2.0 loader and writer with arena allocation and strict validation"
+c_ares = "The asynchronous DNS resolver"
 
 [not_yet]
 libarchive = "builds; 1 of the 9 checks of `the libarchive api` fails (a format and filter pair); not looked into"
@@ -54,4 +55,3 @@ recastnavigation = "ld.lld: unable to find library -lm: the `linux` block of the
 imgui = "`glfw@3.4` requires the c-abi to be `glibc`: the package manager stops before a build"
 accesskit = "ld.lld: unknown argument '-static-libgcc', then unable to find library -lm: both from the descriptor's `linux` block"
 stb = "ld.lld: unable to find library -lm: the `linux` block of the descriptor names it and an openkal target reads that block; an `openkal = { ldflags = {} }` block fixes it, as in compat.mimalloc"
-c_ares = "ld.lld: unable to find library -lpthread; fixed by the pull request that adds the `openkal` block (#37): a member once it is merged"
