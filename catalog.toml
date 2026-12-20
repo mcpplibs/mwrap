@@ -852,3 +852,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.34.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pugixml"
+title                 = "pugixml"
+summary               = "XML: a DOM parser and writer with XPath 1.0"
+summary_zh            = "XML：DOM 的解析与写出，带 XPath 1.0"
+homepage              = "https://github.com/zeux/pugixml"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.16"
+associate-maintainers = ["Sunrisepeak"]

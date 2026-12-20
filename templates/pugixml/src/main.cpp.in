@@ -1,0 +1,56 @@
+// {{project.name}}: XML with pugixml through import mcpplibs.mwrap.pugixml.
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.pugixml;
+
+namespace {
+
+constexpr const char* sample = R"(<catalog>
+  <item id="1" price="3.5">pencil</item>
+  <item id="2" price="12">notebook</item>
+  <item id="3" price="40">backpack</item>
+</catalog>)";
+
+void list_elements(const pugi::xml_node& node, int depth) {
+    for (pugi::xml_node child : node.children()) {
+        if (child.type() != pugi::node_element) continue;
+        std::cout << std::string(static_cast<std::size_t>(depth) * 2, ' ') << child.name() << '\n';
+        list_elements(child, depth + 1);
+    }
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    pugi::xml_document document;
+    if (argc > 1) {
+        pugi::xml_parse_result result = document.load_file(argv[1]);
+        if (!result) {
+            std::cerr << argv[1] << ": " << result.description() << " at offset " << result.offset << '\n';
+            return 1;
+        }
+        list_elements(document, 0);
+        return 0;
+    }
+
+    pugi::xml_parse_result result = document.load_string(sample);
+    if (!result) {
+        std::cerr << "parse: " << result.description() << '\n';
+        return 1;
+    }
+    pugi::xml_node catalog = document.child("catalog");
+
+    double total = pugi::xpath_query("sum(/catalog/item/@price)").evaluate_number(document);
+    std::cout << "items: " << document.select_nodes("/catalog/item").size() << ", total price: " << total << '\n';
+    for (pugi::xpath_node cheap : document.select_nodes("/catalog/item[@price < 20]"))
+        std::cout << "under 20: " << cheap.node().child_value() << '\n';
+
+    pugi::xml_node added = catalog.append_child("item");
+    added.append_attribute("id") = 4;
+    added.append_attribute("price") = 2.25;
+    added.text().set("eraser");
+    catalog.remove_child(catalog.find_child_by_attribute("item", "id", "3"));
+
+    document.save(std::cout, "  ");
+    return 0;
+}

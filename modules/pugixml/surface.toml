@@ -1,0 +1,20 @@
+# The export audit (tools/surface.py check pugixml): the public API of pugixml, <pugixml.hpp> (which includes
+# <pugiconfig.hpp>), as the archive that upstreams/pugixml/upstream.toml records ships it, with the default
+# configuration compat.pugixml builds (no PUGIXML_WCHAR_MODE, no PUGIXML_COMPACT, exceptions and XPath on).
+lang     = "c++"
+std      = "c++23"
+headers  = ["pugixml-1.16/src/pugixml.hpp"]
+include  = ["pugixml-1.16/src"]
+prefixes = ["PUGIXML_"]
+namespaces         = ["pugi"]
+exclude-namespaces = []
+
+[skip]
+PUGIXML_CLASS = "the visibility attribute of classes (PUGIXML_API by default), not an interface"
+PUGIXML_FUNCTION = "the visibility attribute of free functions (PUGIXML_API by default), not an interface"
+PUGIXML_DEPRECATED = "the deprecation attribute of declarations, not an interface"
+PUGIXML_NOEXCEPT = "the spelling of noexcept for the compiler at hand, used in declarations, not an interface"
+PUGIXML_NOEXCEPT_IF_NOT_COMPACT = "the spelling of noexcept that PUGIXML_COMPACT turns off, used in declarations, not an interface"
+PUGIXML_OVERRIDE = "the spelling of override for the compiler at hand, used in declarations, not an interface"
+PUGIXML_NULL = "the spelling of nullptr for the compiler at hand, used in declarations, not an interface"
+PUGIXML_INLINE_VAR = "the spelling of inline for variables (C++17), used in declarations, not an interface"

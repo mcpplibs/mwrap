@@ -83,7 +83,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Machine learning runtimes: `onnxruntime`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Networking: `c_ares`
-- Parsing and data formats: `cjson`, `md4c`
+- Parsing and data formats: `cjson`, `md4c`, `pugixml`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`, `grpc`, `protobuf`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`

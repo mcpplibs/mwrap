@@ -144,6 +144,7 @@ recastnavigation-crowd = { sources = ["modules/recastnavigation/src/crowd/*.cppm
 recastnavigation-tilecache = { sources = ["modules/recastnavigation/src/tilecache/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/tilecache"] }
 recastnavigation-debug-utils = { sources = ["modules/recastnavigation/src/debug_utils/*.cppm"], implies = ["recastnavigation-tilecache"], forward = ["compat.recastnavigation/debug-utils"] }
 c_ares      = { sources = ["modules/c_ares/src/*.cppm"] }
+pugixml     = { sources = ["modules/pugixml/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -328,6 +329,9 @@ compat.recastnavigation = "1.6.0"
 
 [feature-deps.c_ares]
 compat.c-ares = "1.34.9"
+
+[feature-deps.pugixml]
+compat.pugixml = "1.16"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
