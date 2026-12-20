@@ -1,0 +1,3 @@
+[template]
+description  = "Polygons with import mcpplibs.mwrap.clipper2: union, intersection, difference and xor of two shapes, an offset, and their areas"
+post_message = "Run `mcpp run`. Turn on the feature clipper2-usingz (and import mcpplibs.mwrap.clipper2.usingz) for a z on every point."

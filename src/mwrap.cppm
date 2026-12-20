@@ -207,6 +207,12 @@ export import mcpplibs.mwrap.recastnavigation.debug_utils;
 #ifdef MCPP_FEATURE_C_ARES
 export import mcpplibs.mwrap.c_ares;
 #endif
+#ifdef MCPP_FEATURE_CLIPPER2
+export import mcpplibs.mwrap.clipper2;
+#endif
+#ifdef MCPP_FEATURE_CLIPPER2_USINGZ
+export import mcpplibs.mwrap.clipper2.usingz;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {
