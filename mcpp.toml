@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "2026.12.20.1"
+version     = "2026.12.20.2"
 description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -29,6 +29,13 @@ sources = ["src/*.cppm"]
 # The macro headers of every library, <mwrap/<lib>/macros.hpp>. A feature cannot add an
 # include directory, so they share one; a header of a library that is off is inert.
 include_dirs = ["include"]
+
+# On the Web the umbrella is not built: its imports stand in preprocessor conditions, which mcpp
+# reads with the compiler's dependency scan, and it runs none for wasm32-emscripten yet
+# (mcpp-community/mcpp#1111). A library is imported there by its own module
+# (`import mcpplibs.mwrap.<lib>;`).
+[target.wasm32-emscripten.build]
+sources = ["!src/mwrap.cppm"]
 
 [features]
 # No library is on by default. A library's feature is its directory name under
