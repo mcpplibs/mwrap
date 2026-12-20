@@ -15,8 +15,9 @@
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
   the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
-- src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
-  every built-in library on at once except those listed, each with its reason;
+- src/mwrap.cppm (the umbrella module) re-exports mcpplibs.mwrap.enabled, the module build.mcpp writes for a
+  build's features, and tests/all-features turns every built-in library on at once except those listed, each
+  with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
 - the test projects use mtest (`mcpplibs.mtest`, at one version) and no GoogleTest;
 - mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
@@ -116,10 +117,11 @@ ALL_FEATURES_EXCLUDED: dict[str, str] = {
 
 
 def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
-    import gen_umbrella
-    current = gen_umbrella.TARGET.read_text(encoding="utf-8")
-    if gen_umbrella.BEGIN not in current or gen_umbrella.wanted(manifest, current) != current:
-        error("src/mwrap.cppm is not what the features of mcpp.toml say (run tools/gen_umbrella.py)")
+    current = (ROOT / "src" / "mwrap.cppm").read_text(encoding="utf-8")
+    if "\nexport import mcpplibs.mwrap.enabled;\n" not in current or "#if" in current:
+        error("src/mwrap.cppm: the umbrella re-exports mcpplibs.mwrap.enabled, without a condition")
+    if not (ROOT / "build.mcpp").is_file():
+        error("build.mcpp, which writes mcpplibs.mwrap.enabled, is missing")
     path = ROOT / "tests" / "all-features" / "mcpp.toml"
     if not path.is_file():
         error("tests/all-features/mcpp.toml is missing")

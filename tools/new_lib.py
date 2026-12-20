@@ -38,7 +38,7 @@ deployed by the root manifest's glob `upstreams/*/**`, with nothing to add. Path
 
 Then: review the drafts, write the tests and a template (templates/<lib>/) of a built-in library, run
 `python3 tools/surface.py check <lib>` (built in), `python3 tools/test_module.py <lib>`,
-`python3 tools/gen_umbrella.py`, `python3 tools/check_repo.py` and `python3 tools/gen_readme.py`. docs/contributing.md is the
+`python3 tools/check_repo.py` and `python3 tools/gen_readme.py`. docs/contributing.md is the
 whole procedure.
 """
 
