@@ -87,6 +87,10 @@ mbedtls = { sources = ["modules/mbedtls/src/*.cppm"] }
 xxhash = { sources = ["modules/xxhash/src/*.cppm"] }
 freetype = { sources = ["modules/freetype/src/*.cppm"] }
 harfbuzz = { sources = ["modules/harfbuzz/src/*.cppm"] }
+harfbuzz-no-freetype = { implies = ["harfbuzz"], forward = ["compat.harfbuzz/no-freetype"] }
+harfbuzz-no-unused-api = { implies = ["harfbuzz"], forward = ["compat.harfbuzz/no-unused-api"] }
+harfbuzz-no-aat-vertical = { implies = ["harfbuzz"], forward = ["compat.harfbuzz/no-aat-vertical"] }
+harfbuzz-math = { implies = ["harfbuzz"], forward = ["compat.harfbuzz/math"] }
 fribidi = { sources = ["modules/fribidi/src/*.cppm", "modules/fribidi/src/*.cpp"] }
 sheenbidi = { sources = ["modules/sheenbidi/src/*.cppm"] }
 libpng = { sources = ["modules/libpng/src/*.cppm"] }
