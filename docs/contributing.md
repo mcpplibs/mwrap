@@ -14,11 +14,12 @@ feature's dependency edge (`patches`/`patch_root`, mcpp 2026.11+) when one is ne
 organization's or a personal one, brought in from its repository; **a complex library**, which stays a
 repository of its own, listed and, when it is the organization's, forwarded as a feature.
 
-The tools need Python 3.13 and mcpp, both pinned in `.xlings.json` (`xlings install` in the repository installs them; CI does the
-same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+The tools need Python 3.13 and mcpp. Python is pinned in `.xlings.json` (`xlings install` in the repository installs it; CI does the
+same). mcpp is the release that the `mcpp` input of `.github/actions/setup-xlings` names (CI installs it with
+`mcpp-community/setup-mcpp`; install the same release to work locally). For the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
 `cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
-A library's pull request does not usually touch `.xlings.json`: it pins the mcpp and Python of every job, so a change to it makes CI
+A library's pull request does not usually touch `.xlings.json` or `.github/actions/setup-xlings`: they pin the Python and the mcpp of every job, so a change to them makes CI
 test every library on four legs. When it has to change (a dependency such as mtest requires a newer mcpp), list it in the pull
 request's section "Outside the library" with the reason (the error, the version that requires it) and what ran with the new pin; a
 pull request of its own is better still. The same holds for `tools/`, `.github/` and `docs/`.
@@ -303,6 +304,8 @@ application issue once there is a record of maintaining it and of writing about 
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out
   there with its reason in `ALL_FEATURES_EXCLUDED`.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
-  lines, and the mcpp pinned in `.xlings.json` is one that knows the key (2026.12.6.1 and later).
-- `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates.
+  lines, and the mcpp that CI sets up (the `mcpp` input of `.github/actions/setup-xlings`) is one that knows the key (2026.12.6.1 and later).
+- `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates. A fifth leg, Windows on
+  ARM64 (`windows-11-arm`, `aarch64-windows-msvc`, built and run natively), is experimental: it reports and does not fail the job, so
+  it is not in the check `CI` (`continue-on-error` in `ci.yml`). It becomes a required leg when a full run is green on it.
 - A full run of `main` every Monday (`ci.yml`); a failure opens or updates an issue labelled `weekly-run`.

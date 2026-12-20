@@ -6,8 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
-from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
-                        standalone_readme_problems, subfeature_problems, workflow_jobs)
+from check_repo import (SETUP_ACTION, discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
+                        pinned_mcpp, standalone_readme_problems, subfeature_problems, workflow_jobs)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -193,6 +193,26 @@ class StandaloneSubFeature(unittest.TestCase):
                       {e["name"]: e for e in load_toml(ROOT / "catalog.toml")["library"]})
         self.assertEqual([e for e in errors if "sub-feature" in e], [])
         errors.clear()
+
+
+class PinnedMcpp(unittest.TestCase):
+    """The mcpp release CI runs is the default of the `mcpp` input of the setup action, and nowhere else."""
+
+    def test_the_default_of_the_input(self):
+        action = 'inputs:\n  # why\n  mcpp:\n    description: "d"\n    required: false\n    default: "2026.12.20.2"\n  toolchain:\n    default: ""\n'
+        self.assertEqual(pinned_mcpp(action), "2026.12.20.2")
+
+    def test_the_default_of_another_input_is_not_it(self):
+        self.assertEqual(pinned_mcpp('inputs:\n  toolchain:\n    default: "gcc@16.2.0"\n'), "")
+
+    def test_the_repository_pins_one(self):
+        pinned = pinned_mcpp(SETUP_ACTION.read_text(encoding="utf-8"))
+        self.assertRegex(pinned, r"^\d{4}\.\d+\.\d+\.\d+$")
+
+    def test_xlings_json_leaves_mcpp_to_the_action(self):
+        import json
+        pinned = json.loads((ROOT / ".xlings.json").read_text(encoding="utf-8"))["workspace"]
+        self.assertNotIn("xim:mcpp", pinned)
 
 
 if __name__ == "__main__":

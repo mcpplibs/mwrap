@@ -1,6 +1,13 @@
 name: Set up xlings
-description: Install xlings and the mcpp that .xlings.json pins (mcpp-community/setup-mcpp), then the other tools it pins (Python), and optionally one toolchain as mcpp's default.
+description: Install xlings and mcpp (mcpp-community/setup-mcpp), then the tools .xlings.json pins (Python), and optionally one toolchain as mcpp's default.
 inputs:
+  # The one place that says which mcpp release this repository is tested with (tools/check_repo.py reads it). It is not in
+  # .xlings.json: a project that declares mcpp there is one whose mcpp the installed xlings looks for in the project, and
+  # setup-mcpp installs it for the user, so its own `mcpp --version` finds no project copy and stops.
+  mcpp:
+    description: "The mcpp release to install, for example 2026.12.20.2"
+    required: false
+    default: "2026.12.20.2"
   toolchain:
     description: "<name>@<version>, for example gcc@16.2.0; empty for a job that compiles nothing"
     required: false
@@ -8,21 +15,11 @@ inputs:
 runs:
   using: composite
   steps:
-    # .xlings.json stays the one place that says which mcpp the repository is tested with (tools/check_repo.py reads it,
-    # and so does a developer's `xlings install`); the action installs that release, and the xlings that goes with it.
-    - name: Read the mcpp release of .xlings.json
-      id: pin
-      shell: bash
-      run: |
-        version=$(sed -n 's/.*"xim:mcpp"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$GITHUB_WORKSPACE/.xlings.json")
-        [ -n "$version" ] || { echo "::error::.xlings.json pins no xim:mcpp"; exit 1; }
-        echo "mcpp=$version" >> "$GITHUB_OUTPUT"
-
     # xlings and mcpp for the runner's own architecture: Linux, macOS and Windows, x86_64 and ARM64.
     - name: Install xlings and mcpp (setup-mcpp)
       uses: mcpp-community/setup-mcpp@v1
       with:
-        version: ${{ steps.pin.outputs.mcpp }}
+        version: ${{ inputs.mcpp }}
 
     - name: Install project tools (.xlings.json)
       shell: bash
