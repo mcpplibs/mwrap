@@ -863,3 +863,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "1.16"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "llhttp"
+title                 = "llhttp"
+summary               = "HTTP/1.1 parser of Node.js: requests, responses, chunked bodies, upgrades, through callbacks"
+summary_zh            = "Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出"
+homepage              = "https://github.com/nodejs/llhttp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "9.5.0"
+associate-maintainers = ["Sunrisepeak"]

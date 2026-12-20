@@ -82,7 +82,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Logging, testing and tooling: `spdlog`
 - Machine learning runtimes: `onnxruntime`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
-- Networking: `c_ares`
+- Networking: `c_ares`, `llhttp`
 - Parsing and data formats: `cjson`, `md4c`, `pugixml`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`, `grpc`, `protobuf`

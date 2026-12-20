@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check llhttp): the public API of llhttp, <llhttp.h>, as the release archive that
+# upstreams/llhttp/upstream.toml records ships it (the generated sources of the tag release/v9.5.0).
+headers  = ["llhttp-release-v9.5.0/include/llhttp.h"]
+include  = ["llhttp-release-v9.5.0/include"]
+prefixes = ["llhttp", "LLHTTP", "HPE_", "F_", "LENIENT_", "HTTP_", "RTSP_"]
+
+[skip]

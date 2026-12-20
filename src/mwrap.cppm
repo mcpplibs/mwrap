@@ -210,6 +210,9 @@ export import mcpplibs.mwrap.c_ares;
 #ifdef MCPP_FEATURE_PUGIXML
 export import mcpplibs.mwrap.pugixml;
 #endif
+#ifdef MCPP_FEATURE_LLHTTP
+export import mcpplibs.mwrap.llhttp;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

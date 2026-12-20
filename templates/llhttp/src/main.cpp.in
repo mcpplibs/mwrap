@@ -1,0 +1,54 @@
+// {{project.name}}: HTTP/1.1 parsing with llhttp through import mcpplibs.mwrap.llhttp.
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <string_view>
+import mcpplibs.mwrap.llhttp;
+
+namespace {
+
+int print(std::string_view what, const char* at, std::size_t length) {
+    std::cout << "  " << what << ": " << std::string_view{at, length} << '\n';
+    return 0;
+}
+
+// Parses `message` as a request or a response and prints what the callbacks see.
+bool parse(llhttp_type_t type, std::string_view message) {
+    llhttp_settings_t settings;
+    llhttp_settings_init(&settings);
+    settings.on_url = [](llhttp_t*, const char* at, std::size_t length) { return print("url", at, length); };
+    settings.on_status = [](llhttp_t*, const char* at, std::size_t length) { return print("status", at, length); };
+    settings.on_header_field = [](llhttp_t*, const char* at, std::size_t length) { return print("header", at, length); };
+    settings.on_header_value = [](llhttp_t*, const char* at, std::size_t length) { return print("value", at, length); };
+    settings.on_body = [](llhttp_t*, const char* at, std::size_t length) { return print("body", at, length); };
+    llhttp_t parser;
+    llhttp_init(&parser, type, &settings);
+    const llhttp_errno_t error = llhttp_execute(&parser, message.data(), message.size());
+    if (error != HPE_OK) {
+        std::cerr << llhttp_errno_name(error) << ": " << llhttp_get_error_reason(&parser) << '\n';
+        return false;
+    }
+    if (type == HTTP_REQUEST)
+        std::cout << "  method " << llhttp_method_name(static_cast<llhttp_method_t>(llhttp_get_method(&parser))) << ", HTTP/"
+                  << static_cast<int>(llhttp_get_http_major(&parser)) << '.' << static_cast<int>(llhttp_get_http_minor(&parser)) << '\n';
+    else
+        std::cout << "  code " << llhttp_get_status_code(&parser) << '\n';
+    return true;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc > 1) {
+        std::ifstream file(argv[1], std::ios::binary);
+        const std::string message{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+        return parse(HTTP_REQUEST, message) ? 0 : 1;
+    }
+    std::cout << "request\n";
+    const bool request = parse(HTTP_REQUEST, "POST /notes HTTP/1.1\r\nHost: example.com\r\nContent-Length: 11\r\n\r\nhello world");
+    std::cout << "response\n";
+    const bool response =
+        parse(HTTP_RESPONSE, "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n6\r\n world\r\n0\r\n\r\n");
+    return request && response ? 0 : 1;
+}
