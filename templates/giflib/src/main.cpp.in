@@ -1,0 +1,73 @@
+// {{project.name}}: GIF animation with GIFLIB through import mcpplibs.mwrap.giflib.
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+import mcpplibs.mwrap.giflib;
+
+using namespace mcpplibs::mwrap::giflib::macros;  // GIF_OK, DISPOSE_BACKGROUND, NO_TRANSPARENT_COLOR, ...
+
+namespace {
+
+constexpr int size = 32, frames = 8;
+
+// A dot going round a circle: frame `frame` of `frames`.
+bool write_spinner(const char* path) {
+    int error = 0;
+    GifFileType* gif = EGifOpenFileName(path, false, &error);
+    if (!gif) {
+        std::cerr << "open: " << GifErrorString(error) << '\n';
+        return false;
+    }
+    gif->SWidth = size;
+    gif->SHeight = size;
+    gif->SColorResolution = 8;
+    gif->SBackGroundColor = 0;
+    const GifColorType colours[2] = {{24, 24, 32}, {250, 160, 40}};
+    gif->SColorMap = GifMakeMapObject(2, colours);
+    for (int frame = 0; frame < frames; ++frame) {
+        SavedImage* image = GifMakeSavedImage(gif, nullptr);
+        image->ImageDesc = {0, 0, size, size, false, nullptr};
+        image->RasterBits = static_cast<GifByteType*>(std::calloc(size * size, 1));
+        const int cx = size / 2 + (frame % 4 < 2 ? 1 : -1) * (frame % 2 ? 6 : 10) * (frame < 4 ? 1 : -1);
+        const int cy = size / 2 + ((frame + 2) % 4 < 2 ? 1 : -1) * (frame % 2 ? 6 : 10);
+        for (int y = 0; y < size; ++y)
+            for (int x = 0; x < size; ++x)
+                if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= 16) image->RasterBits[y * size + x] = 1;
+        GraphicsControlBlock control{DISPOSE_BACKGROUND, false, 8, NO_TRANSPARENT_COLOR};
+        EGifGCBToSavedExtension(&control, gif, frame);
+    }
+    EGifSetGifVersion(gif, true);
+    if (EGifSpew(gif) != GIF_OK) {  // writes the file and closes it
+        std::cerr << "write: " << GifErrorString(gif->Error) << '\n';
+        return false;
+    }
+    return true;
+}
+
+int describe(const char* path) {
+    int error = 0;
+    GifFileType* gif = DGifOpenFileName(path, &error);
+    if (!gif || DGifSlurp(gif) != GIF_OK) {
+        std::cerr << path << ": " << GifErrorString(gif ? gif->Error : error) << '\n';
+        return 1;
+    }
+    std::cout << path << ": " << gif->SWidth << " x " << gif->SHeight << ", " << gif->ImageCount << " frame(s), "
+              << (gif->SColorMap ? gif->SColorMap->ColorCount : 0) << " colours\n";
+    for (int frame = 0; frame < gif->ImageCount; ++frame) {
+        GraphicsControlBlock control{};
+        DGifSavedExtensionToGCB(gif, frame, &control);
+        const GifImageDesc& desc = gif->SavedImages[frame].ImageDesc;
+        std::cout << "  frame " << frame << ": " << desc.Width << " x " << desc.Height << " at " << desc.Left << ',' << desc.Top
+                  << ", " << control.DelayTime * 10 << " ms\n";
+    }
+    DGifCloseFile(gif, &error);
+    return 0;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc > 1) return describe(argv[1]);
+    if (!write_spinner("spinner.gif")) return 1;
+    return describe("spinner.gif");
+}

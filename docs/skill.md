@@ -77,7 +77,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Databases: `sqlite3`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`
-- Images: `basis_universal`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
+- Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `spdlog`
 - Machine learning runtimes: `onnxruntime`
