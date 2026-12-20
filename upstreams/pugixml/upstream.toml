@@ -1,0 +1,17 @@
+# Where modules/pugixml comes from. tools/check_repo.py checks the documents below.
+name     = "pugixml"
+version  = "1.16"
+license  = "MIT"
+source   = "https://github.com/zeux/pugixml/archive/refs/tags/v1.16.tar.gz"
+sha256   = "357bcab8877dc9943f355d3a72daba1b053238ba955f50fa81586afb65090219"
+provider = "compat.pugixml@1.16"
+
+[[document]]
+path   = "pugixml/LICENSE.md"
+source = "https://github.com/zeux/pugixml/blob/v1.16/LICENSE.md"
+sha256 = "90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97"
+
+[[document]]
+path   = "pugixml/README.md"
+source = "https://github.com/zeux/pugixml/blob/v1.16/README.md"
+sha256 = "228474d45de0e5129de7f2f2af777f0029a821bb7f5b60ad1d14b8f3bed4d291"
