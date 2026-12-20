@@ -23,7 +23,7 @@ mcpplibs.mwrap = { path = "../..", features = [
     "sqlite3", "stb", "glaze", "tinygltf", "tinygltf-fs", "md4c",
     "cgltf", "meshoptimizer", "manifold", "basis_universal", "acl",
     "recastnavigation", "recastnavigation-crowd", "recastnavigation-tilecache", "recastnavigation-debug-utils",
-    "c_ares"
+    "c_ares", "wslay"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

@@ -1,0 +1,19 @@
+# Where modules/wslay comes from. Nothing of wslay is vendored: the library is compat.wslay 1.1.1's, from the same release
+# archive (upstream's `make dist`, wslay 1.1.1 of 2020-06-20; upstream has not changed since 2022). tools/check_repo.py
+# checks the documents below.
+name     = "wslay"
+version  = "1.1.1"
+license  = "MIT"
+source   = "https://github.com/tatsuhiro-t/wslay/releases/download/release-1.1.1/wslay-1.1.1.tar.gz"
+sha256   = "90ce68c6dfd614722d44fbb14563a3f6dacc68b548b20ae382ac4f4952c55268"
+provider = "compat.wslay@1.1.1"
+
+[[document]]
+path   = "wslay/COPYING"
+source = "https://github.com/tatsuhiro-t/wslay/blob/release-1.1.1/COPYING"
+sha256 = "0e602a00db6ce15c1311a180b13563aa638918a77f813b24cd78c9fe5cab63d0"
+
+[[document]]
+path   = "wslay/README"
+source = "https://github.com/tatsuhiro-t/wslay/blob/release-1.1.1/README"
+sha256 = "f3c22082da5ff8b5313d36e2b8a1a83d28ff1d379a9dfd3f18582ce933b9159c"

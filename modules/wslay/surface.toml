@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check wslay): the public API of wslay, <wslay/wslay.h> and the <wslay/wslayver.h> it
+# includes, as the release archive that upstreams/wslay/upstream.toml records ships them. (compat.wslay puts a shim of
+# the same name ahead of it that declares ssize_t on Windows and includes it; the shim adds no name of wslay.)
+headers  = ["wslay-1.1.1/lib/includes/wslay/wslay.h", "wslay-1.1.1/lib/includes/wslay/wslayver.h"]
+include  = ["wslay-1.1.1/lib/includes"]
+prefixes = ["wslay", "WSLAY"]
+
+[skip]
