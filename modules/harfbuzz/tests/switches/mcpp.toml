@@ -1,0 +1,21 @@
+# HarfBuzz with the collection's switches through the modules: its own project, for the features
+# harfbuzz-no-freetype, harfbuzz-no-unused-api and harfbuzz-math together (what a program that shapes,
+# draws and sets formulas over its own fonts builds).
+[package]
+name        = "harfbuzz-switches-tests"
+version     = "0.1.0"
+description = "mcpplibs.mwrap.harfbuzz with the no-freetype, no-unused-api and math switches: the MATH table's API kept, the unused APIs answering empty"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../../..", features = ["harfbuzz", "harfbuzz-no-freetype", "harfbuzz-no-unused-api", "harfbuzz-math"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }
