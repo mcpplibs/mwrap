@@ -1,0 +1,3 @@
+[template]
+description  = "Nearest neighbours with import mcpplibs.mwrap.nanoflann: a k-d tree over a point cloud, the k nearest to a query and the points within a radius"
+post_message = "Run `mcpp run`, or `mcpp run -- <x> <y> <z>` to query a point of your own."

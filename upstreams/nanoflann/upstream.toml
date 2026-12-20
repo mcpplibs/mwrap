@@ -1,0 +1,17 @@
+# Where modules/nanoflann comes from. tools/check_repo.py checks the documents below.
+name     = "nanoflann"
+version  = "2.1.1"
+license  = "BSD-2-Clause"
+source   = "https://github.com/jlblancoc/nanoflann/archive/refs/tags/2.1.1.tar.gz"
+sha256   = "f4e2a6a7ec7d5deb216523247261f996dbd2257950ae518fc52ff65604a9d77d"
+provider = "compat.nanoflann@2.1.1"
+
+[[document]]
+path   = "nanoflann/COPYING"
+source = "https://github.com/jlblancoc/nanoflann/blob/2.1.1/COPYING"
+sha256 = "322cf5e158118c4b50a7cb502730d08a6b16e3e116dac8f1a7fc4ec88f66b884"
+
+[[document]]
+path   = "nanoflann/README.md"
+source = "https://github.com/jlblancoc/nanoflann/blob/2.1.1/README.md"
+sha256 = "24926345c4673f4f65c439604618b99a930ec1125f412c66cbcd7b4869fe36db"
