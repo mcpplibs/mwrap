@@ -20,7 +20,7 @@ Tick what ran; leave the rest open and say why. macOS and Windows are CI's.
 
 - [ ] `python3 tools/test_module.py <lib>`, GCC and Clang (`-- --toolchain llvm@23.1.3`)
 - [ ] `python3 tools/test_template.py <lib>`
-- [ ] `gen_umbrella.py`, `gen_readme.py`, `check_repo.py`, `compat_index.py check`, the tools' unit tests
+- [ ] `gen_readme.py`, `check_repo.py`, `compat_index.py check`, the tools' unit tests
 
 Ran on: <OS, mcpp version, toolchains>
 

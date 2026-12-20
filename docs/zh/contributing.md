@@ -83,8 +83,7 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
    提 PR 之前，同一套 CI 可以先在你的 fork 上跑（[docs/zh/branch-protection.md](branch-protection.md#先在-fork-上试)）；把运行的链接放进 PR。
 
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
-5. 运行 `python3 tools/gen_umbrella.py`（总模块 `mcpplibs.mwrap` 重导出每个 feature 的模块），再运行
-   `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
+5. 运行 `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
    和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
 
@@ -201,7 +200,7 @@ python3 tools/migrate_repo.py sqlite3 --clone /tmp/sqlite3-m --index <mcpp-index
   `modules/<lib>/README.md`、feature `<lib> = []`、钉在发布 `V` 的 `[feature-deps.<lib>]`（数字版本；版本不是数字时，用仓库的
   `mwrap-<version>` tag，以 `git` 写）和目录条目（`kind = "standalone"`、`package`、`repo`、`version`、`title`、`category`、`summary`、
   `summary_zh`、`homepage`、`upstream`）。补完 README（库是什么、使用这个 feature 要知道的：缺哪个平台、许可证）；README 不写版本号，
-  钉住的版本只有一处。然后运行 `python3 tools/gen_umbrella.py`、`python3 tools/gen_readme.py` 和
+  钉住的版本只有一处。然后运行 `python3 tools/gen_readme.py` 和
   `python3 tools/test_module.py <lib>`（它解析一个打开该 feature 的程序）；`modules/<lib>/tests/` 里的测试工程可选
   （slint 和 llamacpp 有，会构建程序）。feature 只转发依赖，所以仓库发了新版，就提一个 PR 移动钉住的版本和目录的 `version`。
   使用者逐项要的包 feature，用 `--sub-feature <name>` 镜像成子 feature `<lib>-<name>`；包把构建规则交给使用方 `build.mcpp` 的，钉子要写
@@ -244,7 +243,7 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 - `tools/surface.py check <lib>`（CI：改动测试的、有 `surface.toml` 的库）：头文件中的每个公共名字都已导出、映射、保留为宏或带理由跳过；
   不导出头文件没有声明的名字。新的内置库必须有；迁入的库后续补上。
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
-- `tools/gen_umbrella.py --check`（在 `check_repo.py` 里）：`src/mwrap.cppm` 就是各 feature 的内容；新的内置库加入
+- `check_repo.py`：`src/mwrap.cppm` 无条件地重导出 `mcpplibs.mwrap.enabled`（`build.mcpp` 按本次构建的 feature 写出该模块，按名字找到 feature 的模块）；新的内置库加入
   `tests/all-features`（把所有库一次全开，CI 四个平台），或在 `ALL_FEATURES_EXCLUDED` 里写明原因后排除。
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `.xlings.json` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。

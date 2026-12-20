@@ -112,8 +112,7 @@ repository.
 4. Write `modules/<lib>/README.md` (feature, modules, macros, one example) and a template,
    `templates/<lib>/` (its manifest asks for `features = ["<lib>"]` and writes the key out, `mcpplibs.mwrap = { version =
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
-5. `python3 tools/gen_umbrella.py` (the umbrella module `mcpplibs.mwrap` re-exports each feature's module), then
-   `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
+5. `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
    CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
    and Windows, and nothing else.
@@ -245,7 +244,7 @@ with its sheet, `docs/skill.md`, and a release `mwrap-<version>` in mcpp-index. 
   `mwrap-<version>` tag of the repository by `git` when it is not numeric) and the catalog entry (`kind = "standalone"`,
   `package`, `repo`, `version`, `title`, `category`, `summary`, `summary_zh`, `homepage`, `upstream`). Fill in the README
   (what the library is, anything a user of the feature must know: a platform it lacks, a license); it names no version, because the
-  pin is the one place. Then `python3 tools/gen_umbrella.py`, `python3 tools/gen_readme.py` and
+  pin is the one place. Then `python3 tools/gen_readme.py` and
   `python3 tools/test_module.py <lib>`, which resolves a program that turns the feature on; a test project in `modules/<lib>/tests/`
   is optional (slint and llamacpp have one that builds a program). The feature only forwards the dependency, so a new
   release of the repository is a pull request that moves the pin and the catalog's `version`.
@@ -299,7 +298,8 @@ application issue once there is a record of maintaining it and of writing about 
   is exported, mapped, kept as a macro or skipped with a reason; nothing is exported that the headers do not declare. A new
   built-in library has one; a migrated one gets one.
 - `tools/gen_readme.py --check`: the README tables and the feature list of `docs/skill.md` are what the catalog and the manifest say.
-- `tools/gen_umbrella.py --check` (inside `check_repo.py`): `src/mwrap.cppm` is what the features say; a new
+- `check_repo.py`: `src/mwrap.cppm` re-exports `mcpplibs.mwrap.enabled` without a condition (`build.mcpp` writes
+  that module for a build's features, the feature's module found by its name); a new
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out
   there with its reason in `ALL_FEATURES_EXCLUDED`.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
