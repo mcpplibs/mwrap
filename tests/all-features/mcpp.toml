@@ -16,7 +16,7 @@ main = "src/main.cpp"
 mcpplibs.mwrap = { path = "../..", features = [
     "cjson", "cjson-utils", "lz4", "utf8proc", "zlib", "zstd", "xz", "libarchive",
     "mbedtls", "xxhash", "freetype", "harfbuzz", "harfbuzz-no-freetype", "harfbuzz-no-unused-api",
-    "harfbuzz-no-aat-vertical", "harfbuzz-math", "fribidi", "sheenbidi", "libpng", "libwebp",
+    "harfbuzz-no-aat-vertical", "harfbuzz-math", "fribidi", "sheenbidi", "libpng", "giflib", "libwebp",
     "libwebp-demux", "libwebp-mux", "wuffs", "libvpx", "opus", "miniaudio", "dr_libs", "lua",
     "quickjs_ng", "pocketpy", "mimalloc", "concurrentqueue", "concurrentqueue-c-api", "concurrentqueue-no-thread-local", "box2d", "imgui",
     "imgui-app", "imgui-docking", "imgui-viewports", "imgui-docking-full", "accesskit", "godot_cpp", "libc", "abseil",

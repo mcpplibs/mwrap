@@ -207,6 +207,9 @@ export import mcpplibs.mwrap.recastnavigation.debug_utils;
 #ifdef MCPP_FEATURE_C_ARES
 export import mcpplibs.mwrap.c_ares;
 #endif
+#ifdef MCPP_FEATURE_GIFLIB
+export import mcpplibs.mwrap.giflib;
+#endif
 // umbrella:end
 
 export namespace mcpplibs::mwrap {

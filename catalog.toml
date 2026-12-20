@@ -852,3 +852,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.34.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "giflib"
+title                 = "GIFLIB"
+summary               = "GIF images: decoding and encoding, animations, graphics control blocks"
+summary_zh            = "GIF 图像：解码与编码、动画与图形控制块"
+homepage              = "https://giflib.sourceforge.net/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "5.2.2"
+associate-maintainers = ["Sunrisepeak"]
