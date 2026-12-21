@@ -951,3 +951,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "2023.12.06"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "simdjson"
+title                 = "simdjson"
+summary               = "SIMD-accelerated C++ JSON parser with DOM and on-demand APIs"
+summary_zh            = "SIMD 加速的高性能 C++ JSON 解析库，提供 DOM 与 On-Demand API"
+homepage              = "https://github.com/simdjson/simdjson"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "5.3.0"
+associate-maintainers = ["simewei"]

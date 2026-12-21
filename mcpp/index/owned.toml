@@ -38,6 +38,7 @@ adopted = [
     "quickjs-ng",
     "recastnavigation",
     "sheenbidi",
+    "simdjson",
     "sqlite3",
     "spdlog",
     "tinygltf",
