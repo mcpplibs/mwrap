@@ -951,3 +951,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "2023.12.06"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "spirv_reflect"
+title                 = "SPIRV-Reflect"
+summary               = "Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants"
+summary_zh            = "Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量"
+homepage              = "https://github.com/KhronosGroup/SPIRV-Reflect"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357.0"
+associate-maintainers = ["simewei"]

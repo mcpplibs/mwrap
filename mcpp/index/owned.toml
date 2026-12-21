@@ -38,6 +38,7 @@ adopted = [
     "quickjs-ng",
     "recastnavigation",
     "sheenbidi",
+    "spirv-reflect",
     "sqlite3",
     "spdlog",
     "tinygltf",
