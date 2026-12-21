@@ -1,0 +1,177 @@
+// mcpplibs.mwrap.mbedtls.x509_crt.macros — the macros of the headers that are values or computations, under
+// their original names in mcpplibs::mwrap::mbedtls::x509_crt::macros (a named module cannot export a macro).
+// The ones a TLS client and server, and a certificate writer, use: the error codes and the
+// constants they pass. The rest of the headers' macros are not exported yet.
+module;
+#include <mbedtls/x509_crt.h>
+
+namespace mwrap_mbedtls_x509_crt_capture {
+inline constexpr auto value_MBEDTLS_ERR_X509_ALLOC_FAILED = (MBEDTLS_ERR_X509_ALLOC_FAILED);
+inline constexpr auto value_MBEDTLS_ERR_X509_BAD_INPUT_DATA = (MBEDTLS_ERR_X509_BAD_INPUT_DATA);
+inline constexpr auto value_MBEDTLS_ERR_X509_BUFFER_TOO_SMALL = (MBEDTLS_ERR_X509_BUFFER_TOO_SMALL);
+inline constexpr auto value_MBEDTLS_ERR_X509_CERT_UNKNOWN_FORMAT = (MBEDTLS_ERR_X509_CERT_UNKNOWN_FORMAT);
+inline constexpr auto value_MBEDTLS_ERR_X509_CERT_VERIFY_FAILED = (MBEDTLS_ERR_X509_CERT_VERIFY_FAILED);
+inline constexpr auto value_MBEDTLS_ERR_X509_FATAL_ERROR = (MBEDTLS_ERR_X509_FATAL_ERROR);
+inline constexpr auto value_MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE = (MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE);
+inline constexpr auto value_MBEDTLS_ERR_X509_FILE_IO_ERROR = (MBEDTLS_ERR_X509_FILE_IO_ERROR);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_ALG = (MBEDTLS_ERR_X509_INVALID_ALG);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_DATE = (MBEDTLS_ERR_X509_INVALID_DATE);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_EXTENSIONS = (MBEDTLS_ERR_X509_INVALID_EXTENSIONS);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_FORMAT = (MBEDTLS_ERR_X509_INVALID_FORMAT);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_NAME = (MBEDTLS_ERR_X509_INVALID_NAME);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_SERIAL = (MBEDTLS_ERR_X509_INVALID_SERIAL);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_SIGNATURE = (MBEDTLS_ERR_X509_INVALID_SIGNATURE);
+inline constexpr auto value_MBEDTLS_ERR_X509_INVALID_VERSION = (MBEDTLS_ERR_X509_INVALID_VERSION);
+inline constexpr auto value_MBEDTLS_ERR_X509_SIG_MISMATCH = (MBEDTLS_ERR_X509_SIG_MISMATCH);
+inline constexpr auto value_MBEDTLS_ERR_X509_UNKNOWN_OID = (MBEDTLS_ERR_X509_UNKNOWN_OID);
+inline constexpr auto value_MBEDTLS_ERR_X509_UNKNOWN_SIG_ALG = (MBEDTLS_ERR_X509_UNKNOWN_SIG_ALG);
+inline constexpr auto value_MBEDTLS_ERR_X509_UNKNOWN_VERSION = (MBEDTLS_ERR_X509_UNKNOWN_VERSION);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_BAD_KEY = (MBEDTLS_X509_BADCERT_BAD_KEY);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_BAD_MD = (MBEDTLS_X509_BADCERT_BAD_MD);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_BAD_PK = (MBEDTLS_X509_BADCERT_BAD_PK);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_CN_MISMATCH = (MBEDTLS_X509_BADCERT_CN_MISMATCH);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_EXPIRED = (MBEDTLS_X509_BADCERT_EXPIRED);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_EXT_KEY_USAGE = (MBEDTLS_X509_BADCERT_EXT_KEY_USAGE);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_FUTURE = (MBEDTLS_X509_BADCERT_FUTURE);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_KEY_USAGE = (MBEDTLS_X509_BADCERT_KEY_USAGE);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_MISSING = (MBEDTLS_X509_BADCERT_MISSING);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_NOT_TRUSTED = (MBEDTLS_X509_BADCERT_NOT_TRUSTED);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_NS_CERT_TYPE = (MBEDTLS_X509_BADCERT_NS_CERT_TYPE);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_OTHER = (MBEDTLS_X509_BADCERT_OTHER);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_REVOKED = (MBEDTLS_X509_BADCERT_REVOKED);
+inline constexpr auto value_MBEDTLS_X509_BADCERT_SKIP_VERIFY = (MBEDTLS_X509_BADCERT_SKIP_VERIFY);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_BAD_KEY = (MBEDTLS_X509_BADCRL_BAD_KEY);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_BAD_MD = (MBEDTLS_X509_BADCRL_BAD_MD);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_BAD_PK = (MBEDTLS_X509_BADCRL_BAD_PK);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_EXPIRED = (MBEDTLS_X509_BADCRL_EXPIRED);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_FUTURE = (MBEDTLS_X509_BADCRL_FUTURE);
+inline constexpr auto value_MBEDTLS_X509_BADCRL_NOT_TRUSTED = (MBEDTLS_X509_BADCRL_NOT_TRUSTED);
+inline constexpr auto value_MBEDTLS_X509_CRT_VERSION_1 = (MBEDTLS_X509_CRT_VERSION_1);
+inline constexpr auto value_MBEDTLS_X509_CRT_VERSION_2 = (MBEDTLS_X509_CRT_VERSION_2);
+inline constexpr auto value_MBEDTLS_X509_CRT_VERSION_3 = (MBEDTLS_X509_CRT_VERSION_3);
+inline constexpr auto value_MBEDTLS_X509_KU_CRL_SIGN = (MBEDTLS_X509_KU_CRL_SIGN);
+inline constexpr auto value_MBEDTLS_X509_KU_DATA_ENCIPHERMENT = (MBEDTLS_X509_KU_DATA_ENCIPHERMENT);
+inline constexpr auto value_MBEDTLS_X509_KU_DECIPHER_ONLY = (MBEDTLS_X509_KU_DECIPHER_ONLY);
+inline constexpr auto value_MBEDTLS_X509_KU_DIGITAL_SIGNATURE = (MBEDTLS_X509_KU_DIGITAL_SIGNATURE);
+inline constexpr auto value_MBEDTLS_X509_KU_ENCIPHER_ONLY = (MBEDTLS_X509_KU_ENCIPHER_ONLY);
+inline constexpr auto value_MBEDTLS_X509_KU_KEY_AGREEMENT = (MBEDTLS_X509_KU_KEY_AGREEMENT);
+inline constexpr auto value_MBEDTLS_X509_KU_KEY_CERT_SIGN = (MBEDTLS_X509_KU_KEY_CERT_SIGN);
+inline constexpr auto value_MBEDTLS_X509_KU_KEY_ENCIPHERMENT = (MBEDTLS_X509_KU_KEY_ENCIPHERMENT);
+inline constexpr auto value_MBEDTLS_X509_KU_NON_REPUDIATION = (MBEDTLS_X509_KU_NON_REPUDIATION);
+inline constexpr auto value_MBEDTLS_X509_MAX_DN_NAME_SIZE = (MBEDTLS_X509_MAX_DN_NAME_SIZE);
+inline constexpr auto value_MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN = (MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN);
+}  // namespace mwrap_mbedtls_x509_crt_capture
+
+#undef MBEDTLS_ERR_X509_ALLOC_FAILED
+#undef MBEDTLS_ERR_X509_BAD_INPUT_DATA
+#undef MBEDTLS_ERR_X509_BUFFER_TOO_SMALL
+#undef MBEDTLS_ERR_X509_CERT_UNKNOWN_FORMAT
+#undef MBEDTLS_ERR_X509_CERT_VERIFY_FAILED
+#undef MBEDTLS_ERR_X509_FATAL_ERROR
+#undef MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE
+#undef MBEDTLS_ERR_X509_FILE_IO_ERROR
+#undef MBEDTLS_ERR_X509_INVALID_ALG
+#undef MBEDTLS_ERR_X509_INVALID_DATE
+#undef MBEDTLS_ERR_X509_INVALID_EXTENSIONS
+#undef MBEDTLS_ERR_X509_INVALID_FORMAT
+#undef MBEDTLS_ERR_X509_INVALID_NAME
+#undef MBEDTLS_ERR_X509_INVALID_SERIAL
+#undef MBEDTLS_ERR_X509_INVALID_SIGNATURE
+#undef MBEDTLS_ERR_X509_INVALID_VERSION
+#undef MBEDTLS_ERR_X509_SIG_MISMATCH
+#undef MBEDTLS_ERR_X509_UNKNOWN_OID
+#undef MBEDTLS_ERR_X509_UNKNOWN_SIG_ALG
+#undef MBEDTLS_ERR_X509_UNKNOWN_VERSION
+#undef MBEDTLS_X509_BADCERT_BAD_KEY
+#undef MBEDTLS_X509_BADCERT_BAD_MD
+#undef MBEDTLS_X509_BADCERT_BAD_PK
+#undef MBEDTLS_X509_BADCERT_CN_MISMATCH
+#undef MBEDTLS_X509_BADCERT_EXPIRED
+#undef MBEDTLS_X509_BADCERT_EXT_KEY_USAGE
+#undef MBEDTLS_X509_BADCERT_FUTURE
+#undef MBEDTLS_X509_BADCERT_KEY_USAGE
+#undef MBEDTLS_X509_BADCERT_MISSING
+#undef MBEDTLS_X509_BADCERT_NOT_TRUSTED
+#undef MBEDTLS_X509_BADCERT_NS_CERT_TYPE
+#undef MBEDTLS_X509_BADCERT_OTHER
+#undef MBEDTLS_X509_BADCERT_REVOKED
+#undef MBEDTLS_X509_BADCERT_SKIP_VERIFY
+#undef MBEDTLS_X509_BADCRL_BAD_KEY
+#undef MBEDTLS_X509_BADCRL_BAD_MD
+#undef MBEDTLS_X509_BADCRL_BAD_PK
+#undef MBEDTLS_X509_BADCRL_EXPIRED
+#undef MBEDTLS_X509_BADCRL_FUTURE
+#undef MBEDTLS_X509_BADCRL_NOT_TRUSTED
+#undef MBEDTLS_X509_CRT_VERSION_1
+#undef MBEDTLS_X509_CRT_VERSION_2
+#undef MBEDTLS_X509_CRT_VERSION_3
+#undef MBEDTLS_X509_KU_CRL_SIGN
+#undef MBEDTLS_X509_KU_DATA_ENCIPHERMENT
+#undef MBEDTLS_X509_KU_DECIPHER_ONLY
+#undef MBEDTLS_X509_KU_DIGITAL_SIGNATURE
+#undef MBEDTLS_X509_KU_ENCIPHER_ONLY
+#undef MBEDTLS_X509_KU_KEY_AGREEMENT
+#undef MBEDTLS_X509_KU_KEY_CERT_SIGN
+#undef MBEDTLS_X509_KU_KEY_ENCIPHERMENT
+#undef MBEDTLS_X509_KU_NON_REPUDIATION
+#undef MBEDTLS_X509_MAX_DN_NAME_SIZE
+#undef MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN
+
+export module mcpplibs.mwrap.mbedtls.x509_crt.macros;
+
+export namespace mcpplibs::mwrap::mbedtls::x509_crt::macros {
+inline constexpr auto MBEDTLS_ERR_X509_ALLOC_FAILED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_ALLOC_FAILED;
+inline constexpr auto MBEDTLS_ERR_X509_BAD_INPUT_DATA = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_BAD_INPUT_DATA;
+inline constexpr auto MBEDTLS_ERR_X509_BUFFER_TOO_SMALL = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_BUFFER_TOO_SMALL;
+inline constexpr auto MBEDTLS_ERR_X509_CERT_UNKNOWN_FORMAT = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_CERT_UNKNOWN_FORMAT;
+inline constexpr auto MBEDTLS_ERR_X509_CERT_VERIFY_FAILED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_CERT_VERIFY_FAILED;
+inline constexpr auto MBEDTLS_ERR_X509_FATAL_ERROR = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_FATAL_ERROR;
+inline constexpr auto MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_FEATURE_UNAVAILABLE;
+inline constexpr auto MBEDTLS_ERR_X509_FILE_IO_ERROR = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_FILE_IO_ERROR;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_ALG = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_ALG;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_DATE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_DATE;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_EXTENSIONS = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_EXTENSIONS;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_FORMAT = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_FORMAT;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_NAME;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_SERIAL = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_SERIAL;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_SIGNATURE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_SIGNATURE;
+inline constexpr auto MBEDTLS_ERR_X509_INVALID_VERSION = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_INVALID_VERSION;
+inline constexpr auto MBEDTLS_ERR_X509_SIG_MISMATCH = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_SIG_MISMATCH;
+inline constexpr auto MBEDTLS_ERR_X509_UNKNOWN_OID = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_UNKNOWN_OID;
+inline constexpr auto MBEDTLS_ERR_X509_UNKNOWN_SIG_ALG = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_UNKNOWN_SIG_ALG;
+inline constexpr auto MBEDTLS_ERR_X509_UNKNOWN_VERSION = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_ERR_X509_UNKNOWN_VERSION;
+inline constexpr auto MBEDTLS_X509_BADCERT_BAD_KEY = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_BAD_KEY;
+inline constexpr auto MBEDTLS_X509_BADCERT_BAD_MD = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_BAD_MD;
+inline constexpr auto MBEDTLS_X509_BADCERT_BAD_PK = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_BAD_PK;
+inline constexpr auto MBEDTLS_X509_BADCERT_CN_MISMATCH = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_CN_MISMATCH;
+inline constexpr auto MBEDTLS_X509_BADCERT_EXPIRED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_EXPIRED;
+inline constexpr auto MBEDTLS_X509_BADCERT_EXT_KEY_USAGE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_EXT_KEY_USAGE;
+inline constexpr auto MBEDTLS_X509_BADCERT_FUTURE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_FUTURE;
+inline constexpr auto MBEDTLS_X509_BADCERT_KEY_USAGE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_KEY_USAGE;
+inline constexpr auto MBEDTLS_X509_BADCERT_MISSING = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_MISSING;
+inline constexpr auto MBEDTLS_X509_BADCERT_NOT_TRUSTED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_NOT_TRUSTED;
+inline constexpr auto MBEDTLS_X509_BADCERT_NS_CERT_TYPE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_NS_CERT_TYPE;
+inline constexpr auto MBEDTLS_X509_BADCERT_OTHER = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_OTHER;
+inline constexpr auto MBEDTLS_X509_BADCERT_REVOKED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_REVOKED;
+inline constexpr auto MBEDTLS_X509_BADCERT_SKIP_VERIFY = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCERT_SKIP_VERIFY;
+inline constexpr auto MBEDTLS_X509_BADCRL_BAD_KEY = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_BAD_KEY;
+inline constexpr auto MBEDTLS_X509_BADCRL_BAD_MD = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_BAD_MD;
+inline constexpr auto MBEDTLS_X509_BADCRL_BAD_PK = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_BAD_PK;
+inline constexpr auto MBEDTLS_X509_BADCRL_EXPIRED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_EXPIRED;
+inline constexpr auto MBEDTLS_X509_BADCRL_FUTURE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_FUTURE;
+inline constexpr auto MBEDTLS_X509_BADCRL_NOT_TRUSTED = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_BADCRL_NOT_TRUSTED;
+inline constexpr auto MBEDTLS_X509_CRT_VERSION_1 = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_CRT_VERSION_1;
+inline constexpr auto MBEDTLS_X509_CRT_VERSION_2 = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_CRT_VERSION_2;
+inline constexpr auto MBEDTLS_X509_CRT_VERSION_3 = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_CRT_VERSION_3;
+inline constexpr auto MBEDTLS_X509_KU_CRL_SIGN = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_CRL_SIGN;
+inline constexpr auto MBEDTLS_X509_KU_DATA_ENCIPHERMENT = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_DATA_ENCIPHERMENT;
+inline constexpr auto MBEDTLS_X509_KU_DECIPHER_ONLY = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_DECIPHER_ONLY;
+inline constexpr auto MBEDTLS_X509_KU_DIGITAL_SIGNATURE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_DIGITAL_SIGNATURE;
+inline constexpr auto MBEDTLS_X509_KU_ENCIPHER_ONLY = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_ENCIPHER_ONLY;
+inline constexpr auto MBEDTLS_X509_KU_KEY_AGREEMENT = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_KEY_AGREEMENT;
+inline constexpr auto MBEDTLS_X509_KU_KEY_CERT_SIGN = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_KEY_CERT_SIGN;
+inline constexpr auto MBEDTLS_X509_KU_KEY_ENCIPHERMENT = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_KEY_ENCIPHERMENT;
+inline constexpr auto MBEDTLS_X509_KU_NON_REPUDIATION = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_NON_REPUDIATION;
+inline constexpr auto MBEDTLS_X509_MAX_DN_NAME_SIZE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_MAX_DN_NAME_SIZE;
+inline constexpr auto MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN;
+}

@@ -84,7 +84,7 @@ zlib = { sources = ["modules/zlib/src/*.cppm"] }
 zstd = { sources = ["modules/zstd/src/*.cppm"] }
 xz = { sources = ["modules/xz/src/*.cppm"] }
 libarchive = { sources = ["modules/libarchive/src/*.cppm"] }
-mbedtls = { sources = ["modules/mbedtls/src/*.cppm"] }
+mbedtls = { sources = ["modules/mbedtls/src/*.cppm", "modules/mbedtls/src/*.cpp"] }
 xxhash = { sources = ["modules/xxhash/src/*.cppm"] }
 freetype = { sources = ["modules/freetype/src/*.cppm"] }
 harfbuzz = { sources = ["modules/harfbuzz/src/*.cppm"] }

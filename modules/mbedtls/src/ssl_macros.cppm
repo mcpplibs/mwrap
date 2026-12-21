@@ -1,0 +1,198 @@
+// mcpplibs.mwrap.mbedtls.ssl.macros — the macros of the headers that are values or computations, under
+// their original names in mcpplibs::mwrap::mbedtls::ssl::macros (a named module cannot export a macro).
+// The ones a TLS client and server, and a certificate writer, use: the error codes and the
+// constants they pass. The rest of the headers' macros are not exported yet.
+module;
+#include <mbedtls/ssl.h>
+
+namespace mwrap_mbedtls_ssl_capture {
+inline constexpr auto value_MBEDTLS_ERR_SSL_ALLOC_FAILED = (MBEDTLS_ERR_SSL_ALLOC_FAILED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS = (MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS);
+inline constexpr auto value_MBEDTLS_ERR_SSL_BAD_CERTIFICATE = (MBEDTLS_ERR_SSL_BAD_CERTIFICATE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_BAD_CONFIG = (MBEDTLS_ERR_SSL_BAD_CONFIG);
+inline constexpr auto value_MBEDTLS_ERR_SSL_BAD_INPUT_DATA = (MBEDTLS_ERR_SSL_BAD_INPUT_DATA);
+inline constexpr auto value_MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION = (MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION);
+inline constexpr auto value_MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL = (MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND = (MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA = (MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA = (MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CA_CHAIN_REQUIRED = (MBEDTLS_ERR_SSL_CA_CHAIN_REQUIRED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME = (MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CLIENT_RECONNECT = (MBEDTLS_ERR_SSL_CLIENT_RECONNECT);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CONN_EOF = (MBEDTLS_ERR_SSL_CONN_EOF);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CONTINUE_PROCESSING = (MBEDTLS_ERR_SSL_CONTINUE_PROCESSING);
+inline constexpr auto value_MBEDTLS_ERR_SSL_COUNTER_WRAPPING = (MBEDTLS_ERR_SSL_COUNTER_WRAPPING);
+inline constexpr auto value_MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS = (MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS);
+inline constexpr auto value_MBEDTLS_ERR_SSL_DECODE_ERROR = (MBEDTLS_ERR_SSL_DECODE_ERROR);
+inline constexpr auto value_MBEDTLS_ERR_SSL_EARLY_MESSAGE = (MBEDTLS_ERR_SSL_EARLY_MESSAGE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_FATAL_ALERT_MESSAGE = (MBEDTLS_ERR_SSL_FATAL_ALERT_MESSAGE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE = (MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_HANDSHAKE_FAILURE = (MBEDTLS_ERR_SSL_HANDSHAKE_FAILURE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED = (MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_HW_ACCEL_FAILED = (MBEDTLS_ERR_SSL_HW_ACCEL_FAILED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_HW_ACCEL_FALLTHROUGH = (MBEDTLS_ERR_SSL_HW_ACCEL_FALLTHROUGH);
+inline constexpr auto value_MBEDTLS_ERR_SSL_ILLEGAL_PARAMETER = (MBEDTLS_ERR_SSL_ILLEGAL_PARAMETER);
+inline constexpr auto value_MBEDTLS_ERR_SSL_INTERNAL_ERROR = (MBEDTLS_ERR_SSL_INTERNAL_ERROR);
+inline constexpr auto value_MBEDTLS_ERR_SSL_INVALID_MAC = (MBEDTLS_ERR_SSL_INVALID_MAC);
+inline constexpr auto value_MBEDTLS_ERR_SSL_INVALID_RECORD = (MBEDTLS_ERR_SSL_INVALID_RECORD);
+inline constexpr auto value_MBEDTLS_ERR_SSL_NON_FATAL = (MBEDTLS_ERR_SSL_NON_FATAL);
+inline constexpr auto value_MBEDTLS_ERR_SSL_NO_APPLICATION_PROTOCOL = (MBEDTLS_ERR_SSL_NO_APPLICATION_PROTOCOL);
+inline constexpr auto value_MBEDTLS_ERR_SSL_NO_CLIENT_CERTIFICATE = (MBEDTLS_ERR_SSL_NO_CLIENT_CERTIFICATE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_NO_RNG = (MBEDTLS_ERR_SSL_NO_RNG);
+inline constexpr auto value_MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY = (MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY);
+inline constexpr auto value_MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH = (MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH);
+inline constexpr auto value_MBEDTLS_ERR_SSL_PRIVATE_KEY_REQUIRED = (MBEDTLS_ERR_SSL_PRIVATE_KEY_REQUIRED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA = (MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA);
+inline constexpr auto value_MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET = (MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET);
+inline constexpr auto value_MBEDTLS_ERR_SSL_SESSION_TICKET_EXPIRED = (MBEDTLS_ERR_SSL_SESSION_TICKET_EXPIRED);
+inline constexpr auto value_MBEDTLS_ERR_SSL_TIMEOUT = (MBEDTLS_ERR_SSL_TIMEOUT);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNEXPECTED_CID = (MBEDTLS_ERR_SSL_UNEXPECTED_CID);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNEXPECTED_MESSAGE = (MBEDTLS_ERR_SSL_UNEXPECTED_MESSAGE);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNEXPECTED_RECORD = (MBEDTLS_ERR_SSL_UNEXPECTED_RECORD);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNKNOWN_IDENTITY = (MBEDTLS_ERR_SSL_UNKNOWN_IDENTITY);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNRECOGNIZED_NAME = (MBEDTLS_ERR_SSL_UNRECOGNIZED_NAME);
+inline constexpr auto value_MBEDTLS_ERR_SSL_UNSUPPORTED_EXTENSION = (MBEDTLS_ERR_SSL_UNSUPPORTED_EXTENSION);
+inline constexpr auto value_MBEDTLS_ERR_SSL_VERSION_MISMATCH = (MBEDTLS_ERR_SSL_VERSION_MISMATCH);
+inline constexpr auto value_MBEDTLS_ERR_SSL_WAITING_SERVER_HELLO_RENEGO = (MBEDTLS_ERR_SSL_WAITING_SERVER_HELLO_RENEGO);
+inline constexpr auto value_MBEDTLS_ERR_SSL_WANT_READ = (MBEDTLS_ERR_SSL_WANT_READ);
+inline constexpr auto value_MBEDTLS_ERR_SSL_WANT_WRITE = (MBEDTLS_ERR_SSL_WANT_WRITE);
+inline constexpr auto value_MBEDTLS_SSL_IS_CLIENT = (MBEDTLS_SSL_IS_CLIENT);
+inline constexpr auto value_MBEDTLS_SSL_IS_SERVER = (MBEDTLS_SSL_IS_SERVER);
+inline constexpr auto value_MBEDTLS_SSL_MAX_HOST_NAME_LEN = (MBEDTLS_SSL_MAX_HOST_NAME_LEN);
+inline constexpr auto value_MBEDTLS_SSL_PRESET_DEFAULT = (MBEDTLS_SSL_PRESET_DEFAULT);
+inline constexpr auto value_MBEDTLS_SSL_PRESET_SUITEB = (MBEDTLS_SSL_PRESET_SUITEB);
+inline constexpr auto value_MBEDTLS_SSL_TRANSPORT_DATAGRAM = (MBEDTLS_SSL_TRANSPORT_DATAGRAM);
+inline constexpr auto value_MBEDTLS_SSL_TRANSPORT_STREAM = (MBEDTLS_SSL_TRANSPORT_STREAM);
+inline constexpr auto value_MBEDTLS_SSL_VERIFY_NONE = (MBEDTLS_SSL_VERIFY_NONE);
+inline constexpr auto value_MBEDTLS_SSL_VERIFY_OPTIONAL = (MBEDTLS_SSL_VERIFY_OPTIONAL);
+inline constexpr auto value_MBEDTLS_SSL_VERIFY_REQUIRED = (MBEDTLS_SSL_VERIFY_REQUIRED);
+inline constexpr auto value_MBEDTLS_SSL_VERIFY_UNSET = (MBEDTLS_SSL_VERIFY_UNSET);
+}  // namespace mwrap_mbedtls_ssl_capture
+
+#undef MBEDTLS_ERR_SSL_ALLOC_FAILED
+#undef MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS
+#undef MBEDTLS_ERR_SSL_BAD_CERTIFICATE
+#undef MBEDTLS_ERR_SSL_BAD_CONFIG
+#undef MBEDTLS_ERR_SSL_BAD_INPUT_DATA
+#undef MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION
+#undef MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL
+#undef MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND
+#undef MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA
+#undef MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA
+#undef MBEDTLS_ERR_SSL_CA_CHAIN_REQUIRED
+#undef MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME
+#undef MBEDTLS_ERR_SSL_CLIENT_RECONNECT
+#undef MBEDTLS_ERR_SSL_CONN_EOF
+#undef MBEDTLS_ERR_SSL_CONTINUE_PROCESSING
+#undef MBEDTLS_ERR_SSL_COUNTER_WRAPPING
+#undef MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS
+#undef MBEDTLS_ERR_SSL_DECODE_ERROR
+#undef MBEDTLS_ERR_SSL_EARLY_MESSAGE
+#undef MBEDTLS_ERR_SSL_FATAL_ALERT_MESSAGE
+#undef MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
+#undef MBEDTLS_ERR_SSL_HANDSHAKE_FAILURE
+#undef MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED
+#undef MBEDTLS_ERR_SSL_HW_ACCEL_FAILED
+#undef MBEDTLS_ERR_SSL_HW_ACCEL_FALLTHROUGH
+#undef MBEDTLS_ERR_SSL_ILLEGAL_PARAMETER
+#undef MBEDTLS_ERR_SSL_INTERNAL_ERROR
+#undef MBEDTLS_ERR_SSL_INVALID_MAC
+#undef MBEDTLS_ERR_SSL_INVALID_RECORD
+#undef MBEDTLS_ERR_SSL_NON_FATAL
+#undef MBEDTLS_ERR_SSL_NO_APPLICATION_PROTOCOL
+#undef MBEDTLS_ERR_SSL_NO_CLIENT_CERTIFICATE
+#undef MBEDTLS_ERR_SSL_NO_RNG
+#undef MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY
+#undef MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH
+#undef MBEDTLS_ERR_SSL_PRIVATE_KEY_REQUIRED
+#undef MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA
+#undef MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET
+#undef MBEDTLS_ERR_SSL_SESSION_TICKET_EXPIRED
+#undef MBEDTLS_ERR_SSL_TIMEOUT
+#undef MBEDTLS_ERR_SSL_UNEXPECTED_CID
+#undef MBEDTLS_ERR_SSL_UNEXPECTED_MESSAGE
+#undef MBEDTLS_ERR_SSL_UNEXPECTED_RECORD
+#undef MBEDTLS_ERR_SSL_UNKNOWN_IDENTITY
+#undef MBEDTLS_ERR_SSL_UNRECOGNIZED_NAME
+#undef MBEDTLS_ERR_SSL_UNSUPPORTED_EXTENSION
+#undef MBEDTLS_ERR_SSL_VERSION_MISMATCH
+#undef MBEDTLS_ERR_SSL_WAITING_SERVER_HELLO_RENEGO
+#undef MBEDTLS_ERR_SSL_WANT_READ
+#undef MBEDTLS_ERR_SSL_WANT_WRITE
+#undef MBEDTLS_SSL_IS_CLIENT
+#undef MBEDTLS_SSL_IS_SERVER
+#undef MBEDTLS_SSL_MAX_HOST_NAME_LEN
+#undef MBEDTLS_SSL_PRESET_DEFAULT
+#undef MBEDTLS_SSL_PRESET_SUITEB
+#undef MBEDTLS_SSL_TRANSPORT_DATAGRAM
+#undef MBEDTLS_SSL_TRANSPORT_STREAM
+#undef MBEDTLS_SSL_VERIFY_NONE
+#undef MBEDTLS_SSL_VERIFY_OPTIONAL
+#undef MBEDTLS_SSL_VERIFY_REQUIRED
+#undef MBEDTLS_SSL_VERIFY_UNSET
+
+export module mcpplibs.mwrap.mbedtls.ssl.macros;
+
+export namespace mcpplibs::mwrap::mbedtls::ssl::macros {
+inline constexpr auto MBEDTLS_ERR_SSL_ALLOC_FAILED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_ALLOC_FAILED;
+inline constexpr auto MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS;
+inline constexpr auto MBEDTLS_ERR_SSL_BAD_CERTIFICATE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_BAD_CERTIFICATE;
+inline constexpr auto MBEDTLS_ERR_SSL_BAD_CONFIG = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_BAD_CONFIG;
+inline constexpr auto MBEDTLS_ERR_SSL_BAD_INPUT_DATA = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_BAD_INPUT_DATA;
+inline constexpr auto MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_BAD_PROTOCOL_VERSION;
+inline constexpr auto MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL;
+inline constexpr auto MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND;
+inline constexpr auto MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CANNOT_READ_EARLY_DATA;
+inline constexpr auto MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA;
+inline constexpr auto MBEDTLS_ERR_SSL_CA_CHAIN_REQUIRED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CA_CHAIN_REQUIRED;
+inline constexpr auto MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME;
+inline constexpr auto MBEDTLS_ERR_SSL_CLIENT_RECONNECT = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CLIENT_RECONNECT;
+inline constexpr auto MBEDTLS_ERR_SSL_CONN_EOF = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CONN_EOF;
+inline constexpr auto MBEDTLS_ERR_SSL_CONTINUE_PROCESSING = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CONTINUE_PROCESSING;
+inline constexpr auto MBEDTLS_ERR_SSL_COUNTER_WRAPPING = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_COUNTER_WRAPPING;
+inline constexpr auto MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS;
+inline constexpr auto MBEDTLS_ERR_SSL_DECODE_ERROR = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_DECODE_ERROR;
+inline constexpr auto MBEDTLS_ERR_SSL_EARLY_MESSAGE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_EARLY_MESSAGE;
+inline constexpr auto MBEDTLS_ERR_SSL_FATAL_ALERT_MESSAGE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_FATAL_ALERT_MESSAGE;
+inline constexpr auto MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE;
+inline constexpr auto MBEDTLS_ERR_SSL_HANDSHAKE_FAILURE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_HANDSHAKE_FAILURE;
+inline constexpr auto MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED;
+inline constexpr auto MBEDTLS_ERR_SSL_HW_ACCEL_FAILED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_HW_ACCEL_FAILED;
+inline constexpr auto MBEDTLS_ERR_SSL_HW_ACCEL_FALLTHROUGH = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_HW_ACCEL_FALLTHROUGH;
+inline constexpr auto MBEDTLS_ERR_SSL_ILLEGAL_PARAMETER = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_ILLEGAL_PARAMETER;
+inline constexpr auto MBEDTLS_ERR_SSL_INTERNAL_ERROR = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_INTERNAL_ERROR;
+inline constexpr auto MBEDTLS_ERR_SSL_INVALID_MAC = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_INVALID_MAC;
+inline constexpr auto MBEDTLS_ERR_SSL_INVALID_RECORD = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_INVALID_RECORD;
+inline constexpr auto MBEDTLS_ERR_SSL_NON_FATAL = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_NON_FATAL;
+inline constexpr auto MBEDTLS_ERR_SSL_NO_APPLICATION_PROTOCOL = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_NO_APPLICATION_PROTOCOL;
+inline constexpr auto MBEDTLS_ERR_SSL_NO_CLIENT_CERTIFICATE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_NO_CLIENT_CERTIFICATE;
+inline constexpr auto MBEDTLS_ERR_SSL_NO_RNG = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_NO_RNG;
+inline constexpr auto MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY;
+inline constexpr auto MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH;
+inline constexpr auto MBEDTLS_ERR_SSL_PRIVATE_KEY_REQUIRED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_PRIVATE_KEY_REQUIRED;
+inline constexpr auto MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA;
+inline constexpr auto MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET;
+inline constexpr auto MBEDTLS_ERR_SSL_SESSION_TICKET_EXPIRED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_SESSION_TICKET_EXPIRED;
+inline constexpr auto MBEDTLS_ERR_SSL_TIMEOUT = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_TIMEOUT;
+inline constexpr auto MBEDTLS_ERR_SSL_UNEXPECTED_CID = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNEXPECTED_CID;
+inline constexpr auto MBEDTLS_ERR_SSL_UNEXPECTED_MESSAGE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNEXPECTED_MESSAGE;
+inline constexpr auto MBEDTLS_ERR_SSL_UNEXPECTED_RECORD = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNEXPECTED_RECORD;
+inline constexpr auto MBEDTLS_ERR_SSL_UNKNOWN_IDENTITY = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNKNOWN_IDENTITY;
+inline constexpr auto MBEDTLS_ERR_SSL_UNRECOGNIZED_NAME = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNRECOGNIZED_NAME;
+inline constexpr auto MBEDTLS_ERR_SSL_UNSUPPORTED_EXTENSION = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_UNSUPPORTED_EXTENSION;
+inline constexpr auto MBEDTLS_ERR_SSL_VERSION_MISMATCH = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_VERSION_MISMATCH;
+inline constexpr auto MBEDTLS_ERR_SSL_WAITING_SERVER_HELLO_RENEGO = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_WAITING_SERVER_HELLO_RENEGO;
+inline constexpr auto MBEDTLS_ERR_SSL_WANT_READ = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_WANT_READ;
+inline constexpr auto MBEDTLS_ERR_SSL_WANT_WRITE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_ERR_SSL_WANT_WRITE;
+inline constexpr auto MBEDTLS_SSL_IS_CLIENT = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_IS_CLIENT;
+inline constexpr auto MBEDTLS_SSL_IS_SERVER = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_IS_SERVER;
+inline constexpr auto MBEDTLS_SSL_MAX_HOST_NAME_LEN = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_MAX_HOST_NAME_LEN;
+inline constexpr auto MBEDTLS_SSL_PRESET_DEFAULT = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_PRESET_DEFAULT;
+inline constexpr auto MBEDTLS_SSL_PRESET_SUITEB = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_PRESET_SUITEB;
+inline constexpr auto MBEDTLS_SSL_TRANSPORT_DATAGRAM = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_TRANSPORT_DATAGRAM;
+inline constexpr auto MBEDTLS_SSL_TRANSPORT_STREAM = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_TRANSPORT_STREAM;
+inline constexpr auto MBEDTLS_SSL_VERIFY_NONE = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_VERIFY_NONE;
+inline constexpr auto MBEDTLS_SSL_VERIFY_OPTIONAL = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_VERIFY_OPTIONAL;
+inline constexpr auto MBEDTLS_SSL_VERIFY_REQUIRED = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_VERIFY_REQUIRED;
+inline constexpr auto MBEDTLS_SSL_VERIFY_UNSET = mwrap_mbedtls_ssl_capture::value_MBEDTLS_SSL_VERIFY_UNSET;
+}  // namespace mcpplibs::mwrap::mbedtls::ssl::macros
