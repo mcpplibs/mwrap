@@ -514,4 +514,8 @@ bool yyjson_set_strn(yyjson_val * val, const char * str, size_t len);
 bool yyjson_set_uint(yyjson_val * val, uint64_t num);
 char * yyjson_val_write(const yyjson_val * val, yyjson_write_flag flg, size_t * len);
 char * yyjson_write(const yyjson_doc * doc, yyjson_write_flag flg, size_t * len);
+
+// Backers for the loop macros in <mwrap/yyjson/macros.hpp>, so macros.hpp needs no <yyjson.h>.
+yyjson_val * unsafe_yyjson_get_first(const yyjson_val * ctn);
+yyjson_val * unsafe_yyjson_get_next(const yyjson_val * val);
 }  // namespace mcpplibs::mwrap::yyjson

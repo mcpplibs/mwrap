@@ -15,9 +15,11 @@ functions (`yyjson_read`, `yyjson_write`, `yyjson_obj_get`, `yyjson_mut_*`, …)
 under their original names in `mcpplibs::mwrap::yyjson` (implemented in `yyjson_inline.cpp`).
 
 The portable value macros (`YYJSON_VERSION_*`, `YYJSON_TYPE_*`, `YYJSON_SUBTYPE_*`, `YYJSON_WRITE_FP_TO_FLOAT`, …) and
-`YYJSON_WRITE_FP_TO_FIXED` live in `mcpplibs::mwrap::yyjson::macros`. The four loop macros (`yyjson_arr_foreach`,
-`yyjson_obj_foreach`, `yyjson_mut_arr_foreach`, `yyjson_mut_obj_foreach`) stay macros in `<mwrap/yyjson/macros.hpp>`;
-include it before the first `import`.
+`YYJSON_WRITE_FP_TO_FIXED` live in `mcpplibs::mwrap::yyjson::macros`. The four `for` loop macros (`yyjson_arr_foreach`,
+`yyjson_obj_foreach`, `yyjson_mut_arr_foreach`, `yyjson_mut_obj_foreach`) stay macros in `<mwrap/yyjson/macros.hpp>`
+without including `<yyjson.h>` (`unsafe_yyjson_get_first` / `unsafe_yyjson_get_next` are exported from
+`mcpplibs::mwrap::yyjson` to back them); prefer the pure-module `yyjson_*_iter_*` APIs to avoid headers altogether.
+Include `<mwrap/yyjson/macros.hpp>` before the first `import` only when calling the loop macros.
 
 ```cpp
 import std;
