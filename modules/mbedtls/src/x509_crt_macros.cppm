@@ -60,6 +60,16 @@ inline constexpr auto value_MBEDTLS_X509_KU_KEY_ENCIPHERMENT = (MBEDTLS_X509_KU_
 inline constexpr auto value_MBEDTLS_X509_KU_NON_REPUDIATION = (MBEDTLS_X509_KU_NON_REPUDIATION);
 inline constexpr auto value_MBEDTLS_X509_MAX_DN_NAME_SIZE = (MBEDTLS_X509_MAX_DN_NAME_SIZE);
 inline constexpr auto value_MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN = (MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN);
+inline constexpr auto value_MBEDTLS_X509_SAN_NONE = (MBEDTLS_X509_SAN_NONE);
+inline constexpr auto value_MBEDTLS_X509_SAN_OTHER_NAME = (MBEDTLS_X509_SAN_OTHER_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_RFC822_NAME = (MBEDTLS_X509_SAN_RFC822_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_DNS_NAME = (MBEDTLS_X509_SAN_DNS_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_X400_ADDRESS_NAME = (MBEDTLS_X509_SAN_X400_ADDRESS_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_DIRECTORY_NAME = (MBEDTLS_X509_SAN_DIRECTORY_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_EDI_PARTY_NAME = (MBEDTLS_X509_SAN_EDI_PARTY_NAME);
+inline constexpr auto value_MBEDTLS_X509_SAN_UNIFORM_RESOURCE_IDENTIFIER = (MBEDTLS_X509_SAN_UNIFORM_RESOURCE_IDENTIFIER);
+inline constexpr auto value_MBEDTLS_X509_SAN_IP_ADDRESS = (MBEDTLS_X509_SAN_IP_ADDRESS);
+inline constexpr auto value_MBEDTLS_X509_SAN_REGISTERED_ID = (MBEDTLS_X509_SAN_REGISTERED_ID);
 }  // namespace mwrap_mbedtls_x509_crt_capture
 
 #undef MBEDTLS_ERR_X509_ALLOC_FAILED
@@ -116,6 +126,16 @@ inline constexpr auto value_MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN = (MBEDTLS_X509_
 #undef MBEDTLS_X509_KU_NON_REPUDIATION
 #undef MBEDTLS_X509_MAX_DN_NAME_SIZE
 #undef MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN
+#undef MBEDTLS_X509_SAN_NONE
+#undef MBEDTLS_X509_SAN_OTHER_NAME
+#undef MBEDTLS_X509_SAN_RFC822_NAME
+#undef MBEDTLS_X509_SAN_DNS_NAME
+#undef MBEDTLS_X509_SAN_X400_ADDRESS_NAME
+#undef MBEDTLS_X509_SAN_DIRECTORY_NAME
+#undef MBEDTLS_X509_SAN_EDI_PARTY_NAME
+#undef MBEDTLS_X509_SAN_UNIFORM_RESOURCE_IDENTIFIER
+#undef MBEDTLS_X509_SAN_IP_ADDRESS
+#undef MBEDTLS_X509_SAN_REGISTERED_ID
 
 export module mcpplibs.mwrap.mbedtls.x509_crt.macros;
 
@@ -174,4 +194,14 @@ inline constexpr auto MBEDTLS_X509_KU_KEY_ENCIPHERMENT = mwrap_mbedtls_x509_crt_
 inline constexpr auto MBEDTLS_X509_KU_NON_REPUDIATION = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_KU_NON_REPUDIATION;
 inline constexpr auto MBEDTLS_X509_MAX_DN_NAME_SIZE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_MAX_DN_NAME_SIZE;
 inline constexpr auto MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN;
-}
+inline constexpr auto MBEDTLS_X509_SAN_NONE = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_NONE;
+inline constexpr auto MBEDTLS_X509_SAN_OTHER_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_OTHER_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_RFC822_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_RFC822_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_DNS_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_DNS_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_X400_ADDRESS_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_X400_ADDRESS_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_DIRECTORY_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_DIRECTORY_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_EDI_PARTY_NAME = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_EDI_PARTY_NAME;
+inline constexpr auto MBEDTLS_X509_SAN_UNIFORM_RESOURCE_IDENTIFIER = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_UNIFORM_RESOURCE_IDENTIFIER;
+inline constexpr auto MBEDTLS_X509_SAN_IP_ADDRESS = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_IP_ADDRESS;
+inline constexpr auto MBEDTLS_X509_SAN_REGISTERED_ID = mwrap_mbedtls_x509_crt_capture::value_MBEDTLS_X509_SAN_REGISTERED_ID;
+}  // namespace mcpplibs::mwrap::mbedtls::x509_crt::macros
