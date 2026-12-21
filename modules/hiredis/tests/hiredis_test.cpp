@@ -150,3 +150,20 @@ UTest allocator_hooks{"custom allocator hooks", tag{"api"}, [] {
     hiredisSetAllocators(&prev);
     hiredisResetAllocators();
 }};
+
+UTest options_helpers{"REDIS_OPTIONS_SET_* module functions", tag{"api"}, [] {
+    int marker = 7;
+    redisOptions opts{};
+    REDIS_OPTIONS_SET_TCP(&opts, "127.0.0.1", 6379);
+    expect(eq(opts.type, REDIS_CONN_TCP));
+    expect(eq(std::string_view{opts.endpoint.tcp.ip}, std::string_view{"127.0.0.1"}));
+    expect(eq(opts.endpoint.tcp.port, 6379));
+
+    REDIS_OPTIONS_SET_PRIVDATA(&opts, &marker, nullptr);
+    expect(opts.privdata == &marker);
+    expect(opts.free_privdata == nullptr);
+
+    REDIS_OPTIONS_SET_UNIX(&opts, "/tmp/redis.sock");
+    expect(eq(opts.type, REDIS_CONN_UNIX));
+    expect(eq(std::string_view{opts.endpoint.unix_socket}, std::string_view{"/tmp/redis.sock"}));
+}};

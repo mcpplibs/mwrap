@@ -134,6 +134,9 @@ inline constexpr auto value_SDS_TYPE_MASK = (SDS_TYPE_MASK);
 #undef SDS_TYPE_8
 #undef SDS_TYPE_BITS
 #undef SDS_TYPE_MASK
+#undef REDIS_OPTIONS_SET_PRIVDATA
+#undef REDIS_OPTIONS_SET_TCP
+#undef REDIS_OPTIONS_SET_UNIX
 #undef SDS_TYPE_5_LEN
 #undef redisIsPushReply
 #undef redisReaderGetError
@@ -205,7 +208,24 @@ inline constexpr auto SDS_TYPE_8 = mwrap_hiredis_capture::value_SDS_TYPE_8;
 inline constexpr auto SDS_TYPE_BITS = mwrap_hiredis_capture::value_SDS_TYPE_BITS;
 inline constexpr auto SDS_TYPE_MASK = mwrap_hiredis_capture::value_SDS_TYPE_MASK;
 
-// Function-like macros that are pure computations or field accessors: each argument is evaluated once.
+// Function-like macros that are pure computations, field accessors or statement helpers: each
+// argument is evaluated once.
+inline void REDIS_OPTIONS_SET_TCP(::redisOptions *opts, const char *ip, int port) noexcept {
+    opts->type = ::REDIS_CONN_TCP;
+    opts->endpoint.tcp.ip = ip;
+    opts->endpoint.tcp.port = port;
+}
+
+inline void REDIS_OPTIONS_SET_UNIX(::redisOptions *opts, const char *path) noexcept {
+    opts->type = ::REDIS_CONN_UNIX;
+    opts->endpoint.unix_socket = path;
+}
+
+inline void REDIS_OPTIONS_SET_PRIVDATA(::redisOptions *opts, void *data, void (*dtor)(void *)) noexcept {
+    opts->privdata = data;
+    opts->free_privdata = dtor;
+}
+
 constexpr auto SDS_TYPE_5_LEN(auto f) noexcept {
     return f >> SDS_TYPE_BITS;
 }

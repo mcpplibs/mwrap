@@ -1,5 +1,3 @@
-#include <mwrap/hiredis/macros.hpp>
-
 import std;
 import mcpplibs.mwrap.hiredis;
 

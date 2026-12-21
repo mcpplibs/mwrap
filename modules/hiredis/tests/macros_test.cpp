@@ -17,23 +17,6 @@ static_assert(REDIS_REPLY_ARRAY == 2);
 static_assert(REDIS_REPLY_PUSH == 12);
 static_assert(SDS_TYPE_5_LEN(static_cast<unsigned char>(5u << SDS_TYPE_BITS)) == 5u);
 
-UTest options_macros{"REDIS_OPTIONS_SET_* macros", tag{"macros"}, [] {
-    int marker = 7;
-    redisOptions opts{};
-    REDIS_OPTIONS_SET_TCP(&opts, "127.0.0.1", 6379);
-    expect(eq(opts.type, REDIS_CONN_TCP));
-    expect(eq(std::string_view{opts.endpoint.tcp.ip}, std::string_view{"127.0.0.1"}));
-    expect(eq(opts.endpoint.tcp.port, 6379));
-
-    REDIS_OPTIONS_SET_PRIVDATA(&opts, &marker, nullptr);
-    expect(opts.privdata == &marker);
-    expect(opts.free_privdata == nullptr);
-
-    REDIS_OPTIONS_SET_UNIX(&opts, "/tmp/redis.sock");
-    expect(eq(opts.type, REDIS_CONN_UNIX));
-    expect(eq(std::string_view{opts.endpoint.unix_socket}, std::string_view{"/tmp/redis.sock"}));
-}};
-
 UTest sds_hdr_macros{"SDS_HDR and SDS_HDR_VAR macros", tag{"macros"}, [] {
     sds s5 = sdsnew("abcdefgh");
     expect(fatal(s5 != nullptr));

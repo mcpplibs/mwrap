@@ -10,16 +10,17 @@ units make it a module. Upstream record: [upstreams/hiredis](../../upstreams/hir
 | `hiredis` | `import mcpplibs.mwrap.hiredis;`: `hiredis.h`, `async.h`, `read.h`, `sds.h`, `alloc.h`, re-exporting `mcpplibs.mwrap.hiredis.macros` |
 
 The constant macros (`HIREDIS_MAJOR`, `HIREDIS_MINOR`, `HIREDIS_PATCH`, `REDIS_OK`, `REDIS_ERR`, `REDIS_REPLY_*`,
-`REDIS_OPT_*`, `SDS_TYPE_*`, …) and the pure helper functions (`SDS_TYPE_5_LEN`, `redisIsPushReply`,
-`redisReaderGetObject`, `redisReaderGetError`, `redisReaderSetPrivdata`) live in `mcpplibs::mwrap::hiredis::macros`.
+`REDIS_OPT_*`, `SDS_TYPE_*`, …) and the helper functions (`REDIS_OPTIONS_SET_TCP`, `REDIS_OPTIONS_SET_UNIX`,
+`REDIS_OPTIONS_SET_PRIVDATA`, `SDS_TYPE_5_LEN`, `redisIsPushReply`, `redisReaderGetObject`, `redisReaderGetError`,
+`redisReaderSetPrivdata`) live in `mcpplibs::mwrap::hiredis::macros`.
 The 11 `static inline` helpers (`hi_malloc`, `hi_calloc`, `hi_realloc`, `hi_strdup`, `hi_free`, `sdslen`, `sdsavail`,
 `sdssetlen`, `sdsinclen`, `sdsalloc`, `sdssetalloc`) cannot be exported via `export using` and live in
 `mcpplibs::mwrap::hiredis` with their original names and signatures.
-`REDIS_OPTIONS_SET_TCP`, `REDIS_OPTIONS_SET_UNIX`, `REDIS_OPTIONS_SET_PRIVDATA`, `SDS_HDR` and `SDS_HDR_VAR` stay macros
-in `<mwrap/hiredis/macros.hpp>`; include it before the first `import`.
+Only `SDS_HDR` and `SDS_HDR_VAR` (token pasting / caller-scope local variable `sh`) stay macros in
+`<mwrap/hiredis/macros.hpp>` (without including any upstream header); include it before the first `import` only if you
+call them.
 
 ```cpp
-#include <mwrap/hiredis/macros.hpp>
 import std;
 import mcpplibs.mwrap.hiredis;
 
