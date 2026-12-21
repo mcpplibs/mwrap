@@ -26,7 +26,7 @@ a repository of its own, where it is maintained, and its feature here only forwa
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.21.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.21.2", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -55,9 +55,9 @@ I want to know or do before you change anything.
 Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.21.1            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.21.1:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.21.1
+mcpp new app --template mcpplibs.mwrap@2026.12.21.2            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.21.2:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.21.2
 ```
 
 </details>
@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-58 libraries in 18 categories: 45 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+66 libraries in 19 categories: 53 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -225,11 +225,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Cryptography and hashing · 3</summary>
+<summary>Cryptography and hashing · 5</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| libsodium | `libsodium` | Modern, easy-to-use cryptography: Ed25519, X25519, ChaCha20-Poly1305 and AEGIS, BLAKE2b, Argon2, ML-KEM-768 | [`import mcpplibs.mwrap.libsodium;`](modules/libsodium/src/libsodium.cppm) | [1.0.22](https://libsodium.org) |
 | Mbed TLS | `mbedtls` | Compact TLS and cryptography for embedded use | [`import mcpplibs.mwrap.mbedtls;`](modules/mbedtls/src/mbedtls.cppm) | [3.6.8](https://github.com/Mbed-TLS/mbedtls) |
+| Noise-C | `noise_c` | The Noise Protocol Framework in C: handshakes (XX, IK, …) and encrypted channels, on libsodium | [`import mcpplibs.mwrap.noise_c;`](modules/noise_c/src/noise_c.cppm) | [2023.12.06](https://github.com/rweather/noise-c) |
 | OpenSSL | [`openssl`](modules/openssl/README.md) | TLS and general-purpose cryptography | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
 | xxHash | `xxhash` | Extremely fast non-cryptographic hashing | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
 
@@ -245,16 +247,18 @@ flowchart LR
 </details>
 
 <details>
-<summary>Geometry, physics and animation · 8</summary>
+<summary>Geometry, physics and animation · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Animation Compression Library | `acl` | Animation clip compression | [`import mcpplibs.mwrap.acl;`](modules/acl/src/acl.cppm) | [2.1.0](https://github.com/nfrechette/acl) |
 | Box2D | `box2d` | 2D rigid-body physics | [`import mcpplibs.mwrap.box2d;`](modules/box2d/src/box2d.cppm) | [3.2.0](https://github.com/erincatto/box2d) |
 | cgltf | `cgltf` | Single-file glTF 2.0 loading and writing | [`import mcpplibs.mwrap.cgltf;`](modules/cgltf/src/cgltf.cppm) | [1.15](https://github.com/jkuhlmann/cgltf) |
+| Clipper2 | `clipper2` | Polygon boolean operations, offsetting, rectangle clipping, Minkowski sums, triangulation (upstream archived; last release) | [`import mcpplibs.mwrap.clipper2;`](modules/clipper2/src/clipper2.cppm) | [2.0.1](https://github.com/AngusJohnson/Clipper2) |
 | Jolt Physics | [`jolt`](modules/jolt/README.md) | Multithreaded 3D rigid-body physics | [`import mcpplibs.mwrap.jolt;`](https://github.com/mcpplibs/jolt-m) | [5.6.0](https://github.com/jrouwe/JoltPhysics) |
 | Manifold | `manifold` | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](modules/manifold/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer | `meshoptimizer` | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](modules/meshoptimizer/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
+| nanoflann | `nanoflann` | k-d trees for nearest-neighbour and radius search in any number of dimensions, header only | [`import mcpplibs.mwrap.nanoflann;`](modules/nanoflann/src/nanoflann.cppm) | [2.1.1](https://github.com/jlblancoc/nanoflann) |
 | Recast & Detour | `recastnavigation` | Navigation meshes and pathfinding | [`import mcpplibs.mwrap.recastnavigation;`](modules/recastnavigation/src/recastnavigation.cppm) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
 | TinyGLTF | `tinygltf` | C11 glTF 2.0 loader and writer with arena allocation and strict validation | [`import mcpplibs.mwrap.tinygltf;`](modules/tinygltf/src/tinygltf.cppm) | [3.1.0](https://github.com/syoyo/tinygltf) |
 
@@ -274,11 +278,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 6</summary>
+<summary>Images · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Basis Universal | `basis_universal` | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
+| GIFLIB | `giflib` | GIF images: decoding and encoding, animations, graphics control blocks | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libwebp | `libwebp` | Encoding and decoding WebP images | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
@@ -315,6 +320,15 @@ flowchart LR
 </details>
 
 <details>
+<summary>Mathematics and numerics · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| pocketfft | `pocketfft` | FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
+
+</details>
+
+<details>
 <summary>Memory and concurrency · 2</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
@@ -325,11 +339,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 1</summary>
+<summary>Networking · 3</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | c-ares | `c_ares` | Asynchronous DNS resolver: queries, DNS message parsing and building, getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
+| llhttp | `llhttp` | HTTP/1.1 parser of Node.js: requests, responses, chunked bodies, upgrades, through callbacks | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |
+| wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>
 

@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check giflib): the public API of GIFLIB, <gif_lib.h>, as the release archive that
+# upstreams/giflib/upstream.toml records ships it. Its names have no common prefix: the prefixes below are its own.
+headers  = ["giflib-5.2.2/gif_lib.h"]
+include  = ["giflib-5.2.2"]
+prefixes = ["Gif", "GIF", "EGif", "DGif", "E_GIF_", "D_GIF_", "ColorMapObject", "ExtensionBlock", "SavedImage", "GraphicsControlBlock", "InputFunc", "OutputFunc", "CONTINUE_EXT", "COMMENT_EXT", "GRAPHICS_EXT", "PLAINTEXT_EXT", "APPLICATION_EXT", "DISPOS", "NO_TRANSPARENT", "UNDEFINED_RECORD", "SCREEN_DESC_RECORD", "IMAGE_DESC_RECORD", "EXTENSION_RECORD", "TERMINATE_RECORD"]
+
+[skip]

@@ -1,0 +1,18 @@
+# Where modules/libsodium comes from. Nothing of libsodium is vendored: the library is compat.libsodium 1.0.22's, from
+# the release archive on GitHub (upstream's release host). tools/check_repo.py checks the documents below.
+name     = "libsodium"
+version  = "1.0.22"
+license  = "ISC"
+source   = "https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz"
+sha256   = "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
+provider = "compat.libsodium@1.0.22"
+
+[[document]]
+path   = "libsodium/LICENSE"
+source = "https://github.com/jedisct1/libsodium/blob/1.0.22-RELEASE/LICENSE"
+sha256 = "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+
+[[document]]
+path   = "libsodium/README.markdown"
+source = "https://github.com/jedisct1/libsodium/blob/1.0.22-RELEASE/README.markdown"
+sha256 = "912320deaa456b6f3b43f3ab5467cb5870da98160552d6a1cfdb7a59179f45dc"

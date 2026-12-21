@@ -1,0 +1,3 @@
+[template]
+description  = "GIF with import mcpplibs.mwrap.giflib: write a small looping animation to a file, then read it back and describe its frames"
+post_message = "Run `mcpp run` (it writes spinner.gif), or `mcpp run -- <file.gif>` to describe a GIF of your own."

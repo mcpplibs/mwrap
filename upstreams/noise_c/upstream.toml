@@ -1,0 +1,18 @@
+# Where modules/noise_c comes from. Nothing of Noise-C is vendored: the library is compat.noise-c 2023.12.06's, from the
+# archive of the commit below (upstream cuts no releases). tools/check_repo.py checks the documents below.
+name     = "Noise-C"
+version  = "2023.12.06"
+license  = "MIT"
+source   = "https://github.com/rweather/noise-c/archive/cfe25410979a87391bb9ac8d4d4bef64e9f268c6.tar.gz"
+sha256   = "d95cdd666124e9d1175c0c24024d7cabcd71149a9dbfe0de3aca43c562f7ac12"
+provider = "compat.noise-c@2023.12.06"
+
+[[document]]
+path   = "noise-c/COPYING"
+source = "https://github.com/rweather/noise-c/blob/cfe25410979a87391bb9ac8d4d4bef64e9f268c6/COPYING"
+sha256 = "f2c0cc36aa63c383fd1669b63eff210ee8cabb304dd818a9f442d93906eff587"
+
+[[document]]
+path   = "noise-c/README.md"
+source = "https://github.com/rweather/noise-c/blob/cfe25410979a87391bb9ac8d4d4bef64e9f268c6/README.md"
+sha256 = "5ff585de44d281e90ac8eb9e24fad88b0f7ee59eb486450e9e1289267b741c7a"

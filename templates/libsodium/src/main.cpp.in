@@ -1,0 +1,48 @@
+// {{project.name}}: signing and sealing with libsodium through import mcpplibs.mwrap.libsodium.
+import std;
+import mcpplibs.mwrap.libsodium;
+
+using namespace mcpplibs::mwrap::libsodium::macros;
+
+namespace {
+
+std::string hex_of(std::span<const unsigned char> data) {
+    std::string out;
+    for (const unsigned char byte : data) out += std::format("{:02x}", byte);
+    return out;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (sodium_init() < 0) return 1;
+    const std::string message = argc == 2 ? argv[1] : "the quick brown fox";
+    const auto* text = reinterpret_cast<const unsigned char*>(message.data());
+
+    // Ed25519: a new key pair signs the message; the public key verifies it.
+    std::array<unsigned char, crypto_sign_PUBLICKEYBYTES> public_key{};
+    std::array<unsigned char, crypto_sign_SECRETKEYBYTES> secret_key{};
+    crypto_sign_keypair(public_key.data(), secret_key.data());
+    std::array<unsigned char, crypto_sign_BYTES> signature{};
+    crypto_sign_detached(signature.data(), nullptr, text, message.size(), secret_key.data());
+    std::println("public key {}", hex_of(public_key));
+    std::println("signature  {}", hex_of(signature));
+    std::println("verified: {}", crypto_sign_verify_detached(signature.data(), text, message.size(), public_key.data()) == 0);
+
+    // XChaCha20-Poly1305: a random key and nonce seal the message; opening it checks the tag.
+    std::array<unsigned char, crypto_aead_xchacha20poly1305_ietf_KEYBYTES> key{};
+    std::array<unsigned char, crypto_aead_xchacha20poly1305_ietf_NPUBBYTES> nonce{};
+    crypto_aead_xchacha20poly1305_ietf_keygen(key.data());
+    randombytes_buf(nonce.data(), nonce.size());
+    std::vector<unsigned char> sealed(message.size() + crypto_aead_xchacha20poly1305_ietf_ABYTES);
+    unsigned long long sealed_size = 0;
+    crypto_aead_xchacha20poly1305_ietf_encrypt(sealed.data(), &sealed_size, text, message.size(), nullptr, 0, nullptr, nonce.data(),
+                                               key.data());
+    std::vector<unsigned char> opened(message.size());
+    unsigned long long opened_size = 0;
+    const bool open = crypto_aead_xchacha20poly1305_ietf_decrypt(opened.data(), &opened_size, nullptr, sealed.data(), sealed_size,
+                                                                 nullptr, 0, nonce.data(), key.data()) == 0;
+    std::println("sealed {} bytes into {}; opened: {} \"{}\"", message.size(), sealed_size, open,
+                 std::string(opened.begin(), opened.end()));
+    return 0;
+}

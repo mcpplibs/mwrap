@@ -1,0 +1,97 @@
+Clipper2 2.0.1: entities its headers give internal linkage (`static` at namespace scope, or `const` without `inline`)
+that inline functions and templates of the same headers use, made `inline`. A C++ module includes the headers in its
+global fragment; a template instantiated in a unit that imports the module then names the module unit's own copy,
+which no other unit can link to (`DoError`, called by `ScalePath`, is an undefined reference without this). Nothing
+else changes: the same definitions, one copy for the program.
+
+diff --git a/CPP/Clipper2Lib/include/clipper2/clipper.core.h b/CPP/Clipper2Lib/include/clipper2/clipper.core.h
+index 557c76b..04a17ef 100644
+--- a/CPP/Clipper2Lib/include/clipper2/clipper.core.h
++++ b/CPP/Clipper2Lib/include/clipper2/clipper.core.h
+@@ -33,15 +33,15 @@ namespace Clipper2Lib
+     std::string m_descr;
+   };
+ 
+-  static const char* precision_error =
++  inline const char* precision_error =
+     "Precision exceeds the permitted range";
+-  static const char* range_error =
++  inline const char* range_error =
+     "Values exceed permitted range";
+-  static const char* scale_error =
++  inline const char* scale_error =
+     "Invalid scale (either 0 or too large)";
+-  static const char* non_pair_error =
++  inline const char* non_pair_error =
+     "There must be 2 values for each coordinate";
+-  static const char* undefined_error =
++  inline const char* undefined_error =
+     "There is an undefined error in Clipper2";
+ #endif
+ 
+@@ -53,7 +53,7 @@ namespace Clipper2Lib
+   const int range_error_i       = 64;
+ 
+ #ifndef PI
+-  static const double PI = 3.141592653589793238;
++  inline const double PI = 3.141592653589793238;
+ #endif
+ 
+ #ifdef CLIPPER2_MAX_DECIMAL_PRECISION
+@@ -65,12 +65,12 @@ namespace Clipper2Lib
+   static const int64_t MAX_COORD = INT64_MAX >> 2;
+   static const int64_t MIN_COORD = -MAX_COORD;
+   static const int64_t INVALID = INT64_MAX;
+-  const double max_coord = static_cast<double>(MAX_COORD);
+-  const double min_coord = static_cast<double>(MIN_COORD);
++  inline const double max_coord = static_cast<double>(MAX_COORD);
++  inline const double min_coord = static_cast<double>(MIN_COORD);
+ 
+-  static const double MAX_DBL = (std::numeric_limits<double>::max)();
++  inline const double MAX_DBL = (std::numeric_limits<double>::max)();
+ 
+-  static void DoError([[maybe_unused]] int error_code)
++  inline void DoError([[maybe_unused]] int error_code)
+   {
+ #if (defined(__cpp_exceptions) && __cpp_exceptions) || (defined(__EXCEPTIONS) && __EXCEPTIONS)
+     switch (error_code)
+@@ -275,7 +275,7 @@ namespace Clipper2Lib
+     (std::numeric_limits<double>::max)());
+ 
+   template<typename T>
+-  static inline Point<T> MidPoint(const Point<T>& p1, const Point<T>& p2)
++  inline Point<T> MidPoint(const Point<T>& p1, const Point<T>& p2)
+   {
+     Point<T> result;
+     result.x = (p1.x + p2.x) / 2;
+diff --git a/CPP/Clipper2Lib/include/clipper2/clipper.h b/CPP/Clipper2Lib/include/clipper2/clipper.h
+index 0639275..a200417 100644
+--- a/CPP/Clipper2Lib/include/clipper2/clipper.h
++++ b/CPP/Clipper2Lib/include/clipper2/clipper.h
+@@ -309,7 +309,7 @@ namespace Clipper2Lib {
+       return true;
+     }
+ 
+-    static void OutlinePolyPath(std::ostream& os,
++    inline void OutlinePolyPath(std::ostream& os,
+       size_t idx, bool isHole, size_t count, const std::string& preamble)
+     {
+       std::string plural = (count == 1) ? "." : "s.";
+@@ -321,7 +321,7 @@ namespace Clipper2Lib {
+           " hole" << plural << std::endl;
+     }
+ 
+-    static void OutlinePolyPath64(std::ostream& os, const PolyPath64& pp,
++    inline void OutlinePolyPath64(std::ostream& os, const PolyPath64& pp,
+       size_t idx, std::string preamble)
+     {
+       OutlinePolyPath(os, idx, pp.IsHole(), pp.Count(), preamble);
+@@ -330,7 +330,7 @@ namespace Clipper2Lib {
+           details::OutlinePolyPath64(os, *pp.Child(i), i, preamble + "  ");
+     }
+ 
+-    static void OutlinePolyPathD(std::ostream& os, const PolyPathD& pp,
++    inline void OutlinePolyPathD(std::ostream& os, const PolyPathD& pp,
+       size_t idx, std::string preamble)
+     {
+       OutlinePolyPath(os, idx, pp.IsHole(), pp.Count(), preamble);

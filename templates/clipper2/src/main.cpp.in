@@ -1,0 +1,23 @@
+// {{project.name}}: polygon boolean operations and offsetting with Clipper2 through import mcpplibs.mwrap.clipper2.
+#include <cstdint>
+#include <iostream>
+import mcpplibs.mwrap.clipper2;
+
+using namespace Clipper2Lib;
+
+int main() {
+    // Integer coordinates: results are exact, and the same input gives the same output on every machine.
+    const Paths64 square{MakePath({0, 0, 100, 0, 100, 100, 0, 100})};
+    const Paths64 diamond{MakePath({50, -20, 120, 50, 50, 120, -20, 50})};
+
+    std::cout << "square " << Area(square) << ", diamond " << Area(diamond) << '\n';
+    std::cout << "union        " << Area(Union(square, diamond, FillRule::NonZero)) << '\n';
+    std::cout << "intersection " << Area(Intersect(square, diamond, FillRule::NonZero)) << '\n';
+    std::cout << "difference   " << Area(Difference(square, diamond, FillRule::NonZero)) << '\n';
+    std::cout << "xor          " << Area(Xor(square, diamond, FillRule::NonZero)) << '\n';
+
+    const Paths64 grown = InflatePaths(square, 10, JoinType::Round, EndType::Polygon);
+    std::cout << "square grown by 10 (round joins): " << Area(grown) << ", " << grown[0].size() << " vertices\n";
+    for (const Point64& point : Intersect(square, diamond, FillRule::NonZero)[0]) std::cout << "  " << point.x << ',' << point.y << '\n';
+    return 0;
+}

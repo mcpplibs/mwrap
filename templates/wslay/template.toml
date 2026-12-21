@@ -1,0 +1,3 @@
+[template]
+description  = "WebSocket frames with import mcpplibs.mwrap.wslay: a client and a server in one program, messages both ways and the closing handshake"
+post_message = "Run `mcpp run`. It opens no socket: the two sides are joined by byte queues in memory, where a program would put its own I/O."

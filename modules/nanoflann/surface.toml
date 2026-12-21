@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check nanoflann): the public API of nanoflann, <nanoflann.hpp> (header only), as the
+# archive that upstreams/nanoflann/upstream.toml records ships it.
+lang     = "c++"
+std      = "c++23"
+headers  = ["nanoflann-2.1.1/include/nanoflann.hpp"]
+include  = ["nanoflann-2.1.1/include"]
+prefixes = ["NANOFLANN_"]
+namespaces         = ["nanoflann"]
+exclude-namespaces = ["nanoflann::detail"]
+
+[skip]
+NANOFLANN_FALLTHROUGH = "the spelling of [[fallthrough]] for the compiler at hand, used in the header's code, not an interface"
+NANOFLANN_NODISCARD = "the spelling of [[nodiscard]] for the compiler at hand, used in declarations, not an interface"
+NANOFLANN_RESTRICT = "the spelling of restrict for the compiler at hand, used in declarations, not an interface"
