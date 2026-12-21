@@ -1,0 +1,87 @@
+// The module of the libraries this build turns on, mcpplibs.mwrap.enabled (mcpp design 2026-12-21
+// D6): an `export import` of each active feature's module, which the collection's own module
+// (src/mwrap.cppm) re-exports. A library's module is `mcpplibs.mwrap.<feature>`, a sub-feature
+// `<lib>-<name>`'s `mcpplibs.mwrap.<lib>.<name>` (or `mcpplibs.mwrap.<lib>.<name_with_underscores>`),
+// whichever a unit under modules/ declares; a feature without a hyphen whose module no unit declares
+// is a standalone library, whose own package brings `mcpplibs.mwrap.<feature>`; a sub-feature that
+// declares none (a define, a forwarded feature) adds nothing, its library's module being there.
+//
+// Written by the build rather than kept in the tree, the module names only what is on, so it has
+// no conditional import for a scan to read and is the same on every toolchain.
+import mcpp;
+import std;
+
+namespace fs = std::filesystem;
+
+namespace {
+
+std::string env(const char* name) {
+    const char* v = std::getenv(name);
+    return v ? v : "";
+}
+
+std::vector<std::string> split(std::string_view text, char sep) {
+    std::vector<std::string> out;
+    for (std::size_t at = 0; at <= text.size();) {
+        const auto end = std::min(text.find(sep, at), text.size());
+        if (end > at) out.emplace_back(text.substr(at, end - at));
+        at = end + 1;
+    }
+    return out;
+}
+
+// The module each interface unit under modules/ declares (`export module <name>;` at a line's start).
+std::set<std::string> declared_modules(const fs::path& root) {
+    std::set<std::string> names;
+    std::error_code ec;
+    for (fs::recursive_directory_iterator it(root / "modules", ec), end; !ec && it != end; it.increment(ec)) {
+        if (it->path().extension() != ".cppm") continue;
+        std::ifstream in(it->path());
+        for (std::string line; std::getline(in, line);) {
+            constexpr std::string_view head = "export module ";
+            if (!line.starts_with(head)) continue;
+            const auto semi = line.find(';');
+            if (semi != std::string::npos) names.insert(line.substr(head.size(), semi - head.size()));
+            break;
+        }
+    }
+    return names;
+}
+
+std::string module_of(const std::string& feature, const std::set<std::string>& declared) {
+    std::string head = feature, tail = feature;
+    std::ranges::replace(head, '-', '.');
+    if (const auto dash = tail.find('-'); dash != std::string::npos) {
+        tail[dash] = '.';
+        std::ranges::replace(tail, '-', '_');
+    }
+    for (const auto& name : {head, tail})
+        if (declared.contains("mcpplibs.mwrap." + name)) return "mcpplibs.mwrap." + name;
+    return feature.find('-') == std::string::npos ? "mcpplibs.mwrap." + feature : std::string{};
+}
+
+}  // namespace
+
+int main() {
+    const fs::path root = env("MCPP_MANIFEST_DIR");
+    const fs::path out = env("MCPP_OUT_DIR");
+    mcpp::rerun_if_changed_glob("modules/**/*.cppm");
+
+    const auto declared = declared_modules(root);
+    std::string text =
+        "// mcpplibs.mwrap.enabled, written by the collection's build.mcpp for this build's features.\n"
+        "export module mcpplibs.mwrap.enabled;\n";
+    for (const auto& feature : split(env("MCPP_FEATURES"), ','))
+        if (const auto module = module_of(feature, declared); !module.empty())
+            text += "export import " + module + ";\n";
+
+    // Written only when it differs, so that a build that asks again compiles nothing.
+    const auto file = out / "enabled.cppm";
+    std::error_code ec;
+    fs::create_directories(out, ec);
+    std::string before;
+    if (std::ifstream in(file, std::ios::binary); in) before.assign(std::istreambuf_iterator<char>(in), {});
+    if (before != text) std::ofstream(file, std::ios::binary | std::ios::trunc) << text;
+    mcpp::generated(file.generic_string().c_str());
+    return 0;
+}

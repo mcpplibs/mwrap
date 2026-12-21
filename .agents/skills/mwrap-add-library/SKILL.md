@@ -19,7 +19,7 @@ confirmation for them.
   first, so that two agents do not write the same one.
 - One library, one pull request. Branch each from `origin/main` (`git fetch && git switch -c add-<lib> origin/main`), never from
   another pull request's branch. Start the next library when the previous pull request's CI is green; if an earlier one merged,
-  rebase and re-run `gen_umbrella.py` and `gen_readme.py` instead of resolving the generated blocks by hand.
+  rebase and re-run `gen_readme.py` instead of resolving the generated blocks by hand.
 - A change to `tools/`, `.github/`, `docs/` or `.xlings.json` that you find necessary is its own pull request: it tests everything.
   Leave `.xlings.json` (the mcpp pin) alone in a library's pull request; if a new pin is truly needed, say so in the section
   "Outside the library" of the description: the error, the version that requires it, what ran with it.
@@ -114,9 +114,9 @@ Loop on `python3 tools/surface.py check <lib>` until it passes. Never edit an ex
 
 ## 6. Records and the pull request
 
-- `python3 tools/gen_umbrella.py`, `python3 tools/check_repo.py`, `python3 tools/gen_readme.py`,
-  `python3 -m unittest discover -s tools/tests`, `python3 tools/compat_index.py check`. Never edit the blocks `gen_readme.py` and
-  `gen_umbrella.py` write. Add `summary` and `summary_zh` to the catalog entry, `modules/<lib>/README.md`, the `source` URLs of
+- `python3 tools/check_repo.py`, `python3 tools/gen_readme.py`,
+  `python3 -m unittest discover -s tools/tests`, `python3 tools/compat_index.py check`. Never edit the blocks `gen_readme.py`
+  writes. Add `summary` and `summary_zh` to the catalog entry, `modules/<lib>/README.md`, the `source` URLs of
   `upstreams/<lib>/upstream.toml`, and the library in `tests/all-features/mcpp.toml` (or its reason in `ALL_FEATURES_EXCLUDED`).
 - Open a **draft** pull request (`gh pr create --draft`) with the template, keeping its layout: `Closes #<issue>`, one section per topic,
   one fact per bullet, what ran as ticked checkboxes (tick only what ran), long output under `<details>`, the optional tables
