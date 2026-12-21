@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "2026.12.21.1"
+version     = "2026.12.21.2"
 description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
