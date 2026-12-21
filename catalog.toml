@@ -951,3 +951,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "2023.12.06"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yyjson"
+title                 = "yyjson"
+summary               = "High-performance ANSI C JSON reader and writer with JSON Pointer and Merge Patch"
+summary_zh            = "高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch"
+homepage              = "https://github.com/ibireme/yyjson"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.13.0"
+associate-maintainers = ["simewei"]
