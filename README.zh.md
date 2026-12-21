@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 63 个库，18 个分类：内置 50 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 64 个库，19 个分类：内置 51 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -303,6 +303,15 @@ flowchart LR
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | ONNX Runtime | [`onnxruntime`](modules/onnxruntime/README.md) | ONNX 模型推理 | [`import mcpplibs.mwrap.onnxruntime;`](https://github.com/mcpplibs/onnxruntime-m) | [1.25.1](https://github.com/microsoft/onnxruntime) |
+
+</details>
+
+<details>
+<summary>数学与数值 · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 
 </details>
 

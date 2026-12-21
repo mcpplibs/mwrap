@@ -918,3 +918,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "5.2.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pocketfft"
+title                 = "pocketfft"
+summary               = "FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform"
+summary_zh            = "任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同"
+homepage              = "https://github.com/mreineck/pocketfft"
+category              = "math"
+kind                  = "builtin"
+upstream              = "2026.12.01"
+associate-maintainers = ["Sunrisepeak"]

@@ -144,6 +144,7 @@ wslay       = { sources = ["modules/wslay/src/*.cppm"] }
 clipper2    = { sources = ["modules/clipper2/src/*.cppm"] }
 clipper2-usingz = { sources = ["modules/clipper2/src/usingz/*.cppm"], implies = ["clipper2"], forward = ["compat.clipper2/usingz"] }
 nanoflann   = { sources = ["modules/nanoflann/src/*.cppm"] }
+pocketfft   = { sources = ["modules/pocketfft/src/*.cppm", "modules/pocketfft/src/*.cpp"], flags = [{ glob = "modules/pocketfft/src/**", cxxflags = ["-ffp-contract=off", "-fno-fast-math"] }] }
 giflib      = { sources = ["modules/giflib/src/*.cppm"] }
 
 [feature-deps.cjson]
@@ -344,6 +345,9 @@ compat.clipper2 = { version = "2.0.1", patches = ["modules/clipper2/patches/0001
 
 [feature-deps.nanoflann]
 compat.nanoflann = "2.1.1"
+
+[feature-deps.pocketfft]
+compat.pocketfft = { version = "2026.12.01", patches = ["modules/pocketfft/patches/0001-portable-twiddles.patch", "modules/pocketfft/patches/0002-inline-directions.patch"], patch_root = "pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d" }
 
 [feature-deps.giflib]
 compat.giflib = "5.2.2"

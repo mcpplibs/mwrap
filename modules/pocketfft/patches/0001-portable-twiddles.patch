@@ -1,0 +1,84 @@
+pocketfft (C++, 2b80f5e8): the sines and cosines of the twiddle factors in double from a fixed series instead of libm's
+std::sin and std::cos. Their arguments are in [0, pi/4]; libm's results there differ in the last place between C
+libraries (glibc, Apple's, the Universal CRT), and every twiddle factor feeds every output, so one transform of the same
+input gave different bits on different platforms. The series (Taylor's to x^23, nested, evaluated in one order with no
+fused operation) gives the same bits everywhere, within two units in the last place of the true values (the module's
+tests check it against long double). float transforms compute their twiddles in double too; long double keeps libm.
+
+--- a/pocketfft_hdronly.h
++++ b/pocketfft_hdronly.h
+@@ -342,6 +342,36 @@
+ //
+ // twiddle factor section
+ //
++// mwrap: the sines and cosines of the twiddle factors in double (their arguments are in
++// [0, pi/4]) from their Taylor series to x^23, nested and evaluated in a fixed order with no
++// fused operation, in place of libm's: libm's sin and cos differ in the last place between C
++// libraries, so the same transform gave different bits on different platforms. Within two units
++// in the last place of the true values. Another type keeps std::sin and std::cos.
++template<typename T> inline T portable_sin(T x) { return std::sin(x); }
++template<typename T> inline T portable_cos(T x) { return std::cos(x); }
++template<> inline double portable_sin(double x)
++  {
++  const double x2 = x*x;
++  double sum = 1;
++  for (int k=11; k>=1; --k)
++    {
++    const double term = x2/double((2*k)*(2*k+1));
++    sum = 1 - term*sum;
++    }
++  return x*sum;
++  }
++template<> inline double portable_cos(double x)
++  {
++  const double x2 = x*x;
++  double sum = 1;
++  for (int k=11; k>=1; --k)
++    {
++    const double term = x2/double((2*k-1)*(2*k));
++    sum = 1 - term*sum;
++    }
++  return sum;
++  }
++
+ template<typename T> class sincos_2pibyn
+   {
+   private:
+@@ -356,14 +386,14 @@
+         {
+         if (x<2*n) // first quadrant
+           {
+-          if (x<n) return cmplx<Thigh>(std::cos(Thigh(x)*ang), std::sin(Thigh(x)*ang));
+-          return cmplx<Thigh>(std::sin(Thigh(2*n-x)*ang), std::cos(Thigh(2*n-x)*ang));
++          if (x<n) return cmplx<Thigh>(portable_cos(Thigh(x)*ang), portable_sin(Thigh(x)*ang));
++          return cmplx<Thigh>(portable_sin(Thigh(2*n-x)*ang), portable_cos(Thigh(2*n-x)*ang));
+           }
+         else // second quadrant
+           {
+           x-=2*n;
+-          if (x<n) return cmplx<Thigh>(-std::sin(Thigh(x)*ang), std::cos(Thigh(x)*ang));
+-          return cmplx<Thigh>(-std::cos(Thigh(2*n-x)*ang), std::sin(Thigh(2*n-x)*ang));
++          if (x<n) return cmplx<Thigh>(-portable_sin(Thigh(x)*ang), portable_cos(Thigh(x)*ang));
++          return cmplx<Thigh>(-portable_cos(Thigh(2*n-x)*ang), portable_sin(Thigh(2*n-x)*ang));
+           }
+         }
+       else
+@@ -371,14 +401,14 @@
+         x=8*n-x;
+         if (x<2*n) // third quadrant
+           {
+-          if (x<n) return cmplx<Thigh>(std::cos(Thigh(x)*ang), -std::sin(Thigh(x)*ang));
+-          return cmplx<Thigh>(std::sin(Thigh(2*n-x)*ang), -std::cos(Thigh(2*n-x)*ang));
++          if (x<n) return cmplx<Thigh>(portable_cos(Thigh(x)*ang), -portable_sin(Thigh(x)*ang));
++          return cmplx<Thigh>(portable_sin(Thigh(2*n-x)*ang), -portable_cos(Thigh(2*n-x)*ang));
+           }
+         else // fourth quadrant
+           {
+           x-=2*n;
+-          if (x<n) return cmplx<Thigh>(-std::sin(Thigh(x)*ang), -std::cos(Thigh(x)*ang));
+-          return cmplx<Thigh>(-std::cos(Thigh(2*n-x)*ang), -std::sin(Thigh(2*n-x)*ang));
++          if (x<n) return cmplx<Thigh>(-portable_sin(Thigh(x)*ang), -portable_cos(Thigh(x)*ang));
++          return cmplx<Thigh>(-portable_cos(Thigh(2*n-x)*ang), -portable_sin(Thigh(2*n-x)*ang));
+           }
+         }
+       }

@@ -1,0 +1,37 @@
+// {{project.name}}: the spectrum of a sampled signal with pocketfft through import mcpplibs.mwrap.pocketfft.
+import std;
+import mcpplibs.mwrap.pocketfft;
+
+int main(int argc, char** argv) {
+    constexpr std::size_t count = 4096;     // samples
+    constexpr double rate = 8000;           // samples a second
+    const double tone = argc == 2 ? std::stod(argv[1]) : 1234.5;
+    const double pi = std::numbers::pi;
+    std::vector<double> signal(count);
+    for (std::size_t at = 0; at < count; ++at) {
+        const double time = static_cast<double>(at) / rate;
+        signal[at] = std::sin(2 * pi * 440 * time) + 0.5 * std::sin(2 * pi * tone * time);
+    }
+
+    // Real input: count / 2 + 1 complex values, the bins 0 … rate / 2.
+    std::vector<std::complex<double>> spectrum(count / 2 + 1);
+    pocketfft::r2c<double>({count}, {sizeof(double)}, {sizeof(std::complex<double>)}, 0, pocketfft::FORWARD,
+                           signal.data(), spectrum.data(), 1.0);
+
+    std::vector<std::size_t> bins(spectrum.size());
+    std::iota(bins.begin(), bins.end(), 0uz);
+    std::ranges::partial_sort(bins, bins.begin() + 2, std::greater{}, [&](std::size_t bin) { return std::abs(spectrum[bin]); });
+    std::println("the two strongest frequencies of {} samples at {} Hz:", count, rate);
+    for (const std::size_t bin : std::span(bins).first(2))
+        std::println("  {:8.1f} Hz  amplitude {:.3f}", static_cast<double>(bin) * rate / count,
+                     2 * std::abs(spectrum[bin]) / count);
+
+    // And back: the inverse scaled by 1 / count gives the signal again.
+    std::vector<double> back(count);
+    pocketfft::c2r<double>({count}, {sizeof(std::complex<double>)}, {sizeof(double)}, 0, pocketfft::BACKWARD,
+                           spectrum.data(), back.data(), 1.0 / count);
+    double error = 0;
+    for (std::size_t at = 0; at < count; ++at) error = std::max(error, std::abs(back[at] - signal[at]));
+    std::println("there and back, the largest difference: {:.3g}", error);
+    return 0;
+}

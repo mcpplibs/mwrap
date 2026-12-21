@@ -1,0 +1,3 @@
+[template]
+description  = "FFTs with import mcpplibs.mwrap.pocketfft: the spectrum of a sampled signal, its strongest frequencies, and the signal back"
+post_message = "Run `mcpp run`, or `mcpp run -- <frequency in Hz>` to add a tone of your own."

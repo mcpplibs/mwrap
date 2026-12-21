@@ -1,0 +1,19 @@
+# Where modules/pocketfft comes from. Nothing of pocketfft is vendored: the header is compat.pocketfft 2026.12.01's,
+# from the archive of the commit below (the `cpp` branch, which has no tags), with one patch of this repository
+# (modules/pocketfft/patches). tools/check_repo.py checks the documents below.
+name     = "pocketfft"
+version  = "2026.12.01"
+license  = "BSD-3-Clause"
+source   = "https://github.com/mreineck/pocketfft/archive/2b80f5e8f323e5c5f5aa8f4f579265d9c364728d.tar.gz"
+sha256   = "32c7add122bd69bfa6d748e324a6fd4c011742c2b79cc07cb7ac27c3d8ae2e16"
+provider = "compat.pocketfft@2026.12.01"
+
+[[document]]
+path   = "pocketfft/LICENSE.md"
+source = "https://github.com/mreineck/pocketfft/blob/2b80f5e8f323e5c5f5aa8f4f579265d9c364728d/LICENSE.md"
+sha256 = "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056"
+
+[[document]]
+path   = "pocketfft/README.md"
+source = "https://github.com/mreineck/pocketfft/blob/2b80f5e8f323e5c5f5aa8f4f579265d9c364728d/README.md"
+sha256 = "3589655d89dadcceead2047ea7c88264e77fc6264bfe537a0ab9aeb496819f1c"
