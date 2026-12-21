@@ -15,6 +15,7 @@ adopted = [
     "glx-runtime",
     "godot-cpp",
     "harfbuzz",
+    "hiredis",
     "imgui",
     "khrplatform",
     "libarchive",
