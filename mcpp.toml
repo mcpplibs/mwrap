@@ -147,6 +147,7 @@ nanoflann   = { sources = ["modules/nanoflann/src/*.cppm"] }
 pocketfft   = { sources = ["modules/pocketfft/src/*.cppm", "modules/pocketfft/src/*.cpp"], flags = [{ glob = "modules/pocketfft/src/**", cxxflags = ["-ffp-contract=off", "-fno-fast-math"] }] }
 giflib      = { sources = ["modules/giflib/src/*.cppm"] }
 libsodium   = { sources = ["modules/libsodium/src/*.cppm"] }
+noise_c     = { sources = ["modules/noise_c/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -355,6 +356,9 @@ compat.giflib = "5.2.2"
 
 [feature-deps.libsodium]
 compat.libsodium = "1.0.22"
+
+[feature-deps.noise_c]
+compat.noise-c = "2023.12.06"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

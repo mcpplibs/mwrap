@@ -940,3 +940,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "1.0.22"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "noise_c"
+title                 = "Noise-C"
+summary               = "The Noise Protocol Framework in C: handshakes (XX, IK, …) and encrypted channels, on libsodium"
+summary_zh            = "Noise 协议框架的 C 实现：握手（XX、IK 等）与加密通道，基于 libsodium"
+homepage              = "https://github.com/rweather/noise-c"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "2023.12.06"
+associate-maintainers = ["Sunrisepeak"]

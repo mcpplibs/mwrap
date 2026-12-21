@@ -1,0 +1,3 @@
+[template]
+description  = "A Noise channel with import mcpplibs.mwrap.noise_c: two parties run the XX handshake, then send each other encrypted messages"
+post_message = "Run `mcpp run`, or `mcpp run -- Noise_<pattern>_<dh>_<cipher>_<hash>` for another protocol with the same three-message shape (IX, XX)."
