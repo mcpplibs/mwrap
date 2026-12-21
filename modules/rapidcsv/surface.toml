@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check rapidcsv).
+lang     = "c++"
+std      = "c++23"
+headers  = ["rapidcsv-9.07/src/rapidcsv.h"]
+include  = ["rapidcsv-9.07/src"]
+prefixes = []
+namespaces         = ["rapidcsv"]
+exclude-namespaces = []
+
+[skip]
+# NAME = "why it is left out"
