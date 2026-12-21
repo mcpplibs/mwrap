@@ -148,6 +148,7 @@ pocketfft   = { sources = ["modules/pocketfft/src/*.cppm", "modules/pocketfft/sr
 giflib      = { sources = ["modules/giflib/src/*.cppm"] }
 libsodium   = { sources = ["modules/libsodium/src/*.cppm"] }
 noise_c     = { sources = ["modules/noise_c/src/*.cppm"] }
+jsoncpp     = { sources = ["modules/jsoncpp/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -359,6 +360,9 @@ compat.libsodium = "1.0.22"
 
 [feature-deps.noise_c]
 compat.noise-c = "2023.12.06"
+
+[feature-deps.jsoncpp]
+compat.jsoncpp = "1.9.8"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

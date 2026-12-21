@@ -16,6 +16,7 @@ adopted = [
     "godot-cpp",
     "harfbuzz",
     "imgui",
+    "jsoncpp",
     "khrplatform",
     "libarchive",
     "libpng",
