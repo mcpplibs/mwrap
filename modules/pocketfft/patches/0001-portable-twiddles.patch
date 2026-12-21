@@ -1,13 +1,16 @@
-pocketfft (C++, 2b80f5e8): the sines and cosines of the twiddle factors in double from a fixed series instead of libm's
-std::sin and std::cos. Their arguments are in [0, pi/4]; libm's results there differ in the last place between C
-libraries (glibc, Apple's, the Universal CRT), and every twiddle factor feeds every output, so one transform of the same
-input gave different bits on different platforms. The series (Taylor's to x^23, nested, evaluated in one order with no
-fused operation) gives the same bits everywhere, within two units in the last place of the true values (the module's
-tests check it against long double). float transforms compute their twiddles in double too; long double keeps libm.
+pocketfft (C++, 2b80f5e8): the sines and cosines of the twiddle factors in double from a fixed series instead of
+libm's std::sin and std::cos. Their arguments are in [0, pi/4]; libm's results there differ in the last place between
+C libraries (glibc, Apple's, the Universal CRT), and every twiddle factor feeds every output, so one transform of the
+same input gave different bits on different platforms. The series (Taylor's to x^23, nested, evaluated in one order
+with no fused operation) gives the same bits everywhere, within two units in the last place of the true values (the
+module's tests check it against double-double sums). float transforms compute their twiddles in double too; long double keeps
+libm. The step angle pi/(4n) is rounded once from pi/4 as a sum of two doubles instead of computed in long double
+(`0.25L*pi/n`), which has 64 bits of precision on x86 Linux and 53 elsewhere: the angle differed in the last place
+between platforms, and every twiddle factor with it.
 
 --- a/pocketfft_hdronly.h
 +++ b/pocketfft_hdronly.h
-@@ -342,6 +342,36 @@
+@@ -342,6 +342,67 @@
  //
  // twiddle factor section
  //
@@ -41,10 +44,41 @@ tests check it against long double). float transforms compute their twiddles in 
 +  return sum;
 +  }
 +
++// mwrap: the step angle pi/(4n), rounded once to double from pi/4 as a sum of two doubles
++// (Dekker's exact product, no fused operation), in place of `0.25L*pi/n`: long double has 64
++// bits of precision on x86 Linux and 53 (it is double) elsewhere, so the angle, and every
++// twiddle factor after it, differed in the last place between platforms. Another type keeps
++// the long double expression.
++template<typename T> inline T portable_quarter_pi_by(size_t n)
++  {
++  constexpr auto pi = 3.141592653589793238462643383279502884197L;
++  return T(0.25L*pi/n);
++  }
++template<> inline double portable_quarter_pi_by(size_t n)
++  {
++  constexpr double high = 0.78539816339744827900, low = 3.0616169978683830e-17;  // pi/4
++  const double divisor = double(n);
++  const double quotient = high/divisor;
++  // quotient*divisor exactly, as product + error (Veltkamp's split of both factors).
++  const auto split = [](double value, double& upper, double& lower)
++    {
++    const double scaled = 134217729.0*value;
++    upper = scaled-(scaled-value);
++    lower = value-upper;
++    };
++  double quotient_upper, quotient_lower, divisor_upper, divisor_lower;
++  split(quotient, quotient_upper, quotient_lower);
++  split(divisor, divisor_upper, divisor_lower);
++  const double product = quotient*divisor;
++  const double error = ((quotient_upper*divisor_upper-product)+quotient_upper*divisor_lower
++    +quotient_lower*divisor_upper)+quotient_lower*divisor_lower;
++  return quotient+(((high-product)-error)+low)/divisor;
++  }
++
  template<typename T> class sincos_2pibyn
    {
    private:
-@@ -356,14 +386,14 @@
+@@ -356,14 +417,14 @@
          {
          if (x<2*n) // first quadrant
            {
@@ -63,7 +97,7 @@ tests check it against long double). float transforms compute their twiddles in 
            }
          }
        else
-@@ -371,14 +401,14 @@
+@@ -371,14 +432,14 @@
          x=8*n-x;
          if (x<2*n) // third quadrant
            {
@@ -82,3 +116,13 @@ tests check it against long double). float transforms compute their twiddles in 
            }
          }
        }
+@@ -387,8 +448,7 @@
+     POCKETFFT_NOINLINE explicit sincos_2pibyn(size_t n)
+       : N(n)
+       {
+-      constexpr auto pi = 3.141592653589793238462643383279502884197L;
+-      Thigh ang = Thigh(0.25L*pi/n);
++      Thigh ang = portable_quarter_pi_by<Thigh>(n);
+       size_t nval = (n+2)/2;
+       shift = 1;
+       while((size_t(1)<<shift)*(size_t(1)<<shift) < nval) ++shift;

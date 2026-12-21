@@ -29,7 +29,9 @@ pocketfft::c2r<double>({signal.size()}, {sizeof(std::complex<double>)}, {sizeof(
 - **The same bits on every platform.** Upstream computes its twiddle factors with libm's `sin` and `cos`, whose last
   place differs between C libraries; [patches/0001](patches/0001-portable-twiddles.patch) computes them from a fixed
   series instead (within two units in the last place; the accuracy of the transforms is upstream's: on the tests' lengths
-  the worst relative error is 5.26e-16 against upstream's 5.23e-16). The transforms of `float` and `double` are
+  the worst relative error is 5.26e-16 against upstream's 5.23e-16), and the step angle pi/(4n) from pi/4 as a sum of
+  two doubles instead of in `long double`, whose precision is 64 bits on x86 Linux and 53 elsewhere. The tests' reference
+  sums are double-double, the same on every platform. The transforms of `float` and `double` are
   instantiated once, in this library's unit, built with `-ffp-contract=off`; the interface declares them `extern`, so an
   importer's own flags (`-ffp-contract=fast`, `-march=native`) do not change them. The tests hash every result and expect
   one constant everywhere. `long double` keeps libm and is instantiated where it is used.

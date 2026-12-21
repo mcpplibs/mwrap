@@ -1,4 +1,4 @@
-// Transforms through the module, held to a DFT summed in long double: complex transforms of lengths with every kind of
+// Transforms through the module, held to a DFT summed in double-double: complex transforms of lengths with every kind of
 // factor (2, 3, 5, 7, 11, a large prime through Bluestein's algorithm), real ones both ways, a DCT and a DST of each
 // type, two dimensions as one dimension twice; round trips; and the same bits from every run, any thread count and
 // every compiler and platform (a hash of the results, the same constant everywhere).
@@ -30,32 +30,93 @@ std::vector<std::complex<T>> complexes(std::size_t count, std::uint32_t seed) {
     return out;
 }
 
-// The DFT by its definition, in long double: out[k] = sum x[j] e^(∓2πi jk/n).
+// Double-double arithmetic (a value as an unevaluated sum of two doubles, about 106 bits): the reference's precision
+// on every platform. long double is not: it has 64 bits of precision on x86 Linux and 53 (it is double) on macOS
+// and Windows, where a long double sum's own error is that of the transforms it judges.
+struct Wide {
+    double high = 0, low = 0;
+};
+Wide two_sum(double one, double other) {
+    const double sum = one + other, back = sum - one;
+    return {sum, (one - (sum - back)) + (other - back)};
+}
+Wide plus(Wide one, Wide other) {
+    const Wide sum = two_sum(one.high, other.high);
+    return two_sum(sum.high, sum.low + one.low + other.low);
+}
+Wide times(Wide one, Wide other) {
+    const double product = one.high * other.high;
+    const double error = std::fma(one.high, other.high, -product);  // exact: fma rounds once
+    return two_sum(product, error + one.high * other.low + one.low * other.high);
+}
+Wide over(Wide one, double divisor) {
+    const double quotient = one.high / divisor;
+    const Wide back = times({quotient, 0}, {divisor, 0});
+    return two_sum(quotient, ((one.high - back.high) - back.low + one.low) / divisor);
+}
+Wide negative(Wide one) { return {-one.high, -one.low}; }
+
+// cos and sin of 2π m/n: m/n reduced to an angle in [0, π/4] by the octant it is in (exact, in integers), the
+// series summed in double-double.
+std::pair<Wide, Wide> turn(std::size_t m, std::size_t n) {
+    m %= n;
+    const std::size_t octant = 8 * m / n, rest = 8 * m - octant * n;
+    const std::size_t part = octant % 2 == 0 ? rest : n - rest;  // θ = π/4 · part / n
+    const Wide quarter_pi{0.78539816339744827900, 3.0616169978683830e-17};
+    const Wide angle = over(times(quarter_pi, {static_cast<double>(part), 0}), static_cast<double>(n));
+    const Wide square = times(angle, angle);
+    Wide sine{0, 0}, cosine{0, 0};
+    for (int k = 15; k >= 1; --k) {  // nested: sin θ = θ (1 − θ²/(2·3) (1 − θ²/(4·5) (…)))
+        sine = plus({1, 0}, negative(times(over(square, static_cast<double>((2 * k) * (2 * k + 1))), sine)));
+        cosine = plus({1, 0}, negative(times(over(square, static_cast<double>((2 * k - 1) * (2 * k))), cosine)));
+    }
+    sine = times(angle, sine);
+    switch (octant) {
+        case 0: return {cosine, sine};
+        case 1: return {sine, cosine};
+        case 2: return {negative(sine), cosine};
+        case 3: return {negative(cosine), sine};
+        case 4: return {negative(cosine), negative(sine)};
+        case 5: return {negative(sine), negative(cosine)};
+        case 6: return {sine, negative(cosine)};
+        default: return {cosine, negative(sine)};
+    }
+}
+
+// The DFT by its definition, in double-double: out[k] = sum x[j] e^(∓2πi jk/n).
 template <class T>
-std::vector<std::complex<long double>> dft(const std::vector<std::complex<T>>& in, bool forward) {
+std::vector<std::pair<Wide, Wide>> dft(const std::vector<std::complex<T>>& in, bool forward) {
     const std::size_t n = in.size();
-    const long double pi = 3.141592653589793238462643383279502884L;
-    std::vector<std::complex<long double>> out(n);
+    std::vector<std::pair<Wide, Wide>> out(n), turns(n);
+    for (std::size_t m = 0; m < n; ++m) turns[m] = turn(m, n);
     for (std::size_t k = 0; k < n; ++k) {
-        std::complex<long double> sum{};
+        Wide real{0, 0}, imaginary{0, 0};
         for (std::size_t j = 0; j < n; ++j) {
-            const long double angle = (forward ? -2 : 2) * pi * static_cast<long double>((j * k) % n) / static_cast<long double>(n);
-            sum += std::complex<long double>(in[j].real(), in[j].imag()) * std::complex<long double>(std::cos(angle), std::sin(angle));
+            auto [cosine, sine] = turns[j * k % n];
+            if (forward) sine = negative(sine);
+            const Wide x{static_cast<double>(in[j].real()), 0}, y{static_cast<double>(in[j].imag()), 0};
+            real = plus(real, plus(times(x, cosine), negative(times(y, sine))));
+            imaginary = plus(imaginary, plus(times(x, sine), times(y, cosine)));
         }
-        out[k] = sum;
+        out[k] = {real, imaginary};
     }
     return out;
 }
 
+// How far a double is from a double-double, in double.
+double distance(double got, Wide want) { return (got - want.high) - want.low; }
+
 // The error of `got` against `want`, relative to want's L2 norm.
 template <class T>
-double relative_error(const std::vector<std::complex<T>>& got, const std::vector<std::complex<long double>>& want) {
-    long double error = 0, norm = 0;
+double relative_error(const std::vector<std::complex<T>>& got, const std::vector<std::pair<Wide, Wide>>& want) {
+    double error = 0, norm = 0;
     for (std::size_t at = 0; at < got.size(); ++at) {
-        error += std::norm(std::complex<long double>(got[at].real(), got[at].imag()) - want[at]);
-        norm += std::norm(want[at]);
+        const double real = distance(static_cast<double>(got[at].real()), want[at].first);
+        const double imaginary = distance(static_cast<double>(got[at].imag()), want[at].second);
+        error += real * real + imaginary * imaginary;
+        norm += want[at].first.high * want[at].first.high + want[at].second.high * want[at].second.high;
     }
-    return static_cast<double>(std::sqrt(error / (norm > 0 ? norm : 1)));
+    return std::sqrt(error / (norm > 0 ? norm : 1));
 }
 
 template <class T>
@@ -146,7 +207,7 @@ UTest test_real{"real transforms both ways, DCTs and DSTs of the four types, two
         pocketfft::r2c<double>({n}, {sizeof(double)}, {sizeof(std::complex<double>)}, 0, pocketfft::FORWARD, real.data(), half.data(), 1.0);
         double error = 0;
         for (std::size_t k = 0; k < half.size(); ++k)
-            error = std::max(error, static_cast<double>(std::abs(std::complex<long double>(half[k].real(), half[k].imag()) - want[k])));
+            error = std::max(error, std::hypot(distance(half[k].real(), want[k].first), distance(half[k].imag(), want[k].second)));
         expect(error < 1e-12) << "r2c, n = " << n << ": " << error;
         std::vector<double> back(n);
         pocketfft::c2r<double>({n}, {sizeof(std::complex<double>)}, {sizeof(double)}, 0, pocketfft::BACKWARD, half.data(), back.data(),
