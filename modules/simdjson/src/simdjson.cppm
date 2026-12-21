@@ -27,7 +27,9 @@ using ::simdjson::nothrow_gettable;
 using ::simdjson::nothrow_tag_invocable;
 using ::simdjson::number_list_alignment;
 using ::simdjson::padded_input;
+#if SIMDJSON_HAS_PADDED_MEMORY_MAP
 using ::simdjson::padded_memory_map;
+#endif
 using ::simdjson::padded_string;
 using ::simdjson::padded_string_builder;
 using ::simdjson::padded_string_view;
@@ -157,6 +159,9 @@ using ::simdjson::dom::element_type;
 using ::simdjson::dom::key_value_pair;
 using ::simdjson::dom::object;
 using ::simdjson::dom::parser;
+#ifdef SIMDJSON_THREADS_ENABLED
+using ::simdjson::dom::stage1_worker;
+#endif
 // functions
 using ::simdjson::dom::is_pointer_well_formed;
 using ::simdjson::dom::operator<<;
@@ -223,10 +228,14 @@ using ::simdjson::builder::string_builder;
 }
 
 // Constants of internal linkage in <simdjson.h> (constexpr, not inline), re-exported with their
-// types and values under mcpplibs::mwrap::simdjson.
+// types and values under mcpplibs::mwrap::simdjson without exposing the TU-local originals.
 export namespace mcpplibs::mwrap::simdjson {
-inline constexpr auto DEFAULT_MAX_DEPTH = ::simdjson::DEFAULT_MAX_DEPTH;
-inline constexpr auto SIMDJSON_MAXSIZE_BYTES = ::simdjson::SIMDJSON_MAXSIZE_BYTES;
-inline constexpr auto SIMDJSON_MAX_DEPTH = ::simdjson::SIMDJSON_MAX_DEPTH;
-inline constexpr auto SIMDJSON_PADDING = ::simdjson::SIMDJSON_PADDING;
+inline constexpr std::size_t DEFAULT_MAX_DEPTH = 1024;
+inline constexpr std::size_t SIMDJSON_MAXSIZE_BYTES = 0xFFFFFFFF;
+inline constexpr std::size_t SIMDJSON_MAX_DEPTH = SIMDJSON_MAXSIZE_BYTES / 2;
+inline constexpr std::size_t SIMDJSON_PADDING = 64;
 }  // namespace mcpplibs::mwrap::simdjson
+static_assert(mcpplibs::mwrap::simdjson::DEFAULT_MAX_DEPTH == ::simdjson::DEFAULT_MAX_DEPTH);
+static_assert(mcpplibs::mwrap::simdjson::SIMDJSON_MAXSIZE_BYTES == ::simdjson::SIMDJSON_MAXSIZE_BYTES);
+static_assert(mcpplibs::mwrap::simdjson::SIMDJSON_MAX_DEPTH == ::simdjson::SIMDJSON_MAX_DEPTH);
+static_assert(mcpplibs::mwrap::simdjson::SIMDJSON_PADDING == ::simdjson::SIMDJSON_PADDING);

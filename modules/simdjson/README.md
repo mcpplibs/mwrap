@@ -38,8 +38,15 @@ int main() {
 - **Builtin aliases.** `simdjson::builtin`, `simdjson::ondemand` and `simdjson::builder` are exported alongside the
   active `simdjson::SIMDJSON_BUILTIN_IMPLEMENTATION` declarations so `simdjson::ondemand::parser` and
   `simdjson::builder::string_builder` work with pure `import` on every architecture.
+- **One patch** ([patches/0001-named-detail-for-modules.patch](patches/0001-named-detail-for-modules.patch), on the
+  feature's dependency edge): gives the unnamed namespaces wrapping `backslash_and_quote` and `ignoring_visitor` inline
+  names (`mwrap_stringparsing_detail`, `mwrap_ondemand_detail`) so GCC 16 accepts `visit_string`, `unescape` and
+  `parser::visit` in the global fragment without rejecting TU-local types. Lookup and ABI are unchanged.
+- **Platform-guarded exports.** `simdjson::padded_memory_map` is guarded by `SIMDJSON_HAS_PADDED_MEMORY_MAP` (POSIX
+  only) and `simdjson::dom::stage1_worker` is guarded by `SIMDJSON_THREADS_ENABLED` (upstream `#undef`s it on Apple
+  debug builds without `__OPTIMIZE__`).
 - **Compiler/arch macros are skipped.** Warning-suppression, platform detection and internal dispatch macros are listed
-  in `[skip]` in [surface.toml](surface.toml).
+  in `[skip]` in [surface.toml](surface.toml) (matching the Linux x86_64 CI audit target).
 - **Every `#include` before the first `import`.** Including `<simdjson.h>` alongside the module names the same
   entities ([the header-mix test](tests/header_mix_test.cpp)).
 
