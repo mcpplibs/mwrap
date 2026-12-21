@@ -73,7 +73,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Base libraries and runtime: `abseil`, `boost`, `libc`
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
-- Cryptography and hashing: `mbedtls`, `openssl`, `xxhash`
+- Cryptography and hashing: `libsodium`, `mbedtls`, `openssl`, `xxhash`
 - Databases: `sqlite3`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`

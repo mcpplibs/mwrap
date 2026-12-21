@@ -1,0 +1,1122 @@
+// mcpplibs.mwrap.libsodium.macros — the macros of the headers that are values or computations, under their original
+// names in mcpplibs::mwrap::libsodium::macros (a named module cannot export a macro): every primitive's sizes, limits,
+// names and parameters, the version, the base64 variants; randombytes_salsa20_implementation (upstream's old name of
+// randombytes_internal_implementation) as a reference to it; sodium_base64_ENCODED_LEN as a constexpr function with
+// upstream's expression. SODIUM_C99 and SODIUM_MIN are skipped in surface.toml with their reasons.
+module;
+// A static library (compat.libsodium's feature `static`): <sodium/export.h> asks for no dllimport on Windows.
+#ifndef SODIUM_STATIC
+#define SODIUM_STATIC 1
+#endif
+#include <sodium.h>
+// The one public header <sodium.h> leaves out (deprecated, kept by upstream for old callers).
+#include <sodium/crypto_sign_edwards25519sha512batch.h>
+
+namespace mwrap_libsodium_capture {
+// <sodium/version.h>'s (written by the compat descriptor, so not in the audit's headers).
+inline constexpr auto value_SODIUM_LIBRARY_VERSION_MAJOR = (SODIUM_LIBRARY_VERSION_MAJOR);
+inline constexpr auto value_SODIUM_LIBRARY_VERSION_MINOR = (SODIUM_LIBRARY_VERSION_MINOR);
+inline constexpr auto value_SODIUM_VERSION_STRING = (SODIUM_VERSION_STRING);
+inline constexpr auto value_SODIUM_SIZE_MAX = (SODIUM_SIZE_MAX);
+inline constexpr auto value_crypto_aead_aegis128l_ABYTES = (crypto_aead_aegis128l_ABYTES);
+inline constexpr auto value_crypto_aead_aegis128l_KEYBYTES = (crypto_aead_aegis128l_KEYBYTES);
+inline constexpr auto value_crypto_aead_aegis128l_MESSAGEBYTES_MAX = (crypto_aead_aegis128l_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_aegis128l_NPUBBYTES = (crypto_aead_aegis128l_NPUBBYTES);
+inline constexpr auto value_crypto_aead_aegis128l_NSECBYTES = (crypto_aead_aegis128l_NSECBYTES);
+inline constexpr auto value_crypto_aead_aegis256_ABYTES = (crypto_aead_aegis256_ABYTES);
+inline constexpr auto value_crypto_aead_aegis256_KEYBYTES = (crypto_aead_aegis256_KEYBYTES);
+inline constexpr auto value_crypto_aead_aegis256_MESSAGEBYTES_MAX = (crypto_aead_aegis256_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_aegis256_NPUBBYTES = (crypto_aead_aegis256_NPUBBYTES);
+inline constexpr auto value_crypto_aead_aegis256_NSECBYTES = (crypto_aead_aegis256_NSECBYTES);
+inline constexpr auto value_crypto_aead_aes256gcm_ABYTES = (crypto_aead_aes256gcm_ABYTES);
+inline constexpr auto value_crypto_aead_aes256gcm_KEYBYTES = (crypto_aead_aes256gcm_KEYBYTES);
+inline constexpr auto value_crypto_aead_aes256gcm_MESSAGEBYTES_MAX = (crypto_aead_aes256gcm_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_aes256gcm_NPUBBYTES = (crypto_aead_aes256gcm_NPUBBYTES);
+inline constexpr auto value_crypto_aead_aes256gcm_NSECBYTES = (crypto_aead_aes256gcm_NSECBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ABYTES = (crypto_aead_chacha20poly1305_ABYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_IETF_ABYTES = (crypto_aead_chacha20poly1305_IETF_ABYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_IETF_KEYBYTES = (crypto_aead_chacha20poly1305_IETF_KEYBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX = (crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_chacha20poly1305_IETF_NPUBBYTES = (crypto_aead_chacha20poly1305_IETF_NPUBBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_IETF_NSECBYTES = (crypto_aead_chacha20poly1305_IETF_NSECBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_KEYBYTES = (crypto_aead_chacha20poly1305_KEYBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX = (crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_chacha20poly1305_NPUBBYTES = (crypto_aead_chacha20poly1305_NPUBBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_NSECBYTES = (crypto_aead_chacha20poly1305_NSECBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ietf_ABYTES = (crypto_aead_chacha20poly1305_ietf_ABYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ietf_KEYBYTES = (crypto_aead_chacha20poly1305_ietf_KEYBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX = (crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ietf_NPUBBYTES = (crypto_aead_chacha20poly1305_ietf_NPUBBYTES);
+inline constexpr auto value_crypto_aead_chacha20poly1305_ietf_NSECBYTES = (crypto_aead_chacha20poly1305_ietf_NSECBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_IETF_ABYTES = (crypto_aead_xchacha20poly1305_IETF_ABYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_IETF_KEYBYTES = (crypto_aead_xchacha20poly1305_IETF_KEYBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX = (crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_IETF_NPUBBYTES = (crypto_aead_xchacha20poly1305_IETF_NPUBBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_IETF_NSECBYTES = (crypto_aead_xchacha20poly1305_IETF_NSECBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_ietf_ABYTES = (crypto_aead_xchacha20poly1305_ietf_ABYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_ietf_KEYBYTES = (crypto_aead_xchacha20poly1305_ietf_KEYBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX = (crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_ietf_NPUBBYTES = (crypto_aead_xchacha20poly1305_ietf_NPUBBYTES);
+inline constexpr auto value_crypto_aead_xchacha20poly1305_ietf_NSECBYTES = (crypto_aead_xchacha20poly1305_ietf_NSECBYTES);
+inline constexpr auto value_crypto_auth_BYTES = (crypto_auth_BYTES);
+inline constexpr auto value_crypto_auth_KEYBYTES = (crypto_auth_KEYBYTES);
+inline constexpr auto value_crypto_auth_PRIMITIVE = (crypto_auth_PRIMITIVE);
+inline constexpr auto value_crypto_auth_hmacsha256_BYTES = (crypto_auth_hmacsha256_BYTES);
+inline constexpr auto value_crypto_auth_hmacsha256_KEYBYTES = (crypto_auth_hmacsha256_KEYBYTES);
+inline constexpr auto value_crypto_auth_hmacsha512256_BYTES = (crypto_auth_hmacsha512256_BYTES);
+inline constexpr auto value_crypto_auth_hmacsha512256_KEYBYTES = (crypto_auth_hmacsha512256_KEYBYTES);
+inline constexpr auto value_crypto_auth_hmacsha512_BYTES = (crypto_auth_hmacsha512_BYTES);
+inline constexpr auto value_crypto_auth_hmacsha512_KEYBYTES = (crypto_auth_hmacsha512_KEYBYTES);
+inline constexpr auto value_crypto_box_BEFORENMBYTES = (crypto_box_BEFORENMBYTES);
+inline constexpr auto value_crypto_box_BOXZEROBYTES = (crypto_box_BOXZEROBYTES);
+inline constexpr auto value_crypto_box_MACBYTES = (crypto_box_MACBYTES);
+inline constexpr auto value_crypto_box_MESSAGEBYTES_MAX = (crypto_box_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_box_NONCEBYTES = (crypto_box_NONCEBYTES);
+inline constexpr auto value_crypto_box_PRIMITIVE = (crypto_box_PRIMITIVE);
+inline constexpr auto value_crypto_box_PUBLICKEYBYTES = (crypto_box_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_box_SEALBYTES = (crypto_box_SEALBYTES);
+inline constexpr auto value_crypto_box_SECRETKEYBYTES = (crypto_box_SECRETKEYBYTES);
+inline constexpr auto value_crypto_box_SEEDBYTES = (crypto_box_SEEDBYTES);
+inline constexpr auto value_crypto_box_ZEROBYTES = (crypto_box_ZEROBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES = (crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_MACBYTES = (crypto_box_curve25519xchacha20poly1305_MACBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX = (crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_NONCEBYTES = (crypto_box_curve25519xchacha20poly1305_NONCEBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES = (crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_SEALBYTES = (crypto_box_curve25519xchacha20poly1305_SEALBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES = (crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES);
+inline constexpr auto value_crypto_box_curve25519xchacha20poly1305_SEEDBYTES = (crypto_box_curve25519xchacha20poly1305_SEEDBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES = (crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_BOXZEROBYTES = (crypto_box_curve25519xsalsa20poly1305_BOXZEROBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_MACBYTES = (crypto_box_curve25519xsalsa20poly1305_MACBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX = (crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_NONCEBYTES = (crypto_box_curve25519xsalsa20poly1305_NONCEBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES = (crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES = (crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_SEEDBYTES = (crypto_box_curve25519xsalsa20poly1305_SEEDBYTES);
+inline constexpr auto value_crypto_box_curve25519xsalsa20poly1305_ZEROBYTES = (crypto_box_curve25519xsalsa20poly1305_ZEROBYTES);
+inline constexpr auto value_crypto_core_ed25519_BYTES = (crypto_core_ed25519_BYTES);
+inline constexpr auto value_crypto_core_ed25519_HASHBYTES = (crypto_core_ed25519_HASHBYTES);
+inline constexpr auto value_crypto_core_ed25519_NONREDUCEDSCALARBYTES = (crypto_core_ed25519_NONREDUCEDSCALARBYTES);
+inline constexpr auto value_crypto_core_ed25519_SCALARBYTES = (crypto_core_ed25519_SCALARBYTES);
+inline constexpr auto value_crypto_core_ed25519_UNIFORMBYTES = (crypto_core_ed25519_UNIFORMBYTES);
+inline constexpr auto value_crypto_core_hchacha20_CONSTBYTES = (crypto_core_hchacha20_CONSTBYTES);
+inline constexpr auto value_crypto_core_hchacha20_INPUTBYTES = (crypto_core_hchacha20_INPUTBYTES);
+inline constexpr auto value_crypto_core_hchacha20_KEYBYTES = (crypto_core_hchacha20_KEYBYTES);
+inline constexpr auto value_crypto_core_hchacha20_OUTPUTBYTES = (crypto_core_hchacha20_OUTPUTBYTES);
+inline constexpr auto value_crypto_core_hsalsa20_CONSTBYTES = (crypto_core_hsalsa20_CONSTBYTES);
+inline constexpr auto value_crypto_core_hsalsa20_INPUTBYTES = (crypto_core_hsalsa20_INPUTBYTES);
+inline constexpr auto value_crypto_core_hsalsa20_KEYBYTES = (crypto_core_hsalsa20_KEYBYTES);
+inline constexpr auto value_crypto_core_hsalsa20_OUTPUTBYTES = (crypto_core_hsalsa20_OUTPUTBYTES);
+inline constexpr auto value_crypto_core_ristretto255_BYTES = (crypto_core_ristretto255_BYTES);
+inline constexpr auto value_crypto_core_ristretto255_HASHBYTES = (crypto_core_ristretto255_HASHBYTES);
+inline constexpr auto value_crypto_core_ristretto255_NONREDUCEDSCALARBYTES = (crypto_core_ristretto255_NONREDUCEDSCALARBYTES);
+inline constexpr auto value_crypto_core_ristretto255_SCALARBYTES = (crypto_core_ristretto255_SCALARBYTES);
+inline constexpr auto value_crypto_core_salsa2012_CONSTBYTES = (crypto_core_salsa2012_CONSTBYTES);
+inline constexpr auto value_crypto_core_salsa2012_INPUTBYTES = (crypto_core_salsa2012_INPUTBYTES);
+inline constexpr auto value_crypto_core_salsa2012_KEYBYTES = (crypto_core_salsa2012_KEYBYTES);
+inline constexpr auto value_crypto_core_salsa2012_OUTPUTBYTES = (crypto_core_salsa2012_OUTPUTBYTES);
+inline constexpr auto value_crypto_core_salsa208_CONSTBYTES = (crypto_core_salsa208_CONSTBYTES);
+inline constexpr auto value_crypto_core_salsa208_INPUTBYTES = (crypto_core_salsa208_INPUTBYTES);
+inline constexpr auto value_crypto_core_salsa208_KEYBYTES = (crypto_core_salsa208_KEYBYTES);
+inline constexpr auto value_crypto_core_salsa208_OUTPUTBYTES = (crypto_core_salsa208_OUTPUTBYTES);
+inline constexpr auto value_crypto_core_salsa20_CONSTBYTES = (crypto_core_salsa20_CONSTBYTES);
+inline constexpr auto value_crypto_core_salsa20_INPUTBYTES = (crypto_core_salsa20_INPUTBYTES);
+inline constexpr auto value_crypto_core_salsa20_KEYBYTES = (crypto_core_salsa20_KEYBYTES);
+inline constexpr auto value_crypto_core_salsa20_OUTPUTBYTES = (crypto_core_salsa20_OUTPUTBYTES);
+inline constexpr auto value_crypto_generichash_BYTES = (crypto_generichash_BYTES);
+inline constexpr auto value_crypto_generichash_BYTES_MAX = (crypto_generichash_BYTES_MAX);
+inline constexpr auto value_crypto_generichash_BYTES_MIN = (crypto_generichash_BYTES_MIN);
+inline constexpr auto value_crypto_generichash_KEYBYTES = (crypto_generichash_KEYBYTES);
+inline constexpr auto value_crypto_generichash_KEYBYTES_MAX = (crypto_generichash_KEYBYTES_MAX);
+inline constexpr auto value_crypto_generichash_KEYBYTES_MIN = (crypto_generichash_KEYBYTES_MIN);
+inline constexpr auto value_crypto_generichash_PRIMITIVE = (crypto_generichash_PRIMITIVE);
+inline constexpr auto value_crypto_generichash_blake2b_BYTES = (crypto_generichash_blake2b_BYTES);
+inline constexpr auto value_crypto_generichash_blake2b_BYTES_MAX = (crypto_generichash_blake2b_BYTES_MAX);
+inline constexpr auto value_crypto_generichash_blake2b_BYTES_MIN = (crypto_generichash_blake2b_BYTES_MIN);
+inline constexpr auto value_crypto_generichash_blake2b_KEYBYTES = (crypto_generichash_blake2b_KEYBYTES);
+inline constexpr auto value_crypto_generichash_blake2b_KEYBYTES_MAX = (crypto_generichash_blake2b_KEYBYTES_MAX);
+inline constexpr auto value_crypto_generichash_blake2b_KEYBYTES_MIN = (crypto_generichash_blake2b_KEYBYTES_MIN);
+inline constexpr auto value_crypto_generichash_blake2b_PERSONALBYTES = (crypto_generichash_blake2b_PERSONALBYTES);
+inline constexpr auto value_crypto_generichash_blake2b_SALTBYTES = (crypto_generichash_blake2b_SALTBYTES);
+inline constexpr auto value_crypto_hash_BYTES = (crypto_hash_BYTES);
+inline constexpr auto value_crypto_hash_PRIMITIVE = (crypto_hash_PRIMITIVE);
+inline constexpr auto value_crypto_hash_sha256_BYTES = (crypto_hash_sha256_BYTES);
+inline constexpr auto value_crypto_hash_sha3256_BYTES = (crypto_hash_sha3256_BYTES);
+inline constexpr auto value_crypto_hash_sha3512_BYTES = (crypto_hash_sha3512_BYTES);
+inline constexpr auto value_crypto_hash_sha512_BYTES = (crypto_hash_sha512_BYTES);
+inline constexpr auto value_crypto_ipcrypt_BYTES = (crypto_ipcrypt_BYTES);
+inline constexpr auto value_crypto_ipcrypt_KEYBYTES = (crypto_ipcrypt_KEYBYTES);
+inline constexpr auto value_crypto_ipcrypt_NDX_INPUTBYTES = (crypto_ipcrypt_NDX_INPUTBYTES);
+inline constexpr auto value_crypto_ipcrypt_NDX_KEYBYTES = (crypto_ipcrypt_NDX_KEYBYTES);
+inline constexpr auto value_crypto_ipcrypt_NDX_OUTPUTBYTES = (crypto_ipcrypt_NDX_OUTPUTBYTES);
+inline constexpr auto value_crypto_ipcrypt_NDX_TWEAKBYTES = (crypto_ipcrypt_NDX_TWEAKBYTES);
+inline constexpr auto value_crypto_ipcrypt_ND_INPUTBYTES = (crypto_ipcrypt_ND_INPUTBYTES);
+inline constexpr auto value_crypto_ipcrypt_ND_KEYBYTES = (crypto_ipcrypt_ND_KEYBYTES);
+inline constexpr auto value_crypto_ipcrypt_ND_OUTPUTBYTES = (crypto_ipcrypt_ND_OUTPUTBYTES);
+inline constexpr auto value_crypto_ipcrypt_ND_TWEAKBYTES = (crypto_ipcrypt_ND_TWEAKBYTES);
+inline constexpr auto value_crypto_ipcrypt_PFX_BYTES = (crypto_ipcrypt_PFX_BYTES);
+inline constexpr auto value_crypto_ipcrypt_PFX_KEYBYTES = (crypto_ipcrypt_PFX_KEYBYTES);
+inline constexpr auto value_crypto_kdf_BYTES_MAX = (crypto_kdf_BYTES_MAX);
+inline constexpr auto value_crypto_kdf_BYTES_MIN = (crypto_kdf_BYTES_MIN);
+inline constexpr auto value_crypto_kdf_CONTEXTBYTES = (crypto_kdf_CONTEXTBYTES);
+inline constexpr auto value_crypto_kdf_KEYBYTES = (crypto_kdf_KEYBYTES);
+inline constexpr auto value_crypto_kdf_PRIMITIVE = (crypto_kdf_PRIMITIVE);
+inline constexpr auto value_crypto_kdf_blake2b_BYTES_MAX = (crypto_kdf_blake2b_BYTES_MAX);
+inline constexpr auto value_crypto_kdf_blake2b_BYTES_MIN = (crypto_kdf_blake2b_BYTES_MIN);
+inline constexpr auto value_crypto_kdf_blake2b_CONTEXTBYTES = (crypto_kdf_blake2b_CONTEXTBYTES);
+inline constexpr auto value_crypto_kdf_blake2b_KEYBYTES = (crypto_kdf_blake2b_KEYBYTES);
+inline constexpr auto value_crypto_kdf_hkdf_sha256_BYTES_MAX = (crypto_kdf_hkdf_sha256_BYTES_MAX);
+inline constexpr auto value_crypto_kdf_hkdf_sha256_BYTES_MIN = (crypto_kdf_hkdf_sha256_BYTES_MIN);
+inline constexpr auto value_crypto_kdf_hkdf_sha256_KEYBYTES = (crypto_kdf_hkdf_sha256_KEYBYTES);
+inline constexpr auto value_crypto_kdf_hkdf_sha512_BYTES_MAX = (crypto_kdf_hkdf_sha512_BYTES_MAX);
+inline constexpr auto value_crypto_kdf_hkdf_sha512_BYTES_MIN = (crypto_kdf_hkdf_sha512_BYTES_MIN);
+inline constexpr auto value_crypto_kdf_hkdf_sha512_KEYBYTES = (crypto_kdf_hkdf_sha512_KEYBYTES);
+inline constexpr auto value_crypto_kem_CIPHERTEXTBYTES = (crypto_kem_CIPHERTEXTBYTES);
+inline constexpr auto value_crypto_kem_PRIMITIVE = (crypto_kem_PRIMITIVE);
+inline constexpr auto value_crypto_kem_PUBLICKEYBYTES = (crypto_kem_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_kem_SECRETKEYBYTES = (crypto_kem_SECRETKEYBYTES);
+inline constexpr auto value_crypto_kem_SEEDBYTES = (crypto_kem_SEEDBYTES);
+inline constexpr auto value_crypto_kem_SHAREDSECRETBYTES = (crypto_kem_SHAREDSECRETBYTES);
+inline constexpr auto value_crypto_kem_mlkem768_CIPHERTEXTBYTES = (crypto_kem_mlkem768_CIPHERTEXTBYTES);
+inline constexpr auto value_crypto_kem_mlkem768_PUBLICKEYBYTES = (crypto_kem_mlkem768_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_kem_mlkem768_SECRETKEYBYTES = (crypto_kem_mlkem768_SECRETKEYBYTES);
+inline constexpr auto value_crypto_kem_mlkem768_SEEDBYTES = (crypto_kem_mlkem768_SEEDBYTES);
+inline constexpr auto value_crypto_kem_mlkem768_SHAREDSECRETBYTES = (crypto_kem_mlkem768_SHAREDSECRETBYTES);
+inline constexpr auto value_crypto_kem_xwing_CIPHERTEXTBYTES = (crypto_kem_xwing_CIPHERTEXTBYTES);
+inline constexpr auto value_crypto_kem_xwing_PUBLICKEYBYTES = (crypto_kem_xwing_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_kem_xwing_SECRETKEYBYTES = (crypto_kem_xwing_SECRETKEYBYTES);
+inline constexpr auto value_crypto_kem_xwing_SEEDBYTES = (crypto_kem_xwing_SEEDBYTES);
+inline constexpr auto value_crypto_kem_xwing_SHAREDSECRETBYTES = (crypto_kem_xwing_SHAREDSECRETBYTES);
+inline constexpr auto value_crypto_kx_PRIMITIVE = (crypto_kx_PRIMITIVE);
+inline constexpr auto value_crypto_kx_PUBLICKEYBYTES = (crypto_kx_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_kx_SECRETKEYBYTES = (crypto_kx_SECRETKEYBYTES);
+inline constexpr auto value_crypto_kx_SEEDBYTES = (crypto_kx_SEEDBYTES);
+inline constexpr auto value_crypto_kx_SESSIONKEYBYTES = (crypto_kx_SESSIONKEYBYTES);
+inline constexpr auto value_crypto_onetimeauth_BYTES = (crypto_onetimeauth_BYTES);
+inline constexpr auto value_crypto_onetimeauth_KEYBYTES = (crypto_onetimeauth_KEYBYTES);
+inline constexpr auto value_crypto_onetimeauth_PRIMITIVE = (crypto_onetimeauth_PRIMITIVE);
+inline constexpr auto value_crypto_onetimeauth_poly1305_BYTES = (crypto_onetimeauth_poly1305_BYTES);
+inline constexpr auto value_crypto_onetimeauth_poly1305_KEYBYTES = (crypto_onetimeauth_poly1305_KEYBYTES);
+inline constexpr auto value_crypto_pwhash_ALG_ARGON2I13 = (crypto_pwhash_ALG_ARGON2I13);
+inline constexpr auto value_crypto_pwhash_ALG_ARGON2ID13 = (crypto_pwhash_ALG_ARGON2ID13);
+inline constexpr auto value_crypto_pwhash_ALG_DEFAULT = (crypto_pwhash_ALG_DEFAULT);
+inline constexpr auto value_crypto_pwhash_BYTES_MAX = (crypto_pwhash_BYTES_MAX);
+inline constexpr auto value_crypto_pwhash_BYTES_MIN = (crypto_pwhash_BYTES_MIN);
+inline constexpr auto value_crypto_pwhash_MEMLIMIT_INTERACTIVE = (crypto_pwhash_MEMLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_MEMLIMIT_MAX = (crypto_pwhash_MEMLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_MEMLIMIT_MIN = (crypto_pwhash_MEMLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_MEMLIMIT_MODERATE = (crypto_pwhash_MEMLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_MEMLIMIT_SENSITIVE = (crypto_pwhash_MEMLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_OPSLIMIT_INTERACTIVE = (crypto_pwhash_OPSLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_OPSLIMIT_MAX = (crypto_pwhash_OPSLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_OPSLIMIT_MIN = (crypto_pwhash_OPSLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_OPSLIMIT_MODERATE = (crypto_pwhash_OPSLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_OPSLIMIT_SENSITIVE = (crypto_pwhash_OPSLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_PASSWD_MAX = (crypto_pwhash_PASSWD_MAX);
+inline constexpr auto value_crypto_pwhash_PASSWD_MIN = (crypto_pwhash_PASSWD_MIN);
+inline constexpr auto value_crypto_pwhash_PRIMITIVE = (crypto_pwhash_PRIMITIVE);
+inline constexpr auto value_crypto_pwhash_SALTBYTES = (crypto_pwhash_SALTBYTES);
+inline constexpr auto value_crypto_pwhash_STRBYTES = (crypto_pwhash_STRBYTES);
+inline constexpr auto value_crypto_pwhash_STRPREFIX = (crypto_pwhash_STRPREFIX);
+inline constexpr auto value_crypto_pwhash_argon2i_ALG_ARGON2I13 = (crypto_pwhash_argon2i_ALG_ARGON2I13);
+inline constexpr auto value_crypto_pwhash_argon2i_BYTES_MAX = (crypto_pwhash_argon2i_BYTES_MAX);
+inline constexpr auto value_crypto_pwhash_argon2i_BYTES_MIN = (crypto_pwhash_argon2i_BYTES_MIN);
+inline constexpr auto value_crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE = (crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_argon2i_MEMLIMIT_MAX = (crypto_pwhash_argon2i_MEMLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_argon2i_MEMLIMIT_MIN = (crypto_pwhash_argon2i_MEMLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_argon2i_MEMLIMIT_MODERATE = (crypto_pwhash_argon2i_MEMLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE = (crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE = (crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_argon2i_OPSLIMIT_MAX = (crypto_pwhash_argon2i_OPSLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_argon2i_OPSLIMIT_MIN = (crypto_pwhash_argon2i_OPSLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_argon2i_OPSLIMIT_MODERATE = (crypto_pwhash_argon2i_OPSLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE = (crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_argon2i_PASSWD_MAX = (crypto_pwhash_argon2i_PASSWD_MAX);
+inline constexpr auto value_crypto_pwhash_argon2i_PASSWD_MIN = (crypto_pwhash_argon2i_PASSWD_MIN);
+inline constexpr auto value_crypto_pwhash_argon2i_SALTBYTES = (crypto_pwhash_argon2i_SALTBYTES);
+inline constexpr auto value_crypto_pwhash_argon2i_STRBYTES = (crypto_pwhash_argon2i_STRBYTES);
+inline constexpr auto value_crypto_pwhash_argon2i_STRPREFIX = (crypto_pwhash_argon2i_STRPREFIX);
+inline constexpr auto value_crypto_pwhash_argon2id_ALG_ARGON2ID13 = (crypto_pwhash_argon2id_ALG_ARGON2ID13);
+inline constexpr auto value_crypto_pwhash_argon2id_BYTES_MAX = (crypto_pwhash_argon2id_BYTES_MAX);
+inline constexpr auto value_crypto_pwhash_argon2id_BYTES_MIN = (crypto_pwhash_argon2id_BYTES_MIN);
+inline constexpr auto value_crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE = (crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_argon2id_MEMLIMIT_MAX = (crypto_pwhash_argon2id_MEMLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_argon2id_MEMLIMIT_MIN = (crypto_pwhash_argon2id_MEMLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_argon2id_MEMLIMIT_MODERATE = (crypto_pwhash_argon2id_MEMLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE = (crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE = (crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_argon2id_OPSLIMIT_MAX = (crypto_pwhash_argon2id_OPSLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_argon2id_OPSLIMIT_MIN = (crypto_pwhash_argon2id_OPSLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_argon2id_OPSLIMIT_MODERATE = (crypto_pwhash_argon2id_OPSLIMIT_MODERATE);
+inline constexpr auto value_crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE = (crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_argon2id_PASSWD_MAX = (crypto_pwhash_argon2id_PASSWD_MAX);
+inline constexpr auto value_crypto_pwhash_argon2id_PASSWD_MIN = (crypto_pwhash_argon2id_PASSWD_MIN);
+inline constexpr auto value_crypto_pwhash_argon2id_SALTBYTES = (crypto_pwhash_argon2id_SALTBYTES);
+inline constexpr auto value_crypto_pwhash_argon2id_STRBYTES = (crypto_pwhash_argon2id_STRBYTES);
+inline constexpr auto value_crypto_pwhash_argon2id_STRPREFIX = (crypto_pwhash_argon2id_STRPREFIX);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_BYTES_MAX = (crypto_pwhash_scryptsalsa208sha256_BYTES_MAX);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_BYTES_MIN = (crypto_pwhash_scryptsalsa208sha256_BYTES_MIN);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE = (crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX = (crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN = (crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE = (crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE = (crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX = (crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN = (crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE = (crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX = (crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN = (crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_SALTBYTES = (crypto_pwhash_scryptsalsa208sha256_SALTBYTES);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_STRBYTES = (crypto_pwhash_scryptsalsa208sha256_STRBYTES);
+inline constexpr auto value_crypto_pwhash_scryptsalsa208sha256_STRPREFIX = (crypto_pwhash_scryptsalsa208sha256_STRPREFIX);
+inline constexpr auto value_crypto_scalarmult_BYTES = (crypto_scalarmult_BYTES);
+inline constexpr auto value_crypto_scalarmult_PRIMITIVE = (crypto_scalarmult_PRIMITIVE);
+inline constexpr auto value_crypto_scalarmult_SCALARBYTES = (crypto_scalarmult_SCALARBYTES);
+inline constexpr auto value_crypto_scalarmult_curve25519_BYTES = (crypto_scalarmult_curve25519_BYTES);
+inline constexpr auto value_crypto_scalarmult_curve25519_SCALARBYTES = (crypto_scalarmult_curve25519_SCALARBYTES);
+inline constexpr auto value_crypto_scalarmult_ed25519_BYTES = (crypto_scalarmult_ed25519_BYTES);
+inline constexpr auto value_crypto_scalarmult_ed25519_SCALARBYTES = (crypto_scalarmult_ed25519_SCALARBYTES);
+inline constexpr auto value_crypto_scalarmult_ristretto255_BYTES = (crypto_scalarmult_ristretto255_BYTES);
+inline constexpr auto value_crypto_scalarmult_ristretto255_SCALARBYTES = (crypto_scalarmult_ristretto255_SCALARBYTES);
+inline constexpr auto value_crypto_secretbox_BOXZEROBYTES = (crypto_secretbox_BOXZEROBYTES);
+inline constexpr auto value_crypto_secretbox_KEYBYTES = (crypto_secretbox_KEYBYTES);
+inline constexpr auto value_crypto_secretbox_MACBYTES = (crypto_secretbox_MACBYTES);
+inline constexpr auto value_crypto_secretbox_MESSAGEBYTES_MAX = (crypto_secretbox_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_secretbox_NONCEBYTES = (crypto_secretbox_NONCEBYTES);
+inline constexpr auto value_crypto_secretbox_PRIMITIVE = (crypto_secretbox_PRIMITIVE);
+inline constexpr auto value_crypto_secretbox_ZEROBYTES = (crypto_secretbox_ZEROBYTES);
+inline constexpr auto value_crypto_secretbox_xchacha20poly1305_KEYBYTES = (crypto_secretbox_xchacha20poly1305_KEYBYTES);
+inline constexpr auto value_crypto_secretbox_xchacha20poly1305_MACBYTES = (crypto_secretbox_xchacha20poly1305_MACBYTES);
+inline constexpr auto value_crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX = (crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_secretbox_xchacha20poly1305_NONCEBYTES = (crypto_secretbox_xchacha20poly1305_NONCEBYTES);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_BOXZEROBYTES = (crypto_secretbox_xsalsa20poly1305_BOXZEROBYTES);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_KEYBYTES = (crypto_secretbox_xsalsa20poly1305_KEYBYTES);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_MACBYTES = (crypto_secretbox_xsalsa20poly1305_MACBYTES);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX = (crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_NONCEBYTES = (crypto_secretbox_xsalsa20poly1305_NONCEBYTES);
+inline constexpr auto value_crypto_secretbox_xsalsa20poly1305_ZEROBYTES = (crypto_secretbox_xsalsa20poly1305_ZEROBYTES);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_ABYTES = (crypto_secretstream_xchacha20poly1305_ABYTES);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_HEADERBYTES = (crypto_secretstream_xchacha20poly1305_HEADERBYTES);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_KEYBYTES = (crypto_secretstream_xchacha20poly1305_KEYBYTES);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX = (crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_TAG_FINAL = (crypto_secretstream_xchacha20poly1305_TAG_FINAL);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_TAG_MESSAGE = (crypto_secretstream_xchacha20poly1305_TAG_MESSAGE);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_TAG_PUSH = (crypto_secretstream_xchacha20poly1305_TAG_PUSH);
+inline constexpr auto value_crypto_secretstream_xchacha20poly1305_TAG_REKEY = (crypto_secretstream_xchacha20poly1305_TAG_REKEY);
+inline constexpr auto value_crypto_shorthash_BYTES = (crypto_shorthash_BYTES);
+inline constexpr auto value_crypto_shorthash_KEYBYTES = (crypto_shorthash_KEYBYTES);
+inline constexpr auto value_crypto_shorthash_PRIMITIVE = (crypto_shorthash_PRIMITIVE);
+inline constexpr auto value_crypto_shorthash_siphash24_BYTES = (crypto_shorthash_siphash24_BYTES);
+inline constexpr auto value_crypto_shorthash_siphash24_KEYBYTES = (crypto_shorthash_siphash24_KEYBYTES);
+inline constexpr auto value_crypto_shorthash_siphashx24_BYTES = (crypto_shorthash_siphashx24_BYTES);
+inline constexpr auto value_crypto_shorthash_siphashx24_KEYBYTES = (crypto_shorthash_siphashx24_KEYBYTES);
+inline constexpr auto value_crypto_sign_BYTES = (crypto_sign_BYTES);
+inline constexpr auto value_crypto_sign_MESSAGEBYTES_MAX = (crypto_sign_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_sign_PRIMITIVE = (crypto_sign_PRIMITIVE);
+inline constexpr auto value_crypto_sign_PUBLICKEYBYTES = (crypto_sign_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_sign_SECRETKEYBYTES = (crypto_sign_SECRETKEYBYTES);
+inline constexpr auto value_crypto_sign_SEEDBYTES = (crypto_sign_SEEDBYTES);
+inline constexpr auto value_crypto_sign_ed25519_BYTES = (crypto_sign_ed25519_BYTES);
+inline constexpr auto value_crypto_sign_ed25519_MESSAGEBYTES_MAX = (crypto_sign_ed25519_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_sign_ed25519_PUBLICKEYBYTES = (crypto_sign_ed25519_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_sign_ed25519_SECRETKEYBYTES = (crypto_sign_ed25519_SECRETKEYBYTES);
+inline constexpr auto value_crypto_sign_ed25519_SEEDBYTES = (crypto_sign_ed25519_SEEDBYTES);
+inline constexpr auto value_crypto_sign_edwards25519sha512batch_BYTES = (crypto_sign_edwards25519sha512batch_BYTES);
+inline constexpr auto value_crypto_sign_edwards25519sha512batch_MESSAGEBYTES_MAX = (crypto_sign_edwards25519sha512batch_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_sign_edwards25519sha512batch_PUBLICKEYBYTES = (crypto_sign_edwards25519sha512batch_PUBLICKEYBYTES);
+inline constexpr auto value_crypto_sign_edwards25519sha512batch_SECRETKEYBYTES = (crypto_sign_edwards25519sha512batch_SECRETKEYBYTES);
+inline constexpr auto value_crypto_stream_KEYBYTES = (crypto_stream_KEYBYTES);
+inline constexpr auto value_crypto_stream_MESSAGEBYTES_MAX = (crypto_stream_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_NONCEBYTES = (crypto_stream_NONCEBYTES);
+inline constexpr auto value_crypto_stream_PRIMITIVE = (crypto_stream_PRIMITIVE);
+inline constexpr auto value_crypto_stream_chacha20_IETF_KEYBYTES = (crypto_stream_chacha20_IETF_KEYBYTES);
+inline constexpr auto value_crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX = (crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_chacha20_IETF_NONCEBYTES = (crypto_stream_chacha20_IETF_NONCEBYTES);
+inline constexpr auto value_crypto_stream_chacha20_KEYBYTES = (crypto_stream_chacha20_KEYBYTES);
+inline constexpr auto value_crypto_stream_chacha20_MESSAGEBYTES_MAX = (crypto_stream_chacha20_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_chacha20_NONCEBYTES = (crypto_stream_chacha20_NONCEBYTES);
+inline constexpr auto value_crypto_stream_chacha20_ietf_KEYBYTES = (crypto_stream_chacha20_ietf_KEYBYTES);
+inline constexpr auto value_crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX = (crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_chacha20_ietf_NONCEBYTES = (crypto_stream_chacha20_ietf_NONCEBYTES);
+inline constexpr auto value_crypto_stream_salsa2012_KEYBYTES = (crypto_stream_salsa2012_KEYBYTES);
+inline constexpr auto value_crypto_stream_salsa2012_MESSAGEBYTES_MAX = (crypto_stream_salsa2012_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_salsa2012_NONCEBYTES = (crypto_stream_salsa2012_NONCEBYTES);
+inline constexpr auto value_crypto_stream_salsa208_KEYBYTES = (crypto_stream_salsa208_KEYBYTES);
+inline constexpr auto value_crypto_stream_salsa208_MESSAGEBYTES_MAX = (crypto_stream_salsa208_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_salsa208_NONCEBYTES = (crypto_stream_salsa208_NONCEBYTES);
+inline constexpr auto value_crypto_stream_salsa20_KEYBYTES = (crypto_stream_salsa20_KEYBYTES);
+inline constexpr auto value_crypto_stream_salsa20_MESSAGEBYTES_MAX = (crypto_stream_salsa20_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_salsa20_NONCEBYTES = (crypto_stream_salsa20_NONCEBYTES);
+inline constexpr auto value_crypto_stream_xchacha20_KEYBYTES = (crypto_stream_xchacha20_KEYBYTES);
+inline constexpr auto value_crypto_stream_xchacha20_MESSAGEBYTES_MAX = (crypto_stream_xchacha20_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_xchacha20_NONCEBYTES = (crypto_stream_xchacha20_NONCEBYTES);
+inline constexpr auto value_crypto_stream_xsalsa20_KEYBYTES = (crypto_stream_xsalsa20_KEYBYTES);
+inline constexpr auto value_crypto_stream_xsalsa20_MESSAGEBYTES_MAX = (crypto_stream_xsalsa20_MESSAGEBYTES_MAX);
+inline constexpr auto value_crypto_stream_xsalsa20_NONCEBYTES = (crypto_stream_xsalsa20_NONCEBYTES);
+inline constexpr auto value_crypto_verify_16_BYTES = (crypto_verify_16_BYTES);
+inline constexpr auto value_crypto_verify_32_BYTES = (crypto_verify_32_BYTES);
+inline constexpr auto value_crypto_verify_64_BYTES = (crypto_verify_64_BYTES);
+inline constexpr auto value_crypto_xof_shake128_BLOCKBYTES = (crypto_xof_shake128_BLOCKBYTES);
+inline constexpr auto value_crypto_xof_shake128_DOMAIN_STANDARD = (crypto_xof_shake128_DOMAIN_STANDARD);
+inline constexpr auto value_crypto_xof_shake128_STATEBYTES = (crypto_xof_shake128_STATEBYTES);
+inline constexpr auto value_crypto_xof_shake256_BLOCKBYTES = (crypto_xof_shake256_BLOCKBYTES);
+inline constexpr auto value_crypto_xof_shake256_DOMAIN_STANDARD = (crypto_xof_shake256_DOMAIN_STANDARD);
+inline constexpr auto value_crypto_xof_shake256_STATEBYTES = (crypto_xof_shake256_STATEBYTES);
+inline constexpr auto value_crypto_xof_turboshake128_BLOCKBYTES = (crypto_xof_turboshake128_BLOCKBYTES);
+inline constexpr auto value_crypto_xof_turboshake128_DOMAIN_STANDARD = (crypto_xof_turboshake128_DOMAIN_STANDARD);
+inline constexpr auto value_crypto_xof_turboshake128_STATEBYTES = (crypto_xof_turboshake128_STATEBYTES);
+inline constexpr auto value_crypto_xof_turboshake256_BLOCKBYTES = (crypto_xof_turboshake256_BLOCKBYTES);
+inline constexpr auto value_crypto_xof_turboshake256_DOMAIN_STANDARD = (crypto_xof_turboshake256_DOMAIN_STANDARD);
+inline constexpr auto value_crypto_xof_turboshake256_STATEBYTES = (crypto_xof_turboshake256_STATEBYTES);
+inline constexpr auto value_randombytes_BYTES_MAX = (randombytes_BYTES_MAX);
+inline constexpr auto value_randombytes_SEEDBYTES = (randombytes_SEEDBYTES);
+inline constexpr const randombytes_implementation& value_randombytes_salsa20_implementation = (randombytes_salsa20_implementation);
+inline constexpr auto value_sodium_base64_VARIANT_ORIGINAL = (sodium_base64_VARIANT_ORIGINAL);
+inline constexpr auto value_sodium_base64_VARIANT_ORIGINAL_NO_PADDING = (sodium_base64_VARIANT_ORIGINAL_NO_PADDING);
+inline constexpr auto value_sodium_base64_VARIANT_URLSAFE = (sodium_base64_VARIANT_URLSAFE);
+inline constexpr auto value_sodium_base64_VARIANT_URLSAFE_NO_PADDING = (sodium_base64_VARIANT_URLSAFE_NO_PADDING);
+}  // namespace mwrap_libsodium_capture
+
+#undef SODIUM_SIZE_MAX
+#undef crypto_aead_aegis128l_ABYTES
+#undef crypto_aead_aegis128l_KEYBYTES
+#undef crypto_aead_aegis128l_MESSAGEBYTES_MAX
+#undef crypto_aead_aegis128l_NPUBBYTES
+#undef crypto_aead_aegis128l_NSECBYTES
+#undef crypto_aead_aegis256_ABYTES
+#undef crypto_aead_aegis256_KEYBYTES
+#undef crypto_aead_aegis256_MESSAGEBYTES_MAX
+#undef crypto_aead_aegis256_NPUBBYTES
+#undef crypto_aead_aegis256_NSECBYTES
+#undef crypto_aead_aes256gcm_ABYTES
+#undef crypto_aead_aes256gcm_KEYBYTES
+#undef crypto_aead_aes256gcm_MESSAGEBYTES_MAX
+#undef crypto_aead_aes256gcm_NPUBBYTES
+#undef crypto_aead_aes256gcm_NSECBYTES
+#undef crypto_aead_chacha20poly1305_ABYTES
+#undef crypto_aead_chacha20poly1305_IETF_ABYTES
+#undef crypto_aead_chacha20poly1305_IETF_KEYBYTES
+#undef crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX
+#undef crypto_aead_chacha20poly1305_IETF_NPUBBYTES
+#undef crypto_aead_chacha20poly1305_IETF_NSECBYTES
+#undef crypto_aead_chacha20poly1305_KEYBYTES
+#undef crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX
+#undef crypto_aead_chacha20poly1305_NPUBBYTES
+#undef crypto_aead_chacha20poly1305_NSECBYTES
+#undef crypto_aead_chacha20poly1305_ietf_ABYTES
+#undef crypto_aead_chacha20poly1305_ietf_KEYBYTES
+#undef crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX
+#undef crypto_aead_chacha20poly1305_ietf_NPUBBYTES
+#undef crypto_aead_chacha20poly1305_ietf_NSECBYTES
+#undef crypto_aead_xchacha20poly1305_IETF_ABYTES
+#undef crypto_aead_xchacha20poly1305_IETF_KEYBYTES
+#undef crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX
+#undef crypto_aead_xchacha20poly1305_IETF_NPUBBYTES
+#undef crypto_aead_xchacha20poly1305_IETF_NSECBYTES
+#undef crypto_aead_xchacha20poly1305_ietf_ABYTES
+#undef crypto_aead_xchacha20poly1305_ietf_KEYBYTES
+#undef crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX
+#undef crypto_aead_xchacha20poly1305_ietf_NPUBBYTES
+#undef crypto_aead_xchacha20poly1305_ietf_NSECBYTES
+#undef crypto_auth_BYTES
+#undef crypto_auth_KEYBYTES
+#undef crypto_auth_PRIMITIVE
+#undef crypto_auth_hmacsha256_BYTES
+#undef crypto_auth_hmacsha256_KEYBYTES
+#undef crypto_auth_hmacsha512256_BYTES
+#undef crypto_auth_hmacsha512256_KEYBYTES
+#undef crypto_auth_hmacsha512_BYTES
+#undef crypto_auth_hmacsha512_KEYBYTES
+#undef crypto_box_BEFORENMBYTES
+#undef crypto_box_BOXZEROBYTES
+#undef crypto_box_MACBYTES
+#undef crypto_box_MESSAGEBYTES_MAX
+#undef crypto_box_NONCEBYTES
+#undef crypto_box_PRIMITIVE
+#undef crypto_box_PUBLICKEYBYTES
+#undef crypto_box_SEALBYTES
+#undef crypto_box_SECRETKEYBYTES
+#undef crypto_box_SEEDBYTES
+#undef crypto_box_ZEROBYTES
+#undef crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES
+#undef crypto_box_curve25519xchacha20poly1305_MACBYTES
+#undef crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX
+#undef crypto_box_curve25519xchacha20poly1305_NONCEBYTES
+#undef crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES
+#undef crypto_box_curve25519xchacha20poly1305_SEALBYTES
+#undef crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES
+#undef crypto_box_curve25519xchacha20poly1305_SEEDBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_BOXZEROBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_MACBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX
+#undef crypto_box_curve25519xsalsa20poly1305_NONCEBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_SEEDBYTES
+#undef crypto_box_curve25519xsalsa20poly1305_ZEROBYTES
+#undef crypto_core_ed25519_BYTES
+#undef crypto_core_ed25519_HASHBYTES
+#undef crypto_core_ed25519_NONREDUCEDSCALARBYTES
+#undef crypto_core_ed25519_SCALARBYTES
+#undef crypto_core_ed25519_UNIFORMBYTES
+#undef crypto_core_hchacha20_CONSTBYTES
+#undef crypto_core_hchacha20_INPUTBYTES
+#undef crypto_core_hchacha20_KEYBYTES
+#undef crypto_core_hchacha20_OUTPUTBYTES
+#undef crypto_core_hsalsa20_CONSTBYTES
+#undef crypto_core_hsalsa20_INPUTBYTES
+#undef crypto_core_hsalsa20_KEYBYTES
+#undef crypto_core_hsalsa20_OUTPUTBYTES
+#undef crypto_core_ristretto255_BYTES
+#undef crypto_core_ristretto255_HASHBYTES
+#undef crypto_core_ristretto255_NONREDUCEDSCALARBYTES
+#undef crypto_core_ristretto255_SCALARBYTES
+#undef crypto_core_salsa2012_CONSTBYTES
+#undef crypto_core_salsa2012_INPUTBYTES
+#undef crypto_core_salsa2012_KEYBYTES
+#undef crypto_core_salsa2012_OUTPUTBYTES
+#undef crypto_core_salsa208_CONSTBYTES
+#undef crypto_core_salsa208_INPUTBYTES
+#undef crypto_core_salsa208_KEYBYTES
+#undef crypto_core_salsa208_OUTPUTBYTES
+#undef crypto_core_salsa20_CONSTBYTES
+#undef crypto_core_salsa20_INPUTBYTES
+#undef crypto_core_salsa20_KEYBYTES
+#undef crypto_core_salsa20_OUTPUTBYTES
+#undef crypto_generichash_BYTES
+#undef crypto_generichash_BYTES_MAX
+#undef crypto_generichash_BYTES_MIN
+#undef crypto_generichash_KEYBYTES
+#undef crypto_generichash_KEYBYTES_MAX
+#undef crypto_generichash_KEYBYTES_MIN
+#undef crypto_generichash_PRIMITIVE
+#undef crypto_generichash_blake2b_BYTES
+#undef crypto_generichash_blake2b_BYTES_MAX
+#undef crypto_generichash_blake2b_BYTES_MIN
+#undef crypto_generichash_blake2b_KEYBYTES
+#undef crypto_generichash_blake2b_KEYBYTES_MAX
+#undef crypto_generichash_blake2b_KEYBYTES_MIN
+#undef crypto_generichash_blake2b_PERSONALBYTES
+#undef crypto_generichash_blake2b_SALTBYTES
+#undef crypto_hash_BYTES
+#undef crypto_hash_PRIMITIVE
+#undef crypto_hash_sha256_BYTES
+#undef crypto_hash_sha3256_BYTES
+#undef crypto_hash_sha3512_BYTES
+#undef crypto_hash_sha512_BYTES
+#undef crypto_ipcrypt_BYTES
+#undef crypto_ipcrypt_KEYBYTES
+#undef crypto_ipcrypt_NDX_INPUTBYTES
+#undef crypto_ipcrypt_NDX_KEYBYTES
+#undef crypto_ipcrypt_NDX_OUTPUTBYTES
+#undef crypto_ipcrypt_NDX_TWEAKBYTES
+#undef crypto_ipcrypt_ND_INPUTBYTES
+#undef crypto_ipcrypt_ND_KEYBYTES
+#undef crypto_ipcrypt_ND_OUTPUTBYTES
+#undef crypto_ipcrypt_ND_TWEAKBYTES
+#undef crypto_ipcrypt_PFX_BYTES
+#undef crypto_ipcrypt_PFX_KEYBYTES
+#undef crypto_kdf_BYTES_MAX
+#undef crypto_kdf_BYTES_MIN
+#undef crypto_kdf_CONTEXTBYTES
+#undef crypto_kdf_KEYBYTES
+#undef crypto_kdf_PRIMITIVE
+#undef crypto_kdf_blake2b_BYTES_MAX
+#undef crypto_kdf_blake2b_BYTES_MIN
+#undef crypto_kdf_blake2b_CONTEXTBYTES
+#undef crypto_kdf_blake2b_KEYBYTES
+#undef crypto_kdf_hkdf_sha256_BYTES_MAX
+#undef crypto_kdf_hkdf_sha256_BYTES_MIN
+#undef crypto_kdf_hkdf_sha256_KEYBYTES
+#undef crypto_kdf_hkdf_sha512_BYTES_MAX
+#undef crypto_kdf_hkdf_sha512_BYTES_MIN
+#undef crypto_kdf_hkdf_sha512_KEYBYTES
+#undef crypto_kem_CIPHERTEXTBYTES
+#undef crypto_kem_PRIMITIVE
+#undef crypto_kem_PUBLICKEYBYTES
+#undef crypto_kem_SECRETKEYBYTES
+#undef crypto_kem_SEEDBYTES
+#undef crypto_kem_SHAREDSECRETBYTES
+#undef crypto_kem_mlkem768_CIPHERTEXTBYTES
+#undef crypto_kem_mlkem768_PUBLICKEYBYTES
+#undef crypto_kem_mlkem768_SECRETKEYBYTES
+#undef crypto_kem_mlkem768_SEEDBYTES
+#undef crypto_kem_mlkem768_SHAREDSECRETBYTES
+#undef crypto_kem_xwing_CIPHERTEXTBYTES
+#undef crypto_kem_xwing_PUBLICKEYBYTES
+#undef crypto_kem_xwing_SECRETKEYBYTES
+#undef crypto_kem_xwing_SEEDBYTES
+#undef crypto_kem_xwing_SHAREDSECRETBYTES
+#undef crypto_kx_PRIMITIVE
+#undef crypto_kx_PUBLICKEYBYTES
+#undef crypto_kx_SECRETKEYBYTES
+#undef crypto_kx_SEEDBYTES
+#undef crypto_kx_SESSIONKEYBYTES
+#undef crypto_onetimeauth_BYTES
+#undef crypto_onetimeauth_KEYBYTES
+#undef crypto_onetimeauth_PRIMITIVE
+#undef crypto_onetimeauth_poly1305_BYTES
+#undef crypto_onetimeauth_poly1305_KEYBYTES
+#undef crypto_pwhash_ALG_ARGON2I13
+#undef crypto_pwhash_ALG_ARGON2ID13
+#undef crypto_pwhash_ALG_DEFAULT
+#undef crypto_pwhash_BYTES_MAX
+#undef crypto_pwhash_BYTES_MIN
+#undef crypto_pwhash_MEMLIMIT_INTERACTIVE
+#undef crypto_pwhash_MEMLIMIT_MAX
+#undef crypto_pwhash_MEMLIMIT_MIN
+#undef crypto_pwhash_MEMLIMIT_MODERATE
+#undef crypto_pwhash_MEMLIMIT_SENSITIVE
+#undef crypto_pwhash_OPSLIMIT_INTERACTIVE
+#undef crypto_pwhash_OPSLIMIT_MAX
+#undef crypto_pwhash_OPSLIMIT_MIN
+#undef crypto_pwhash_OPSLIMIT_MODERATE
+#undef crypto_pwhash_OPSLIMIT_SENSITIVE
+#undef crypto_pwhash_PASSWD_MAX
+#undef crypto_pwhash_PASSWD_MIN
+#undef crypto_pwhash_PRIMITIVE
+#undef crypto_pwhash_SALTBYTES
+#undef crypto_pwhash_STRBYTES
+#undef crypto_pwhash_STRPREFIX
+#undef crypto_pwhash_argon2i_ALG_ARGON2I13
+#undef crypto_pwhash_argon2i_BYTES_MAX
+#undef crypto_pwhash_argon2i_BYTES_MIN
+#undef crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE
+#undef crypto_pwhash_argon2i_MEMLIMIT_MAX
+#undef crypto_pwhash_argon2i_MEMLIMIT_MIN
+#undef crypto_pwhash_argon2i_MEMLIMIT_MODERATE
+#undef crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE
+#undef crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE
+#undef crypto_pwhash_argon2i_OPSLIMIT_MAX
+#undef crypto_pwhash_argon2i_OPSLIMIT_MIN
+#undef crypto_pwhash_argon2i_OPSLIMIT_MODERATE
+#undef crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE
+#undef crypto_pwhash_argon2i_PASSWD_MAX
+#undef crypto_pwhash_argon2i_PASSWD_MIN
+#undef crypto_pwhash_argon2i_SALTBYTES
+#undef crypto_pwhash_argon2i_STRBYTES
+#undef crypto_pwhash_argon2i_STRPREFIX
+#undef crypto_pwhash_argon2id_ALG_ARGON2ID13
+#undef crypto_pwhash_argon2id_BYTES_MAX
+#undef crypto_pwhash_argon2id_BYTES_MIN
+#undef crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE
+#undef crypto_pwhash_argon2id_MEMLIMIT_MAX
+#undef crypto_pwhash_argon2id_MEMLIMIT_MIN
+#undef crypto_pwhash_argon2id_MEMLIMIT_MODERATE
+#undef crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE
+#undef crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE
+#undef crypto_pwhash_argon2id_OPSLIMIT_MAX
+#undef crypto_pwhash_argon2id_OPSLIMIT_MIN
+#undef crypto_pwhash_argon2id_OPSLIMIT_MODERATE
+#undef crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE
+#undef crypto_pwhash_argon2id_PASSWD_MAX
+#undef crypto_pwhash_argon2id_PASSWD_MIN
+#undef crypto_pwhash_argon2id_SALTBYTES
+#undef crypto_pwhash_argon2id_STRBYTES
+#undef crypto_pwhash_argon2id_STRPREFIX
+#undef crypto_pwhash_scryptsalsa208sha256_BYTES_MAX
+#undef crypto_pwhash_scryptsalsa208sha256_BYTES_MIN
+#undef crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE
+#undef crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX
+#undef crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN
+#undef crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE
+#undef crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE
+#undef crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX
+#undef crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN
+#undef crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE
+#undef crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX
+#undef crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN
+#undef crypto_pwhash_scryptsalsa208sha256_SALTBYTES
+#undef crypto_pwhash_scryptsalsa208sha256_STRBYTES
+#undef crypto_pwhash_scryptsalsa208sha256_STRPREFIX
+#undef crypto_scalarmult_BYTES
+#undef crypto_scalarmult_PRIMITIVE
+#undef crypto_scalarmult_SCALARBYTES
+#undef crypto_scalarmult_curve25519_BYTES
+#undef crypto_scalarmult_curve25519_SCALARBYTES
+#undef crypto_scalarmult_ed25519_BYTES
+#undef crypto_scalarmult_ed25519_SCALARBYTES
+#undef crypto_scalarmult_ristretto255_BYTES
+#undef crypto_scalarmult_ristretto255_SCALARBYTES
+#undef crypto_secretbox_BOXZEROBYTES
+#undef crypto_secretbox_KEYBYTES
+#undef crypto_secretbox_MACBYTES
+#undef crypto_secretbox_MESSAGEBYTES_MAX
+#undef crypto_secretbox_NONCEBYTES
+#undef crypto_secretbox_PRIMITIVE
+#undef crypto_secretbox_ZEROBYTES
+#undef crypto_secretbox_xchacha20poly1305_KEYBYTES
+#undef crypto_secretbox_xchacha20poly1305_MACBYTES
+#undef crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX
+#undef crypto_secretbox_xchacha20poly1305_NONCEBYTES
+#undef crypto_secretbox_xsalsa20poly1305_BOXZEROBYTES
+#undef crypto_secretbox_xsalsa20poly1305_KEYBYTES
+#undef crypto_secretbox_xsalsa20poly1305_MACBYTES
+#undef crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX
+#undef crypto_secretbox_xsalsa20poly1305_NONCEBYTES
+#undef crypto_secretbox_xsalsa20poly1305_ZEROBYTES
+#undef crypto_secretstream_xchacha20poly1305_ABYTES
+#undef crypto_secretstream_xchacha20poly1305_HEADERBYTES
+#undef crypto_secretstream_xchacha20poly1305_KEYBYTES
+#undef crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX
+#undef crypto_secretstream_xchacha20poly1305_TAG_FINAL
+#undef crypto_secretstream_xchacha20poly1305_TAG_MESSAGE
+#undef crypto_secretstream_xchacha20poly1305_TAG_PUSH
+#undef crypto_secretstream_xchacha20poly1305_TAG_REKEY
+#undef crypto_shorthash_BYTES
+#undef crypto_shorthash_KEYBYTES
+#undef crypto_shorthash_PRIMITIVE
+#undef crypto_shorthash_siphash24_BYTES
+#undef crypto_shorthash_siphash24_KEYBYTES
+#undef crypto_shorthash_siphashx24_BYTES
+#undef crypto_shorthash_siphashx24_KEYBYTES
+#undef crypto_sign_BYTES
+#undef crypto_sign_MESSAGEBYTES_MAX
+#undef crypto_sign_PRIMITIVE
+#undef crypto_sign_PUBLICKEYBYTES
+#undef crypto_sign_SECRETKEYBYTES
+#undef crypto_sign_SEEDBYTES
+#undef crypto_sign_ed25519_BYTES
+#undef crypto_sign_ed25519_MESSAGEBYTES_MAX
+#undef crypto_sign_ed25519_PUBLICKEYBYTES
+#undef crypto_sign_ed25519_SECRETKEYBYTES
+#undef crypto_sign_ed25519_SEEDBYTES
+#undef crypto_sign_edwards25519sha512batch_BYTES
+#undef crypto_sign_edwards25519sha512batch_MESSAGEBYTES_MAX
+#undef crypto_sign_edwards25519sha512batch_PUBLICKEYBYTES
+#undef crypto_sign_edwards25519sha512batch_SECRETKEYBYTES
+#undef crypto_stream_KEYBYTES
+#undef crypto_stream_MESSAGEBYTES_MAX
+#undef crypto_stream_NONCEBYTES
+#undef crypto_stream_PRIMITIVE
+#undef crypto_stream_chacha20_IETF_KEYBYTES
+#undef crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX
+#undef crypto_stream_chacha20_IETF_NONCEBYTES
+#undef crypto_stream_chacha20_KEYBYTES
+#undef crypto_stream_chacha20_MESSAGEBYTES_MAX
+#undef crypto_stream_chacha20_NONCEBYTES
+#undef crypto_stream_chacha20_ietf_KEYBYTES
+#undef crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX
+#undef crypto_stream_chacha20_ietf_NONCEBYTES
+#undef crypto_stream_salsa2012_KEYBYTES
+#undef crypto_stream_salsa2012_MESSAGEBYTES_MAX
+#undef crypto_stream_salsa2012_NONCEBYTES
+#undef crypto_stream_salsa208_KEYBYTES
+#undef crypto_stream_salsa208_MESSAGEBYTES_MAX
+#undef crypto_stream_salsa208_NONCEBYTES
+#undef crypto_stream_salsa20_KEYBYTES
+#undef crypto_stream_salsa20_MESSAGEBYTES_MAX
+#undef crypto_stream_salsa20_NONCEBYTES
+#undef crypto_stream_xchacha20_KEYBYTES
+#undef crypto_stream_xchacha20_MESSAGEBYTES_MAX
+#undef crypto_stream_xchacha20_NONCEBYTES
+#undef crypto_stream_xsalsa20_KEYBYTES
+#undef crypto_stream_xsalsa20_MESSAGEBYTES_MAX
+#undef crypto_stream_xsalsa20_NONCEBYTES
+#undef crypto_verify_16_BYTES
+#undef crypto_verify_32_BYTES
+#undef crypto_verify_64_BYTES
+#undef crypto_xof_shake128_BLOCKBYTES
+#undef crypto_xof_shake128_DOMAIN_STANDARD
+#undef crypto_xof_shake128_STATEBYTES
+#undef crypto_xof_shake256_BLOCKBYTES
+#undef crypto_xof_shake256_DOMAIN_STANDARD
+#undef crypto_xof_shake256_STATEBYTES
+#undef crypto_xof_turboshake128_BLOCKBYTES
+#undef crypto_xof_turboshake128_DOMAIN_STANDARD
+#undef crypto_xof_turboshake128_STATEBYTES
+#undef crypto_xof_turboshake256_BLOCKBYTES
+#undef crypto_xof_turboshake256_DOMAIN_STANDARD
+#undef crypto_xof_turboshake256_STATEBYTES
+#undef randombytes_BYTES_MAX
+#undef randombytes_SEEDBYTES
+#undef randombytes_salsa20_implementation
+#undef sodium_base64_ENCODED_LEN  // a function below
+#undef SODIUM_LIBRARY_VERSION_MAJOR
+#undef SODIUM_LIBRARY_VERSION_MINOR
+#undef SODIUM_VERSION_STRING
+#undef sodium_base64_VARIANT_ORIGINAL
+#undef sodium_base64_VARIANT_ORIGINAL_NO_PADDING
+#undef sodium_base64_VARIANT_URLSAFE
+#undef sodium_base64_VARIANT_URLSAFE_NO_PADDING
+
+export module mcpplibs.mwrap.libsodium.macros;
+
+export namespace mcpplibs::mwrap::libsodium::macros {
+inline constexpr auto SODIUM_LIBRARY_VERSION_MAJOR = mwrap_libsodium_capture::value_SODIUM_LIBRARY_VERSION_MAJOR;
+inline constexpr auto SODIUM_LIBRARY_VERSION_MINOR = mwrap_libsodium_capture::value_SODIUM_LIBRARY_VERSION_MINOR;
+inline constexpr auto SODIUM_VERSION_STRING = mwrap_libsodium_capture::value_SODIUM_VERSION_STRING;
+inline constexpr auto SODIUM_SIZE_MAX = mwrap_libsodium_capture::value_SODIUM_SIZE_MAX;
+inline constexpr auto crypto_aead_aegis128l_ABYTES = mwrap_libsodium_capture::value_crypto_aead_aegis128l_ABYTES;
+inline constexpr auto crypto_aead_aegis128l_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis128l_KEYBYTES;
+inline constexpr auto crypto_aead_aegis128l_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_aegis128l_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_aegis128l_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis128l_NPUBBYTES;
+inline constexpr auto crypto_aead_aegis128l_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis128l_NSECBYTES;
+inline constexpr auto crypto_aead_aegis256_ABYTES = mwrap_libsodium_capture::value_crypto_aead_aegis256_ABYTES;
+inline constexpr auto crypto_aead_aegis256_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis256_KEYBYTES;
+inline constexpr auto crypto_aead_aegis256_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_aegis256_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_aegis256_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis256_NPUBBYTES;
+inline constexpr auto crypto_aead_aegis256_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_aegis256_NSECBYTES;
+inline constexpr auto crypto_aead_aes256gcm_ABYTES = mwrap_libsodium_capture::value_crypto_aead_aes256gcm_ABYTES;
+inline constexpr auto crypto_aead_aes256gcm_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_aes256gcm_KEYBYTES;
+inline constexpr auto crypto_aead_aes256gcm_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_aes256gcm_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_aes256gcm_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_aes256gcm_NPUBBYTES;
+inline constexpr auto crypto_aead_aes256gcm_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_aes256gcm_NSECBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_ABYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ABYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_IETF_ABYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_IETF_ABYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_IETF_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_IETF_KEYBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_chacha20poly1305_IETF_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_IETF_NPUBBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_IETF_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_IETF_NSECBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_KEYBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_chacha20poly1305_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_NPUBBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_NSECBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_ietf_ABYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ietf_ABYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_ietf_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ietf_KEYBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_chacha20poly1305_ietf_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ietf_NPUBBYTES;
+inline constexpr auto crypto_aead_chacha20poly1305_ietf_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_chacha20poly1305_ietf_NSECBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_IETF_ABYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_IETF_ABYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_IETF_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_IETF_KEYBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_xchacha20poly1305_IETF_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_IETF_NPUBBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_IETF_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_IETF_NSECBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_ietf_ABYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_ietf_ABYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_ietf_KEYBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_ietf_KEYBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_aead_xchacha20poly1305_ietf_NPUBBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_ietf_NPUBBYTES;
+inline constexpr auto crypto_aead_xchacha20poly1305_ietf_NSECBYTES = mwrap_libsodium_capture::value_crypto_aead_xchacha20poly1305_ietf_NSECBYTES;
+inline constexpr auto crypto_auth_BYTES = mwrap_libsodium_capture::value_crypto_auth_BYTES;
+inline constexpr auto crypto_auth_KEYBYTES = mwrap_libsodium_capture::value_crypto_auth_KEYBYTES;
+inline constexpr auto crypto_auth_PRIMITIVE = mwrap_libsodium_capture::value_crypto_auth_PRIMITIVE;
+inline constexpr auto crypto_auth_hmacsha256_BYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha256_BYTES;
+inline constexpr auto crypto_auth_hmacsha256_KEYBYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha256_KEYBYTES;
+inline constexpr auto crypto_auth_hmacsha512256_BYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha512256_BYTES;
+inline constexpr auto crypto_auth_hmacsha512256_KEYBYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha512256_KEYBYTES;
+inline constexpr auto crypto_auth_hmacsha512_BYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha512_BYTES;
+inline constexpr auto crypto_auth_hmacsha512_KEYBYTES = mwrap_libsodium_capture::value_crypto_auth_hmacsha512_KEYBYTES;
+inline constexpr auto crypto_box_BEFORENMBYTES = mwrap_libsodium_capture::value_crypto_box_BEFORENMBYTES;
+inline constexpr auto crypto_box_BOXZEROBYTES = mwrap_libsodium_capture::value_crypto_box_BOXZEROBYTES;
+inline constexpr auto crypto_box_MACBYTES = mwrap_libsodium_capture::value_crypto_box_MACBYTES;
+inline constexpr auto crypto_box_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_box_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_box_NONCEBYTES = mwrap_libsodium_capture::value_crypto_box_NONCEBYTES;
+inline constexpr auto crypto_box_PRIMITIVE = mwrap_libsodium_capture::value_crypto_box_PRIMITIVE;
+inline constexpr auto crypto_box_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_box_PUBLICKEYBYTES;
+inline constexpr auto crypto_box_SEALBYTES = mwrap_libsodium_capture::value_crypto_box_SEALBYTES;
+inline constexpr auto crypto_box_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_box_SECRETKEYBYTES;
+inline constexpr auto crypto_box_SEEDBYTES = mwrap_libsodium_capture::value_crypto_box_SEEDBYTES;
+inline constexpr auto crypto_box_ZEROBYTES = mwrap_libsodium_capture::value_crypto_box_ZEROBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_MACBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_MACBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_NONCEBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_NONCEBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_SEALBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_SEALBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES;
+inline constexpr auto crypto_box_curve25519xchacha20poly1305_SEEDBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xchacha20poly1305_SEEDBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_BOXZEROBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_BOXZEROBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_MACBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_MACBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_NONCEBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_NONCEBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_SEEDBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_SEEDBYTES;
+inline constexpr auto crypto_box_curve25519xsalsa20poly1305_ZEROBYTES = mwrap_libsodium_capture::value_crypto_box_curve25519xsalsa20poly1305_ZEROBYTES;
+inline constexpr auto crypto_core_ed25519_BYTES = mwrap_libsodium_capture::value_crypto_core_ed25519_BYTES;
+inline constexpr auto crypto_core_ed25519_HASHBYTES = mwrap_libsodium_capture::value_crypto_core_ed25519_HASHBYTES;
+inline constexpr auto crypto_core_ed25519_NONREDUCEDSCALARBYTES = mwrap_libsodium_capture::value_crypto_core_ed25519_NONREDUCEDSCALARBYTES;
+inline constexpr auto crypto_core_ed25519_SCALARBYTES = mwrap_libsodium_capture::value_crypto_core_ed25519_SCALARBYTES;
+inline constexpr auto crypto_core_ed25519_UNIFORMBYTES = mwrap_libsodium_capture::value_crypto_core_ed25519_UNIFORMBYTES;
+inline constexpr auto crypto_core_hchacha20_CONSTBYTES = mwrap_libsodium_capture::value_crypto_core_hchacha20_CONSTBYTES;
+inline constexpr auto crypto_core_hchacha20_INPUTBYTES = mwrap_libsodium_capture::value_crypto_core_hchacha20_INPUTBYTES;
+inline constexpr auto crypto_core_hchacha20_KEYBYTES = mwrap_libsodium_capture::value_crypto_core_hchacha20_KEYBYTES;
+inline constexpr auto crypto_core_hchacha20_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_core_hchacha20_OUTPUTBYTES;
+inline constexpr auto crypto_core_hsalsa20_CONSTBYTES = mwrap_libsodium_capture::value_crypto_core_hsalsa20_CONSTBYTES;
+inline constexpr auto crypto_core_hsalsa20_INPUTBYTES = mwrap_libsodium_capture::value_crypto_core_hsalsa20_INPUTBYTES;
+inline constexpr auto crypto_core_hsalsa20_KEYBYTES = mwrap_libsodium_capture::value_crypto_core_hsalsa20_KEYBYTES;
+inline constexpr auto crypto_core_hsalsa20_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_core_hsalsa20_OUTPUTBYTES;
+inline constexpr auto crypto_core_ristretto255_BYTES = mwrap_libsodium_capture::value_crypto_core_ristretto255_BYTES;
+inline constexpr auto crypto_core_ristretto255_HASHBYTES = mwrap_libsodium_capture::value_crypto_core_ristretto255_HASHBYTES;
+inline constexpr auto crypto_core_ristretto255_NONREDUCEDSCALARBYTES = mwrap_libsodium_capture::value_crypto_core_ristretto255_NONREDUCEDSCALARBYTES;
+inline constexpr auto crypto_core_ristretto255_SCALARBYTES = mwrap_libsodium_capture::value_crypto_core_ristretto255_SCALARBYTES;
+inline constexpr auto crypto_core_salsa2012_CONSTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa2012_CONSTBYTES;
+inline constexpr auto crypto_core_salsa2012_INPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa2012_INPUTBYTES;
+inline constexpr auto crypto_core_salsa2012_KEYBYTES = mwrap_libsodium_capture::value_crypto_core_salsa2012_KEYBYTES;
+inline constexpr auto crypto_core_salsa2012_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa2012_OUTPUTBYTES;
+inline constexpr auto crypto_core_salsa208_CONSTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa208_CONSTBYTES;
+inline constexpr auto crypto_core_salsa208_INPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa208_INPUTBYTES;
+inline constexpr auto crypto_core_salsa208_KEYBYTES = mwrap_libsodium_capture::value_crypto_core_salsa208_KEYBYTES;
+inline constexpr auto crypto_core_salsa208_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa208_OUTPUTBYTES;
+inline constexpr auto crypto_core_salsa20_CONSTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa20_CONSTBYTES;
+inline constexpr auto crypto_core_salsa20_INPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa20_INPUTBYTES;
+inline constexpr auto crypto_core_salsa20_KEYBYTES = mwrap_libsodium_capture::value_crypto_core_salsa20_KEYBYTES;
+inline constexpr auto crypto_core_salsa20_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_core_salsa20_OUTPUTBYTES;
+inline constexpr auto crypto_generichash_BYTES = mwrap_libsodium_capture::value_crypto_generichash_BYTES;
+inline constexpr auto crypto_generichash_BYTES_MAX = mwrap_libsodium_capture::value_crypto_generichash_BYTES_MAX;
+inline constexpr auto crypto_generichash_BYTES_MIN = mwrap_libsodium_capture::value_crypto_generichash_BYTES_MIN;
+inline constexpr auto crypto_generichash_KEYBYTES = mwrap_libsodium_capture::value_crypto_generichash_KEYBYTES;
+inline constexpr auto crypto_generichash_KEYBYTES_MAX = mwrap_libsodium_capture::value_crypto_generichash_KEYBYTES_MAX;
+inline constexpr auto crypto_generichash_KEYBYTES_MIN = mwrap_libsodium_capture::value_crypto_generichash_KEYBYTES_MIN;
+inline constexpr auto crypto_generichash_PRIMITIVE = mwrap_libsodium_capture::value_crypto_generichash_PRIMITIVE;
+inline constexpr auto crypto_generichash_blake2b_BYTES = mwrap_libsodium_capture::value_crypto_generichash_blake2b_BYTES;
+inline constexpr auto crypto_generichash_blake2b_BYTES_MAX = mwrap_libsodium_capture::value_crypto_generichash_blake2b_BYTES_MAX;
+inline constexpr auto crypto_generichash_blake2b_BYTES_MIN = mwrap_libsodium_capture::value_crypto_generichash_blake2b_BYTES_MIN;
+inline constexpr auto crypto_generichash_blake2b_KEYBYTES = mwrap_libsodium_capture::value_crypto_generichash_blake2b_KEYBYTES;
+inline constexpr auto crypto_generichash_blake2b_KEYBYTES_MAX = mwrap_libsodium_capture::value_crypto_generichash_blake2b_KEYBYTES_MAX;
+inline constexpr auto crypto_generichash_blake2b_KEYBYTES_MIN = mwrap_libsodium_capture::value_crypto_generichash_blake2b_KEYBYTES_MIN;
+inline constexpr auto crypto_generichash_blake2b_PERSONALBYTES = mwrap_libsodium_capture::value_crypto_generichash_blake2b_PERSONALBYTES;
+inline constexpr auto crypto_generichash_blake2b_SALTBYTES = mwrap_libsodium_capture::value_crypto_generichash_blake2b_SALTBYTES;
+inline constexpr auto crypto_hash_BYTES = mwrap_libsodium_capture::value_crypto_hash_BYTES;
+inline constexpr auto crypto_hash_PRIMITIVE = mwrap_libsodium_capture::value_crypto_hash_PRIMITIVE;
+inline constexpr auto crypto_hash_sha256_BYTES = mwrap_libsodium_capture::value_crypto_hash_sha256_BYTES;
+inline constexpr auto crypto_hash_sha3256_BYTES = mwrap_libsodium_capture::value_crypto_hash_sha3256_BYTES;
+inline constexpr auto crypto_hash_sha3512_BYTES = mwrap_libsodium_capture::value_crypto_hash_sha3512_BYTES;
+inline constexpr auto crypto_hash_sha512_BYTES = mwrap_libsodium_capture::value_crypto_hash_sha512_BYTES;
+inline constexpr auto crypto_ipcrypt_BYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_BYTES;
+inline constexpr auto crypto_ipcrypt_KEYBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_KEYBYTES;
+inline constexpr auto crypto_ipcrypt_NDX_INPUTBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_NDX_INPUTBYTES;
+inline constexpr auto crypto_ipcrypt_NDX_KEYBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_NDX_KEYBYTES;
+inline constexpr auto crypto_ipcrypt_NDX_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_NDX_OUTPUTBYTES;
+inline constexpr auto crypto_ipcrypt_NDX_TWEAKBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_NDX_TWEAKBYTES;
+inline constexpr auto crypto_ipcrypt_ND_INPUTBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_ND_INPUTBYTES;
+inline constexpr auto crypto_ipcrypt_ND_KEYBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_ND_KEYBYTES;
+inline constexpr auto crypto_ipcrypt_ND_OUTPUTBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_ND_OUTPUTBYTES;
+inline constexpr auto crypto_ipcrypt_ND_TWEAKBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_ND_TWEAKBYTES;
+inline constexpr auto crypto_ipcrypt_PFX_BYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_PFX_BYTES;
+inline constexpr auto crypto_ipcrypt_PFX_KEYBYTES = mwrap_libsodium_capture::value_crypto_ipcrypt_PFX_KEYBYTES;
+inline constexpr auto crypto_kdf_BYTES_MAX = mwrap_libsodium_capture::value_crypto_kdf_BYTES_MAX;
+inline constexpr auto crypto_kdf_BYTES_MIN = mwrap_libsodium_capture::value_crypto_kdf_BYTES_MIN;
+inline constexpr auto crypto_kdf_CONTEXTBYTES = mwrap_libsodium_capture::value_crypto_kdf_CONTEXTBYTES;
+inline constexpr auto crypto_kdf_KEYBYTES = mwrap_libsodium_capture::value_crypto_kdf_KEYBYTES;
+inline constexpr auto crypto_kdf_PRIMITIVE = mwrap_libsodium_capture::value_crypto_kdf_PRIMITIVE;
+inline constexpr auto crypto_kdf_blake2b_BYTES_MAX = mwrap_libsodium_capture::value_crypto_kdf_blake2b_BYTES_MAX;
+inline constexpr auto crypto_kdf_blake2b_BYTES_MIN = mwrap_libsodium_capture::value_crypto_kdf_blake2b_BYTES_MIN;
+inline constexpr auto crypto_kdf_blake2b_CONTEXTBYTES = mwrap_libsodium_capture::value_crypto_kdf_blake2b_CONTEXTBYTES;
+inline constexpr auto crypto_kdf_blake2b_KEYBYTES = mwrap_libsodium_capture::value_crypto_kdf_blake2b_KEYBYTES;
+inline constexpr auto crypto_kdf_hkdf_sha256_BYTES_MAX = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha256_BYTES_MAX;
+inline constexpr auto crypto_kdf_hkdf_sha256_BYTES_MIN = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha256_BYTES_MIN;
+inline constexpr auto crypto_kdf_hkdf_sha256_KEYBYTES = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha256_KEYBYTES;
+inline constexpr auto crypto_kdf_hkdf_sha512_BYTES_MAX = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha512_BYTES_MAX;
+inline constexpr auto crypto_kdf_hkdf_sha512_BYTES_MIN = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha512_BYTES_MIN;
+inline constexpr auto crypto_kdf_hkdf_sha512_KEYBYTES = mwrap_libsodium_capture::value_crypto_kdf_hkdf_sha512_KEYBYTES;
+inline constexpr auto crypto_kem_CIPHERTEXTBYTES = mwrap_libsodium_capture::value_crypto_kem_CIPHERTEXTBYTES;
+inline constexpr auto crypto_kem_PRIMITIVE = mwrap_libsodium_capture::value_crypto_kem_PRIMITIVE;
+inline constexpr auto crypto_kem_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_PUBLICKEYBYTES;
+inline constexpr auto crypto_kem_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_SECRETKEYBYTES;
+inline constexpr auto crypto_kem_SEEDBYTES = mwrap_libsodium_capture::value_crypto_kem_SEEDBYTES;
+inline constexpr auto crypto_kem_SHAREDSECRETBYTES = mwrap_libsodium_capture::value_crypto_kem_SHAREDSECRETBYTES;
+inline constexpr auto crypto_kem_mlkem768_CIPHERTEXTBYTES = mwrap_libsodium_capture::value_crypto_kem_mlkem768_CIPHERTEXTBYTES;
+inline constexpr auto crypto_kem_mlkem768_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_mlkem768_PUBLICKEYBYTES;
+inline constexpr auto crypto_kem_mlkem768_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_mlkem768_SECRETKEYBYTES;
+inline constexpr auto crypto_kem_mlkem768_SEEDBYTES = mwrap_libsodium_capture::value_crypto_kem_mlkem768_SEEDBYTES;
+inline constexpr auto crypto_kem_mlkem768_SHAREDSECRETBYTES = mwrap_libsodium_capture::value_crypto_kem_mlkem768_SHAREDSECRETBYTES;
+inline constexpr auto crypto_kem_xwing_CIPHERTEXTBYTES = mwrap_libsodium_capture::value_crypto_kem_xwing_CIPHERTEXTBYTES;
+inline constexpr auto crypto_kem_xwing_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_xwing_PUBLICKEYBYTES;
+inline constexpr auto crypto_kem_xwing_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_kem_xwing_SECRETKEYBYTES;
+inline constexpr auto crypto_kem_xwing_SEEDBYTES = mwrap_libsodium_capture::value_crypto_kem_xwing_SEEDBYTES;
+inline constexpr auto crypto_kem_xwing_SHAREDSECRETBYTES = mwrap_libsodium_capture::value_crypto_kem_xwing_SHAREDSECRETBYTES;
+inline constexpr auto crypto_kx_PRIMITIVE = mwrap_libsodium_capture::value_crypto_kx_PRIMITIVE;
+inline constexpr auto crypto_kx_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_kx_PUBLICKEYBYTES;
+inline constexpr auto crypto_kx_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_kx_SECRETKEYBYTES;
+inline constexpr auto crypto_kx_SEEDBYTES = mwrap_libsodium_capture::value_crypto_kx_SEEDBYTES;
+inline constexpr auto crypto_kx_SESSIONKEYBYTES = mwrap_libsodium_capture::value_crypto_kx_SESSIONKEYBYTES;
+inline constexpr auto crypto_onetimeauth_BYTES = mwrap_libsodium_capture::value_crypto_onetimeauth_BYTES;
+inline constexpr auto crypto_onetimeauth_KEYBYTES = mwrap_libsodium_capture::value_crypto_onetimeauth_KEYBYTES;
+inline constexpr auto crypto_onetimeauth_PRIMITIVE = mwrap_libsodium_capture::value_crypto_onetimeauth_PRIMITIVE;
+inline constexpr auto crypto_onetimeauth_poly1305_BYTES = mwrap_libsodium_capture::value_crypto_onetimeauth_poly1305_BYTES;
+inline constexpr auto crypto_onetimeauth_poly1305_KEYBYTES = mwrap_libsodium_capture::value_crypto_onetimeauth_poly1305_KEYBYTES;
+inline constexpr auto crypto_pwhash_ALG_ARGON2I13 = mwrap_libsodium_capture::value_crypto_pwhash_ALG_ARGON2I13;
+inline constexpr auto crypto_pwhash_ALG_ARGON2ID13 = mwrap_libsodium_capture::value_crypto_pwhash_ALG_ARGON2ID13;
+inline constexpr auto crypto_pwhash_ALG_DEFAULT = mwrap_libsodium_capture::value_crypto_pwhash_ALG_DEFAULT;
+inline constexpr auto crypto_pwhash_BYTES_MAX = mwrap_libsodium_capture::value_crypto_pwhash_BYTES_MAX;
+inline constexpr auto crypto_pwhash_BYTES_MIN = mwrap_libsodium_capture::value_crypto_pwhash_BYTES_MIN;
+inline constexpr auto crypto_pwhash_MEMLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_MEMLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_MEMLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_MEMLIMIT_MAX;
+inline constexpr auto crypto_pwhash_MEMLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_MEMLIMIT_MIN;
+inline constexpr auto crypto_pwhash_MEMLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_MEMLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_MEMLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_MEMLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_OPSLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_OPSLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_OPSLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_OPSLIMIT_MAX;
+inline constexpr auto crypto_pwhash_OPSLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_OPSLIMIT_MIN;
+inline constexpr auto crypto_pwhash_OPSLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_OPSLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_OPSLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_OPSLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_PASSWD_MAX = mwrap_libsodium_capture::value_crypto_pwhash_PASSWD_MAX;
+inline constexpr auto crypto_pwhash_PASSWD_MIN = mwrap_libsodium_capture::value_crypto_pwhash_PASSWD_MIN;
+inline constexpr auto crypto_pwhash_PRIMITIVE = mwrap_libsodium_capture::value_crypto_pwhash_PRIMITIVE;
+inline constexpr auto crypto_pwhash_SALTBYTES = mwrap_libsodium_capture::value_crypto_pwhash_SALTBYTES;
+inline constexpr auto crypto_pwhash_STRBYTES = mwrap_libsodium_capture::value_crypto_pwhash_STRBYTES;
+inline constexpr auto crypto_pwhash_STRPREFIX = mwrap_libsodium_capture::value_crypto_pwhash_STRPREFIX;
+inline constexpr auto crypto_pwhash_argon2i_ALG_ARGON2I13 = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_ALG_ARGON2I13;
+inline constexpr auto crypto_pwhash_argon2i_BYTES_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_BYTES_MAX;
+inline constexpr auto crypto_pwhash_argon2i_BYTES_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_BYTES_MIN;
+inline constexpr auto crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_argon2i_MEMLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_MEMLIMIT_MAX;
+inline constexpr auto crypto_pwhash_argon2i_MEMLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_MEMLIMIT_MIN;
+inline constexpr auto crypto_pwhash_argon2i_MEMLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_MEMLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_argon2i_OPSLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_OPSLIMIT_MAX;
+inline constexpr auto crypto_pwhash_argon2i_OPSLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_OPSLIMIT_MIN;
+inline constexpr auto crypto_pwhash_argon2i_OPSLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_OPSLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_argon2i_PASSWD_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_PASSWD_MAX;
+inline constexpr auto crypto_pwhash_argon2i_PASSWD_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_PASSWD_MIN;
+inline constexpr auto crypto_pwhash_argon2i_SALTBYTES = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_SALTBYTES;
+inline constexpr auto crypto_pwhash_argon2i_STRBYTES = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_STRBYTES;
+inline constexpr auto crypto_pwhash_argon2i_STRPREFIX = mwrap_libsodium_capture::value_crypto_pwhash_argon2i_STRPREFIX;
+inline constexpr auto crypto_pwhash_argon2id_ALG_ARGON2ID13 = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_ALG_ARGON2ID13;
+inline constexpr auto crypto_pwhash_argon2id_BYTES_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_BYTES_MAX;
+inline constexpr auto crypto_pwhash_argon2id_BYTES_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_BYTES_MIN;
+inline constexpr auto crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_argon2id_MEMLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_MEMLIMIT_MAX;
+inline constexpr auto crypto_pwhash_argon2id_MEMLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_MEMLIMIT_MIN;
+inline constexpr auto crypto_pwhash_argon2id_MEMLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_MEMLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_argon2id_OPSLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_OPSLIMIT_MAX;
+inline constexpr auto crypto_pwhash_argon2id_OPSLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_OPSLIMIT_MIN;
+inline constexpr auto crypto_pwhash_argon2id_OPSLIMIT_MODERATE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_OPSLIMIT_MODERATE;
+inline constexpr auto crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_argon2id_PASSWD_MAX = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_PASSWD_MAX;
+inline constexpr auto crypto_pwhash_argon2id_PASSWD_MIN = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_PASSWD_MIN;
+inline constexpr auto crypto_pwhash_argon2id_SALTBYTES = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_SALTBYTES;
+inline constexpr auto crypto_pwhash_argon2id_STRBYTES = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_STRBYTES;
+inline constexpr auto crypto_pwhash_argon2id_STRPREFIX = mwrap_libsodium_capture::value_crypto_pwhash_argon2id_STRPREFIX;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_BYTES_MAX = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_BYTES_MAX;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_BYTES_MIN = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_BYTES_MIN;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_SALTBYTES = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_SALTBYTES;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_STRBYTES = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_STRBYTES;
+inline constexpr auto crypto_pwhash_scryptsalsa208sha256_STRPREFIX = mwrap_libsodium_capture::value_crypto_pwhash_scryptsalsa208sha256_STRPREFIX;
+inline constexpr auto crypto_scalarmult_BYTES = mwrap_libsodium_capture::value_crypto_scalarmult_BYTES;
+inline constexpr auto crypto_scalarmult_PRIMITIVE = mwrap_libsodium_capture::value_crypto_scalarmult_PRIMITIVE;
+inline constexpr auto crypto_scalarmult_SCALARBYTES = mwrap_libsodium_capture::value_crypto_scalarmult_SCALARBYTES;
+inline constexpr auto crypto_scalarmult_curve25519_BYTES = mwrap_libsodium_capture::value_crypto_scalarmult_curve25519_BYTES;
+inline constexpr auto crypto_scalarmult_curve25519_SCALARBYTES = mwrap_libsodium_capture::value_crypto_scalarmult_curve25519_SCALARBYTES;
+inline constexpr auto crypto_scalarmult_ed25519_BYTES = mwrap_libsodium_capture::value_crypto_scalarmult_ed25519_BYTES;
+inline constexpr auto crypto_scalarmult_ed25519_SCALARBYTES = mwrap_libsodium_capture::value_crypto_scalarmult_ed25519_SCALARBYTES;
+inline constexpr auto crypto_scalarmult_ristretto255_BYTES = mwrap_libsodium_capture::value_crypto_scalarmult_ristretto255_BYTES;
+inline constexpr auto crypto_scalarmult_ristretto255_SCALARBYTES = mwrap_libsodium_capture::value_crypto_scalarmult_ristretto255_SCALARBYTES;
+inline constexpr auto crypto_secretbox_BOXZEROBYTES = mwrap_libsodium_capture::value_crypto_secretbox_BOXZEROBYTES;
+inline constexpr auto crypto_secretbox_KEYBYTES = mwrap_libsodium_capture::value_crypto_secretbox_KEYBYTES;
+inline constexpr auto crypto_secretbox_MACBYTES = mwrap_libsodium_capture::value_crypto_secretbox_MACBYTES;
+inline constexpr auto crypto_secretbox_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_secretbox_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_secretbox_NONCEBYTES = mwrap_libsodium_capture::value_crypto_secretbox_NONCEBYTES;
+inline constexpr auto crypto_secretbox_PRIMITIVE = mwrap_libsodium_capture::value_crypto_secretbox_PRIMITIVE;
+inline constexpr auto crypto_secretbox_ZEROBYTES = mwrap_libsodium_capture::value_crypto_secretbox_ZEROBYTES;
+inline constexpr auto crypto_secretbox_xchacha20poly1305_KEYBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xchacha20poly1305_KEYBYTES;
+inline constexpr auto crypto_secretbox_xchacha20poly1305_MACBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xchacha20poly1305_MACBYTES;
+inline constexpr auto crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_secretbox_xchacha20poly1305_NONCEBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xchacha20poly1305_NONCEBYTES;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_BOXZEROBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_BOXZEROBYTES;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_KEYBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_KEYBYTES;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_MACBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_MACBYTES;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_NONCEBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_NONCEBYTES;
+inline constexpr auto crypto_secretbox_xsalsa20poly1305_ZEROBYTES = mwrap_libsodium_capture::value_crypto_secretbox_xsalsa20poly1305_ZEROBYTES;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_ABYTES = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_ABYTES;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_HEADERBYTES = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_HEADERBYTES;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_KEYBYTES = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_KEYBYTES;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_TAG_FINAL = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_TAG_FINAL;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_TAG_MESSAGE = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_TAG_MESSAGE;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_TAG_PUSH = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_TAG_PUSH;
+inline constexpr auto crypto_secretstream_xchacha20poly1305_TAG_REKEY = mwrap_libsodium_capture::value_crypto_secretstream_xchacha20poly1305_TAG_REKEY;
+inline constexpr auto crypto_shorthash_BYTES = mwrap_libsodium_capture::value_crypto_shorthash_BYTES;
+inline constexpr auto crypto_shorthash_KEYBYTES = mwrap_libsodium_capture::value_crypto_shorthash_KEYBYTES;
+inline constexpr auto crypto_shorthash_PRIMITIVE = mwrap_libsodium_capture::value_crypto_shorthash_PRIMITIVE;
+inline constexpr auto crypto_shorthash_siphash24_BYTES = mwrap_libsodium_capture::value_crypto_shorthash_siphash24_BYTES;
+inline constexpr auto crypto_shorthash_siphash24_KEYBYTES = mwrap_libsodium_capture::value_crypto_shorthash_siphash24_KEYBYTES;
+inline constexpr auto crypto_shorthash_siphashx24_BYTES = mwrap_libsodium_capture::value_crypto_shorthash_siphashx24_BYTES;
+inline constexpr auto crypto_shorthash_siphashx24_KEYBYTES = mwrap_libsodium_capture::value_crypto_shorthash_siphashx24_KEYBYTES;
+inline constexpr auto crypto_sign_BYTES = mwrap_libsodium_capture::value_crypto_sign_BYTES;
+inline constexpr auto crypto_sign_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_sign_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_sign_PRIMITIVE = mwrap_libsodium_capture::value_crypto_sign_PRIMITIVE;
+inline constexpr auto crypto_sign_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_PUBLICKEYBYTES;
+inline constexpr auto crypto_sign_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_SECRETKEYBYTES;
+inline constexpr auto crypto_sign_SEEDBYTES = mwrap_libsodium_capture::value_crypto_sign_SEEDBYTES;
+inline constexpr auto crypto_sign_ed25519_BYTES = mwrap_libsodium_capture::value_crypto_sign_ed25519_BYTES;
+inline constexpr auto crypto_sign_ed25519_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_sign_ed25519_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_sign_ed25519_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_ed25519_PUBLICKEYBYTES;
+inline constexpr auto crypto_sign_ed25519_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_ed25519_SECRETKEYBYTES;
+inline constexpr auto crypto_sign_ed25519_SEEDBYTES = mwrap_libsodium_capture::value_crypto_sign_ed25519_SEEDBYTES;
+inline constexpr auto crypto_sign_edwards25519sha512batch_BYTES = mwrap_libsodium_capture::value_crypto_sign_edwards25519sha512batch_BYTES;
+inline constexpr auto crypto_sign_edwards25519sha512batch_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_sign_edwards25519sha512batch_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_sign_edwards25519sha512batch_PUBLICKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_edwards25519sha512batch_PUBLICKEYBYTES;
+inline constexpr auto crypto_sign_edwards25519sha512batch_SECRETKEYBYTES = mwrap_libsodium_capture::value_crypto_sign_edwards25519sha512batch_SECRETKEYBYTES;
+inline constexpr auto crypto_stream_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_KEYBYTES;
+inline constexpr auto crypto_stream_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_NONCEBYTES;
+inline constexpr auto crypto_stream_PRIMITIVE = mwrap_libsodium_capture::value_crypto_stream_PRIMITIVE;
+inline constexpr auto crypto_stream_chacha20_IETF_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_IETF_KEYBYTES;
+inline constexpr auto crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_chacha20_IETF_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_IETF_NONCEBYTES;
+inline constexpr auto crypto_stream_chacha20_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_KEYBYTES;
+inline constexpr auto crypto_stream_chacha20_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_chacha20_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_chacha20_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_NONCEBYTES;
+inline constexpr auto crypto_stream_chacha20_ietf_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_ietf_KEYBYTES;
+inline constexpr auto crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_chacha20_ietf_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_chacha20_ietf_NONCEBYTES;
+inline constexpr auto crypto_stream_salsa2012_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa2012_KEYBYTES;
+inline constexpr auto crypto_stream_salsa2012_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_salsa2012_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_salsa2012_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa2012_NONCEBYTES;
+inline constexpr auto crypto_stream_salsa208_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa208_KEYBYTES;
+inline constexpr auto crypto_stream_salsa208_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_salsa208_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_salsa208_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa208_NONCEBYTES;
+inline constexpr auto crypto_stream_salsa20_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa20_KEYBYTES;
+inline constexpr auto crypto_stream_salsa20_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_salsa20_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_salsa20_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_salsa20_NONCEBYTES;
+inline constexpr auto crypto_stream_xchacha20_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_xchacha20_KEYBYTES;
+inline constexpr auto crypto_stream_xchacha20_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_xchacha20_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_xchacha20_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_xchacha20_NONCEBYTES;
+inline constexpr auto crypto_stream_xsalsa20_KEYBYTES = mwrap_libsodium_capture::value_crypto_stream_xsalsa20_KEYBYTES;
+inline constexpr auto crypto_stream_xsalsa20_MESSAGEBYTES_MAX = mwrap_libsodium_capture::value_crypto_stream_xsalsa20_MESSAGEBYTES_MAX;
+inline constexpr auto crypto_stream_xsalsa20_NONCEBYTES = mwrap_libsodium_capture::value_crypto_stream_xsalsa20_NONCEBYTES;
+inline constexpr auto crypto_verify_16_BYTES = mwrap_libsodium_capture::value_crypto_verify_16_BYTES;
+inline constexpr auto crypto_verify_32_BYTES = mwrap_libsodium_capture::value_crypto_verify_32_BYTES;
+inline constexpr auto crypto_verify_64_BYTES = mwrap_libsodium_capture::value_crypto_verify_64_BYTES;
+inline constexpr auto crypto_xof_shake128_BLOCKBYTES = mwrap_libsodium_capture::value_crypto_xof_shake128_BLOCKBYTES;
+inline constexpr auto crypto_xof_shake128_DOMAIN_STANDARD = mwrap_libsodium_capture::value_crypto_xof_shake128_DOMAIN_STANDARD;
+inline constexpr auto crypto_xof_shake128_STATEBYTES = mwrap_libsodium_capture::value_crypto_xof_shake128_STATEBYTES;
+inline constexpr auto crypto_xof_shake256_BLOCKBYTES = mwrap_libsodium_capture::value_crypto_xof_shake256_BLOCKBYTES;
+inline constexpr auto crypto_xof_shake256_DOMAIN_STANDARD = mwrap_libsodium_capture::value_crypto_xof_shake256_DOMAIN_STANDARD;
+inline constexpr auto crypto_xof_shake256_STATEBYTES = mwrap_libsodium_capture::value_crypto_xof_shake256_STATEBYTES;
+inline constexpr auto crypto_xof_turboshake128_BLOCKBYTES = mwrap_libsodium_capture::value_crypto_xof_turboshake128_BLOCKBYTES;
+inline constexpr auto crypto_xof_turboshake128_DOMAIN_STANDARD = mwrap_libsodium_capture::value_crypto_xof_turboshake128_DOMAIN_STANDARD;
+inline constexpr auto crypto_xof_turboshake128_STATEBYTES = mwrap_libsodium_capture::value_crypto_xof_turboshake128_STATEBYTES;
+inline constexpr auto crypto_xof_turboshake256_BLOCKBYTES = mwrap_libsodium_capture::value_crypto_xof_turboshake256_BLOCKBYTES;
+inline constexpr auto crypto_xof_turboshake256_DOMAIN_STANDARD = mwrap_libsodium_capture::value_crypto_xof_turboshake256_DOMAIN_STANDARD;
+inline constexpr auto crypto_xof_turboshake256_STATEBYTES = mwrap_libsodium_capture::value_crypto_xof_turboshake256_STATEBYTES;
+inline constexpr auto randombytes_BYTES_MAX = mwrap_libsodium_capture::value_randombytes_BYTES_MAX;
+inline constexpr auto randombytes_SEEDBYTES = mwrap_libsodium_capture::value_randombytes_SEEDBYTES;
+inline constexpr const randombytes_implementation& randombytes_salsa20_implementation = mwrap_libsodium_capture::value_randombytes_salsa20_implementation;
+inline constexpr auto sodium_base64_VARIANT_ORIGINAL = mwrap_libsodium_capture::value_sodium_base64_VARIANT_ORIGINAL;
+inline constexpr auto sodium_base64_VARIANT_ORIGINAL_NO_PADDING = mwrap_libsodium_capture::value_sodium_base64_VARIANT_ORIGINAL_NO_PADDING;
+inline constexpr auto sodium_base64_VARIANT_URLSAFE = mwrap_libsodium_capture::value_sodium_base64_VARIANT_URLSAFE;
+inline constexpr auto sodium_base64_VARIANT_URLSAFE_NO_PADDING = mwrap_libsodium_capture::value_sodium_base64_VARIANT_URLSAFE_NO_PADDING;
+
+// The length of the base64 text of `bin_len` bytes in `variant`, its terminating NUL included (upstream's expression;
+// SIZE_MAX when it would not fit).
+constexpr size_t sodium_base64_ENCODED_LEN(size_t bin_len, int variant) noexcept {
+    const size_t rest = bin_len - (bin_len / 3U) * 3U;
+    return bin_len / 3U > (SIZE_MAX - 5) / 4U
+               ? static_cast<size_t>(SIZE_MAX)
+               : (bin_len / 3U) * 4U +
+                     ((rest | (rest >> 1)) & 1U) *
+                         (4U - ((0U - ((static_cast<unsigned>(variant) & 2U) >> 1)) & (3U - rest))) +
+                     1U;
+}
+}  // namespace mcpplibs::mwrap::libsodium::macros

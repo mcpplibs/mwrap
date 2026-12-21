@@ -929,3 +929,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "2026.12.01"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsodium"
+title                 = "libsodium"
+summary               = "Modern, easy-to-use cryptography: Ed25519, X25519, ChaCha20-Poly1305 and AEGIS, BLAKE2b, Argon2, ML-KEM-768"
+summary_zh            = "现代、易用的密码学库：Ed25519、X25519、ChaCha20-Poly1305 与 AEGIS、BLAKE2b、Argon2、ML-KEM-768"
+homepage              = "https://libsodium.org"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.0.22"
+associate-maintainers = ["Sunrisepeak"]
