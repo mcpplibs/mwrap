@@ -24,6 +24,8 @@ void inspect(const void *spv_bytes, std::size_t size) {
 
 ## What to know
 
+- **Both interfaces.** The C functions and types, and the header's RAII class `spv_reflect::ShaderModule`, are exported
+  under their upstream names.
 - **Zero macro header.** The only public macro in `spirv_reflect.h` is `SPV_REFLECT_DEPRECATED` (a compiler attribute
   macro, skipped in `surface.toml`). Everything is exported directly via `import mcpplibs.mwrap.spirv_reflect;`.
 - **Freestanding.** `compat.spirv-reflect` needs no Vulkan loader or external Vulkan headers.

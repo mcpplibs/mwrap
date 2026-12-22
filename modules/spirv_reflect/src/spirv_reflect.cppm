@@ -273,3 +273,8 @@ export using ::spvReflectGetPushConstant;
 export using ::spvReflectGetPushConstantBlock;
 export using ::spvReflectGetShaderModule;
 export using ::spvReflectSourceLanguage;
+
+// the header's C++ interface (not in a build with SPIRV_REFLECT_DISABLE_CPP_BINDINGS, which this one is not)
+export namespace spv_reflect {
+using ::spv_reflect::ShaderModule;
+}

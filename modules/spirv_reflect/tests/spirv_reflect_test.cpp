@@ -68,6 +68,21 @@ UTest reflect_minimal_compute{"reflect synthesized minimal compute shader", tag{
     spvReflectDestroyShaderModule(&mod);
 }};
 
+UTest reflect_with_the_class{"spv_reflect::ShaderModule, the header's C++ interface", tag{"api"}, [] {
+    const std::vector<std::uint32_t> code{kMinimalComputeSpv.begin(), kMinimalComputeSpv.end()};
+    spv_reflect::ShaderModule mod{code};
+    expect(fatal(eq(mod.GetResult(), SPV_REFLECT_RESULT_SUCCESS)));
+    expect(eq(mod.GetCodeSize(), static_cast<std::uint32_t>(code.size() * sizeof(std::uint32_t))));
+    expect(eq(mod.GetShaderStage(), SPV_REFLECT_SHADER_STAGE_COMPUTE_BIT));
+    expect(eq(std::string_view{mod.GetEntryPointName()}, std::string_view{"main"}));
+    std::uint32_t set_count = 1;
+    expect(eq(mod.EnumerateDescriptorSets(&set_count, nullptr), SPV_REFLECT_RESULT_SUCCESS));
+    expect(eq(set_count, 0u));
+
+    spv_reflect::ShaderModule moved{std::move(mod)};
+    expect(eq(moved.GetEntryPointCount(), 1u));
+}};
+
 UTest reflect_error_paths{"invalid magic and short buffer errors", tag{"api"}, [] {
     SpvReflectShaderModule mod{};
     constexpr std::array<std::uint32_t, 5> bad_magic = {0xDEADBEEFu, 0u, 0u, 1u, 0u};

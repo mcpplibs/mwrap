@@ -1,7 +1,10 @@
 # The export audit (tools/surface.py check spirv_reflect).
+lang     = "c++"
 headers  = ["SPIRV-Reflect-vulkan-sdk-1.4.357.0/spirv_reflect.h"]
 include  = ["SPIRV-Reflect-vulkan-sdk-1.4.357.0", "SPIRV-Reflect-vulkan-sdk-1.4.357.0/include"]
 prefixes = ["spvReflect", "SpvReflect", "SPV_REFLECT_"]
+# The header declares a C interface and, in spv_reflect, a C++ one.
+namespaces = ["", "spv_reflect"]
 
 [skip]
 SPV_REFLECT_DEPRECATED = "deprecation attribute macro"
