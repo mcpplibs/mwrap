@@ -1,0 +1,3 @@
+[template]
+description  = "Git without git, with import mcpplibs.mwrap.libgit2: write a commit into a new repository and read its history"
+post_message = "Run `mcpp run` to write a commit and list it; `mcpp run -- <url>` lists the branches of a remote."

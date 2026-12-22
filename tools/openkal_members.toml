@@ -37,6 +37,7 @@ spdlog = "A fast C++ logging library with async loggers and portable sinks"
 glaze = "Fast C++23 serialization, reflection and RPC (JSON, BEVE, CBOR, MessagePack, TOML, YAML)"
 tinygltf = "C11 glTF 2.0 loader and writer with arena allocation and strict validation"
 c_ares = "The asynchronous DNS resolver"
+libgit2 = "Git as a library: clone, fetch, check out, read and write a repository"
 
 [not_yet]
 libarchive = "builds; 1 of the 9 checks of `the libarchive api` fails (a format and filter pair); not looked into"
