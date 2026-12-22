@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check jsoncpp).
+lang     = "c++"
+std      = "c++23"
+headers  = ["jsoncpp-1.9.8/include/json/json.h"]
+include  = ["jsoncpp-1.9.8/include"]
+prefixes = ["JSON_", "JSONCPP_"]
+namespaces         = ["Json"]
+exclude-namespaces = []
+
+[skip]
+JSONCPP_DEPRECATED = "deprecation attribute macro"
+JSONCPP_HAS_STRING_VIEW = "compiler feature detection switch"
+JSONCPP_NORETURN = "noreturn attribute macro"
+JSONCPP_OVERRIDE = "override keyword compatibility macro"
+JSONCPP_TEMPLATE_DELETE = "deleted-function compatibility macro"

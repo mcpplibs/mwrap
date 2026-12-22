@@ -17,6 +17,7 @@ adopted = [
     "harfbuzz",
     "hiredis",
     "imgui",
+    "jsoncpp",
     "khrplatform",
     "libarchive",
     "libpng",

@@ -995,3 +995,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "1.5.1"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "jsoncpp"
+title                 = "JsonCpp"
+summary               = "Classic C++ JSON parser, DOM value model and writer"
+summary_zh            = "经典的 C++ JSON 解析、DOM 值模型与写出库"
+homepage              = "https://github.com/open-source-parsers/jsoncpp"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.9.8"
+associate-maintainers = ["simewei"]

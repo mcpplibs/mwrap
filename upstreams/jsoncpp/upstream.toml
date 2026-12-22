@@ -1,0 +1,17 @@
+# Where modules/jsoncpp comes from. tools/check_repo.py checks the documents below.
+name     = "JsonCpp"
+version  = "1.9.8"
+license  = "MIT"
+source   = "https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/1.9.8.tar.gz"
+sha256   = "51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904"
+provider = "compat.jsoncpp@1.9.8"
+
+[[document]]
+path   = "jsoncpp/LICENSE"
+source = "https://github.com/open-source-parsers/jsoncpp/blob/1.9.8/LICENSE"
+sha256 = "cec0db5f6d7ed6b3a72647bd50aed02e13c3377fd44382b96dc2915534c042ad"
+
+[[document]]
+path   = "jsoncpp/README.md"
+source = "https://github.com/open-source-parsers/jsoncpp/blob/1.9.8/README.md"
+sha256 = "1c7082dd001f03e4f55cbe743a30b26141aee2ad2ac148b9269914fa3ee479b6"
