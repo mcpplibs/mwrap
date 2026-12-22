@@ -76,7 +76,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Computer vision: `opencv`
 - Cryptography and hashing: `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`
 - Data processing and analytics: `rapidcsv`
-- Databases: `hiredis`, `sqlite3`
+- Databases: `hiredis`, `leveldb`, `sqlite3`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`
 - Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`

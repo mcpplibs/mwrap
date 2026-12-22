@@ -1,0 +1,4 @@
+id          = "quickstart"
+title       = "leveldb quickstart"
+description = "Open a LevelDB database, write a key, and read it back."
+features    = ["leveldb"]

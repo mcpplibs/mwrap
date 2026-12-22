@@ -1,0 +1,22 @@
+import std;
+import mcpplibs.mwrap.leveldb;
+
+int main() {
+    auto dir = std::filesystem::temp_directory_path() / "mwrap_leveldb_quickstart";
+    std::filesystem::remove_all(dir);
+    leveldb::Options opts;
+    opts.create_if_missing = true;
+    leveldb::DB* db = nullptr;
+    auto st = leveldb::DB::Open(opts, dir.string(), &db);
+    if (!st.ok()) {
+        std::println("open failed: {}", st.ToString());
+        return 1;
+    }
+    db->Put(leveldb::WriteOptions{}, "hello", "world");
+    std::string val;
+    db->Get(leveldb::ReadOptions{}, "hello", &val);
+    std::println("leveldb {}.{}: hello={}", leveldb::kMajorVersion, leveldb::kMinorVersion, val);
+    delete db;
+    std::filesystem::remove_all(dir);
+    return 0;
+}

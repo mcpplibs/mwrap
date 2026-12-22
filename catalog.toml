@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "leveldb"
+title                 = "LevelDB"
+summary               = "Fast key-value storage library providing an ordered mapping from string keys to string values"
+summary_zh            = "高性能嵌入式有序键值存储引擎（含 C 与 C++ 接口，不含 snappy/crc32c）"
+homepage              = "https://github.com/google/leveldb"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.23"
+associate-maintainers = ["simewei"]
