@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check readerwriterqueue).
+lang               = "c++"
+std                = "c++23"
+headers            = ["readerwriterqueue-1.0.7/readerwriterqueue.h", "readerwriterqueue-1.0.7/readerwritercircularbuffer.h"]
+include            = ["readerwriterqueue-1.0.7"]
+prefixes           = ["AE_", "MOODYCAMEL_"]
+namespaces         = ["moodycamel"]
+exclude-namespaces = ["moodycamel::spsc_sema"]
+
+[skip]
+AE_ALIGN                         = "compiler alignment attribute macro"
+AE_FORCEINLINE                   = "compiler force-inline attribute macro"
+AE_TSAN_ANNOTATE_ACQUIRE         = "internal ThreadSanitizer annotation macro"
+AE_TSAN_ANNOTATE_RELEASE         = "internal ThreadSanitizer annotation macro"
+AE_UNUSED                        = "internal unused-parameter suppression macro"
+MOODYCAMEL_MAYBE_ALIGN_TO_CACHELINE = "compiler alignment attribute macro"

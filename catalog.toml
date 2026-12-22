@@ -1204,3 +1204,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "0.7.4"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "readerwriterqueue"
+title                 = "readerwriterqueue"
+summary               = "Fast header-only single-producer, single-consumer lock-free queue for C++"
+summary_zh            = "高性能纯头文件 C++ 单生产者单消费者无锁队列"
+homepage              = "https://github.com/cameron314/readerwriterqueue"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "1.0.7"
+associate-maintainers = ["simewei"]

@@ -1,0 +1,13 @@
+import std;
+import mcpplibs.mwrap.readerwriterqueue;
+
+int main() {
+    moodycamel::ReaderWriterQueue<int> q(16);
+    q.enqueue(42);
+    int v = 0;
+    if (!q.try_dequeue(v)) {
+        return 1;
+    }
+    std::println("dequeued {}", v);
+    return 0;
+}
