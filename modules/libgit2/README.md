@@ -42,6 +42,8 @@ int main() {
 - **A network stack of your own** takes the place of these: `git_transport_register`, `git_smart_subtransport_definition` and
   `git_stream_register` (`<git2/sys/transport.h>`, `<git2/sys/stream.h>`) are exported.
 - **The proxy** of the environment and of `git config` is used when the options say `GIT_PROXY_AUTO`; the default is none.
+- **The machine's git configuration applies**, `core.autocrlf` of Git for Windows among it: a checkout there writes `\r\n`. A program
+  that wants the bytes that were committed leaves it out: `git_libgit2_opts(GIT_OPT_SET_SEARCH_PATH, level, "")` for each level.
 - **SSH** is not built in, and credential helpers are not run: a private repository needs a `credentials` callback.
 - **License.** GPL-2.0 with a linking exception: a program linked with it may be distributed under any terms; a changed libgit2
   may not. The text is retained in [upstreams/libgit2](../../upstreams/libgit2).

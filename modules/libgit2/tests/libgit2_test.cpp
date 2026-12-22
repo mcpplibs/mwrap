@@ -8,9 +8,14 @@ namespace fs = std::filesystem;
 
 namespace {
 
-// The library, for the length of a case.
+// The library, for the length of a case, without the machine's own git configuration: Git for Windows
+// sets core.autocrlf, and a checkout then writes other bytes than were committed.
 struct library {
-    library() { git_libgit2_init(); }
+    library() {
+        git_libgit2_init();
+        for (const int level : {GIT_CONFIG_LEVEL_PROGRAMDATA, GIT_CONFIG_LEVEL_SYSTEM, GIT_CONFIG_LEVEL_XDG, GIT_CONFIG_LEVEL_GLOBAL})
+            git_libgit2_opts(GIT_OPT_SET_SEARCH_PATH, level, "");
+    }
     ~library() { git_libgit2_shutdown(); }
 };
 
