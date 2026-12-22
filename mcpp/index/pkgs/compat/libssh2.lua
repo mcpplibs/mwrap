@@ -128,7 +128,7 @@ package = {
         },
         windows = {
             cflags  = { "-DWIN32_LEAN_AND_MEAN", "-D_CRT_SECURE_NO_WARNINGS" },
-            ldflags = { "-lws2_32", "-lbcrypt", "-luser32" },
+            runtime = { libraries = { "ws2_32", "bcrypt", "user32" } },
         },
     },
 }

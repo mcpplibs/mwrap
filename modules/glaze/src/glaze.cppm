@@ -876,7 +876,9 @@ using ::glz::parse_failed;
 using ::glz::parse_http_status_line;
 using ::glz::parse_int;
 using ::glz::parse_key;
+#if !defined(_MSC_VER) || defined(__clang__)  // with cl.exe glaze reads __FUNCSIG__ instead
 using ::glz::parse_name_from_pretty_function;
+#endif
 using ::glz::parse_number_string;
 using ::glz::parse_opts_for;
 using ::glz::parse_toml_key;
@@ -937,7 +939,9 @@ using ::glz::reject_control_characters;
 using ::glz::relativize_if_not_absolute;
 using ::glz::remove_first_key;
 using ::glz::renamed_key_size;
+#if defined(__SIZEOF_INT128__)
 using ::glz::repeat_byte16;
+#endif
 using ::glz::repeat_byte4;
 using ::glz::repeat_byte8;
 using ::glz::report_unrepresentable_toml_null;

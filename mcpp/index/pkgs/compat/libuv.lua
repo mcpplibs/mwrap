@@ -113,7 +113,7 @@ package = {
             cflags  = { "-DWIN32_LEAN_AND_MEAN", "-D_WIN32_WINNT=0x0602", "-D_CRT_DECLARE_NONSTDC_NAMES=0", "-DNDEBUG" },
             -- libuv 1.53 uses WaitOnAddress/WakeByAddressSingle; match its
             -- upstream synchronization.lib dependency. Also safe for 1.48.
-            ldflags = { "-lpsapi", "-luser32", "-ladvapi32", "-liphlpapi", "-luserenv", "-lws2_32", "-ldbghelp", "-lole32", "-lshell32", "-lsynchronization" },
+            runtime = { libraries = { "psapi", "user32", "advapi32", "iphlpapi", "userenv", "ws2_32", "dbghelp", "ole32", "shell32", "synchronization" } },
         },
     },
 }

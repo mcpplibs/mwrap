@@ -16,3 +16,7 @@ discover = ["*.cpp"]
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
 [indices]
 compat = { path = "../../../mcpp/index" }
+
+# JS_FreeValues is variadic: cl.exe's old preprocessor passes its arguments on as one.
+[target.'cfg(compiler = "msvc")'.build]
+cxxflags = ["/Zc:preprocessor"]
