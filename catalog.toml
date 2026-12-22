@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "re2"
+title                 = "RE2"
+summary               = "Fast, safe, thread-friendly linear-time regular expression C++ library"
+summary_zh            = "高速、线程安全、保证线性时间的 C++ 正则表达式库（2022-04-01，无 Abseil 依赖）"
+homepage              = "https://github.com/google/re2"
+category              = "text"
+kind                  = "builtin"
+upstream              = "2022-04-01"
+associate-maintainers = ["simewei"]

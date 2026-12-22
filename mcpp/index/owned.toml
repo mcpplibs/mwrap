@@ -39,6 +39,7 @@ adopted = [
     "pugixml",
     "quickjs-ng",
     "rapidcsv",
+    "re2",
     "recastnavigation",
     "sheenbidi",
     "simdjson",

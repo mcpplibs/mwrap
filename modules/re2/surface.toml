@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check re2).
+lang               = "c++"
+std                = "c++23"
+headers            = ["re2-2022-04-01/re2/re2.h", "re2-2022-04-01/re2/set.h", "re2-2022-04-01/re2/filtered_re2.h", "re2-2022-04-01/re2/stringpiece.h"]
+include            = ["re2-2022-04-01"]
+prefixes           = ["RE2_"]
+namespaces         = ["re2", "re2::hooks", "re2::re2_internal"]
+exclude-namespaces = []
+
+[skip]
+"re2::Arg"    = "nested class RE2::Arg defined out-of-line (exported via re2::RE2)"
+"re2::CRadix" = "static member function template RE2::CRadix defined out-of-line (exported via re2::RE2)"
+"re2::Hex"    = "static member function template RE2::Hex defined out-of-line (exported via re2::RE2)"
+"re2::Octal"  = "static member function template RE2::Octal defined out-of-line (exported via re2::RE2)"
+"re2::Set"    = "nested class RE2::Set defined out-of-line in re2/set.h (exported via re2::RE2)"
