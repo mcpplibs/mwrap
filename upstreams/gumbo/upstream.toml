@@ -1,0 +1,17 @@
+# Where modules/gumbo comes from. tools/check_repo.py checks the documents below.
+name     = "gumbo-parser"
+version  = "0.10.1"
+license  = "Apache-2.0"
+source   = "https://github.com/google/gumbo-parser/archive/refs/tags/v0.10.1.tar.gz"
+sha256   = "28463053d44a5dfbc4b77bcf49c8cee119338ffa636cc17fc3378421d714efad"
+provider = "compat.gumbo@0.10.1"
+
+[[document]]
+path   = "gumbo/COPYING"
+source = "https://github.com/google/gumbo-parser/blob/v0.10.1/COPYING"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "gumbo/README.md"
+source = "https://github.com/google/gumbo-parser/blob/v0.10.1/README.md"
+sha256 = "4488091f3d4b36ab985e584fb2db8ea322356af4119f12e9c33fe94eba611c43"
