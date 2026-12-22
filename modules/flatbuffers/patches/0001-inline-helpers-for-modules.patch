@@ -1,0 +1,59 @@
+--- a/include/flatbuffers/base.h	2026-12-12 11:47:17
++++ b/include/flatbuffers/base.h	2026-12-22 18:14:15
+@@ -355,7 +355,7 @@
+ #endif
+ 
+ /// @brief The length of a FlatBuffer file header.
+-static const size_t kFileIdentifierLength = 4;
++inline constexpr size_t kFileIdentifierLength = 4;
+ 
+ inline bool VerifyAlignmentRequirements(size_t align, size_t min_align = 1) {
+   return (min_align <= align) && (align <= (FLATBUFFERS_MAX_ALIGNMENT)) &&
+--- a/include/flatbuffers/buffer.h	2026-12-12 11:47:17
++++ b/include/flatbuffers/buffer.h	2026-12-22 18:14:15
+@@ -90,7 +90,7 @@
+ 
+ // Lexicographically compare two strings (possibly containing nulls), and
+ // return true if the first is less than the second.
+-static inline bool StringLessThan(const char* a_data, uoffset_t a_size,
++inline bool StringLessThan(const char* a_data, uoffset_t a_size,
+                                   const char* b_data, uoffset_t b_size) {
+   const auto cmp = memcmp(a_data, b_data, (std::min)(a_size, b_size));
+   return cmp == 0 ? a_size < b_size : cmp < 0;
+--- a/include/flatbuffers/string.h	2026-12-12 11:47:17
++++ b/include/flatbuffers/string.h	2026-12-22 18:14:15
+@@ -46,20 +46,20 @@
+ 
+ // Convenience function to get std::string from a String returning an empty
+ // string on null pointer.
+-static inline std::string GetString(const String* str) {
++inline std::string GetString(const String* str) {
+   return str ? str->str() : "";
+ }
+ 
+ // Convenience function to get char* from a String returning an empty string on
+ // null pointer.
+-static inline const char* GetCstring(const String* str) {
++inline const char* GetCstring(const String* str) {
+   return str ? str->c_str() : "";
+ }
+ 
+ #ifdef FLATBUFFERS_HAS_STRING_VIEW
+ // Convenience function to get string_view from a String returning an empty
+ // string_view on null pointer.
+-static inline flatbuffers::string_view GetStringView(const String* str) {
++inline flatbuffers::string_view GetStringView(const String* str) {
+   return str ? str->string_view() : flatbuffers::string_view();
+ }
+ #endif  // FLATBUFFERS_HAS_STRING_VIEW
+--- a/include/flatbuffers/vector.h	2026-12-12 11:47:17
++++ b/include/flatbuffers/vector.h	2026-12-22 18:14:15
+@@ -446,7 +446,7 @@
+ // Convenient helper function to get the length of any vector, regardless
+ // of whether it is null or not (the field is not set).
+ template <typename T>
+-static inline size_t VectorLength(const Vector<T>* v) {
++inline size_t VectorLength(const Vector<T>* v) {
+   return v ? v->size() : 0;
+ }
+ 

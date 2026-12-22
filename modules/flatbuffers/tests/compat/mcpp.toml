@@ -1,0 +1,16 @@
+# compat.flatbuffers by itself, through its headers.
+[package]
+name    = "flatbuffers-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.flatbuffers = { version = "26.12.11", patches = ["../../patches/0001-inline-helpers-for-modules.patch"], patch_root = "flatbuffers-26.12.11" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
