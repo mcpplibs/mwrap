@@ -1,0 +1,17 @@
+# Where modules/lmdb comes from. tools/check_repo.py checks the documents below.
+name     = "LMDB"
+version  = "1.0.2"
+license  = "OLDAP-2.8"
+source   = "https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_1.0.2.tar.gz"
+sha256   = "17e4cb8e80874fccc1ff6f7d5fdb62f029624967d001ff40c47c0fb7a5b42d7d"
+provider = "compat.lmdb@1.0.2"
+
+[[document]]
+path   = "lmdb/LICENSE"
+source = "https://github.com/LMDB/lmdb/blob/LMDB_1.0.2/libraries/liblmdb/LICENSE"
+sha256 = "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569"
+
+[[document]]
+path   = "lmdb/COPYRIGHT"
+source = "https://github.com/LMDB/lmdb/blob/LMDB_1.0.2/libraries/liblmdb/COPYRIGHT"
+sha256 = "3c87f63656b6a12fda225b6f798c547fe89e3404f499e890b445761eb310fd4f"

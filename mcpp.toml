@@ -167,6 +167,7 @@ hnswlib     = { sources = ["modules/hnswlib/src/*.cppm"] }
 libyaml     = { sources = ["modules/libyaml/src/*.cppm"] }
 fast_float  = { sources = ["modules/fast_float/src/*.cppm"] }
 tinyobjloader = { sources = ["modules/tinyobjloader/src/*.cppm"] }
+lmdb    = { sources = ["modules/lmdb/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -435,6 +436,9 @@ compat.fast_float = { version = "9.0.1", patches = ["modules/fast_float/patches/
 
 [feature-deps.tinyobjloader]
 compat.tinyobjloader = "2.0.1"
+
+[feature-deps.lmdb]
+compat.lmdb = "1.0.2"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
