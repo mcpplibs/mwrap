@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 67 个库，19 个分类：内置 54 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 68 个库，20 个分类：内置 55 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -166,6 +166,15 @@ flowchart LR
 | Lua | `lua` | 可嵌入的 Lua 语言 | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
+
+<details>
+<summary>3D 图形与 GPU · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
+
+</details>
 
 <details>
 <summary>音频与视频 · 5</summary>

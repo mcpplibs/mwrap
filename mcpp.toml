@@ -149,6 +149,7 @@ giflib      = { sources = ["modules/giflib/src/*.cppm"] }
 libsodium   = { sources = ["modules/libsodium/src/*.cppm"] }
 noise_c     = { sources = ["modules/noise_c/src/*.cppm"] }
 yyjson      = { sources = ["modules/yyjson/src/*.cppm", "modules/yyjson/src/*.cpp"] }
+spirv_reflect = { sources = ["modules/spirv_reflect/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -363,6 +364,9 @@ compat.noise-c = "2023.12.06"
 
 [feature-deps.yyjson]
 compat.yyjson = "0.13.0"
+
+[feature-deps.spirv_reflect]
+compat.spirv-reflect = "1.4.357.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

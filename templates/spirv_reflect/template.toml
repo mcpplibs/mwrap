@@ -1,0 +1,3 @@
+[template]
+description  = "SPIR-V shader reflection with import mcpplibs.mwrap.spirv_reflect"
+post_message = "Run `mcpp run` to reflect an embedded minimal SPIR-V compute shader."
