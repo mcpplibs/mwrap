@@ -1,0 +1,40 @@
+utfcpp 5.0.0: declare namespace-scope constants (`utf8::bom` and the `utf8::internal::*` Unicode
+constants) `inline const`. Included in a module's global fragment, non-`inline` `const` variables
+have internal linkage: `utf8::bom` cannot be exported by `using` and templates like
+`utf8::starts_with_bom` that read it expose a TU-local entity on GCC 16. Making them `inline const`
+gives them external linkage with identical types and values.
+
+--- a/source/utf8/core.h
++++ b/source/utf8/core.h
+@@ -75,15 +75,15 @@
+     // Unicode constants
+     // Leading (high) surrogates: 0xd800 - 0xdbff
+     // Trailing (low) surrogates: 0xdc00 - 0xdfff
+-    const utfchar16_t LEAD_SURROGATE_MIN  = 0xd800u;
+-    const utfchar16_t LEAD_SURROGATE_MAX  = 0xdbffu;
+-    const utfchar16_t TRAIL_SURROGATE_MIN = 0xdc00u;
+-    const utfchar16_t TRAIL_SURROGATE_MAX = 0xdfffu;
+-    const utfchar16_t LEAD_OFFSET         = 0xd7c0u;       // LEAD_SURROGATE_MIN - (0x10000 >> 10)
+-    const utfchar32_t SURROGATE_OFFSET    = 0xfca02400u;   // 0x10000u - (LEAD_SURROGATE_MIN << 10) - TRAIL_SURROGATE_MIN
++    inline const utfchar16_t LEAD_SURROGATE_MIN  = 0xd800u;
++    inline const utfchar16_t LEAD_SURROGATE_MAX  = 0xdbffu;
++    inline const utfchar16_t TRAIL_SURROGATE_MIN = 0xdc00u;
++    inline const utfchar16_t TRAIL_SURROGATE_MAX = 0xdfffu;
++    inline const utfchar16_t LEAD_OFFSET         = 0xd7c0u;       // LEAD_SURROGATE_MIN - (0x10000 >> 10)
++    inline const utfchar32_t SURROGATE_OFFSET    = 0xfca02400u;   // 0x10000u - (LEAD_SURROGATE_MIN << 10) - TRAIL_SURROGATE_MIN
+ 
+     // Maximum valid value for a Unicode code point
+-    const utfchar32_t CODE_POINT_MAX      = 0x0010ffffu;
++    inline const utfchar32_t CODE_POINT_MAX      = 0x0010ffffu;
+ 
+     template<typename octet_type>
+     inline utfchar8_t mask8(octet_type oc)
+@@ -541,7 +541,7 @@
+     /// The library API - functions intended to be called by the users
+ 
+     // Byte order mark
+-    const utfchar8_t bom[] = {0xef, 0xbb, 0xbf};
++    inline const utfchar8_t bom[] = {0xef, 0xbb, 0xbf};
+ 
+     template <typename octet_iterator>
+     octet_iterator find_invalid(octet_iterator start, octet_iterator end)

@@ -1017,3 +1017,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "5.3.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "utfcpp"
+title                 = "UTF8-CPP"
+summary               = "Header-only C++ library for portable UTF-8, UTF-16 and UTF-32 validation and conversion"
+summary_zh            = "纯头文件 C++ 库，提供跨平台 UTF-8/UTF-16/UTF-32 校验、遍历与转换"
+homepage              = "https://github.com/nemtrif/utfcpp"
+category              = "text"
+kind                  = "builtin"
+upstream              = "5.0.0"
+associate-maintainers = ["simewei"]

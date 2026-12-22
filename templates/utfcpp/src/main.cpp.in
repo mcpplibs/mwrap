@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.utfcpp;
+
+int main() {
+    const std::string text = "hi \xE4\xB8\xAD \xF0\x9F\x98\x80";
+    if (!utf8::is_valid(text)) {
+        return 1;
+    }
+    const auto u32 = utf8::utf8to32(text);
+    std::println("valid utf-8, code points: {}", u32.size());
+    return 0;
+}
