@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libyaml).
+headers  = ["yaml-0.2.7/include/yaml.h"]
+include  = ["yaml-0.2.7/include"]
+defines  = ["YAML_DECLARE_STATIC"]
+prefixes = ["yaml_", "YAML_"]
+
+[skip]
+YAML_DECLARE = "symbol visibility attribute macro"

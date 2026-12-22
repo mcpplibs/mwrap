@@ -1127,3 +1127,14 @@ category              = "vector"
 kind                  = "builtin"
 upstream              = "0.9.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libyaml"
+title                 = "libyaml"
+summary               = "C library for parsing and emitting YAML 1.1 event streams and document trees"
+summary_zh            = "纯 C YAML 1.1 解析与生成库（支持事件流与文档树 API）"
+homepage              = "https://github.com/yaml/libyaml"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.2.7"
+associate-maintainers = ["simewei"]
