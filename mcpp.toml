@@ -227,7 +227,7 @@ mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git",
 mcpplibs.mwrap.openssl = "3.5.10"
 
 [feature-deps.libjpeg_turbo]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
 
 [feature-deps.opencv]
 mcpplibs.mwrap.opencv = "5.0.0.1"
@@ -245,7 +245,7 @@ mcpplibs.mwrap.protobuf = { version = "35.1.1", reexport = true }
 
 [feature-deps.grpc]
 # reexport: `codegen` hands grpcgen and the plugin to the build.mcpp of whoever depends on the package.
-mcpplibs.mwrap.grpc = { version = "1.83.0.1", reexport = true }
+mcpplibs.mwrap.grpc = { version = "1.83.0.2", reexport = true }
 
 [feature-deps.boost]
 mcpplibs.mwrap.boost = "1.92.0"
