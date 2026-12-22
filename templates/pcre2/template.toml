@@ -1,0 +1,4 @@
+id          = "quickstart"
+title       = "pcre2 quickstart"
+description = "Compile and match an 8-bit regular expression with PCRE2."
+features    = ["pcre2"]

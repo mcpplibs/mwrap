@@ -178,6 +178,7 @@ rpmalloc = { sources = ["modules/rpmalloc/src/*.cppm"] }
 expat  = { sources = ["modules/expat/src/*.cppm"] }
 usearch = { sources = ["modules/usearch/src/*.cppm"] }
 flatbuffers = { sources = ["modules/flatbuffers/src/*.cppm"] }
+pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -479,6 +480,9 @@ compat.usearch = { version = "2.26.6", patches = ["modules/usearch/patches/0001-
 
 [feature-deps.flatbuffers]
 compat.flatbuffers = { version = "26.12.11", patches = ["modules/flatbuffers/patches/0001-inline-helpers-for-modules.patch"], patch_root = "flatbuffers-26.12.11" }
+
+[feature-deps.pcre2]
+compat.pcre2 = "10.44"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

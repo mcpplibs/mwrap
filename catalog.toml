@@ -1281,3 +1281,14 @@ category              = "rpc"
 kind                  = "builtin"
 upstream              = "26.12.11"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "pcre2"
+title                 = "PCRE2"
+summary               = "8-bit Perl-compatible regular expressions with Unicode properties (libpcre2-8, JIT off)"
+summary_zh            = "8 位 Perl 兼容正则表达式库（支持 Unicode 属性，不含 JIT）"
+homepage              = "https://github.com/PCRE2Project/pcre2"
+category              = "text"
+kind                  = "builtin"
+upstream              = "10.44"
+associate-maintainers = ["simewei"]
