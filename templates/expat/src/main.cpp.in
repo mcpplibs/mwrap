@@ -1,0 +1,7 @@
+import std;
+import mcpplibs.mwrap.expat;
+
+int main() {
+    std::println("{}", XML_ExpatVersion());
+    return 0;
+}

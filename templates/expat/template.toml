@@ -1,0 +1,3 @@
+[template]
+name        = "expat"
+description = "Print Expat version through mcpplibs.mwrap.expat"

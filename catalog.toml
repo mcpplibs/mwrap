@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "expat"
+title                 = "Expat"
+summary               = "Fast stream-oriented XML 1.0 parser written in C"
+summary_zh            = "高性能流式 XML 1.0 解析 C 库"
+homepage              = "https://github.com/libexpat/libexpat"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2.7.1"
+associate-maintainers = ["simewei"]

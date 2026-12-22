@@ -9,6 +9,7 @@ adopted = [
     "cjson",
     "concurrentqueue",
     "dr_libs",
+    "expat",
     "freetype",
     "fribidi",
     "glfw",

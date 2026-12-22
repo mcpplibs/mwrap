@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check expat).
+lang     = "c"
+std      = "c11"
+headers  = ["expat-2.7.1/lib/expat.h"]
+include  = ["expat-2.7.1/lib"]
+defines  = ["XML_STATIC"]
+prefixes = ["XML_"]
+
+[skip]
+XML_ATTR_ALLOC_SIZE   = "compiler alloc_size attribute macro"
+XML_ATTR_MALLOC       = "compiler malloc attribute macro"
+XML_ENABLE_VISIBILITY = "internal symbol visibility toggle macro"
