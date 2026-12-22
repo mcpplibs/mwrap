@@ -128,6 +128,12 @@ package = {
             cflags  = { "-D_CRT_SECURE_NO_WARNINGS", "-DWIN32_LEAN_AND_MEAN" },
         },
 
+        -- share/win_utf8_io/win_utf8_io.c calls malloc without <stdlib.h>, which Clang refuses.
+        target_cfg = {
+            ["cfg(all(windows, not(compiler = \"msvc\")))"] = { cflags = { "-include", "stdlib.h" } },
+            ["cfg(compiler = \"msvc\")"]                    = { cflags = { "/FIstdlib.h" } },
+        },
+
         -- A static library: without this a Windows consumer of <FLAC/*.h> declares the functions dllimport.
         features = {
             ["default"] = { implies = { "static" } },

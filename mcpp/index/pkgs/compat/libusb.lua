@@ -119,7 +119,8 @@ package = {
                 "*/libusb/os/windows_usbdk.c",
                 "*/libusb/os/windows_winusb.c",
             },
-            cflags = { "-DWIN32_LEAN_AND_MEAN", "-D_CRT_SECURE_NO_WARNINGS" },
+            -- No WIN32_LEAN_AND_MEAN: libusb.h needs struct timeval, which windows.h brings through winsock.h.
+            cflags = { "-D_CRT_SECURE_NO_WARNINGS" },
         },
 
         targets = { ["usb-1.0"] = { kind = "lib" } },
