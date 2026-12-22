@@ -1,0 +1,17 @@
+# Where modules/lodepng comes from. tools/check_repo.py checks the documents below.
+name     = "LodePNG"
+version  = "0.0.0-95678a9"
+license  = "Zlib"
+source   = "https://github.com/lvandeve/lodepng/archive/95678a9.tar.gz"
+sha256   = "3a02f2598876d9e668f3db08dd053eb7f98a1811d72fb9aac39537079d423d33"
+provider = "compat.lodepng@0.0.0-95678a9"
+
+[[document]]
+path   = "lodepng/LICENSE"
+source = "https://github.com/lvandeve/lodepng/blob/95678a9/LICENSE"
+sha256 = "bdafa318b8e637d600ca1b60545e894881977a16a16b74809c95e805701621e3"
+
+[[document]]
+path   = "lodepng/README.md"
+source = "https://github.com/lvandeve/lodepng/blob/95678a9/README.md"
+sha256 = "6d6def2448127b8401dd8b0033d5512c4ce1f6cde1d31db64a9b1cf95e3236a8"

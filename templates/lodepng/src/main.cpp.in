@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.lodepng;
+
+int main() {
+    std::vector<unsigned char> rgba = {255, 0, 0, 255};
+    std::vector<unsigned char> png;
+    if (lodepng::encode(png, rgba, 1, 1) != 0) {
+        return 1;
+    }
+    std::println("encoded {} PNG bytes", png.size());
+    return 0;
+}
