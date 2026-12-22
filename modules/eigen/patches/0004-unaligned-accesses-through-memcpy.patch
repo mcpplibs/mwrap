@@ -1,0 +1,536 @@
+diff --git a/Eigen/src/Core/arch/AVX/Complex.h b/Eigen/src/Core/arch/AVX/Complex.h
+index a4a87c4..5d231aa 100644
+--- a/Eigen/src/Core/arch/AVX/Complex.h
++++ b/Eigen/src/Core/arch/AVX/Complex.h
+@@ -129,7 +129,7 @@ EIGEN_STRONG_INLINE Packet4cf pload<Packet4cf>(const std::complex<float>* from)
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4cf ploadu<Packet4cf>(const std::complex<float>* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return Packet4cf(_mm256_loadu_ps(&numext::real_ref(*from)));
++  EIGEN_DEBUG_UNALIGNED_LOAD return Packet4cf(EIGEN_LOADU(_mm256_loadu_ps, __m256, &numext::real_ref(*from)));
+ }
+ 
+ template <>
+@@ -153,7 +153,7 @@ EIGEN_STRONG_INLINE void pstore<std::complex<float> >(std::complex<float>* to, c
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<std::complex<float> >(std::complex<float>* to, const Packet4cf& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_ps(&numext::real_ref(*to), from.v);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_ps, __m256, &numext::real_ref(*to), from.v);
+ }
+ 
+ template <>
+@@ -331,7 +331,7 @@ EIGEN_STRONG_INLINE Packet2cd pload<Packet2cd>(const std::complex<double>* from)
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet2cd ploadu<Packet2cd>(const std::complex<double>* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return Packet2cd(_mm256_loadu_pd((const double*)from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return Packet2cd(EIGEN_LOADU(_mm256_loadu_pd, __m256d, (const double*)from));
+ }
+ 
+ template <>
+@@ -352,7 +352,7 @@ EIGEN_STRONG_INLINE void pstore<std::complex<double> >(std::complex<double>* to,
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<std::complex<double> >(std::complex<double>* to, const Packet2cd& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_pd((double*)to, from.v);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_pd, __m256d, (double*)to, from.v);
+ }
+ 
+ template <>
+diff --git a/Eigen/src/Core/arch/AVX/PacketMath.h b/Eigen/src/Core/arch/AVX/PacketMath.h
+index b1dfb07..c3a7fe3 100644
+--- a/Eigen/src/Core/arch/AVX/PacketMath.h
++++ b/Eigen/src/Core/arch/AVX/PacketMath.h
+@@ -576,22 +576,22 @@ EIGEN_STRONG_INLINE Packet4ul pload<Packet4ul>(const uint64_t* from) {
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4l ploadu<Packet4l>(const int64_t* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4ul ploadu<Packet4ul>(const uint64_t* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ // Loads 2 int64_ts from memory a returns the packet {a0, a0, a1, a1}
+ template <>
+ EIGEN_STRONG_INLINE Packet4l ploaddup<Packet4l>(const int64_t* from) {
+-  const Packet4l a = _mm256_castsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(from)));
++  const Packet4l a = _mm256_castsi128_si256(EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from)));
+   return _mm256_permutevar8x32_epi32(a, _mm256_setr_epi32(0, 1, 0, 1, 2, 3, 2, 3));
+ }
+ // Loads 2 uint64_ts from memory a returns the packet {a0, a0, a1, a1}
+ template <>
+ EIGEN_STRONG_INLINE Packet4ul ploaddup<Packet4ul>(const uint64_t* from) {
+-  const Packet4ul a = _mm256_castsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(from)));
++  const Packet4ul a = _mm256_castsi128_si256(EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from)));
+   return _mm256_permutevar8x32_epi32(a, _mm256_setr_epi32(0, 1, 0, 1, 2, 3, 2, 3));
+ }
+ template <>
+@@ -604,11 +604,11 @@ EIGEN_STRONG_INLINE void pstore<uint64_t>(uint64_t* to, const Packet4ul& from) {
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int64_t>(int64_t* to, const Packet4l& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_si256(reinterpret_cast<__m256i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_si256, __m256i, reinterpret_cast<__m256i*>(to), from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<uint64_t>(uint64_t* to, const Packet4ul& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_si256(reinterpret_cast<__m256i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_si256, __m256i, reinterpret_cast<__m256i*>(to), from);
+ }
+ template <>
+ EIGEN_DEVICE_FUNC inline Packet4l pgather<int64_t, Packet4l>(const int64_t* from, Index stride) {
+@@ -1490,19 +1490,19 @@ EIGEN_STRONG_INLINE Packet8ui pload<Packet8ui>(const uint32_t* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet8f ploadu<Packet8f>(const float* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_ps(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_ps, __m256, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4d ploadu<Packet4d>(const double* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_pd(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_pd, __m256d, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet8i ploadu<Packet8i>(const int* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet8ui ploadu<Packet8ui>(const uint32_t* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ 
+ template <>
+@@ -1607,19 +1607,19 @@ EIGEN_STRONG_INLINE void pstore<uint32_t>(uint32_t* to, const Packet8ui& from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<float>(float* to, const Packet8f& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_ps(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_ps, __m256, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<double>(double* to, const Packet4d& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_pd(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_pd, __m256d, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int>(int* to, const Packet8i& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_si256(reinterpret_cast<__m256i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_si256, __m256i, reinterpret_cast<__m256i*>(to), from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<uint32_t>(uint32_t* to, const Packet8ui& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_si256(reinterpret_cast<__m256i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_si256, __m256i, reinterpret_cast<__m256i*>(to), from);
+ }
+ 
+ template <>
+@@ -2127,7 +2127,7 @@ EIGEN_STRONG_INLINE Packet8h pload<Packet8h>(const Eigen::half* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet8h ploadu<Packet8h>(const Eigen::half* from) {
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ 
+ template <>
+@@ -2137,7 +2137,7 @@ EIGEN_STRONG_INLINE void pstore<Eigen::half>(Eigen::half* to, const Packet8h& fr
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<Eigen::half>(Eigen::half* to, const Packet8h& from) {
+-  _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ 
+ template <>
+@@ -2561,7 +2561,7 @@ EIGEN_STRONG_INLINE Packet8bf pload<Packet8bf>(const bfloat16* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet8bf ploadu<Packet8bf>(const bfloat16* from) {
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ 
+ template <>
+@@ -2571,7 +2571,7 @@ EIGEN_STRONG_INLINE void pstore<bfloat16>(bfloat16* to, const Packet8bf& from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<bfloat16>(bfloat16* to, const Packet8bf& from) {
+-  _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ 
+ template <>
+diff --git a/Eigen/src/Core/arch/AVX512/Complex.h b/Eigen/src/Core/arch/AVX512/Complex.h
+index b70c7fe..bdb5b28 100644
+--- a/Eigen/src/Core/arch/AVX512/Complex.h
++++ b/Eigen/src/Core/arch/AVX512/Complex.h
+@@ -348,10 +348,10 @@ EIGEN_DEVICE_FUNC inline void pscatter<std::complex<double>, Packet4cd>(std::com
+                                                                         Index stride) {
+   __m512i fromi = _mm512_castpd_si512(from.v);
+   double* tod = (double*)(void*)to;
+-  _mm_storeu_pd(tod + 0 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 0)));
+-  _mm_storeu_pd(tod + 2 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 1)));
+-  _mm_storeu_pd(tod + 4 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 2)));
+-  _mm_storeu_pd(tod + 6 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 3)));
++  EIGEN_STOREU(_mm_storeu_pd, __m128d, tod + 0 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 0)));
++  EIGEN_STOREU(_mm_storeu_pd, __m128d, tod + 2 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 1)));
++  EIGEN_STOREU(_mm_storeu_pd, __m128d, tod + 4 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 2)));
++  EIGEN_STOREU(_mm_storeu_pd, __m128d, tod + 6 * stride, _mm_castsi128_pd(_mm512_extracti32x4_epi32(fromi, 3)));
+ }
+ 
+ template <>
+diff --git a/Eigen/src/Core/arch/AVX512/PacketMath.h b/Eigen/src/Core/arch/AVX512/PacketMath.h
+index b76c8a7..f4fb2d6 100644
+--- a/Eigen/src/Core/arch/AVX512/PacketMath.h
++++ b/Eigen/src/Core/arch/AVX512/PacketMath.h
+@@ -1025,19 +1025,19 @@ EIGEN_STRONG_INLINE Packet8l pload<Packet8l>(const int64_t* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet16f ploadu<Packet16f>(const float* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm512_loadu_ps(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm512_loadu_ps, __m512, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet8d ploadu<Packet8d>(const double* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm512_loadu_pd(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm512_loadu_pd, __m512d, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet16i ploadu<Packet16i>(const int* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm512_loadu_epi32(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm512_loadu_epi32, __m512i, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet8l ploadu<Packet8l>(const int64_t* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm512_loadu_epi64(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm512_loadu_epi64, __m512i, from);
+ }
+ 
+ template <>
+@@ -1057,7 +1057,7 @@ template <>
+ EIGEN_STRONG_INLINE Packet16f ploaddup<Packet16f>(const float* from) {
+   // an unaligned load is required here as there is no requirement
+   // on the alignment of input pointer 'from'
+-  __m256i low_half = _mm256_castps_si256(_mm256_loadu_ps(from));
++  __m256i low_half = _mm256_castps_si256(EIGEN_LOADU(_mm256_loadu_ps, __m256, from));
+   __m512 even_elements = _mm512_castsi512_ps(_mm512_cvtepu32_epi64(low_half));
+   __m512 pairs = _mm512_permute_ps(even_elements, _MM_SHUFFLE(2, 2, 0, 0));
+   return pairs;
+@@ -1150,19 +1150,19 @@ EIGEN_STRONG_INLINE void pstore<int64_t>(int64_t* to, const Packet8l& from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<float>(float* to, const Packet16f& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm512_storeu_ps(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm512_storeu_ps, __m512, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<double>(double* to, const Packet8d& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm512_storeu_pd(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm512_storeu_pd, __m512d, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int>(int* to, const Packet16i& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm512_storeu_epi32(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm512_storeu_epi32, __m512i, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int64_t>(int64_t* to, const Packet8l& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm512_storeu_epi64(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm512_storeu_epi64, __m512i, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<float>(float* to, const Packet16f& from, uint16_t umask) {
+@@ -2097,7 +2097,7 @@ EIGEN_STRONG_INLINE Packet16h pload<Packet16h>(const Eigen::half* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet16h ploadu<Packet16h>(const Eigen::half* from) {
+-  return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ 
+ template <>
+@@ -2113,7 +2113,7 @@ EIGEN_STRONG_INLINE void pstoreu<half>(Eigen::half* to, const Packet16h& from) {
+   // (void*) -> workaround clang warning:
+   // cast from 'Eigen::half *' to '__m256i *' increases required alignment from 2 to 32
+   EIGEN_DEBUG_UNALIGNED_STORE
+-  _mm256_storeu_si256((__m256i*)(void*)to, from);
++  EIGEN_STOREU(_mm256_storeu_si256, __m256i, (__m256i*)(void*)to, from);
+ }
+ 
+ template <>
+@@ -2585,7 +2585,7 @@ EIGEN_STRONG_INLINE Packet16bf pload<Packet16bf>(const bfloat16* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet16bf ploadu<Packet16bf>(const bfloat16* from) {
+-  return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(from));
++  return EIGEN_LOADU(_mm256_loadu_si256, __m256i, reinterpret_cast<const __m256i*>(from));
+ }
+ 
+ template <>
+@@ -2597,7 +2597,7 @@ EIGEN_STRONG_INLINE void pstore<bfloat16>(bfloat16* to, const Packet16bf& from)
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<bfloat16>(bfloat16* to, const Packet16bf& from) {
+   EIGEN_DEBUG_UNALIGNED_STORE
+-  _mm256_storeu_si256(reinterpret_cast<__m256i*>(to), from);
++  EIGEN_STOREU(_mm256_storeu_si256, __m256i, reinterpret_cast<__m256i*>(to), from);
+ }
+ 
+ template <>
+@@ -3019,19 +3019,19 @@ EIGEN_STRONG_INLINE void pstore<numext::int16_t, Packet8s>(numext::int16_t* out,
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<numext::int16_t, Packet32s>(numext::int16_t* out, const Packet32s& x) {
+   EIGEN_DEBUG_UNALIGNED_STORE
+-  _mm512_storeu_epi32(out, x);
++  EIGEN_STOREU(_mm512_storeu_epi32, __m512i, out, x);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<numext::int16_t, Packet16s>(numext::int16_t* out, const Packet16s& x) {
+   EIGEN_DEBUG_UNALIGNED_STORE
+-  _mm256_storeu_epi32(out, x);
++  EIGEN_STOREU(_mm256_storeu_epi32, __m256i, out, x);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<numext::int16_t, Packet8s>(numext::int16_t* out, const Packet8s& x) {
+   EIGEN_DEBUG_UNALIGNED_STORE
+-  _mm_storeu_epi32(out, x);
++  EIGEN_STOREU(_mm_storeu_epi32, __m128i, out, x);
+ }
+ 
+ template <>
+diff --git a/Eigen/src/Core/arch/AVX512/PacketMathFP16.h b/Eigen/src/Core/arch/AVX512/PacketMathFP16.h
+index a040bbe..6f16179 100644
+--- a/Eigen/src/Core/arch/AVX512/PacketMathFP16.h
++++ b/Eigen/src/Core/arch/AVX512/PacketMathFP16.h
+@@ -204,17 +204,17 @@ EIGEN_STRONG_INLINE Packet8h pload<Packet8h>(const Eigen::half* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet32h ploadu<Packet32h>(const Eigen::half* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm512_loadu_ph(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm512_loadu_ph, __m512h, from);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet16h ploadu<Packet16h>(const Eigen::half* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm256_loadu_ph(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm256_loadu_ph, __m256h, from);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet8h ploadu<Packet8h>(const Eigen::half* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return _mm_loadu_ph(from);
++  EIGEN_DEBUG_UNALIGNED_LOAD return EIGEN_LOADU(_mm_loadu_ph, __m128h, from);
+ }
+ 
+ // pstore
+@@ -238,23 +238,23 @@ EIGEN_STRONG_INLINE void pstore<half>(Eigen::half* to, const Packet8h& from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<half>(Eigen::half* to, const Packet32h& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm512_storeu_ph(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm512_storeu_ph, __m512h, to, from);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<half>(Eigen::half* to, const Packet16h& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm256_storeu_ph(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm256_storeu_ph, __m256h, to, from);
+ }
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<half>(Eigen::half* to, const Packet8h& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_ph(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_ph, __m128h, to, from);
+ }
+ 
+ // ploaddup
+ template <>
+ EIGEN_STRONG_INLINE Packet32h ploaddup<Packet32h>(const Eigen::half* from) {
+-  __m512h a = _mm512_castph256_ph512(_mm256_loadu_ph(from));
++  __m512h a = _mm512_castph256_ph512(EIGEN_LOADU(_mm256_loadu_ph, __m256h, from));
+   return _mm512_permutexvar_ph(_mm512_set_epi16(15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6,
+                                                 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0),
+                                a);
+@@ -262,7 +262,7 @@ EIGEN_STRONG_INLINE Packet32h ploaddup<Packet32h>(const Eigen::half* from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet16h ploaddup<Packet16h>(const Eigen::half* from) {
+-  __m256h a = _mm256_castph128_ph256(_mm_loadu_ph(from));
++  __m256h a = _mm256_castph128_ph256(EIGEN_LOADU(_mm_loadu_ph, __m128h, from));
+   return _mm256_permutexvar_ph(_mm256_set_epi16(7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0), a);
+ }
+ 
+@@ -274,7 +274,7 @@ EIGEN_STRONG_INLINE Packet8h ploaddup<Packet8h>(const Eigen::half* from) {
+ // ploadquad
+ template <>
+ EIGEN_STRONG_INLINE Packet32h ploadquad<Packet32h>(const Eigen::half* from) {
+-  __m512h a = _mm512_castph128_ph512(_mm_loadu_ph(from));
++  __m512h a = _mm512_castph128_ph512(EIGEN_LOADU(_mm_loadu_ph, __m128h, from));
+   return _mm512_permutexvar_ph(
+       _mm512_set_epi16(7, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0),
+       a);
+diff --git a/Eigen/src/Core/arch/SSE/Complex.h b/Eigen/src/Core/arch/SSE/Complex.h
+index f79da7b..2be670a 100644
+--- a/Eigen/src/Core/arch/SSE/Complex.h
++++ b/Eigen/src/Core/arch/SSE/Complex.h
+@@ -137,7 +137,7 @@ EIGEN_STRONG_INLINE Packet2cf pload<Packet2cf>(const std::complex<float>* from)
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet2cf ploadu<Packet2cf>(const std::complex<float>* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return Packet2cf(_mm_loadu_ps(&numext::real_ref(*from)));
++  EIGEN_DEBUG_UNALIGNED_LOAD return Packet2cf(EIGEN_LOADU(_mm_loadu_ps, __m128, &numext::real_ref(*from)));
+ }
+ 
+ template <>
+@@ -158,7 +158,7 @@ EIGEN_STRONG_INLINE void pstore<std::complex<float> >(std::complex<float>* to, c
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<std::complex<float> >(std::complex<float>* to, const Packet2cf& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_ps(&numext::real_ref(*to), from.v);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_ps, __m128, &numext::real_ref(*to), from.v);
+ }
+ 
+ template <>
+@@ -331,7 +331,7 @@ EIGEN_STRONG_INLINE Packet1cd pload<Packet1cd>(const std::complex<double>* from)
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet1cd ploadu<Packet1cd>(const std::complex<double>* from) {
+-  EIGEN_DEBUG_UNALIGNED_LOAD return Packet1cd(_mm_loadu_pd((const double*)from));
++  EIGEN_DEBUG_UNALIGNED_LOAD return Packet1cd(EIGEN_LOADU(_mm_loadu_pd, __m128d, (const double*)from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet1cd
+@@ -351,7 +351,7 @@ EIGEN_STRONG_INLINE void pstore<std::complex<double> >(std::complex<double>* to,
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<std::complex<double> >(std::complex<double>* to, const Packet1cd& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_pd((double*)to, from.v);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_pd, __m128d, (double*)to, from.v);
+ }
+ 
+ template <>
+diff --git a/Eigen/src/Core/arch/SSE/PacketMath.h b/Eigen/src/Core/arch/SSE/PacketMath.h
+index f4f1f45..90fffe2 100644
+--- a/Eigen/src/Core/arch/SSE/PacketMath.h
++++ b/Eigen/src/Core/arch/SSE/PacketMath.h
+@@ -18,6 +18,28 @@ namespace Eigen {
+ 
+ namespace internal {
+ 
++// GCC 16 drops the aligned(1) attribute of __m128_u and its siblings from a
++// function it reads out of a module, so _mm_loadu_* and _mm_storeu_* become
++// aligned accesses in an importer and fault. memcpy compiles to the same
++// unaligned instruction and carries no type attribute.
++#if EIGEN_COMP_GNUC_STRICT
++template <typename Vector>
++EIGEN_STRONG_INLINE Vector eigen_loadu(const void* from) {
++  Vector to;
++  __builtin_memcpy(&to, from, sizeof(Vector));
++  return to;
++}
++template <typename Vector>
++EIGEN_STRONG_INLINE void eigen_storeu(void* to, const Vector& from) {
++  __builtin_memcpy(to, &from, sizeof(Vector));
++}
++#define EIGEN_LOADU(intrinsic, Vector, from) Eigen::internal::eigen_loadu<Vector>(from)
++#define EIGEN_STOREU(intrinsic, Vector, to, from) Eigen::internal::eigen_storeu<Vector>(to, from)
++#else
++#define EIGEN_LOADU(intrinsic, Vector, from) intrinsic(from)
++#define EIGEN_STOREU(intrinsic, Vector, to, from) intrinsic(to, from)
++#endif
++
+ #ifndef EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD
+ #define EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD 8
+ #endif
+@@ -1357,7 +1379,7 @@ EIGEN_STRONG_INLINE Packet16b pload<Packet16b>(const bool* from) {
+ template <>
+ EIGEN_STRONG_INLINE Packet4f ploadu<Packet4f>(const float* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_ps(from);
++  return EIGEN_LOADU(_mm_loadu_ps, __m128, from);
+ }
+ #else
+ // NOTE: with the code below, MSVC's compiler crashes!
+@@ -1365,34 +1387,34 @@ EIGEN_STRONG_INLINE Packet4f ploadu<Packet4f>(const float* from) {
+ template <>
+ EIGEN_STRONG_INLINE Packet4f ploadu<Packet4f>(const float* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_ps(from);
++  return EIGEN_LOADU(_mm_loadu_ps, __m128, from);
+ }
+ #endif
+ 
+ template <>
+ EIGEN_STRONG_INLINE Packet2d ploadu<Packet2d>(const double* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_pd(from);
++  return EIGEN_LOADU(_mm_loadu_pd, __m128d, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet2l ploadu<Packet2l>(const int64_t* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4i ploadu<Packet4i>(const int* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet4ui ploadu<Packet4ui>(const uint32_t* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ template <>
+ EIGEN_STRONG_INLINE Packet16b ploadu<Packet16b>(const bool* from) {
+   EIGEN_DEBUG_UNALIGNED_LOAD
+-  return _mm_loadu_si128(reinterpret_cast<const __m128i*>(from));
++  return EIGEN_LOADU(_mm_loadu_si128, __m128i, reinterpret_cast<const __m128i*>(from));
+ }
+ 
+ // Load lower part of packet zero extending.
+@@ -1488,27 +1510,27 @@ EIGEN_STRONG_INLINE void pstore<bool>(bool* to, const Packet16b& from) {
+ 
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<double>(double* to, const Packet2d& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_pd(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_pd, __m128d, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<float>(float* to, const Packet4f& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_ps(to, from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_ps, __m128, to, from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int64_t>(int64_t* to, const Packet2l& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<int>(int* to, const Packet4i& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<uint32_t>(uint32_t* to, const Packet4ui& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pstoreu<bool>(bool* to, const Packet16b& from) {
+-  EIGEN_DEBUG_UNALIGNED_STORE _mm_storeu_si128(reinterpret_cast<__m128i*>(to), from);
++  EIGEN_DEBUG_UNALIGNED_STORE EIGEN_STOREU(_mm_storeu_si128, __m128i, reinterpret_cast<__m128i*>(to), from);
+ }
+ 
+ template <typename Scalar, typename Packet>

@@ -1,0 +1,11 @@
+import std;
+import mcpplibs.mwrap.eigen;
+
+int main() {
+    Eigen::Matrix2d a;
+    a << 1.0, 2.0, 3.0, 4.0;
+    Eigen::Vector2d b(5.0, 6.0);
+    Eigen::Vector2d x = a.colPivHouseholderQr().solve(b);
+    std::println("eigen solved x = [{}, {}]", x[0], x[1]);
+    return 0;
+}
