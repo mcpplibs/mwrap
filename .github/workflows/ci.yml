@@ -295,9 +295,13 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "results: $RESULTS"
-          case " $RESULTS " in
-            *" failure "*|*" cancelled "*) exit 1 ;;
-          esac
+          # Only these two pass: a job no runner picked up, for one, is reported as `abandoned`.
+          for result in $RESULTS; do
+            case "$result" in
+              success|skipped) ;;
+              *) exit 1 ;;
+            esac
+          done
 
   # The Monday run is the only one nobody is waiting for: say so when it fails (one open issue, updated each week).
   weekly-report:
