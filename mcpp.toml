@@ -156,6 +156,7 @@ jsoncpp     = { sources = ["modules/jsoncpp/src/*.cppm"] }
 simdjson    = { sources = ["modules/simdjson/src/*.cppm"] }
 utfcpp      = { sources = ["modules/utfcpp/src/*.cppm"] }
 nanosvg     = { sources = ["modules/nanosvg/src/*.cppm"] }
+yaml_cpp    = { sources = ["modules/yaml_cpp/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -391,6 +392,9 @@ compat.utfcpp = { version = "5.0.0", patches = ["modules/utfcpp/patches/0001-inl
 
 [feature-deps.nanosvg]
 compat.nanosvg = "2026.07.09"
+
+[feature-deps.yaml_cpp]
+compat.yaml-cpp = { version = "0.9.0", patches = ["modules/yaml_cpp/patches/0001-inline-constants-for-modules.patch"], patch_root = "yaml-cpp-yaml-cpp-0.9.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

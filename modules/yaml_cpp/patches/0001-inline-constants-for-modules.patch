@@ -1,0 +1,158 @@
+yaml-cpp 0.9.0: declare `YAML::NullAnchor` and all `YAML::ErrorMsg::*` string constants
+`inline const`. Included in a module's global fragment, non-`inline` `const` variables have
+internal linkage: they cannot be exported by `using`, and inline exception constructors that read
+`ErrorMsg::*` expose TU-local entities on GCC 16. Making them `inline const` gives them external
+linkage with identical types and values.
+
+--- a/include/yaml-cpp/anchor.h
++++ b/include/yaml-cpp/anchor.h
+@@ -11,7 +11,7 @@
+ 
+ namespace YAML {
+ using anchor_t = std::size_t;
+-const anchor_t NullAnchor = 0;
++inline const anchor_t NullAnchor = 0;
+ }
+ 
+ #endif  // ANCHOR_H_62B23520_7C8E_11DE_8A39_0800200C9A66
+--- a/include/yaml-cpp/exceptions.h
++++ b/include/yaml-cpp/exceptions.h
+@@ -17,78 +17,78 @@
+ namespace YAML {
+ // error messages
+ namespace ErrorMsg {
+-const char* const YAML_DIRECTIVE_ARGS =
++inline const char* const YAML_DIRECTIVE_ARGS =
+     "YAML directives must have exactly one argument";
+-const char* const YAML_VERSION = "bad YAML version: ";
+-const char* const YAML_MAJOR_VERSION = "YAML major version too large";
+-const char* const REPEATED_YAML_DIRECTIVE = "repeated YAML directive";
+-const char* const TAG_DIRECTIVE_ARGS =
++inline const char* const YAML_VERSION = "bad YAML version: ";
++inline const char* const YAML_MAJOR_VERSION = "YAML major version too large";
++inline const char* const REPEATED_YAML_DIRECTIVE = "repeated YAML directive";
++inline const char* const TAG_DIRECTIVE_ARGS =
+     "TAG directives must have exactly two arguments";
+-const char* const REPEATED_TAG_DIRECTIVE = "repeated TAG directive";
+-const char* const CHAR_IN_TAG_HANDLE =
++inline const char* const REPEATED_TAG_DIRECTIVE = "repeated TAG directive";
++inline const char* const CHAR_IN_TAG_HANDLE =
+     "illegal character found while scanning tag handle";
+-const char* const TAG_WITH_NO_SUFFIX = "tag handle with no suffix";
+-const char* const END_OF_VERBATIM_TAG = "end of verbatim tag not found";
+-const char* const END_OF_MAP = "end of map not found";
+-const char* const END_OF_MAP_FLOW = "end of map flow not found";
+-const char* const END_OF_SEQ = "end of sequence not found";
+-const char* const END_OF_SEQ_FLOW = "end of sequence flow not found";
+-const char* const MULTIPLE_TAGS =
++inline const char* const TAG_WITH_NO_SUFFIX = "tag handle with no suffix";
++inline const char* const END_OF_VERBATIM_TAG = "end of verbatim tag not found";
++inline const char* const END_OF_MAP = "end of map not found";
++inline const char* const END_OF_MAP_FLOW = "end of map flow not found";
++inline const char* const END_OF_SEQ = "end of sequence not found";
++inline const char* const END_OF_SEQ_FLOW = "end of sequence flow not found";
++inline const char* const MULTIPLE_TAGS =
+     "cannot assign multiple tags to the same node";
+-const char* const MULTIPLE_ANCHORS =
++inline const char* const MULTIPLE_ANCHORS =
+     "cannot assign multiple anchors to the same node";
+-const char* const MULTIPLE_ALIASES =
++inline const char* const MULTIPLE_ALIASES =
+     "cannot assign multiple aliases to the same node";
+-const char* const ALIAS_CONTENT =
++inline const char* const ALIAS_CONTENT =
+     "aliases can't have any content, *including* tags";
+-const char* const INVALID_HEX = "bad character found while scanning hex number";
+-const char* const INVALID_UNICODE = "invalid unicode: ";
+-const char* const INVALID_ESCAPE = "unknown escape character: ";
+-const char* const UNKNOWN_TOKEN = "unknown token";
+-const char* const DOC_IN_SCALAR = "illegal document indicator in scalar";
+-const char* const EOF_IN_SCALAR = "illegal EOF in scalar";
+-const char* const CHAR_IN_SCALAR = "illegal character in scalar";
+-const char* const UNEXPECTED_SCALAR = "unexpected scalar";
+-const char* const UNEXPECTED_FLOW = "plain value cannot start with flow indicator character";
+-const char* const TAB_IN_INDENTATION =
+-    "illegal tab when looking for indentation";
+-const char* const FLOW_END = "illegal flow end";
+-const char* const BLOCK_ENTRY = "illegal block entry";
+-const char* const MAP_KEY = "illegal map key";
+-const char* const MAP_VALUE = "illegal map value";
+-const char* const ALIAS_NOT_FOUND = "alias not found after *";
+-const char* const ANCHOR_NOT_FOUND = "anchor not found after &";
+-const char* const CHAR_IN_ALIAS =
+-    "illegal character found while scanning alias";
+-const char* const CHAR_IN_ANCHOR =
+-    "illegal character found while scanning anchor";
+-const char* const ZERO_INDENT_IN_BLOCK =
+-    "cannot set zero indentation for a block scalar";
+-const char* const CHAR_IN_BLOCK = "unexpected character in block scalar";
+-const char* const AMBIGUOUS_ANCHOR =
+-    "cannot assign the same alias to multiple nodes";
+-const char* const UNKNOWN_ANCHOR = "the referenced anchor is not defined: ";
++inline const char* const INVALID_HEX = "bad character found while scanning hex number";
++inline const char* const INVALID_UNICODE = "invalid unicode: ";
++inline const char* const INVALID_ESCAPE = "unknown escape character: ";
++inline const char* const UNKNOWN_TOKEN = "unknown token";
++inline const char* const DOC_IN_SCALAR = "illegal document indicator in scalar";
++inline const char* const EOF_IN_SCALAR = "illegal EOF in scalar";
++inline const char* const CHAR_IN_SCALAR = "illegal character in scalar";
++inline const char* const UNEXPECTED_SCALAR = "unexpected scalar";
++inline const char* const UNEXPECTED_FLOW = "plain value cannot start with flow indicator character";
++inline const char* const TAB_IN_INDENTATION =
++    "illegal tab when looking for indentation";
++inline const char* const FLOW_END = "illegal flow end";
++inline const char* const BLOCK_ENTRY = "illegal block entry";
++inline const char* const MAP_KEY = "illegal map key";
++inline const char* const MAP_VALUE = "illegal map value";
++inline const char* const ALIAS_NOT_FOUND = "alias not found after *";
++inline const char* const ANCHOR_NOT_FOUND = "anchor not found after &";
++inline const char* const CHAR_IN_ALIAS =
++    "illegal character found while scanning alias";
++inline const char* const CHAR_IN_ANCHOR =
++    "illegal character found while scanning anchor";
++inline const char* const ZERO_INDENT_IN_BLOCK =
++    "cannot set zero indentation for a block scalar";
++inline const char* const CHAR_IN_BLOCK = "unexpected character in block scalar";
++inline const char* const AMBIGUOUS_ANCHOR =
++    "cannot assign the same alias to multiple nodes";
++inline const char* const UNKNOWN_ANCHOR = "the referenced anchor is not defined: ";
+ 
+-const char* const INVALID_NODE =
++inline const char* const INVALID_NODE =
+     "invalid node; this may result from using a map iterator as a sequence "
+     "iterator, or vice-versa";
+-const char* const INVALID_SCALAR = "invalid scalar";
+-const char* const KEY_NOT_FOUND = "key not found";
+-const char* const BAD_CONVERSION = "bad conversion";
+-const char* const BAD_DEREFERENCE = "bad dereference";
+-const char* const BAD_SUBSCRIPT = "operator[] call on a scalar";
+-const char* const BAD_PUSHBACK = "appending to a non-sequence";
+-const char* const BAD_INSERT = "inserting in a non-convertible-to-map";
++inline const char* const INVALID_SCALAR = "invalid scalar";
++inline const char* const KEY_NOT_FOUND = "key not found";
++inline const char* const BAD_CONVERSION = "bad conversion";
++inline const char* const BAD_DEREFERENCE = "bad dereference";
++inline const char* const BAD_SUBSCRIPT = "operator[] call on a scalar";
++inline const char* const BAD_PUSHBACK = "appending to a non-sequence";
++inline const char* const BAD_INSERT = "inserting in a non-convertible-to-map";
+ 
+-const char* const UNMATCHED_GROUP_TAG = "unmatched group tag";
+-const char* const UNEXPECTED_END_SEQ = "unexpected end sequence token";
+-const char* const UNEXPECTED_END_MAP = "unexpected end map token";
+-const char* const SINGLE_QUOTED_CHAR =
++inline const char* const UNMATCHED_GROUP_TAG = "unmatched group tag";
++inline const char* const UNEXPECTED_END_SEQ = "unexpected end sequence token";
++inline const char* const UNEXPECTED_END_MAP = "unexpected end map token";
++inline const char* const SINGLE_QUOTED_CHAR =
+     "invalid character in single-quoted string";
+-const char* const INVALID_ANCHOR = "invalid anchor";
+-const char* const INVALID_ALIAS = "invalid alias";
+-const char* const INVALID_TAG = "invalid tag";
+-const char* const BAD_FILE = "bad file";
++inline const char* const INVALID_ANCHOR = "invalid anchor";
++inline const char* const INVALID_ALIAS = "invalid alias";
++inline const char* const INVALID_TAG = "invalid tag";
++inline const char* const BAD_FILE = "bad file";
+ 
+ template <typename T>
+ inline const std::string KEY_NOT_FOUND_WITH_KEY(

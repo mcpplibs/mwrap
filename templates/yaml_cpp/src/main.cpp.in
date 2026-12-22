@@ -1,0 +1,8 @@
+import std;
+import mcpplibs.mwrap.yaml_cpp;
+
+int main() {
+    YAML::Node cfg = YAML::Load("name: mwrap\nports: [80, 443]\n");
+    std::println("{} -> {}", cfg["name"].as<std::string>(), cfg["ports"][1].as<int>());
+    return 0;
+}
