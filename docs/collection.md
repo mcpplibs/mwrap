@@ -17,7 +17,7 @@ A consumer depends on the collection at one version and turns on the libraries i
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.23.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 `import mcpplibs.mwrap;` is the umbrella: the module re-exports the module of every feature that is on
@@ -34,7 +34,7 @@ The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
 names are unchanged. No library is on by default, and a feature is never removed. A library's
 templates are `templates/<lib>` and `templates/<lib>-<name>`:
-`mcpp new app --template mcpplibs.mwrap@2026.12.22.1:zlib`.
+`mcpp new app --template mcpplibs.mwrap@2026.12.23.1:zlib`.
 
 ## Two kinds of library
 
@@ -88,8 +88,8 @@ them by the rule it has for a built-in library's sub-features (`cjson-utils`, `l
 - `tools/test_module.py <lib>` resolves a program with the feature and all its sub-features on. mcpp answers a sub-feature that forwards
   to a feature the package lacks with a warning and exit status 0, so the tool fails on that warning.
 - A release of the package that adds, renames or drops a feature is a pull request that moves the pin and the sub-features together.
-- Two libraries that need different releases of one dependency cannot be on together (grpc's c-ares and the `c_ares` feature's): the
-  package moves to the collection's release, and until then its README says so.
+- A package states a range, not an exact release, for a dependency it shares with the collection (grpc: c-ares, OpenSSL, zlib). Two
+  exact releases of one dependency do not resolve together, so the two libraries could not be on at once.
 
 ## How a library joins
 
@@ -210,7 +210,7 @@ version overrides the package at its root, and then answers for that combination
 
 ```toml
 [dependencies]
-"mcpplibs.mwrap"       = { version = "2026.12.22.1", features = ["openssl"] }
+"mcpplibs.mwrap"       = { version = "2026.12.23.1", features = ["openssl"] }
 mcpplibs.mwrap.openssl = { version = "4.1.1", override = true }
 ```
 

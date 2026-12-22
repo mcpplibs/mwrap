@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "2026.12.22.1"
+version     = "2026.12.23.1"
 description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -245,7 +245,7 @@ mcpplibs.mwrap.protobuf = { version = "35.1.1", reexport = true }
 
 [feature-deps.grpc]
 # reexport: `codegen` hands grpcgen and the plugin to the build.mcpp of whoever depends on the package.
-mcpplibs.mwrap.grpc = { version = "1.83.0.2", reexport = true }
+mcpplibs.mwrap.grpc = { version = "1.83.0.3", reexport = true }
 
 [feature-deps.boost]
 mcpplibs.mwrap.boost = "1.92.0"

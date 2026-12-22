@@ -534,7 +534,7 @@ homepage   = "https://github.com/grpc/grpc"
 category   = "rpc"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.grpc"
-version    = "1.83.0.2"
+version    = "1.83.0.3"
 upstream   = "1.83.0"
 repo       = "mcpplibs/grpc-m"
 
