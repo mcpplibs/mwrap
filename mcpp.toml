@@ -505,7 +505,7 @@ compat.flatbuffers = { version = "26.12.11", patches = ["modules/flatbuffers/pat
 compat.pcre2 = "10.44"
 
 [feature-deps.eigen]
-compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch", "modules/eigen/patches/0002-external-linkage-for-namespace-scope-functions.patch", "modules/eigen/patches/0003-enum-initializers-for-modules.patch", "modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch", "modules/eigen/patches/0005-intrinsics-with-cxx-linkage.patch"], patch_root = "eigen-5.0.1" }
+compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch", "modules/eigen/patches/0002-external-linkage-for-namespace-scope-functions.patch", "modules/eigen/patches/0003-enum-initializers-for-modules.patch", "modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch", "modules/eigen/patches/0005-intrinsics-with-cxx-linkage.patch", "modules/eigen/patches/0006-name-the-block-householder-call.patch"], patch_root = "eigen-5.0.1" }
 
 [feature-deps.hidapi]
 compat.hidapi = "0.16.0"

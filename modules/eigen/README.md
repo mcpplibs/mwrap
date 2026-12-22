@@ -30,7 +30,7 @@ int main() {
 - **Dense umbrella header.** Wraps `<Eigen/Dense>` (`Core`, `LU`, `Cholesky`, `QR`, `SVD`,
   `Geometry`, `Eigenvalues`). `Eigen::internal` is excluded from the module export audit.
   `Eigen/Sparse` and `unsupported/` are not wrapped in this feature.
-- **Module compatibility patches.** Five, applied to `compat.eigen` for this feature:
+- **Module compatibility patches.** Six, applied to `compat.eigen` for this feature:
   - [0001](patches/0001-inline-constants-and-helpers-for-modules.patch) makes 19 namespace-scope
     `const` flags and constants `inline constexpr` (`Dynamic`, `Infinity`, `RowMajorBit`, ...) and
     removes `static` from `numext::signbit` and `toRotationMatrix`, so they can be exported.
@@ -46,6 +46,9 @@ int main() {
   - [0005](patches/0005-intrinsics-with-cxx-linkage.patch) includes the intrinsic headers inside
     `extern "C"` on Windows only. Elsewhere that gave the intrinsics another language linkage than
     in other module units (glaze's), and GCC rejected a program importing both.
+  - [0006](patches/0006-name-the-block-householder-call.patch) names
+    `internal::apply_block_householder_on_the_left` at its call. Only argument-dependent lookup found
+    it, and cl.exe (Windows on ARM64) discards such a declaration from a module.
 - **Compat descriptors.** `compat.eigen` (and its optional `backend-openblas` target
   `compat.openblas`) were adopted from `mcpp-index` into `mcpp/index/owned.toml`.
 - **Every `#include` before the first `import`.** Including `<Eigen/Dense>` before

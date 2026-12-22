@@ -1,0 +1,32 @@
+diff --git a/Eigen/Householder b/Eigen/Householder
+index 5070e07..cf68fb2 100644
+--- a/Eigen/Householder
++++ b/Eigen/Householder
+@@ -22,8 +22,9 @@
+ 
+ // IWYU pragma: begin_exports
+ #include "src/Householder/Householder.h"
+-#include "src/Householder/HouseholderSequence.h"
++// BlockHouseholder.h first: HouseholderSequence.h names a function of it.
+ #include "src/Householder/BlockHouseholder.h"
++#include "src/Householder/HouseholderSequence.h"
+ // IWYU pragma: end_exports
+ 
+ #include "src/Core/util/ReenableStupidWarnings.h"
+diff --git a/Eigen/src/Householder/HouseholderSequence.h b/Eigen/src/Householder/HouseholderSequence.h
+index afe254d..b310cab 100644
+--- a/Eigen/src/Householder/HouseholderSequence.h
++++ b/Eigen/src/Householder/HouseholderSequence.h
+@@ -348,10 +348,10 @@ class HouseholderSequence : public EigenBase<HouseholderSequence<VectorsType, Co
+ 
+         if (inputIsIdentity) {
+           Block<Dest, Dynamic, Dynamic> sub_dst = dst.bottomRightCorner(dstRows, dstRows);
+-          apply_block_householder_on_the_left(sub_dst, sub_vecs, m_coeffs.segment(k, bs), !m_reverse);
++          internal::apply_block_householder_on_the_left(sub_dst, sub_vecs, m_coeffs.segment(k, bs), !m_reverse);
+         } else {
+           auto sub_dst = dst.bottomRows(dstRows);
+-          apply_block_householder_on_the_left(sub_dst, sub_vecs, m_coeffs.segment(k, bs), !m_reverse);
++          internal::apply_block_householder_on_the_left(sub_dst, sub_vecs, m_coeffs.segment(k, bs), !m_reverse);
+         }
+       }
+     } else {
