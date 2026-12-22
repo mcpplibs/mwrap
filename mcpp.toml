@@ -166,6 +166,7 @@ glad        = { sources = ["modules/glad/src/*.cppm"] }
 hnswlib     = { sources = ["modules/hnswlib/src/*.cppm"] }
 libyaml     = { sources = ["modules/libyaml/src/*.cppm"] }
 fast_float  = { sources = ["modules/fast_float/src/*.cppm"] }
+tinyobjloader = { sources = ["modules/tinyobjloader/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -431,6 +432,9 @@ compat.libyaml = "0.2.7"
 
 [feature-deps.fast_float]
 compat.fast_float = { version = "9.0.1", patches = ["modules/fast_float/patches/0001-inline-constants-for-modules.patch"], patch_root = "fast_float-9.0.1" }
+
+[feature-deps.tinyobjloader]
+compat.tinyobjloader = "2.0.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

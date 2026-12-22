@@ -1149,3 +1149,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "9.0.1"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "tinyobjloader"
+title                 = "tinyobjloader"
+summary               = "Tiny single-header C++ Wavefront .obj and .mtl loader"
+summary_zh            = "轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库"
+homepage              = "https://github.com/tinyobjloader/tinyobjloader"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2.0.1"
+associate-maintainers = ["simewei"]
