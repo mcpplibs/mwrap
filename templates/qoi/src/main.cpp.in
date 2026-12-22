@@ -1,0 +1,16 @@
+import std;
+import mcpplibs.mwrap.qoi;
+
+int main() {
+    using mcpplibs::mwrap::qoi::macros::QOI_SRGB;
+    const unsigned char px[4] = {255, 0, 128, 255};
+    qoi_desc d{1, 1, 4, QOI_SRGB};
+    int len = 0;
+    void* buf = qoi_encode(px, &d, &len);
+    if (!buf) {
+        return 1;
+    }
+    std::println("encoded {} bytes", len);
+    std::free(buf);
+    return 0;
+}
