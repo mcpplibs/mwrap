@@ -1,0 +1,3 @@
+[template]
+name        = "usearch"
+description = "Insert and search vectors with unum::usearch::index_dense_t"

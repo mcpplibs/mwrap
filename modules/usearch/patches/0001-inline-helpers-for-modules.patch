@@ -1,0 +1,59 @@
+diff -ruN a/include/usearch/index.hpp b/include/usearch/index.hpp
+--- a/include/usearch/index.hpp	2026-10-25 09:00:20
++++ b/include/usearch/index.hpp	2026-12-22 18:12:09
+@@ -97,6 +97,7 @@
+ #include <iterator>  // `std::reverse_iterator`
+ #include <mutex>     // `std::unique_lock` - replacement candidate
+ #include <random>    // `std::uniform_real_distribution`
++#include <exception> // `std::uncaught_exceptions`
+ #include <stdexcept> // `std::runtime_exception`
+ #include <thread>    // `std::thread`
+ #include <utility>   // `std::pair`
+@@ -160,7 +161,7 @@
+ extern "C" {
+ /// @brief  Helper function to simplify debugging - trace just one symbol - `usearch_raise_runtime_error`.
+ ///         Assuming the `extern C` block, the name won't be mangled.
+-inline static void usearch_raise_runtime_error(char const* message) {
++inline void usearch_raise_runtime_error(char const* message) {
+     // On Windows we compile with `/EHc` flag, which specifies that functions
+     // with C linkage do not throw C++ exceptions.
+ #if !defined(__cpp_exceptions) || defined(USEARCH_DEFINED_WINDOWS)
+@@ -1678,7 +1679,7 @@
+  *          handed to @ref index_dense_gt::try_reserve.
+  */
+ struct unreserved_t {};
+-constexpr unreserved_t unreserved{};
++inline constexpr unreserved_t unreserved{};
+ 
+ /**
+  *  @brief  Growth settings for the index container.
+@@ -1873,7 +1874,7 @@
+  *  @brief  Checks if the provided object has a dummy type, emulating an interface,
+  *          but performing no real computation.
+  */
+-template <typename object_at> static constexpr bool is_dummy() {
++template <typename object_at> inline constexpr bool is_dummy() {
+     using object_t = typename std::remove_all_extents<object_at>::type;
+     return std::is_same<typename std::decay<object_t>::type, dummy_predicate_t>::value || //
+            std::is_same<typename std::decay<object_t>::type, dummy_callback_t>::value ||  //
+@@ -4932,7 +4933,7 @@
+     typename executor_at = dummy_executor_t,               //
+     typename progress_at = dummy_progress_t                //
+     >
+-static join_result_t join(               //
++inline join_result_t join(               //
+     men_at const& men,                   //
+     women_at const& women,               //
+     men_values_at const& men_values,     //
+diff -ruN a/include/usearch/index_dense.hpp b/include/usearch/index_dense.hpp
+--- a/include/usearch/index_dense.hpp	2026-10-25 09:00:20
++++ b/include/usearch/index_dense.hpp	2026-12-22 18:09:38
+@@ -2448,7 +2448,7 @@
+     typename executor_at = dummy_executor_t,               //
+     typename progress_at = dummy_progress_t                //
+     >
+-static join_result_t join(                                    //
++inline join_result_t join(                                    //
+     index_dense_gt<men_key_at, men_slot_at> const& men,       //
+     index_dense_gt<women_key_at, women_slot_at> const& women, //
+ 

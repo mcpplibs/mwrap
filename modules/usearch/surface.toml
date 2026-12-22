@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check usearch).
+lang       = "c++"
+std        = "c++23"
+headers    = ["USearch-2.26.6/include/usearch/index_dense.hpp"]
+include    = ["USearch-2.26.6/include"]
+prefixes   = ["USEARCH_"]
+namespaces = ["unum::usearch"]

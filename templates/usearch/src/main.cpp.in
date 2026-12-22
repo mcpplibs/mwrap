@@ -1,0 +1,20 @@
+import std;
+import mcpplibs.mwrap.usearch;
+
+int main() {
+    using namespace unum::usearch;
+    auto metric = metric_punned_t::builtin(3, metric_kind_t::l2sq_k, scalar_kind_t::f32_k);
+    auto made = index_dense_t::make(metric);
+    if (!made) {
+        return 1;
+    }
+    auto& index = made.index;
+    index.reserve(4);
+    float v0[3] = {0.0f, 0.0f, 0.0f};
+    float v1[3] = {1.0f, 2.0f, 2.0f};
+    index.add(42, v0);
+    index.add(99, v1);
+    auto res = index.search(v1, 1);
+    std::println("usearch nearest key={}", static_cast<std::uint64_t>(res[0].member.key));
+    return 0;
+}
