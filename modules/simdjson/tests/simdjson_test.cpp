@@ -34,6 +34,26 @@ UTest ondemand_parse{"ondemand parser reads fields", tag{"api"}, [] {
     expect(eq(sum, std::int64_t{6}));
 }};
 
+// The On-Demand number parser is in the header, so an importer compiles it: GCC 16 once left its
+// floating-point slow path undefined at link time (patches/0004).
+UTest ondemand_floating_point{"ondemand reads floating-point numbers", tag{"api"}, [] {
+    auto json = simdjson::padded_string{std::string_view{R"({"d":1.5e3,"s":"2.5"})"}};
+    simdjson::ondemand::parser parser;
+    simdjson::ondemand::document doc;
+    expect(fatal(eq(parser.iterate(json).get(doc), simdjson::SUCCESS)));
+
+    double d = 0;
+    expect(fatal(eq(doc["d"].get_double().get(d), simdjson::SUCCESS)));
+    expect(eq(d, 1500.0));
+    float f = 0;
+    expect(fatal(eq(doc["d"].get_float().get(f), simdjson::SUCCESS)));
+    expect(eq(f, 1500.0f));
+    expect(fatal(eq(doc["s"].get_double_in_string().get(d), simdjson::SUCCESS)));
+    expect(eq(d, 2.5));
+    expect(fatal(eq(doc["s"].get_float_in_string().get(f), simdjson::SUCCESS)));
+    expect(eq(f, 2.5f));
+}};
+
 UTest dom_parse_minify_and_errors{"DOM parse, minify, UTF-8 validation and error handling", tag{"api"}, [] {
     constexpr std::string_view raw = R"(  { "a" : 42 , "b" : "hello" }  )";
     simdjson::dom::parser parser;

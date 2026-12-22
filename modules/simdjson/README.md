@@ -38,7 +38,7 @@ int main() {
 - **Builtin aliases.** `simdjson::builtin`, `simdjson::ondemand` and `simdjson::builder` are exported alongside the
   active `simdjson::SIMDJSON_BUILTIN_IMPLEMENTATION` declarations so `simdjson::ondemand::parser` and
   `simdjson::builder::string_builder` work with pure `import` on every architecture.
-- **Three patches** on the feature's dependency edge:
+- **Four patches** on the feature's dependency edge:
   [patches/0001-named-detail-for-modules.patch](patches/0001-named-detail-for-modules.patch) gives the unnamed
   namespaces wrapping `backslash_and_quote` and `ignoring_visitor` inline names (`mwrap_stringparsing_detail`,
   `mwrap_ondemand_detail`) so GCC 16 accepts `visit_string`, `unescape` and `parser::visit` in the global fragment
@@ -47,15 +47,22 @@ int main() {
   conflicting imported declaration in header-mix TUs;
   [patches/0003-inline-integer-string-finisher.patch](patches/0003-inline-integer-string-finisher.patch) makes
   `integer_string_finisher` `inline const` inside `inline namespace mwrap_numberparsing_detail` (9 backends) so GCC 16
-  does not emit duplicate anonymous-namespace symbols in header-mix TUs. Lookup and ABI are unchanged.
+  does not emit duplicate anonymous-namespace symbols in header-mix TUs;
+  [patches/0004-inline-parse-float-fallback.patch](patches/0004-inline-parse-float-fallback.patch) does the same for
+  `parse_float_fallback`, without which a pure-import program that reads a floating-point number on demand does not
+  link on GCC 16. Lookup and ABI are unchanged.
+- **On GCC, prefer `import` alone for On-Demand parsing.** A translation unit that also includes `<simdjson.h>` works
+  for what [the header-mix test](tests/header_mix_test.cpp) does (DOM), but On-Demand number parsing in such a unit is
+  still refused by GCC 16 ("symbol ... is already defined"): other internal-linkage helpers of the headers, which
+  these patches do not rename, are emitted twice.
 - **Platform-guarded exports.** `simdjson::padded_memory_map` is guarded by `SIMDJSON_HAS_PADDED_MEMORY_MAP` (POSIX
   only) and `simdjson::dom::stage1_worker` is guarded by `SIMDJSON_THREADS_ENABLED` (upstream `#undef`s it on Apple
   debug builds without `__OPTIMIZE__`).
 - **Compiler/arch macros are skipped.** Warning-suppression, platform detection and internal dispatch macros are listed
   in `[skip]` in [surface.toml](surface.toml) (matching the Linux x86_64 CI audit target).
 - **Every `#include` before the first `import`.** Including `<simdjson.h>` alongside the module names the same
-  entities ([the header-mix test](tests/header_mix_test.cpp)).
+  entities ([the header-mix test](tests/header_mix_test.cpp); see the GCC limit above).
 
-Tests: [tests/](tests) (`python3 tools/test_module.py simdjson`): On-Demand parsing, DOM parsing and error codes,
+Tests: [tests/](tests) (`python3 tools/test_module.py simdjson`): On-Demand parsing (floating-point numbers included), DOM parsing and error codes,
 `padded_string` / `minify` / `validate_utf8`, `SIMDJSON_TRY` (headerless), macros, and header mix.
 Export audit: [surface.toml](surface.toml). Template: [templates/simdjson](../../templates/simdjson).

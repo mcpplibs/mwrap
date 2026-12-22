@@ -1,0 +1,251 @@
+simdjson 5.3.0: declare the two `numberparsing::parse_float_fallback` overloads `inline` and name the
+unnamed namespaces around them `mwrap_numberparsing_detail`, as 0003 does for the block with
+`integer_string_finisher` (all nine backends). GCC 16 does not carry the `static` functions through a
+module: a program that only imports `mcpplibs.mwrap.simdjson` and reads a floating-point number on
+demand did not link ("undefined reference to `...parse_float_fallback'").
+
+--- a/singleheader/simdjson.h
++++ b/singleheader/simdjson.h
+@@ -18891,7 +18891,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -19393,7 +19393,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -19411,7 +19411,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -21566,7 +21566,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -22068,7 +22068,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -22086,7 +22086,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -24734,7 +24734,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -25236,7 +25236,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -25254,7 +25254,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -27883,7 +27883,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -28385,7 +28385,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -28403,7 +28403,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -31153,7 +31153,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -31655,7 +31655,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -31673,7 +31673,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -34760,7 +34760,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -35262,7 +35262,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -35280,7 +35280,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -37859,7 +37859,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -38361,7 +38361,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -38379,7 +38379,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -40928,7 +40928,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -41430,7 +41430,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -41448,7 +41448,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
+@@ -44031,7 +44031,7 @@
+ #define BIGINT_NUMBER(SRC) (BIGINT_ERROR)
+ #endif
+ 
+-namespace {
++inline namespace mwrap_numberparsing_detail {
+ 
+ // Convert a mantissa, an exponent and a sign bit into an ieee64 double.
+ // The real_exponent needs to be in [0, 2046] (technically real_exponent = 2047 would be acceptable).
+@@ -44533,7 +44533,7 @@
+ // It will return an error (false) if the parsed number is infinite.
+ // The string parsing itself always succeeds. We know that there is at least
+ // one digit.
+-static bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
++inline bool parse_float_fallback(const uint8_t *ptr, double *outDouble) {
+   *outDouble = simdjson::internal::from_chars(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values.
+ 
+@@ -44551,7 +44551,7 @@
+ // Same as parse_float_fallback, but for binary32 (float) values. Going through
+ // the binary64 fallback and then rounding to binary32 would be subject to
+ // double rounding, so we run the fallback algorithm directly on binary32.
+-static bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
++inline bool parse_float_fallback(const uint8_t *ptr, float *outFloat) {
+   *outFloat = simdjson::internal::from_chars_float(reinterpret_cast<const char *>(ptr));
+   // We do not accept infinite values. See the binary64 version above for why we
+   // do not use std::isfinite.
