@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check libusb).
+headers  = ["libusb-1.0.30/libusb/libusb.h"]
+include  = ["libusb-1.0.30/libusb"]
+prefixes = ["LIBUSB_", "libusb_"]
+# Made external-linkage in C++ by patches/0001-inline-helpers-for-modules.patch (static inline -> inline).
+extra    = ["libusb_cpu_to_le16"]
+
+[skip]
+LIBUSB_DEPRECATED_FOR = "compiler deprecation attribute macro"
+LIBUSB_PACKED         = "compiler struct packing attribute macro"

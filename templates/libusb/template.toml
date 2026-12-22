@@ -1,0 +1,4 @@
+id          = "quickstart"
+title       = "libusb quickstart"
+description = "Print the libusb library version."
+features    = ["libusb"]

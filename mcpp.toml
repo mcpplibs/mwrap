@@ -182,6 +182,7 @@ pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
 eigen       = { sources = ["modules/eigen/src/*.cppm"] }
 hidapi      = { sources = ["modules/hidapi/src/*.cppm"] }
 leveldb     = { sources = ["modules/leveldb/src/*.cppm"] }
+libusb      = { sources = ["modules/libusb/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -495,6 +496,9 @@ compat.hidapi = "0.16.0"
 
 [feature-deps.leveldb]
 compat.leveldb = { version = "1.23", patches = ["modules/leveldb/patches/0001-module-fixes.patch"], patch_root = "leveldb-1.23" }
+
+[feature-deps.libusb]
+compat.libusb = { version = "1.0.30", patches = ["modules/libusb/patches/0001-inline-helpers-for-modules.patch"], patch_root = "libusb-1.0.30" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -1325,3 +1325,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "1.23"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libusb"
+title                 = "libusb"
+summary               = "Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later)"
+summary_zh            = "跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖）"
+homepage              = "https://github.com/libusb/libusb"
+category              = "base"
+kind                  = "builtin"
+upstream              = "1.0.30"
+associate-maintainers = ["simewei"]
