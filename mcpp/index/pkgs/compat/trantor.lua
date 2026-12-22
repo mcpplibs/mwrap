@@ -17,7 +17,10 @@ package = {
     xpm = {
         linux = {
             ["1.5.29"] = {
-                url = "https://github.com/an-tao/trantor/archive/refs/tags/v1.5.29.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/an-tao/trantor/archive/refs/tags/v1.5.29.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/trantor/releases/download/1.5.29/trantor-1.5.29.tar.gz",
+                },
                 sha256 = "0e6b9cc32720cbca61ac2e04d4d9b8e1afac3f4007b5978a91461d3eb21d653b",
             },
         },

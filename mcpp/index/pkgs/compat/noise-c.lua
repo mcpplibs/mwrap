@@ -85,6 +85,6 @@ package = {
         -- <alloca.h>, and the byte order of ghash and BLAKE2s. Clang and MSVC define only _WIN32.
         windows = { cflags = { "-DWIN32=1" } },
         targets = { ["noise-c"] = { kind = "lib" } },
-        deps = { ["compat.libsodium"] = "1.0.22" },
+        deps = { ["compat.libsodium"] = "^1.0.22" },
     },
 }

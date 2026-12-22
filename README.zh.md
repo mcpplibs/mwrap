@@ -166,7 +166,7 @@ flowchart LR
 | libpng | `libpng` | 读写 PNG 图像 | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | Lua | `lua` | 可嵌入的 Lua 语言 | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
-| zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
+| zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
 <summary>3D 图形与 GPU · 4</summary>
@@ -215,7 +215,7 @@ flowchart LR
 | libarchive | `libarchive` | 读写 tar、zip、7z 等归档格式 | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
 | LZ4 | `lz4` | 极快的压缩，块格式与帧格式 | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
 | XZ Utils (liblzma) | `xz` | LZMA2 压缩（.xz、.lzma） | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |
-| zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
+| zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 | Zstandard | `zstd` | 高压缩比的快速压缩 | [`import mcpplibs.mwrap.zstd;`](modules/zstd/src/zstd.cppm) | [1.5.7](https://github.com/facebook/zstd) |
 
 </details>
@@ -237,7 +237,7 @@ flowchart LR
 | libsodium | `libsodium` | 现代、易用的密码学库：Ed25519、X25519、ChaCha20-Poly1305 与 AEGIS、BLAKE2b、Argon2、ML-KEM-768 | [`import mcpplibs.mwrap.libsodium;`](modules/libsodium/src/libsodium.cppm) | [1.0.22](https://libsodium.org) |
 | Mbed TLS | `mbedtls` | 面向嵌入式的轻量 TLS 与密码学 | [`import mcpplibs.mwrap.mbedtls;`](modules/mbedtls/src/mbedtls.cppm) | [3.6.8](https://github.com/Mbed-TLS/mbedtls) |
 | Noise-C | `noise_c` | Noise 协议框架的 C 实现：握手（XX、IK 等）与加密通道，基于 libsodium | [`import mcpplibs.mwrap.noise_c;`](modules/noise_c/src/noise_c.cppm) | [2023.12.06](https://github.com/rweather/noise-c) |
-| OpenSSL | [`openssl`](modules/openssl/README.md) | TLS 与通用密码学 | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
+| OpenSSL | [`openssl`](modules/openssl/README.md) | TLS 与通用密码学 | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.10](https://github.com/openssl/openssl) |
 | xxHash | `xxhash` | 极快的非加密哈希 | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
 
 </details>

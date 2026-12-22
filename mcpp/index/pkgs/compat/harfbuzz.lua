@@ -147,7 +147,7 @@ package = {
             ["no-aat-vertical"] = {},
         },
         targets      = { ["harfbuzz"] = { kind = "lib" } },
-        deps         = { ["compat.freetype"] = "2.13.3" },
+        deps         = { ["compat.freetype"] = "^2.13.3" },
         linux = {
             ldflags = { "-lm" },
         },

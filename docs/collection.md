@@ -200,6 +200,25 @@ and the catalog's `version`, which `tools/check_repo.py` holds equal) and ships 
 A feature of a standalone library is resolved by CI on each platform (`tools/test_module.py <lib>`), built and run
 when the library keeps a test project here (slint, llamacpp); the repository's own CI is what tests the library.
 
+### Which upstream version a program gets
+
+`import` names no version. The dependency graph chooses one, a program holds one copy of each library, and a version of
+the collection fixes the choice with its pins. Where an upstream keeps a long-term-support line, the collection pins the
+newest release of that line: OpenSSL is 3.5.x (LTS, supported until April 2030), not 4.x. A program that needs another
+version overrides the package at its root, and then answers for that combination, which the collection does not test
+(the collection's key is quoted so that TOML accepts both lines):
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"       = { version = "2026.12.22.1", features = ["openssl"] }
+mcpplibs.mwrap.openssl = { version = "4.1.1", override = true }
+```
+
+Exact versions belong to `[feature-deps]` alone. A package's own dependency on something shared (`compat.zlib` under
+`compat.libpng`, `compat.openssl` under gRPC) is a range: `^1.3.2`, or `~3.5.9` to stay inside an LTS line. mcpp takes
+two exact versions of one package as irreconcilable, and a descriptor is read by every release of the collection, so an
+exact version written there breaks the releases that pin another.
+
 ### An upstream with no tag
 
 An upstream with no tag or release is pinned to a commit archive at the upstream's own address, and versioned by the commit's date,

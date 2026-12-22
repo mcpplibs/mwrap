@@ -150,6 +150,22 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 独立库的 feature 由 CI 在每个平台上解析（`tools/test_module.py <lib>`）；在这里保留测试工程的库（slint、llamacpp）还会构建并运行；
 库本身由它自己仓库的 CI 测试。
 
+### 程序拿到的是哪个上游版本
+
+`import` 不写版本号。版本由依赖图决定，一个程序里每个库只有一份，集合的某个版本用它钉住的版本把选择固定下来。
+上游有长期支持（LTS）线的，集合钉住这条线上最新的发布：OpenSSL 是 3.5.x（LTS，支持到 2030 年 4 月），不是 4.x。
+需要其他版本的程序在根上覆盖这个包，此后这一组合由它自己负责，集合不测试（集合的键要加引号，两行才能同时被 TOML 接受）：
+
+```toml
+[dependencies]
+"mcpplibs.mwrap"       = { version = "2026.12.22.1", features = ["openssl"] }
+mcpplibs.mwrap.openssl = { version = "4.1.1", override = true }
+```
+
+精确版本只写在 `[feature-deps]` 里。包对共享库的依赖（`compat.libpng` 依赖的 `compat.zlib`，gRPC 依赖的 `compat.openssl`）
+写范围：`^1.3.2`，需要留在 LTS 线上时写 `~3.5.9`。mcpp 认为同一个包的两个不同精确版本无法调和，而描述符被集合的每个发布版本读取，
+所以在那里写精确版本，会让钉着其他版本的发布版本解析失败。
+
 ### 没有 tag 的上游
 
 没有 tag 或 release 的上游，固定到上游自己地址上的提交归档，版本取该提交的日期 `YYYY.M.D`（同一天的第二个提交写 `YYYY.M.D.N`）。

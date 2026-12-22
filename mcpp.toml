@@ -224,7 +224,7 @@ mcpplibs.mwrap.slint = { version = "1.19.0.3", reexport = true }
 mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git", tag = "mwrap-b10069.2" }
 
 [feature-deps.openssl]
-mcpplibs.mwrap.openssl = "3.5.9"
+mcpplibs.mwrap.openssl = "3.5.10"
 
 [feature-deps.libjpeg_turbo]
 mcpplibs.mwrap.libjpeg_turbo = "3.2.1"
@@ -260,7 +260,7 @@ mcpplibs.mwrap.sdl3 = "3.4.18.1"
 mcpplibs.mwrap.onnxruntime = "1.25.1.1"
 
 [feature-deps.zlib]
-compat.zlib = "1.3.2"
+compat.zlib = "1.4"
 
 [feature-deps.zstd]
 compat.zstd = "1.5.7"
