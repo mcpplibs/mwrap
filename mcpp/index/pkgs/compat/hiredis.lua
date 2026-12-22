@@ -40,8 +40,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.0"] = {
-                url    = "https://github.com/redis/hiredis/archive/refs/tags/v1.2.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/redis/hiredis/archive/refs/tags/v1.2.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hiredis/releases/download/1.2.0/hiredis-1.2.0.tar.gz",
+                },
                 sha256 = "82ad632d31ee05da13b537c124f819eb88e18851d9cb0c30ae0552084811588c",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
             ["1.5.0"] = {
                 url = {
@@ -53,8 +58,13 @@ package = {
                 revision = 1,
             },
             ["1.5.1"] = {
-                url    = "https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hiredis/releases/download/1.5.1/hiredis-1.5.1.tar.gz",
+                },
                 sha256 = "f5ec19151c0f4f15ca018c22b17b6f6739a672a4fc0c085b692aef69a154ebef",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },
