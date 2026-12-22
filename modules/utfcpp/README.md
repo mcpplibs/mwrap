@@ -28,11 +28,15 @@ int main() {
 
 ## What to know
 
-- **One patch** ([patches/0001-inline-constants-for-modules.patch](patches/0001-inline-constants-for-modules.patch),
-  on the feature's dependency edge): marks `utf8::bom` and the seven `utf8::internal::*` Unicode constants
+- **Two patches** on the feature's dependency edge. The first
+  ([patches/0001-inline-constants-for-modules.patch](patches/0001-inline-constants-for-modules.patch)) marks `utf8::bom` and the seven `utf8::internal::*` Unicode constants
   `inline const`. Non-`inline` `const` variables at namespace scope have internal linkage, so `utf8::bom` could not
   be exported by `using` and `utf8::starts_with_bom` would expose a TU-local entity on GCC 16. Types and values are
   unchanged.
+  The second ([patches/0002-order-iterators-by-difference.patch](patches/0002-order-iterators-by-difference.patch))
+  writes the iterator ordering tests with differences (`end - start > 0` for `start < end`, the same for the
+  random-access iterators `<` needs). Without it GCC 16 refuses ("mangling of ... `operator<=>` conflicts") a
+  program that uses `import std` and decodes into a `std::vector`.
 - **Internal namespace excluded.** `utf8::internal` is not exported.
 - **Every `#include` before the first `import`.** Including `<utf8.h>` alongside the module names the same entities
   ([the header-mix test](tests/header_mix_test.cpp)).
