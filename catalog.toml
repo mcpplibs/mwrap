@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "usearch"
+title                 = "USearch"
+summary               = "Header-only C++ HNSW approximate nearest-neighbor vector search engine"
+summary_zh            = "纯头文件 C++ HNSW 近似最近邻向量检索库（支持 L2 / 余弦等度量）"
+homepage              = "https://github.com/unum-cloud/USearch"
+category              = "vector"
+kind                  = "builtin"
+upstream              = "2.26.6"
+associate-maintainers = ["simewei"]

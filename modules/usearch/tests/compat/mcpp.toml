@@ -1,0 +1,16 @@
+# compat.usearch by itself, through its headers.
+[package]
+name    = "usearch-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.usearch = { version = "2.26.6", patches = ["../../patches/0001-inline-helpers-for-modules.patch"], patch_root = "USearch-2.26.6" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
