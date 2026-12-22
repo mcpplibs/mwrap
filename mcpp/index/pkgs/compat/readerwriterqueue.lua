@@ -7,7 +7,7 @@ package = {
     namespace   = "compat",
     name        = "readerwriterqueue",
     description = "Fast single-producer, single-consumer lock-free queue for C++ (header-only)",
-    licenses    = { "BSD-2-Clause" },
+    licenses    = { "BSD-2-Clause", "Zlib" },   -- Zlib: the semaphore in atomicops.h
     repo        = "https://github.com/cameron314/readerwriterqueue",
     type        = "package",
 

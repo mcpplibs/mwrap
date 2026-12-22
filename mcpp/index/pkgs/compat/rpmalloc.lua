@@ -29,10 +29,20 @@ package = {
         license_files = { "*/LICENSE" },
         include_dirs  = { "*/rpmalloc" },
         sources       = { "*/rpmalloc/rpmalloc.c" },
+        -- Upstream defaults ENABLE_OVERRIDE to 1, which replaces the process's malloc, free, new and delete: a
+        -- program that turns this library on calls rpmalloc by name.
+        cflags        = { "-DENABLE_OVERRIDE=0" },
         targets       = { rpmalloc = { kind = "lib" } },
         deps          = {},
         linux = {
-            ldflags = { "-lpthread" },
+            cflags = { "-D_GNU_SOURCE" },
+        },
+        -- Not in the linux block: an Android row reads it and bionic has no libpthread.
+        target_cfg = {
+            ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } },
+        },
+        windows = {
+            runtime = { libraries = { "advapi32" } },
         },
         macosx = {
             ldflags = { "-lpthread" },

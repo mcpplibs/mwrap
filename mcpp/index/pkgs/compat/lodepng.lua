@@ -13,8 +13,8 @@ package = {
 
     xpm = {
         linux = {
-            ["0.0.0-95678a9"] = {
-                url    = "https://github.com/lvandeve/lodepng/archive/95678a9.tar.gz",
+            ["2026.12.9"] = {
+                url    = "https://github.com/lvandeve/lodepng/archive/95678a980e3f3d5633fa4a58a8d3e7b3854d64ee.tar.gz",
                 sha256 = "3a02f2598876d9e668f3db08dd053eb7f98a1811d72fb9aac39537079d423d33",
             },
         },

@@ -26,7 +26,7 @@ package = {
         language      = "c++23",
         import_std    = false,
         c_standard    = "c11",
-        license_files = { "*/COPYING" },
+        license_files = { "*/COPYING", "*/LICENSES/BSD-3-Clause" },
         include_dirs  = { "*" },
         sources       = {
             "*/kiss_fft.c",

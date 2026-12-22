@@ -36,14 +36,18 @@ package = {
         targets       = { lmdb = { kind = "lib" } },
         deps          = {},
         linux = {
-            ldflags = { "-lpthread", "-ldl" },
+            ldflags = { "-ldl" },
+        },
+        -- Not in the linux block: an Android row reads it and bionic has no libpthread.
+        target_cfg = {
+            ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } },
         },
         macosx = {
             ldflags = { "-lpthread" },
         },
         windows = {
             cflags  = { "-D_CRT_SECURE_NO_WARNINGS" },
-            ldflags = { "-ladvapi32" },
+            runtime = { libraries = { "advapi32" } },
         },
     },
 }

@@ -1,10 +1,10 @@
 # Where modules/qoi comes from. tools/check_repo.py checks the documents below.
 name     = "QOI"
-version  = "0.0.0-ffb2d2c"
+version  = "2026.9.27"
 license  = "MIT"
 source   = "https://github.com/phoboslab/qoi/archive/ffb2d2c.tar.gz"
 sha256   = "3f1b2df41d4fecdc25a18c2f6a2add3182601a2182245d67da6aeb575e3a7724"
-provider = "compat.qoi@0.0.0-ffb2d2c"
+provider = "compat.qoi@2026.9.27"
 
 [[document]]
 path   = "qoi/LICENSE"

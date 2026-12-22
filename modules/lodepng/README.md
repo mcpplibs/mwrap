@@ -1,6 +1,6 @@
 # lodepng
 
-[LodePNG](https://github.com/lvandeve/lodepng) (`0.0.0-95678a9`, 2026-12-09), built in: zero-dependency PNG image
+[LodePNG](https://github.com/lvandeve/lodepng) (`2026.12.9`, 2026-12-09), built in: zero-dependency PNG image
 encoder and decoder with both C and C++ (`namespace lodepng`) APIs (Zlib). Upstream record:
 [upstreams/lodepng](../../upstreams/lodepng/upstream.toml).
 

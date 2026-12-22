@@ -13,8 +13,8 @@ package = {
 
     xpm = {
         linux = {
-            ["0.0.0-ffb2d2c"] = {
-                url    = "https://github.com/phoboslab/qoi/archive/ffb2d2c.tar.gz",
+            ["2026.9.27"] = {
+                url    = "https://github.com/phoboslab/qoi/archive/ffb2d2cb74a1de60819b21b939f7209aa53e91c1.tar.gz",
                 sha256 = "3f1b2df41d4fecdc25a18c2f6a2add3182601a2182245d67da6aeb575e3a7724",
             },
         },

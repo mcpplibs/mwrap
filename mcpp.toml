@@ -471,10 +471,10 @@ compat.libspng = { version = "0.7.4", patches = ["modules/libspng/patches/0001-s
 compat.readerwriterqueue = "1.0.7"
 
 [feature-deps.qoi]
-compat.qoi = "0.0.0-ffb2d2c"
+compat.qoi = "2026.9.27"
 
 [feature-deps.lodepng]
-compat.lodepng = "0.0.0-95678a9"
+compat.lodepng = "2026.12.9"
 
 [feature-deps.rpmalloc]
 compat.rpmalloc = "2.0.1"

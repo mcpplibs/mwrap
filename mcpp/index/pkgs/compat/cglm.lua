@@ -27,7 +27,7 @@ package = {
         import_std    = false,
         c_standard    = "c11",
         license_files = { "*/LICENSE" },
-        include_dirs  = { "mcpp_generated/include", "*/include", "*/include/cglm" },
+        include_dirs  = { "mcpp_generated/include", "*/include" },
         generated_files = {
             ["mcpp_generated/include/cglm/call.h"] = [==[
 #pragma once
@@ -43,7 +43,13 @@ package = {
 #  include <stdalign.h>
 #  include <stdio.h>
 #endif
-#include <call.h>
+// The upstream header by its path: cglm/ itself is not an include directory, where io.h or types.h would
+// shadow a system header.
+#if __has_include("../../../cglm-0.9.7/include/cglm/call.h")
+#include "../../../cglm-0.9.7/include/cglm/call.h"
+#else
+#include "../../../include/cglm/call.h"
+#endif
 ]==],
         },
         sources       = { "*/src/*.c", "*/src/clipspace/*.c" },

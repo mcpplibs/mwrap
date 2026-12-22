@@ -1,6 +1,6 @@
 # qoi
 
-[QOI](https://github.com/phoboslab/qoi) (`0.0.0-ffb2d2c`, 2026-09-27), built in: Quite OK Image Format lossless
+[QOI](https://github.com/phoboslab/qoi) (`2026.9.27`, 2026-09-27), built in: Quite OK Image Format lossless
 RGB/RGBA image encoder and decoder (MIT). Upstream record: [upstreams/qoi](../../upstreams/qoi/upstream.toml).
 
 | Feature | Modules |

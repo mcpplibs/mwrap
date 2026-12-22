@@ -1224,7 +1224,7 @@ summary_zh            = "QOI 无损图像编解码单头文件 C 库（快速、
 homepage              = "https://github.com/phoboslab/qoi"
 category              = "image"
 kind                  = "builtin"
-upstream              = "0.0.0-ffb2d2c"
+upstream              = "2026.9.27"
 associate-maintainers = ["simewei"]
 
 [[library]]
@@ -1235,7 +1235,7 @@ summary_zh            = "零依赖 PNG 图像编解码库（同时提供 C 与 C
 homepage              = "https://github.com/lvandeve/lodepng"
 category              = "image"
 kind                  = "builtin"
-upstream              = "0.0.0-95678a9"
+upstream              = "2026.12.9"
 associate-maintainers = ["simewei"]
 
 [[library]]
