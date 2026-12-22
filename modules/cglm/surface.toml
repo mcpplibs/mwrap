@@ -1,0 +1,25 @@
+# The export audit (tools/surface.py check cglm).
+lang     = "c"
+std      = "c11"
+headers  = ["cglm-0.9.7/include/cglm/call.h", "cglm-0.9.7/include/cglm/version.h"]
+include  = ["cglm-0.9.7/include"]
+defines  = ["CGLM_STATIC"]
+prefixes = ["glmc_", "CGLM_", "GLM_"]
+extra    = ["vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "mat2", "mat2x3", "mat2x4", "mat3", "mat3x2", "mat3x4", "mat4", "mat4x2", "mat4x3", "versor"]
+
+[skip]
+CGLM_ALIGN                        = "compiler alignment attribute macro"
+CGLM_ALIGN_IF                     = "compiler alignment attribute macro"
+CGLM_ALIGN_MAT                    = "compiler alignment attribute macro"
+CGLM_ASSUME_ALIGNED               = "compiler builtin hint macro"
+CGLM_CASTPTR_ASSUME_ALIGNED       = "compiler builtin cast hint macro"
+CGLM_EXPORT                       = "symbol visibility attribute macro"
+CGLM_HAVE_BUILTIN_ASSUME_ALIGNED  = "internal compiler feature-detection macro"
+CGLM_INLINE                       = "internal inline qualifier macro"
+CGLM_LIKELY                       = "branch prediction hint macro"
+CGLM_MACRO_CONCAT                 = "internal token-pasting helper macro"
+CGLM_MACRO_CONCAT_HELPER          = "internal token-pasting helper macro"
+CGLM_STRUCTAPI                    = "internal token-pasting struct API naming macro"
+CGLM_STRUCT_API_NS                = "internal struct API namespace prefix macro"
+CGLM_STRUCT_API_NS_SEPERATOR      = "internal struct API separator macro"
+CGLM_UNLIKELY                     = "branch prediction hint macro"

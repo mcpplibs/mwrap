@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-73 libraries in 21 categories: 60 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+74 libraries in 21 categories: 61 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -179,10 +179,11 @@ flowchart LR
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D graphics and GPU · 1</summary>
+<summary>3D graphics and GPU · 2</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| cglm | `cglm` | OpenGL Mathematics (glm) for C via the compiled glmc_* call ABI | [`import mcpplibs.mwrap.cglm;`](modules/cglm/src/cglm.cppm) | [0.9.7](https://github.com/recp/cglm) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 
 </details>

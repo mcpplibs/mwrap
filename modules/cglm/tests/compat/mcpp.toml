@@ -1,0 +1,16 @@
+# compat.cglm by itself, through its headers.
+[package]
+name    = "cglm-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.cglm = "0.9.7"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

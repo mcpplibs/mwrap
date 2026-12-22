@@ -1,0 +1,61 @@
+-- SPDX-License-Identifier: CC0-1.0
+-- Maintained in mcpplibs/mwrap (mcpp/index) and mirrored into mcpp-index at each mwrap release;
+-- report problems and send changes there. No extensions.autoupdate: the version moves with mwrap's pins.
+-- compat.cglm — OpenGL Mathematics (glm) for C, compiled glmc_* call ABI (MIT).
+package = {
+    spec        = "1",
+    namespace   = "compat",
+    name        = "cglm",
+    description = "OpenGL Mathematics (glm) for C: vectors, matrices, quaternions and projections",
+    licenses    = { "MIT" },
+    repo        = "https://github.com/recp/cglm",
+    type        = "package",
+
+    xpm = {
+        linux = {
+            ["0.9.7"] = {
+                url    = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz",
+                sha256 = "cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475",
+            },
+        },
+        macosx  = { ref = "linux" },
+        windows = { ref = "linux" },
+    },
+
+    mcpp = {
+        language      = "c++23",
+        import_std    = false,
+        c_standard    = "c11",
+        license_files = { "*/LICENSE" },
+        include_dirs  = { "mcpp_generated/include", "*/include", "*/include/cglm" },
+        generated_files = {
+            ["mcpp_generated/include/cglm/call.h"] = [==[
+#pragma once
+#if defined(__cplusplus)
+// cglm/call.h opens extern "C" before including common.h and call/io.h; pre-include
+// C standard headers here so GCC 16 libstdc++ keeps C++ linkage with import std.
+#  include <stdint.h>
+#  include <stddef.h>
+#  include <stdlib.h>
+#  include <math.h>
+#  include <float.h>
+#  include <stdbool.h>
+#  include <stdalign.h>
+#  include <stdio.h>
+#endif
+#include <call.h>
+]==],
+        },
+        sources       = { "*/src/*.c", "*/src/clipspace/*.c" },
+        cflags        = { "-DCGLM_STATIC" },
+        features = {
+            ["default"] = { implies = { "static" } },
+            ["static"]  = { defines = { "CGLM_STATIC" } },
+        },
+        targets       = { cglm = { kind = "lib" } },
+        deps          = {},
+        linux = {
+            ldflags = { "-lm" },
+        },
+    },
+}

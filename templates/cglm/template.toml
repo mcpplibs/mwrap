@@ -1,0 +1,3 @@
+[template]
+name        = "cglm"
+description = "Multiply a 4x4 matrix and vector through mcpplibs.mwrap.cglm"
