@@ -1171,3 +1171,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "1.0.2"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "cglm"
+title                 = "cglm"
+summary               = "OpenGL Mathematics (glm) for C via the compiled glmc_* call ABI"
+summary_zh            = "面向 C 的 OpenGL 数学库 cglm（通过编译期 glmc_* 调用 ABI 导出）"
+homepage              = "https://github.com/recp/cglm"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "0.9.7"
+associate-maintainers = ["simewei"]

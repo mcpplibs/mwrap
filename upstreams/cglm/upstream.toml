@@ -1,0 +1,17 @@
+# Where modules/cglm comes from. tools/check_repo.py checks the documents below.
+name     = "cglm"
+version  = "0.9.7"
+license  = "MIT"
+source   = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz"
+sha256   = "cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475"
+provider = "compat.cglm@0.9.7"
+
+[[document]]
+path   = "cglm/LICENSE"
+source = "https://github.com/recp/cglm/blob/v0.9.7/LICENSE"
+sha256 = "431610a1607c117bc161f37d99a321da977deb27e4f1df367365a9ca422d9c1e"
+
+[[document]]
+path   = "cglm/README.md"
+source = "https://github.com/recp/cglm/blob/v0.9.7/README.md"
+sha256 = "8e7cb5c36b8b0783e545034f3f26047d86c3433aaefc755f928113420e5b832f"
