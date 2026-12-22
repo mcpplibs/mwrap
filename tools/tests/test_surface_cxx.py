@@ -102,6 +102,14 @@ class Declarations(unittest.TestCase):
         self.assertEqual(set(names), {"apiTag", "apiState", "API_OK", "API_ERROR", "operator new"})
         self.assertEqual(surface.exported_names("\n".join(surface.cxx_exports(names, {})), True), set(names))
 
+    def test_what_an_include_brings_into_extern_c_is_not_the_headers(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            (Path(scratch) / "system.h").write_text("typedef int foreign_t;\n", encoding="utf-8")
+            (Path(scratch) / "lib.h").write_text(
+                'extern "C" {\n#include "system.h"\ntypedef int own_t;\nvoid own(own_t);\n}\n', encoding="utf-8")
+            config = dict(CONFIG, namespaces=[""], prefixes=[])
+            self.assertEqual(set(surface.header_names(Path(scratch), config)), {"own_t", "own"})
+
     def test_the_skeleton_exports_each_namespace(self):
         text = "\n".join(surface.cxx_exports(self.names, {"lib::counter": "a reason"}))
         self.assertIn("export namespace lib {", text)

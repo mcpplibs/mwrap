@@ -18,7 +18,3 @@ prefixes   = ["LEVELDB_"]
 namespaces = ["", "leveldb"]
 # Made external-linkage by patches/0001-module-fixes.patch (static const -> inline constexpr).
 extra = ["leveldb::kMajorVersion", "leveldb::kMinorVersion"]
-
-[skip]
-ptrdiff_t = "standard library typedef included by <leveldb/c.h>"
-size_t    = "standard library typedef included by <leveldb/c.h>"

@@ -307,6 +307,37 @@ def walk_namespace(node: dict, scope: list[str], config: dict, names: dict[str, 
             add(name, CXX_KINDS[kind])
 
 
+def last_file(value, file: str | None) -> str | None:
+    """The file of the last source location printed in `value`, given the one printed before it. Clang leaves
+    `file` out of a location in the same file as the previous one it printed, wherever in the tree that was."""
+    stack = [value]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, list):
+            stack.extend(reversed(item))
+        elif isinstance(item, dict):
+            if "offset" in item:  # a location; `includedFrom` also has a `file`, and does not count
+                file = item.get("file", file)
+            stack.extend(v for k, v in reversed(item.items()) if k != "includedFrom" and isinstance(v, (dict, list)))
+    return file
+
+
+def written_in(children: list, headers: set[str], file: str | None) -> tuple[list, str | None]:
+    """The declarations of `children` that are written in `headers`, looking through `extern "C"` blocks: a header
+    may hold an `#include` inside one, and what that brings is not the library's. `file` is last_file's state."""
+    members = []
+    for child in children:
+        if child.get("kind") == "LinkageSpecDecl":
+            file = last_file([child.get("loc", {}), child.get("range", {})], file)
+            found, file = written_in(child.get("inner", []), headers, file)
+            members += found
+        else:
+            if last_file(child.get("loc", {}), file) in headers:
+                members.append(child)
+            file = last_file(child, file)
+    return members, file
+
+
 def cxx_declarations(archive: Path, config: dict) -> dict[str, str]:
     if not config.get("namespaces"):
         raise SystemExit("surface.toml: a C++ library names its `namespaces`")
@@ -325,15 +356,9 @@ def cxx_declarations(archive: Path, config: dict) -> dict[str, str]:
                 break
             node, index = decoder.raw_decode(text, index)
             if not top and node.get("kind") == "TranslationUnitDecl":
-                # Clang omits a repeated filename. Keep globals of the public headers, excluding system includes.
+                # Keep globals of the public headers, excluding system includes.
                 headers = {(archive / h).as_posix() for h in config["headers"]}
-                file = None
-                members = []
-                for child in node.get("inner", []):
-                    loc = child.get("loc", {})
-                    file = loc.get("expansionLoc", loc).get("file", file)
-                    if file in headers:
-                        members.append(child)
+                members, _ = written_in(node.get("inner", []), headers, None)
                 walk_namespace({"inner": members}, [], config, names)
             # A nested match (`top::detail::x`) is also printed on its own: only the namespace itself is walked.
             elif node.get("kind") == "NamespaceDecl" and node.get("name") == top and not node.get("isImplicit"):
