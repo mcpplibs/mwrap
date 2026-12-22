@@ -1,0 +1,10 @@
+import std;
+import mcpplibs.mwrap.rapidcsv;
+
+int main() {
+    std::istringstream csv{"lang,year\nC++,1985\nC++23,2023\n"};
+    rapidcsv::Document doc{csv};
+    std::println("rows: {}", doc.GetRowCount());
+    std::println("{}: {}", doc.GetCell<std::string>("lang", 1), doc.GetCell<int>("year", 1));
+    return 0;
+}
