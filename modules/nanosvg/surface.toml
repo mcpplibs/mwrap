@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check nanosvg).
+headers  = ["nanosvg-239e102ec2c691f2902e20ace2ed36ee4a35cfe6/src/nanosvg.h", "nanosvg-239e102ec2c691f2902e20ace2ed36ee4a35cfe6/src/nanosvgrast.h"]
+include  = ["nanosvg-239e102ec2c691f2902e20ace2ed36ee4a35cfe6/src"]
+prefixes = ["nsvg", "NSVG"]
+
+[skip]
+# NAME = "why it is left out"

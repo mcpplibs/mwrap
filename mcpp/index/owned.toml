@@ -28,6 +28,7 @@ adopted = [
     "lz4",
     "md4c",
     "nanoflann",
+    "nanosvg",
     "mbedtls",
     "mimalloc",
     "miniaudio",

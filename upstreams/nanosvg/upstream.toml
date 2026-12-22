@@ -1,0 +1,17 @@
+# Where modules/nanosvg comes from. tools/check_repo.py checks the documents below.
+name     = "NanoSVG"
+version  = "2026.07.09"
+license  = "Zlib"
+source   = "https://github.com/memononen/nanosvg/archive/239e102ec2c691f2902e20ace2ed36ee4a35cfe6.tar.gz"
+sha256   = "2bc68bdb518d7800252042e5cad50a0ab321596f0cbf49ef2a752926329063d2"
+provider = "compat.nanosvg@2026.07.09"
+
+[[document]]
+path   = "nanosvg/LICENSE.txt"
+source = "https://github.com/memononen/nanosvg/blob/239e102ec2c691f2902e20ace2ed36ee4a35cfe6/LICENSE.txt"
+sha256 = "e82bc3dd03400aecabe12201219ba14750dbc4b36faab58663a7a6068548d372"
+
+[[document]]
+path   = "nanosvg/README.md"
+source = "https://github.com/memononen/nanosvg/blob/239e102ec2c691f2902e20ace2ed36ee4a35cfe6/README.md"
+sha256 = "78a3156a440263a5d3131c7a790f9f9e5de5331b0a9e3604e07d5d8e1f3b21d3"

@@ -1,0 +1,3 @@
+[template]
+description  = "SVG parsing and rasterization with import mcpplibs.mwrap.nanosvg"
+post_message = "Run `mcpp run` to parse and rasterize an embedded SVG square."

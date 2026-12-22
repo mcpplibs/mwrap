@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "nanosvg"
+title                 = "NanoSVG"
+summary               = "Simple single-header C SVG parser that flattens paths to cubic beziers, with a scanline rasterizer"
+summary_zh            = "轻量级单头文件 C SVG 解析与光栅化库，将路径展开为三次贝塞尔曲线并支持 RGBA 渲染"
+homepage              = "https://github.com/memononen/nanosvg"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2026.07.09"
+associate-maintainers = ["simewei"]
