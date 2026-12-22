@@ -174,6 +174,7 @@ libspng = { sources = ["modules/libspng/src/*.cppm"] }
 readerwriterqueue = { sources = ["modules/readerwriterqueue/src/*.cppm"] }
 qoi    = { sources = ["modules/qoi/src/*.cppm"] }
 lodepng = { sources = ["modules/lodepng/src/*.cppm"] }
+rpmalloc = { sources = ["modules/rpmalloc/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -463,6 +464,9 @@ compat.qoi = "0.0.0-ffb2d2c"
 
 [feature-deps.lodepng]
 compat.lodepng = "0.0.0-95678a9"
+
+[feature-deps.rpmalloc]
+compat.rpmalloc = "2.0.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -1237,3 +1237,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "0.0.0-95678a9"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "rpmalloc"
+title                 = "rpmalloc"
+summary               = "Cross-platform lock-free thread-caching 16-byte aligned memory allocator"
+summary_zh            = "跨平台无锁线程缓存 16 字节对齐内存分配器"
+homepage              = "https://github.com/mjansson/rpmalloc"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "2.0.1"
+associate-maintainers = ["simewei"]

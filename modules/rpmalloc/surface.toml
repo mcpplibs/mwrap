@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check rpmalloc).
+lang     = "c"
+std      = "c11"
+headers  = ["rpmalloc-2.0.1/rpmalloc/rpmalloc.h"]
+include  = ["rpmalloc-2.0.1/rpmalloc"]
+prefixes = ["rpmalloc", "rp", "RPMALLOC_"]
+
+[skip]
+RPMALLOC_ATTRIB_ALLOC_SIZE  = "compiler alloc_size attribute macro"
+RPMALLOC_ATTRIB_ALLOC_SIZE2 = "compiler alloc_size attribute macro"
+RPMALLOC_ATTRIB_MALLOC      = "compiler malloc attribute macro"
+RPMALLOC_CACHE_ALIGNED      = "compiler alignment attribute macro"
+RPMALLOC_EXPORT             = "symbol visibility attribute macro"
+RPMALLOC_RESTRICT           = "compiler restrict qualifier macro"
