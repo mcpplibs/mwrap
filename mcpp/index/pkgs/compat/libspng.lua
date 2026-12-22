@@ -38,7 +38,7 @@ package = {
             ["static"]  = { defines = { "SPNG_STATIC" } },
         },
         targets       = { spng = { kind = "lib" } },
-        deps          = { ["compat.zlib"] = "1.3.2" },
+        deps          = { ["compat.zlib"] = "^1.3.2" },
         linux = {
             ldflags = { "-lm" },
         },

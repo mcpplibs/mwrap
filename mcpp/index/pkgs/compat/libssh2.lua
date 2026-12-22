@@ -3,7 +3,7 @@
 -- report problems and send changes there. No extensions.autoupdate: the version moves with mwrap's pins.
 -- Form B pure-C in-graph source build for libssh2 (SSH2 client library).
 --
--- Uses `compat.mbedtls@3.6.8` (`LIBSSH2_MBEDTLS`) and `compat.zlib@1.3.2`
+-- Uses `compat.mbedtls@3.6.8` (`LIBSSH2_MBEDTLS`) and `compat.zlib` (1.3.2 or a later 1.x)
 -- (`LIBSSH2_HAVE_ZLIB`, gated behind the `zlib` default feature) so the entire
 -- dependency closure builds natively inside mcpp's build graph with zero
 -- `install()` hooks or host-coupled `platform-sdk` — supporting Linux glibc,
@@ -115,12 +115,12 @@ package = {
             ["default"] = { implies = { "zlib" } },
             ["zlib"]    = {
                 defines = { "LIBSSH2_HAVE_ZLIB" },
-                deps    = { ["compat.zlib"] = "1.3.2" },
+                deps    = { ["compat.zlib"] = "^1.3.2" },
             },
         },
         targets       = { ["libssh2"] = { kind = "lib" } },
         deps          = {
-            ["compat.mbedtls"] = "3.6.8",
+            ["compat.mbedtls"] = "^3.6.8",
         },
 
         linux = {

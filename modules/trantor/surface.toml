@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check trantor).
+lang     = "c++"
+std      = "c++23"
+headers  = ["trantor-1.5.29/trantor/net/EventLoop.h", "trantor-1.5.29/trantor/net/EventLoopThread.h", "trantor-1.5.29/trantor/net/EventLoopThreadPool.h", "trantor-1.5.29/trantor/net/InetAddress.h", "trantor-1.5.29/trantor/net/TcpClient.h", "trantor-1.5.29/trantor/net/TcpConnection.h", "trantor-1.5.29/trantor/net/TcpServer.h", "trantor-1.5.29/trantor/net/AsyncStream.h", "trantor-1.5.29/trantor/net/callbacks.h", "trantor-1.5.29/trantor/net/Resolver.h", "trantor-1.5.29/trantor/net/Channel.h", "trantor-1.5.29/trantor/net/Certificate.h", "trantor-1.5.29/trantor/net/TLSPolicy.h", "trantor-1.5.29/trantor/utils/AsyncFileLogger.h", "trantor-1.5.29/trantor/utils/ConcurrentTaskQueue.h", "trantor-1.5.29/trantor/utils/Date.h", "trantor-1.5.29/trantor/utils/Funcs.h", "trantor-1.5.29/trantor/utils/LockFreeQueue.h", "trantor-1.5.29/trantor/utils/LogStream.h", "trantor-1.5.29/trantor/utils/Logger.h", "trantor-1.5.29/trantor/utils/MsgBuffer.h", "trantor-1.5.29/trantor/utils/NonCopyable.h", "trantor-1.5.29/trantor/utils/ObjectPool.h", "trantor-1.5.29/trantor/utils/SerialTaskQueue.h", "trantor-1.5.29/trantor/utils/TaskQueue.h", "trantor-1.5.29/trantor/utils/TimingWheel.h", "trantor-1.5.29/trantor/utils/Utilities.h"]
+# audit/ holds <trantor/exports.h>, which is generated at build time (relative to the unpacked archive).
+include  = ["trantor-1.5.29", "../../../modules/trantor/audit"]
+prefixes = ["TRANTOR_", "TIMING_", "LOG_", "DLOG_"]
+namespaces         = ["trantor"]
+exclude-namespaces = ["trantor::detail"]
+
+[skip]
+# NAME = "why it is left out"

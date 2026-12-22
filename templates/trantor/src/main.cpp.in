@@ -1,0 +1,27 @@
+#include <mwrap/trantor/macros.hpp>
+
+import std;
+import mcpplibs.mwrap.trantor;
+
+// An echo server on a free port, and a client that sends it one line and quits on the answer.
+int main() {
+    trantor::EventLoop loop;
+    trantor::TcpServer server(&loop, trantor::InetAddress("127.0.0.1", 0), "echo");
+    server.setConnectionCallback([](const trantor::TcpConnectionPtr&) {});
+    server.setRecvMessageCallback([](const trantor::TcpConnectionPtr& connection, trantor::MsgBuffer* buffer) {
+        connection->send(buffer->read(buffer->readableBytes()));
+    });
+    server.start();
+    LOG_INFO << "listening on " << server.address().toIpPort();
+
+    auto client = std::make_shared<trantor::TcpClient>(&loop, server.address(), "client");
+    client->setConnectionCallback([](const trantor::TcpConnectionPtr& connection) {
+        if (connection->connected()) connection->send("hello");
+    });
+    client->setMessageCallback([&](const trantor::TcpConnectionPtr&, trantor::MsgBuffer* buffer) {
+        std::println("echoed: {}", buffer->read(buffer->readableBytes()));
+        loop.quit();
+    });
+    client->connect();
+    loop.loop();
+}

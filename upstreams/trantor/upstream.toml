@@ -1,0 +1,17 @@
+# Where modules/trantor comes from. tools/check_repo.py checks the documents below.
+name     = "Trantor"
+version  = "1.5.29"
+license  = "BSD-3-Clause"
+source   = "https://github.com/an-tao/trantor/archive/refs/tags/v1.5.29.tar.gz"
+sha256   = "0e6b9cc32720cbca61ac2e04d4d9b8e1afac3f4007b5978a91461d3eb21d653b"
+provider = "compat.trantor@1.5.29"
+
+[[document]]
+path   = "trantor/License"
+source = "https://github.com/an-tao/trantor/blob/v1.5.29/License"
+sha256 = "8170c8a6ecfa6fa77ee5de3d6c12531e1c98bcdebcff35c9514d0dafa0b231c7"
+
+[[document]]
+path   = "trantor/README.md"
+source = "https://github.com/an-tao/trantor/blob/v1.5.29/README.md"
+sha256 = "7e7e840ef6c53836af76132895aed1557e55f83a92662173d67d95a0ab97cde0"

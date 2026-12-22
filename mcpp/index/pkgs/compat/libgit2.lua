@@ -141,7 +141,7 @@ package = {
                 "*/deps/xdiff",
             },
             cflags  = { "-D_GNU_SOURCE", "-DGIT_DEFAULT_CERT_LOCATION=\\\"/etc/ssl/certs/ca-certificates.crt\\\"" },
-            deps    = { ["compat.zlib"] = "1.3.2", ["compat.mbedtls"] = "3.6.8", ["compat.llhttp"] = "9.5.0", ["compat.pcre2"] = "10.44" },
+            deps    = { ["compat.zlib"] = "^1.3.2", ["compat.mbedtls"] = "^3.6.8", ["compat.llhttp"] = "^9.5.0", ["compat.pcre2"] = "^10.44" },
             ldflags = { "-lpthread" },
         },
 
@@ -163,7 +163,7 @@ package = {
                 "*/deps/xdiff",
             },
             cflags  = { "-D_GNU_SOURCE", "-DGIT_DEFAULT_CERT_LOCATION=\\\"/etc/ssl/certs/ca-certificates.crt\\\"" },
-            deps    = { ["compat.zlib"] = "1.3.2", ["compat.mbedtls"] = "3.6.8", ["compat.llhttp"] = "9.5.0", ["compat.pcre2"] = "10.44" },
+            deps    = { ["compat.zlib"] = "^1.3.2", ["compat.mbedtls"] = "^3.6.8", ["compat.llhttp"] = "^9.5.0", ["compat.pcre2"] = "^10.44" },
         },
 
         macosx = {
@@ -181,7 +181,7 @@ package = {
                 "*/deps/xdiff",
             },
             cflags  = { "-D_DARWIN_C_SOURCE", "-Wno-deprecated-declarations" },
-            deps    = { ["compat.zlib"] = "1.3.2", ["compat.llhttp"] = "9.5.0", ["compat.pcre2"] = "10.44" },
+            deps    = { ["compat.zlib"] = "^1.3.2", ["compat.llhttp"] = "^9.5.0", ["compat.pcre2"] = "^10.44" },
             ldflags = { "-lpthread", "-liconv", "-framework", "CoreFoundation", "-framework", "Security" },
         },
 
@@ -203,7 +203,7 @@ package = {
                 "*/deps/xdiff",
             },
             cflags  = { "-DWIN32_LEAN_AND_MEAN", "-DNOMINMAX", "-D_CRT_SECURE_NO_WARNINGS", "-D_CRT_NONSTDC_NO_DEPRECATE" },
-            deps    = { ["compat.zlib"] = "1.3.2", ["compat.llhttp"] = "9.5.0", ["compat.pcre2"] = "10.44" },
+            deps    = { ["compat.zlib"] = "^1.3.2", ["compat.llhttp"] = "^9.5.0", ["compat.pcre2"] = "^10.44" },
             runtime = { libraries = { "winhttp", "urlmon", "rpcrt4", "crypt32", "ole32", "ws2_32", "advapi32", "secur32" } },
         },
 

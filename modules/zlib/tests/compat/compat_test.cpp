@@ -10,7 +10,7 @@ import mcpplibs.mtest;
 using namespace mcpplibs::mtest;
 
 UTest zlib_reports_its_version{"the library reports its version", tag{"compat"}, [] {
-    expect(eq(std::string_view{zlibVersion()}.substr(0, 4), "1.3."));
+    expect(eq(std::string_view{zlibVersion()}.substr(0, 3), "1.4"));
 }};
 
 UTest zlib_round_trip{"a buffer is deflated and inflated again", tag{"compat"}, [] {
