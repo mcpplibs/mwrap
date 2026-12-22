@@ -6,8 +6,6 @@ include  = ["glaze-9.1.0/include"]
 prefixes = ["GLZ_"]
 namespaces         = ["glz"]
 exclude-namespaces = ["glz::detail", "glz::bson_detail", "glz::cbor_detail", "glz::chrono_detail", "glz::jsonb_detail", "glz::msgpack::detail", "glz::repe::detail", "glz::rpc::detail", "glz::tuple_detail", "glz::tuplet", "glz::fast_float", "glz::simple_float", "glz::zmij", "glz::sweethash", "glz::itoa_impl", "glz::itoa_40kb_impl", "glz::fallback_sha1", "glz::unicode"]
-# Exported for cl.exe only (see the end of src/glaze.cppm).
-extra = ["glz::itoa_impl::char_table", "glz::itoa_impl::digit_pairs", "glz::itoa_impl::div_1e8", "glz::itoa_impl::u32_2", "glz::itoa_impl::u32_4", "glz::itoa_impl::u32_6", "glz::itoa_impl::u32_8", "glz::itoa_impl::u32_10", "glz::itoa_impl::u64_len_1_8", "glz::itoa_impl::u64_len_4", "glz::itoa_impl::u64_len_5_8", "glz::itoa_impl::u64_len_8"]
 
 [skip]
 # Internal compiler/feature-test/attribute/SIMD/float-helper macros: not part of the public consumer API.

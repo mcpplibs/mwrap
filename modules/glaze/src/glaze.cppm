@@ -1890,22 +1890,3 @@ using ::glz::yaml::yaml_escape_needs_special;
 using ::glz::yaml::yaml_indicator_table;
 using ::glz::yaml::yaml_unescape_table;
 }
-
-// cl.exe looks these up again when an importer instantiates a number writer, and does not find the
-// namespace unless the module's interface names it.
-#if defined(_MSC_VER) && !defined(__clang__)
-export namespace glz::itoa_impl {
-using ::glz::itoa_impl::char_table;
-using ::glz::itoa_impl::digit_pairs;
-using ::glz::itoa_impl::div_1e8;
-using ::glz::itoa_impl::u32_2;
-using ::glz::itoa_impl::u32_4;
-using ::glz::itoa_impl::u32_6;
-using ::glz::itoa_impl::u32_8;
-using ::glz::itoa_impl::u32_10;
-using ::glz::itoa_impl::u64_len_1_8;
-using ::glz::itoa_impl::u64_len_4;
-using ::glz::itoa_impl::u64_len_5_8;
-using ::glz::itoa_impl::u64_len_8;
-}
-#endif
