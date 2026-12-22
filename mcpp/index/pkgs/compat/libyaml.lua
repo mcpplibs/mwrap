@@ -53,6 +53,7 @@ package = {
         linux           = {
             include_dirs         = { "mcpp_generated/config" },
             private_include_dirs = { "mcpp_generated/config" },
+            cflags               = { "-D_POSIX_C_SOURCE=200809L" },
         },
         macosx          = {
             include_dirs         = { "mcpp_generated/config" },
