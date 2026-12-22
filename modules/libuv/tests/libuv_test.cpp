@@ -119,6 +119,9 @@ UTest tcp_loopback_echo{"TCP loopback server and client exchange ping", tag{"api
         if (status < 0) return;
         auto* c = static_cast<Ctx*>(srv->data);
         if (uv_accept(srv, reinterpret_cast<uv_stream_t*>(&c->peer)) == 0) {
+            using read_size_t = decltype([](auto fn) {
+                return [&]<typename A, typename B, typename C>(void (*)(A, B, C)) -> B { return {}; }(fn);
+            }(uv_read_cb{}));
             uv_read_start(
                 reinterpret_cast<uv_stream_t*>(&c->peer),
                 [](uv_handle_t*, std::size_t suggested, uv_buf_t* buf) {
@@ -126,7 +129,7 @@ UTest tcp_loopback_echo{"TCP loopback server and client exchange ping", tag{"api
                     buf->base = storage;
                     buf->len = suggested < sizeof(storage) ? suggested : sizeof(storage);
                 },
-                [](uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
+                [](uv_stream_t* stream, read_size_t nread, const uv_buf_t* buf) {
                     auto* c = static_cast<Ctx*>(stream->data);
                     if (nread > 0) {
                         c->received.append(buf->base, static_cast<std::size_t>(nread));
