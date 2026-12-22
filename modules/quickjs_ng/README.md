@@ -13,6 +13,8 @@ Modules:
 - [`import mcpplibs.mwrap.quickjs_ng;`](src/quickjs_ng.cppm)
 - [`import mcpplibs.mwrap.quickjs_ng.macros;`](src/macros.cppm)
 
+Both of `quickjs.h`'s representations of `JSValue`: the struct of 64-bit targets, and the NaN-boxed integer it uses where a pointer is 32 bits (`wasm32-emscripten`). `macros::JS_NAN_BOXING` says which; a value is taken apart by the `JS_VALUE_GET_*` functions, which are both's. `JSValueUnion` is there with the struct alone.
+
 The macros that have to stay macros: [`<mwrap/quickjs_ng/macros.hpp>`](../../include/mwrap/quickjs_ng/macros.hpp) (include before the imports).
 
 Templates: [`quickjs_ng`](../../templates/quickjs_ng) (`mcpp new app --template mcpplibs.mwrap@<version>:quickjs_ng`).

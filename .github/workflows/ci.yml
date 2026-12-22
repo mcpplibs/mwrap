@@ -143,6 +143,24 @@ jobs:
       - name: The collection's own template, rendered, built against this checkout and run
         run: python3 tools/test_template.py quickstart
 
+  # A library a page uses, built for wasm32 and run under node: quickjs.h has another representation of a value there.
+  web:
+    name: quickjs_ng (wasm32-emscripten)
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.modules), 'quickjs_ng')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-xlings
+        with:
+          toolchain: gcc@16.2.0
+
+      - name: The library's tests on the Web
+        working-directory: modules/quickjs_ng/tests
+        run: mcpp test --target wasm32-emscripten
+
   module:
     name: ${{ matrix.module }} (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})
     needs: select
@@ -220,7 +238,7 @@ jobs:
   # The one check a branch protection rule names: the legs above differ per run.
   done:
     name: CI
-    needs: [select, audit, core, module, umbrella, spec]
+    needs: [select, audit, core, web, module, umbrella, spec]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

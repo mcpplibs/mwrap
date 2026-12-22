@@ -20,14 +20,16 @@
 // the next argument is evaluated; QUICKJS_NG is a test for #if: those stay
 // macros, in <mwrap/quickjs_ng/macros.hpp>, included before the import.
 //
-// The struct representation of JSValue, every 64-bit target's, is the one
-// supported; the NaN-boxed one of 32-bit targets is refused at compile time.
+// Both representations of JSValue: the struct of 64-bit targets, and the NaN-boxed
+// 64-bit integer quickjs.h uses where a pointer is 32 bits (wasm32, 32-bit Arm and x86).
 // tools/check_exports.py accounts for every macro.
 module;
 #include <quickjs.h>
-
+// Which representation the header chose, asked again below its macros' end.
 #if defined(JS_NAN_BOXING) && JS_NAN_BOXING
-#error "mcpplibs.mwrap.quickjs_ng supports the struct representation of JSValue (64-bit targets); this target NaN-boxes it"
+#define MWRAP_QUICKJS_NG_NAN_BOXING 1
+#else
+#define MWRAP_QUICKJS_NG_NAN_BOXING 0
 #endif
 
 namespace mwrap_quickjs_ng_capture {
@@ -240,6 +242,7 @@ inline constexpr int value_JS_TAG_FLOAT64 = JS_TAG_FLOAT64;
 #undef JS_VALUE_GET_PTR
 #undef JS_TAG_IS_FLOAT64
 #undef JS_NAN
+#undef JS_FLOAT64_TAG_ADDEND
 #undef JS_VALUE_IS_BOTH_INT
 #undef JS_VALUE_IS_BOTH_FLOAT
 #undef JS_VALUE_HAS_REF_COUNT
@@ -389,9 +392,31 @@ inline constexpr int JS_TAG_EXCEPTION = c::value_JS_TAG_EXCEPTION;
 inline constexpr int JS_TAG_SHORT_BIG_INT = c::value_JS_TAG_SHORT_BIG_INT;
 inline constexpr int JS_TAG_FLOAT64 = c::value_JS_TAG_FLOAT64;
 
-// ── the value representation (struct JSValue {{ JSValueUnion u; int64_t tag; }}) ──
-inline constexpr bool JS_NAN_BOXING = false;
+// ── the value representation ─────────────────────────────────────────────
 using JSValueConst = JSValue;
+
+#if MWRAP_QUICKJS_NG_NAN_BOXING
+// A 64-bit integer: the tag above, the value or the pointer below; a tag past the last one is part of a double,
+// moved by JS_FLOAT64_TAG_ADDEND so that no double is a tagged value.
+inline constexpr bool JS_NAN_BOXING = true;
+inline constexpr int JS_FLOAT64_TAG_ADDEND = 0x7ff80000 - JS_TAG_FIRST + 1;  // quiet NaN encoding
+
+constexpr JSValue JS_MKVAL(int64_t tag, int32_t val) noexcept { return (static_cast<uint64_t>(tag) << 32) | static_cast<uint32_t>(val); }
+// Not constexpr where the header's is a cast: a pointer's address is no constant.
+inline JSValue JS_MKPTR(int64_t tag, void* ptr) noexcept { return (static_cast<uint64_t>(tag) << 32) | reinterpret_cast<uintptr_t>(ptr); }
+constexpr int32_t JS_VALUE_GET_TAG(JSValue v) noexcept { return static_cast<int32_t>(v >> 32); }
+constexpr int32_t JS_VALUE_GET_INT(JSValue v) noexcept { return static_cast<int32_t>(v); }
+constexpr int32_t JS_VALUE_GET_BOOL(JSValue v) noexcept { return static_cast<int32_t>(v); }
+constexpr int32_t JS_VALUE_GET_SHORT_BIG_INT(JSValue v) noexcept { return static_cast<int32_t>(v); }
+inline void* JS_VALUE_GET_PTR(JSValue v) noexcept { return reinterpret_cast<void*>(static_cast<intptr_t>(v)); }
+constexpr double JS_VALUE_GET_FLOAT64(JSValue v) noexcept { return std::bit_cast<double>(v + (static_cast<uint64_t>(JS_FLOAT64_TAG_ADDEND) << 32)); }
+constexpr bool JS_TAG_IS_FLOAT64(int32_t tag) noexcept { return static_cast<unsigned>(tag - JS_TAG_FIRST) >= static_cast<unsigned>(JS_TAG_FLOAT64 - JS_TAG_FIRST); }
+constexpr int32_t JS_VALUE_GET_NORM_TAG(JSValue v) noexcept { return JS_TAG_IS_FLOAT64(JS_VALUE_GET_TAG(v)) ? JS_TAG_FLOAT64 : JS_VALUE_GET_TAG(v); }
+inline constexpr JSValue JS_NAN = 0x7ff8000000000000u - (static_cast<uint64_t>(JS_FLOAT64_TAG_ADDEND) << 32);
+constexpr bool JS_VALUE_IS_NAN(JSValue v) noexcept { return static_cast<uint32_t>(JS_VALUE_GET_TAG(v)) == static_cast<uint32_t>(JS_NAN >> 32); }
+#else
+// struct JSValue { JSValueUnion u; int64_t tag; }
+inline constexpr bool JS_NAN_BOXING = false;
 
 constexpr JSValue JS_MKVAL(int64_t tag, int32_t val) noexcept {
     JSValue v{};
@@ -419,6 +444,12 @@ constexpr double JS_VALUE_GET_FLOAT64(JSValue v) noexcept { return v.u.float64; 
 constexpr int32_t JS_VALUE_GET_SHORT_BIG_INT(JSValue v) noexcept { return v.u.short_big_int; }
 constexpr void* JS_VALUE_GET_PTR(JSValue v) noexcept { return v.u.ptr; }
 constexpr bool JS_TAG_IS_FLOAT64(int32_t tag) noexcept { return static_cast<unsigned>(tag) == JS_TAG_FLOAT64; }
+constexpr bool JS_VALUE_IS_NAN(JSValue v) noexcept {
+    if (v.tag != JS_TAG_FLOAT64) return false;
+    return (std::bit_cast<uint64_t>(v.u.float64) & 0x7fffffffffffffffu) > 0x7ff0000000000000u;
+}
+inline constexpr JSValue JS_NAN = JS_MKNAN();
+#endif
 constexpr bool JS_VALUE_IS_BOTH_INT(JSValue v1, JSValue v2) noexcept { return (JS_VALUE_GET_TAG(v1) | JS_VALUE_GET_TAG(v2)) == 0; }
 constexpr bool JS_VALUE_IS_BOTH_FLOAT(JSValue v1, JSValue v2) noexcept {
     return JS_TAG_IS_FLOAT64(JS_VALUE_GET_TAG(v1)) && JS_TAG_IS_FLOAT64(JS_VALUE_GET_TAG(v2));
@@ -426,17 +457,12 @@ constexpr bool JS_VALUE_IS_BOTH_FLOAT(JSValue v1, JSValue v2) noexcept {
 constexpr bool JS_VALUE_HAS_REF_COUNT(JSValue v) noexcept {
     return static_cast<unsigned>(JS_VALUE_GET_TAG(v)) >= static_cast<unsigned>(JS_TAG_FIRST);
 }
-constexpr bool JS_VALUE_IS_NAN(JSValue v) noexcept {
-    if (v.tag != JS_TAG_FLOAT64) return false;
-    return (std::bit_cast<uint64_t>(v.u.float64) & 0x7fffffffffffffffu) > 0x7ff0000000000000u;
-}
 inline constexpr JSValue JS_NULL = JS_MKVAL(JS_TAG_NULL, 0);
 inline constexpr JSValue JS_UNDEFINED = JS_MKVAL(JS_TAG_UNDEFINED, 0);
 inline constexpr JSValue JS_FALSE = JS_MKVAL(JS_TAG_BOOL, 0);
 inline constexpr JSValue JS_TRUE = JS_MKVAL(JS_TAG_BOOL, 1);
 inline constexpr JSValue JS_EXCEPTION = JS_MKVAL(JS_TAG_EXCEPTION, 0);
 inline constexpr JSValue JS_UNINITIALIZED = JS_MKVAL(JS_TAG_UNINITIALIZED, 0);
-inline constexpr JSValue JS_NAN = JS_MKNAN();
 
 // ── JSCFunctionListEntry initialisers ────────────────────────────────────
 namespace detail {
