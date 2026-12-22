@@ -1,0 +1,22 @@
+# Where modules/eigen comes from. tools/check_repo.py checks the documents below.
+name     = "Eigen"
+version  = "5.0.1"
+license  = "MPL-2.0"
+source   = "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
+sha256   = "e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec"
+provider = "compat.eigen@5.0.1"
+
+[[document]]
+path   = "eigen/COPYING.MPL2"
+source = "TODO: the URL of eigen/COPYING.MPL2 at the release tag"
+sha256 = "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+
+[[document]]
+path   = "eigen/LICENSE"
+source = "TODO: the URL of eigen/LICENSE at the release tag"
+sha256 = "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+
+[[document]]
+path   = "eigen/README.md"
+source = "TODO: the URL of eigen/README.md at the release tag"
+sha256 = "700e3f17bc5907985e95e67ba41a03384207054af0f55cab6a8e7f64fed303e4"
