@@ -1,0 +1,14 @@
+import std;
+import mcpplibs.mwrap.kissfft;
+
+int main() {
+    using mcpplibs::mwrap::kissfft::macros::kiss_fft_free;
+    constexpr int N = 4;
+    kiss_fft_cfg cfg = kiss_fft_alloc(N, 0, nullptr, nullptr);
+    kiss_fft_cpx in[N] = {{1, 0}, {0, 0}, {0, 0}, {0, 0}};
+    kiss_fft_cpx out[N]{};
+    kiss_fft(cfg, in, out);
+    std::println("bin0 = ({}, {})", out[0].r, out[0].i);
+    kiss_fft_free(cfg);
+    return 0;
+}
