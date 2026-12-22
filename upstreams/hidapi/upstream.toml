@@ -1,0 +1,22 @@
+# Where modules/hidapi comes from. tools/check_repo.py checks the documents below.
+name     = "HIDAPI"
+version  = "0.16.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/libusb/hidapi/archive/refs/tags/hidapi-0.16.0.tar.gz"
+sha256   = "bc599d295792fe515778f19ce86a49760b0ea5fc114e5258245d470609632bbf"
+provider = "compat.hidapi@0.16.0"
+
+[[document]]
+path   = "hidapi/LICENSE.txt"
+source = "https://github.com/libusb/hidapi/blob/hidapi-0.16.0/LICENSE.txt"
+sha256 = "7d3b087c34f35d4d538e3bcddd1ff8f66e92f9ef336881999482800ddf840913"
+
+[[document]]
+path   = "hidapi/LICENSE-bsd.txt"
+source = "https://github.com/libusb/hidapi/blob/hidapi-0.16.0/LICENSE-bsd.txt"
+sha256 = "30eb1bef29b46f8ba7ab8b416035dbd93cb034a45481dd97815b944284582cd2"
+
+[[document]]
+path   = "hidapi/README.md"
+source = "https://github.com/libusb/hidapi/blob/hidapi-0.16.0/README.md"
+sha256 = "d3ddf90b9c7ea9b172d7ea98a42b6df47f726980849c55398b5fd535e6ce5eec"

@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check hidapi).
+headers  = ["hidapi-hidapi-0.16.0/hidapi/hidapi.h"]
+include  = ["hidapi-hidapi-0.16.0/hidapi"]
+prefixes = ["HID_", "hid_"]
+
+[skip]
+HID_API_AS_STR         = "internal stringification helper macro"
+HID_API_AS_STR_IMPL    = "internal stringification helper macro"
+HID_API_EXPORT_CALL    = "internal DLL export / calling-convention specifier macro"
+HID_API_TO_VERSION_STR = "internal stringification helper macro for HID_API_VERSION_STR"

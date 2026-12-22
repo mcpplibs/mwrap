@@ -1,0 +1,4 @@
+id          = "quickstart"
+title       = "hidapi quickstart"
+description = "Print the HIDAPI library version."
+features    = ["hidapi"]

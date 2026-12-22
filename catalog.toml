@@ -1303,3 +1303,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "5.0.1"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "hidapi"
+title                 = "HIDAPI"
+summary               = "Cross-platform C library for communicating with USB and Bluetooth HID devices"
+summary_zh            = "跨平台 USB / 蓝牙 HID 设备通信 C 库"
+homepage              = "https://github.com/libusb/hidapi"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.16.0"
+associate-maintainers = ["simewei"]

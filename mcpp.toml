@@ -180,6 +180,7 @@ usearch = { sources = ["modules/usearch/src/*.cppm"] }
 flatbuffers = { sources = ["modules/flatbuffers/src/*.cppm"] }
 pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
 eigen       = { sources = ["modules/eigen/src/*.cppm"] }
+hidapi      = { sources = ["modules/hidapi/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -487,6 +488,9 @@ compat.pcre2 = "10.44"
 
 [feature-deps.eigen]
 compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch"], patch_root = "eigen-5.0.1" }
+
+[feature-deps.hidapi]
+compat.hidapi = "0.16.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
