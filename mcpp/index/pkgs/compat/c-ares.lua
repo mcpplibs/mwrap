@@ -1468,17 +1468,16 @@ package = {
 ]==],
         },
 
-        linux = {
-            -- Frozen configure snapshot, taken verbatim from gRPC 1.83.0's
-            -- third_party/cares/config_linux/ares_config.h. gRPC pins c-ares at this
-            -- exact release (submodule d3a507e == tag v1.34.5) and ships these files
-            -- precisely so the library can be built without running c-ares'
-            -- configure/CMake, which is the same thing this package needs.
-            ldflags = { "-lpthread" },
+        -- `-lpthread` is stated for the Linux rows that have a libpthread, not in a linux
+        -- block: an Android row reads that block and bionic ships none (mcpp-index#750:
+        -- `ld.lld: unable to find library -lpthread`). `-pthread` would not do: Emscripten
+        -- reads the linux block too, and there it turns threads on.
+        target_cfg = {
+            ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } },
         },
         -- AN OK IMAGE (openkal SPEC 12) NAMES NOTHING AT ITS LINK. Its C library supplies
         -- threads, and openkal-musl ships no libpthread archive: an ok target otherwise
-        -- reads the `linux` block above, and `-lpthread` stopped the link with
+        -- reads the linux row above, and `-lpthread` stopped the link with
         -- `ld.lld: unable to find library -lpthread` (every test of mcpplibs.mwrap.c_ares
         -- on x86_64-openkal; the 91 sources and the tests had compiled). c-ares itself
         -- needs no pthread archive here: CARES_THREADS is off in the snapshots, and none

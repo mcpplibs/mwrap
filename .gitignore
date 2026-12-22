@@ -1,6 +1,8 @@
 target/
 compile_commands.json
 mcpp.lock
+# xlings.toml states exact releases; a lock made on one platform would carry only that platform
+xlings.lock
 .mcpp/
 .xlings/
 __pycache__/

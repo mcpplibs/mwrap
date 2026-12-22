@@ -28,7 +28,7 @@
 | `mcpp/index/pkgs/compat/<名>.lua` | 需要这个包的库（直接依赖，或通过别的描述符依赖；在 feature 里或测试工程里） |
 | `tests/`、`templates/quickstart/` | 核心包 |
 | `src/mwrap.cppm` 的生成块(伞模块:每个 feature 一项) | 条目有变化的库,以及 core(它的任务用全部库打开来构建伞模块);块以外的改动测试全部 |
-| `.xlings.json`（锁定的 mcpp 和 Python） | core（它的 umbrella 作业用新工具在四个 leg 上一起构建各库，`tests/all-features` 排除的除外），以及 `zlib`、`cjson`、`sqlite3`、`abseil` 的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
+| `xlings.toml`（锁定的 mcpp 和 Python） | core（它的 umbrella 作业用新工具在四个 leg 上一起构建各库，`tests/all-features` 排除的除外），以及 `zlib`、`cjson`、`sqlite3`、`abseil` 的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
 | `src/` 的其余部分、`.github/workflows/`、`.github/actions/`、`mcpp/index/index.toml`、工作流运行的脚本 | 全部 |
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
@@ -47,7 +47,7 @@
 - 它覆盖了 mcpp-index 的 `openkal-compat` 没有覆盖的:每个封装的 C++23 模块(宏、openkal 的 libc++ 上的 `import std`),以及本仓库的描述符在这里被改动的当天,而不是下一次发布同步时。
 - 一个 PR 只测它碰到的已列出的库;工作流自己的文件、固定版本和工具的改动会选中所有已列出的库。手动运行可以填 `all` 或库名。
 
-导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
+导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3 --no-declare`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
 
 ## 谁做的：标签和评论
 

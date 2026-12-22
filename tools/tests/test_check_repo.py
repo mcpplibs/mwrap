@@ -7,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
 from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
-                        standalone_readme_problems, subfeature_problems, workflow_jobs)
+                        standalone_readme_problems, subfeature_problems, workflow_jobs,
+                        pinned_mcpp)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -193,6 +194,12 @@ class StandaloneSubFeature(unittest.TestCase):
                       {e["name"]: e for e in load_toml(ROOT / "catalog.toml")["library"]})
         self.assertEqual([e for e in errors if "sub-feature" in e], [])
         errors.clear()
+
+
+class PinnedMcpp(unittest.TestCase):
+    def test_xlings_toml_declares_the_release_and_is_the_only_declaration(self):
+        self.assertRegex(pinned_mcpp(), r"^\d{4}\.\d+\.\d+\.\d+$")
+        self.assertFalse((ROOT / ".xlings.json").exists())
 
 
 if __name__ == "__main__":

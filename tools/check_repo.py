@@ -14,7 +14,7 @@
   the sub-feature `<lib>-<name>`, which implies `<lib>` and forwards to the package's `<name>` and nothing else;
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
-  the mcpp that .xlings.json pins knows the key (2026.12.6.1 and later);
+  the mcpp that xlings.toml declares knows the key (2026.12.6.1 and later);
 - src/mwrap.cppm (the umbrella module) re-exports mcpplibs.mwrap.enabled, the module build.mcpp writes for a
   build's features, and tests/all-features turns every built-in library on at once except those listed, each
   with its reason;
@@ -90,19 +90,19 @@ def check_agent_sheet(manifest: dict) -> None:
     except ValueError:
         error(f"mcpp.toml: [package] mcpp is {manifest['package'].get('mcpp')!r}; the sheet and the umbrella "
               f"module need '>=2026.12.6.1'")
-    pinned = load_toml_json(ROOT / ".xlings.json").get("workspace", {}).get("xim:mcpp", "")
+    pinned = pinned_mcpp()
     try:
         version = tuple(int(part) for part in pinned.split("."))
     except ValueError:
-        error(f".xlings.json: xim:mcpp {pinned!r} is not a version")
+        error(f"xlings.toml: [dependencies] mcpp {pinned!r} is not a version")
         return
     if version < MIN_MCPP_FOR_SHEET:
-        error(f".xlings.json: xim:mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
+        error(f"xlings.toml: mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
 
 
-def load_toml_json(path: Path) -> dict:
-    import json
-    return json.loads(path.read_text(encoding="utf-8"))
+def pinned_mcpp() -> str:
+    """The mcpp release xlings.toml declares ('' when it declares none): the one CI installs and tests with."""
+    return str(load_toml(ROOT / "xlings.toml").get("dependencies", {}).get("mcpp", ""))
 
 
 README_LINES = 150

@@ -29,7 +29,7 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
 | `tests/`, `templates/quickstart/` | the core package |
 | the generated block of `src/mwrap.cppm` (the umbrella: one entry for each feature) | the libraries whose entries changed, and the core, whose job builds the umbrella with every library on; a change outside the block is everything |
-| `.xlings.json` (the pinned mcpp and Python) | the core, whose umbrella job builds the libraries together with the new tools on four legs (but those `tests/all-features` leaves out), and the tests of `zlib`, `cjson`, `sqlite3`, `abseil`; the rest by a manual full run (below) and the weekly run |
+| `xlings.toml` (the pinned mcpp and Python) | the core, whose umbrella job builds the libraries together with the new tools on four legs (but those `tests/all-features` leaves out), and the tests of `zlib`, `cjson`, `sqlite3`, `abseil`; the rest by a manual full run (below) and the weekly run |
 | the rest of `src/`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
@@ -51,7 +51,7 @@ measures it the same way, as a label and not as a condition of merging).
   repository on the day it changes here, not at the next release sync.
 - A pull request tests the listed libraries it touches; the workflow's own files, the pins and the tools select every listed library. A manual run takes `all` or library names.
 
-The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
+The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3 --no-declare`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
 
 ## Who made it: labels and comments
 
