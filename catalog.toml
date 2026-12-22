@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "fast_float"
+title                 = "fast_float"
+summary               = "Header-only C++ fast and exact implementation of std::from_chars for float, double and integers"
+summary_zh            = "纯头文件 C++ 高速精确浮点数/整数解析库（fast_float::from_chars）"
+homepage              = "https://github.com/fastfloat/fast_float"
+category              = "data"
+kind                  = "builtin"
+upstream              = "9.0.1"
+associate-maintainers = ["simewei"]

@@ -1,0 +1,13 @@
+import std;
+import mcpplibs.mwrap.fast_float;
+
+int main() {
+    const std::string_view s = "3.141592653589793";
+    double val = 0.0;
+    auto r = fast_float::from_chars(s.data(), s.data() + s.size(), val);
+    if (r.ec != std::errc{}) {
+        return 1;
+    }
+    std::println("fast_float parsed {:.15f}", val);
+    return 0;
+}
