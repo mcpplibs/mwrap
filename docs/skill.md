@@ -85,7 +85,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
-- Networking: `c_ares`, `llhttp`, `wslay`
+- Networking: `c_ares`, `libuv`, `llhttp`, `wslay`
 - Parsing and data formats: `cjson`, `jsoncpp`, `md4c`, `pugixml`, `simdjson`, `yyjson`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`, `grpc`, `protobuf`

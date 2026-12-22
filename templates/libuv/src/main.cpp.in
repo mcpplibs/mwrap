@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.libuv;
+
+int main() {
+    uv_loop_t loop{};
+    if (uv_loop_init(&loop) != 0) {
+        return 1;
+    }
+    std::println("libuv {} (parallelism {})", uv_version_string(), uv_available_parallelism());
+    uv_run(&loop, UV_RUN_DEFAULT);
+    return uv_loop_close(&loop) == 0 ? 0 : 1;
+}
