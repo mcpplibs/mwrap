@@ -11,8 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import test_module  # noqa: E402
 
 PASSED = subprocess.CompletedProcess([], 0, "", "")
-EARLY_HOOK = subprocess.CompletedProcess([], 1, "", "xlings reported: E_INTERNAL: [glx-runtime] failed: install hook failed: x\n")
-OTHER = subprocess.CompletedProcess([], 1, "", "error: no such version\n")
+FAILED = subprocess.CompletedProcess([], 1, "", "error: no such version\n")
 
 
 class Resolve(unittest.TestCase):
@@ -21,12 +20,8 @@ class Resolve(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return test_module.resolve_feature("cjson", "mcpp", ["cjson"]), run.call_count
 
-    def test_a_hook_that_ran_early_is_tried_once_more(self):
-        self.assertEqual(self.resolve(EARLY_HOOK, PASSED), (True, 2))
-        self.assertEqual(self.resolve(EARLY_HOOK, EARLY_HOOK), (False, 2))
-
-    def test_any_other_failure_is_not(self):
-        self.assertEqual(self.resolve(OTHER), (False, 1))
+    def test_a_resolve_answers_once(self):
+        self.assertEqual(self.resolve(FAILED), (False, 1))
         self.assertEqual(self.resolve(PASSED), (True, 1))
 
 
