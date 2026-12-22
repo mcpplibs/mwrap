@@ -1,0 +1,70 @@
+import std;
+import mcpplibs.mwrap.libgit2;
+
+using namespace mcpplibs::mwrap::libgit2::macros;
+namespace fs = std::filesystem;
+
+// A libgit2 call that failed, with what it says.
+void check(int result, std::string_view what) {
+    if (result >= 0) return;
+    const auto* error = git_error_last();
+    throw std::runtime_error(std::format("{}: {}", what, error && error->message ? error->message : "unknown"));
+}
+
+std::string name_of(const git_oid& id) {
+    std::array<char, GIT_OID_SHA1_HEXSIZE + 1> text{};
+    git_oid_tostr(text.data(), text.size(), &id);
+    return text.data();
+}
+
+void list_branches(const char* url) {
+    git_remote* remote = nullptr;
+    check(git_remote_create_detached(&remote, url), "remote");
+    git_proxy_options proxy = GIT_PROXY_OPTIONS_INIT;
+    proxy.type = GIT_PROXY_AUTO;
+    check(git_remote_connect(remote, GIT_DIRECTION_FETCH, nullptr, &proxy, nullptr), "connect");
+    const git_remote_head** heads = nullptr;
+    std::size_t count = 0;
+    check(git_remote_ls(&heads, &count, remote), "list");
+    for (const auto* head : std::span(heads, count))
+        if (std::string_view(head->name).starts_with("refs/heads/")) std::println("{}  {}", name_of(head->oid).substr(0, 12), head->name + 11);
+    git_remote_free(remote);
+}
+
+void write_and_read(const fs::path& dir) {
+    git_repository* repo = nullptr;
+    check(git_repository_init(&repo, dir.string().c_str(), 0), "init");
+    std::ofstream(dir / "hello.txt") << "hello from libgit2\n";
+
+    git_index* index = nullptr;
+    git_oid tree_id{}, commit_id{};
+    check(git_repository_index(&index, repo), "index");
+    check(git_index_add_bypath(index, "hello.txt"), "add");
+    check(git_index_write_tree(&tree_id, index), "write tree");
+    git_index_free(index);
+
+    git_tree* tree = nullptr;
+    git_signature* author = nullptr;
+    check(git_tree_lookup(&tree, repo, &tree_id), "tree");
+    check(git_signature_now(&author, "{{project.name}}", "author@example.invalid"), "signature");
+    check(git_commit_create(&commit_id, repo, "HEAD", author, author, nullptr, "the first commit", tree, 0, nullptr), "commit");
+
+    git_commit* commit = nullptr;
+    check(git_commit_lookup(&commit, repo, &commit_id), "read the commit");
+    std::println("{}  {}", name_of(commit_id).substr(0, 12), git_commit_message(commit));
+    git_commit_free(commit);
+    git_signature_free(author);
+    git_tree_free(tree);
+    git_repository_free(repo);
+}
+
+int main(int argc, char** argv) try {
+    git_libgit2_init();
+    std::println("libgit2 {}", LIBGIT2_VERSION);
+    if (argc > 1) list_branches(argv[1]);
+    else write_and_read(fs::temp_directory_path() / std::format("{{project.name}}-{:x}", std::random_device{}()));
+    git_libgit2_shutdown();
+} catch (const std::exception& e) {
+    std::println(std::cerr, "error: {}", e.what());
+    return 1;
+}

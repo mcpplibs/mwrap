@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 103 个库，22 个分类：内置 90 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 104 个库，22 个分类：内置 91 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -324,10 +324,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>日志、测试与开发工具 · 1</summary>
+<summary>日志、测试与开发工具 · 2</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| libgit2 | `libgit2` | 作为库的 Git：克隆、获取、检出、读写仓库，机器上不需要 git | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
 | spdlog | `spdlog` | 快速、支持异步与可移植 sink 的 C++ 日志库 | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 
 </details>

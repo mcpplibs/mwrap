@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-103 libraries in 22 categories: 90 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+104 libraries in 22 categories: 91 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -336,10 +336,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Logging, testing and tooling · 1</summary>
+<summary>Logging, testing and tooling · 2</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| libgit2 | `libgit2` | Git as a library: clone, fetch, check out, read and write a repository with no git on the machine | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
 | spdlog | `spdlog` | A fast C++ logging library with async loggers and portable sinks | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 
 </details>

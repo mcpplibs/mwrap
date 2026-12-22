@@ -1358,3 +1358,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "1.5.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libgit2"
+title                 = "libgit2"
+summary               = "Git as a library: clone, fetch, check out, read and write a repository with no git on the machine"
+summary_zh            = "作为库的 Git：克隆、获取、检出、读写仓库，机器上不需要 git"
+homepage              = "https://libgit2.org"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.9.7"
+associate-maintainers = ["Sunrisepeak"]
