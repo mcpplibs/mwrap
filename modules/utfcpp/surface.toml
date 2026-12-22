@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check utfcpp).
+lang     = "c++"
+std      = "c++23"
+headers  = ["utfcpp-5.0.0/source/utf8.h"]
+include  = ["utfcpp-5.0.0/source"]
+prefixes = ["UTF_", "UTF8_"]
+namespaces         = ["utf8"]
+exclude-namespaces = ["utf8::internal"]
+
+[skip]
+UTF_CPP_CPLUSPLUS = "C++ standard override macro; module builds as C++23"
+UTF_CPP_NOEXCEPT = "pre-C++11 compatibility macro expanding to noexcept"
+UTF_CPP_OVERRIDE = "pre-C++11 compatibility macro expanding to override"
+UTF_CPP_STATIC_ASSERT = "pre-C++11 compatibility macro expanding to static_assert"
+UTF8_CPP_INCREASE_AND_RETURN_ON_ERROR = "internal early-return helper macro used inside utf8::internal::validate_next"

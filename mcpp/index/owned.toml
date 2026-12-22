@@ -47,6 +47,7 @@ adopted = [
     "spdlog",
     "tinygltf",
     "utf8proc",
+    "utfcpp",
     "wuffs",
     "x11",
     "xau",
