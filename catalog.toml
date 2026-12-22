@@ -1072,3 +1072,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.53.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "oniguruma"
+title                 = "Oniguruma"
+summary               = "Regular expression C library supporting UTF-8, UTF-16, UTF-32 and many legacy encodings"
+summary_zh            = "支持 UTF-8/UTF-16/UTF-32 与多种传统编码的纯 C 正则表达式库"
+homepage              = "https://github.com/kkos/oniguruma"
+category              = "text"
+kind                  = "builtin"
+upstream              = "6.9.10"
+associate-maintainers = ["simewei"]
