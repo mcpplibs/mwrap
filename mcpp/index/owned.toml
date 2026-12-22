@@ -36,6 +36,7 @@ adopted = [
     "pocketpy",
     "pugixml",
     "quickjs-ng",
+    "rapidcsv",
     "recastnavigation",
     "sheenbidi",
     "spirv-reflect",

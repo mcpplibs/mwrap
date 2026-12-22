@@ -1,0 +1,3 @@
+[template]
+description  = "CSV parsing and writing with import mcpplibs.mwrap.rapidcsv"
+post_message = "Run `mcpp run` to parse an embedded CSV table, update a cell and print the result."
