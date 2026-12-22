@@ -1,0 +1,9 @@
+import std;
+import mcpplibs.mwrap.gumbo;
+
+int main() {
+    GumboOutput* out = gumbo_parse("<!doctype html><html><head><title>Hi</title></head><body><p>ok</p></body></html>");
+    std::println("gumbo root tag: {}", gumbo_normalized_tagname(out->root->v.element.tag));
+    gumbo_destroy_output(&kGumboDefaultOptions, out);
+    return 0;
+}

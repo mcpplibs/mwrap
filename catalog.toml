@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "gumbo"
+title                 = "gumbo-parser"
+summary               = "Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1)"
+summary_zh            = "纯 C99 HTML5 解析库（Google gumbo-parser，上游归档于 0.10.1）"
+homepage              = "https://github.com/google/gumbo-parser"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.10.1"
+associate-maintainers = ["simewei"]
