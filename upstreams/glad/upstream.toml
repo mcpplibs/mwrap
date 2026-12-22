@@ -1,10 +1,10 @@
 # Where modules/glad comes from. tools/check_repo.py checks the documents below.
 name     = "GLAD"
-version  = "0.0.0-651a425"
+version  = "2025.4.15"
 license  = "MIT"
 source   = "https://github.com/libigl/libigl-glad/archive/651a425101365aa6e8504988ef9bb363d066c5ee.tar.gz"
 sha256   = "e144575e32f0b4bad311e5912ee4c7bed4f926d63359ae290bf34067c3dfb003"
-provider = "compat.glad@0.0.0-651a425"
+provider = "compat.glad@2025.4.15"
 
 [[document]]
 path   = "glad/README.md"

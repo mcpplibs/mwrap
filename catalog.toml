@@ -1114,7 +1114,7 @@ summary_zh            = "基于 glad 生成的 OpenGL 4.1 Core Profile 运行时
 homepage              = "https://github.com/libigl/libigl-glad"
 category              = "graphics"
 kind                  = "builtin"
-upstream              = "0.0.0-651a425"
+upstream              = "2025.4.15"
 associate-maintainers = ["simewei"]
 
 [[library]]
