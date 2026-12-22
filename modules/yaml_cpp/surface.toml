@@ -1,0 +1,27 @@
+# The export audit (tools/surface.py check yaml_cpp).
+lang     = "c++"
+std      = "c++23"
+headers  = ["yaml-cpp-yaml-cpp-0.9.0/include/yaml-cpp/yaml.h", "yaml-cpp-yaml-cpp-0.9.0/include/yaml-cpp/fptostring.h", "yaml-cpp-yaml-cpp-0.9.0/include/yaml-cpp/emitfromevents.h"]
+include  = ["yaml-cpp-yaml-cpp-0.9.0/include"]
+defines  = ["YAML_CPP_STATIC_DEFINE"]
+prefixes = ["YAML_"]
+namespaces         = ["YAML"]
+exclude-namespaces = ["YAML::detail", "YAML::conversion", "YAML::RegEx"]
+
+[skip]
+"YAML::Assign" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::as" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::force_insert" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::operator=" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::operator[]" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::push_back" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::remove" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::WriteIntegralType" = "out-of-class Emitter member function definition misclassified at namespace scope by Clang AST walker"
+"YAML::WriteStreamable" = "out-of-class Emitter member function definition misclassified at namespace scope by Clang AST walker"
+YAML_CPP_DEPRECATED = "deprecation attribute macro"
+YAML_CPP_DEPRECATED_EXPORT = "deprecation + symbol export attribute macro"
+YAML_CPP_DEPRECATED_NO_EXPORT = "deprecation + hidden visibility attribute macro"
+YAML_CPP_NOEXCEPT = "pre-C++11 compatibility macro expanding to noexcept"
+YAML_DEFINE_CONVERT_STREAMABLE = "internal template-specialization generator referencing YAML::conversion"
+YAML_DEFINE_CONVERT_STREAMABLE_SIGNED = "internal wrapper around YAML_DEFINE_CONVERT_STREAMABLE"
+YAML_DEFINE_CONVERT_STREAMABLE_UNSIGNED = "internal wrapper around YAML_DEFINE_CONVERT_STREAMABLE"

@@ -65,6 +65,7 @@ adopted = [
     "xtrans",
     "xxhash",
     "xz",
+    "yaml-cpp",
     "yyjson",
     "zlib",
     "zstd",
