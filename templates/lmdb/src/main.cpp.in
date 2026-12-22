@@ -1,0 +1,9 @@
+import std;
+import mcpplibs.mwrap.lmdb;
+
+int main() {
+    int major = 0, minor = 0, patch = 0;
+    const char* ver = mdb_version(&major, &minor, &patch);
+    std::println("{} ({}.{}.{})", ver, major, minor, patch);
+    return 0;
+}

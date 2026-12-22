@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "lmdb"
+title                 = "LMDB"
+summary               = "Symas Lightning Memory-Mapped Database embedded transactional key-value store"
+summary_zh            = "Symas LMDB 轻量级高性能内存映射 B+ 树嵌入式键值数据库"
+homepage              = "https://github.com/LMDB/lmdb"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.0.2"
+associate-maintainers = ["simewei"]
