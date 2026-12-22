@@ -1,0 +1,18 @@
+import std;
+import mcpplibs.mwrap.tinyobjloader;
+
+int main() {
+    const std::string obj =
+        "v 0 0 0\n"
+        "v 1 0 0\n"
+        "v 0 1 0\n"
+        "f 1 2 3\n";
+    tinyobj::ObjReader reader;
+    if (!reader.ParseFromString(obj, "")) {
+        return 1;
+    }
+    std::println("tinyobjloader loaded {} vertices, {} shapes",
+                 reader.GetAttrib().vertices.size() / 3,
+                 reader.GetShapes().size());
+    return 0;
+}
