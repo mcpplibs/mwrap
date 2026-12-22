@@ -59,8 +59,10 @@ using ::fast_float::emulu;
 using ::fast_float::fastfloat_strncasecmp;
 using ::fast_float::from_chars;
 using ::fast_float::from_chars_advanced;
+#ifdef __clang__
 using ::fast_float::from_chars_fixed_format;
 using ::fast_float::from_chars_fixed_format_hinted;
+#endif
 using ::fast_float::from_chars_float_advanced;
 using ::fast_float::from_chars_float_hex;
 using ::fast_float::from_chars_float_javascript;
