@@ -83,7 +83,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `spdlog`
 - Machine learning runtimes: `onnxruntime`
-- Mathematics and numerics: `pocketfft`
+- Mathematics and numerics: `kissfft`, `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Networking: `c_ares`, `llhttp`, `wslay`
 - Parsing and data formats: `cjson`, `jsoncpp`, `md4c`, `pugixml`, `simdjson`, `yyjson`

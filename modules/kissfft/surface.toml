@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check kissfft).
+lang     = "c"
+std      = "c11"
+headers  = ["kissfft-131.2.0/kiss_fft.h", "kissfft-131.2.0/kiss_fftr.h", "kissfft-131.2.0/kiss_fftnd.h", "kissfft-131.2.0/kiss_fftndr.h", "kissfft-131.2.0/kfc.h"]
+include  = ["kissfft-131.2.0"]
+prefixes = ["kiss_fft", "kiss_fftr", "kfc_", "KISS_FFT_"]
+
+[skip]
+KISS_FFT_ALIGN_CHECK    = "empty alignment-check helper macro when SIMD is off"
+KISS_FFT_FREE           = "allocator override macro (exported via kiss_fft_free function)"
+KISS_FFT_MALLOC         = "allocator override macro (points to stdlib malloc)"

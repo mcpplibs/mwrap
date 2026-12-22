@@ -1,0 +1,3 @@
+[template]
+name        = "kissfft"
+description = "Run a 1D complex FFT through mcpplibs.mwrap.kissfft"

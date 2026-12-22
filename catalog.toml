@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "kissfft"
+title                 = "kissfft"
+summary               = "Small BSD-licensed Fast Fourier Transform library for complex, real and N-D transforms"
+summary_zh            = "轻量级 BSD 协议快速傅里叶变换（FFT）库，支持复数、实数与多维变换"
+homepage              = "https://github.com/mborgerding/kissfft"
+category              = "math"
+kind                  = "builtin"
+upstream              = "131.2.0"
+associate-maintainers = ["simewei"]
