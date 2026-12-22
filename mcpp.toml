@@ -185,6 +185,7 @@ leveldb     = { sources = ["modules/leveldb/src/*.cppm"] }
 libusb      = { sources = ["modules/libusb/src/*.cppm"] }
 gumbo       = { sources = ["modules/gumbo/src/*.cppm"] }
 uchardet    = { sources = ["modules/uchardet/src/*.cppm"] }
+flac        = { sources = ["modules/flac/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -507,6 +508,9 @@ compat.gumbo = "0.10.1"
 
 [feature-deps.uchardet]
 compat.uchardet = { version = "0.0.8", patches = ["modules/uchardet/patches/0001-std-header-outside-extern-c.patch"], patch_root = "uchardet-v0.0.8" }
+
+[feature-deps.flac]
+compat.flac = "1.5.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

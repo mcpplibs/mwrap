@@ -1,0 +1,4 @@
+id          = "quickstart"
+title       = "flac quickstart"
+description = "Print the libFLAC version and API level."
+features    = ["flac"]

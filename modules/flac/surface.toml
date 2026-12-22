@@ -1,0 +1,18 @@
+# The export audit (tools/surface.py check flac).
+headers = [
+  "flac-1.5.0/include/FLAC/all.h",
+  "flac-1.5.0/include/FLAC/assert.h",
+  "flac-1.5.0/include/FLAC/callback.h",
+  "flac-1.5.0/include/FLAC/export.h",
+  "flac-1.5.0/include/FLAC/format.h",
+  "flac-1.5.0/include/FLAC/metadata.h",
+  "flac-1.5.0/include/FLAC/ordinals.h",
+  "flac-1.5.0/include/FLAC/stream_decoder.h",
+  "flac-1.5.0/include/FLAC/stream_encoder.h",
+]
+include  = ["flac-1.5.0/include"]
+prefixes = ["FLAC_", "FLAC__"]
+
+[skip]
+FLAC__ASSERT             = "internal assertion macro wrapping assert()"
+FLAC__ASSERT_DECLARATION = "internal debug-only declaration syntax macro"

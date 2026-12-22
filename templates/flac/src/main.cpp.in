@@ -1,0 +1,10 @@
+import std;
+import mcpplibs.mwrap.flac;
+
+int main() {
+    std::println("libFLAC {} (API {}.{}.{})", FLAC__VERSION_STRING,
+                 mcpplibs::mwrap::flac::macros::FLAC_API_VERSION_CURRENT,
+                 mcpplibs::mwrap::flac::macros::FLAC_API_VERSION_REVISION,
+                 mcpplibs::mwrap::flac::macros::FLAC_API_VERSION_AGE);
+    return 0;
+}
