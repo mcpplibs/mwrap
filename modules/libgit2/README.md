@@ -2,8 +2,8 @@
 
 [libgit2](https://github.com/libgit2/libgit2) 1.9.7, built in: Git as a library. A program clones and fetches (shallow, or one
 commit by its name), checks out, reads and writes objects, commits, merges and diffs, with no `git` on the machine.
-`compat.libgit2` builds it from the release archive over `compat.zlib`, `compat.llhttp` and, on Linux and in an ok image,
-`compat.mbedtls` and `compat.pcre2`; macOS and Windows use the PCRE2 the archive carries. Upstream record:
+`compat.libgit2` builds it from the release archive over `compat.zlib`, `compat.llhttp`, `compat.pcre2` and, on Linux and in
+an ok image, `compat.mbedtls`. Upstream record:
 [upstreams/libgit2](../../upstreams/libgit2/upstream.toml).
 
 | Feature | Modules |
