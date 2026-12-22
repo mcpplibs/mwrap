@@ -71,7 +71,7 @@ package = {
         targets = { ["re2"] = { kind = "lib" } },
         deps    = { },
 
-        linux   = { ldflags = { "-lpthread" } },
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
         -- macOS: libSystem carries pthread.
         windows = {
             -- RE2's util/mutex.h includes <windows.h>, whose min/max

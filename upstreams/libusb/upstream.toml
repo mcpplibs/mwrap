@@ -8,10 +8,10 @@ provider = "compat.libusb@1.0.30"
 
 [[document]]
 path   = "libusb/COPYING"
-source = "https://github.com/libusb/libusb/blob/v1.0.30/COPYING"
+source = "https://raw.githubusercontent.com/libusb/libusb/v1.0.30/COPYING"
 sha256 = "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a"
 
 [[document]]
 path   = "libusb/README.md"
-source = "https://github.com/libusb/libusb/blob/v1.0.30/README.md"
+source = "https://raw.githubusercontent.com/libusb/libusb/v1.0.30/README"
 sha256 = "1d3dc1c6be134b121b0697ad7190f8c20911d509f2dfef69f72484c95b8a2b87"

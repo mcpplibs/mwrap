@@ -27,7 +27,14 @@ package = {
         import_std    = false,
         c_standard    = "c99",
         license_files = { "*/COPYING" },
-        include_dirs  = { "*/src" },
+        -- Consumers get the public header alone: upstream's src/ also holds utf8.h, error.h, util.h and other internal
+        -- headers whose names would shadow other headers.
+        include_dirs  = { "mcpp_generated" },
+        generated_files = {
+            ["mcpp_generated/gumbo.h"] = [==[
+#include "../gumbo-parser-0.10.1/src/gumbo.h"
+]==],
+        },
 
         sources = {
             "*/src/attribute.c",
@@ -44,11 +51,17 @@ package = {
         },
 
         linux = {
+            include_dirs         = { "*/src" },
+            private_include_dirs = { "*/src" },
             cflags = { "-D_POSIX_C_SOURCE=200809L", "-fPIC" },
         },
+        macosx = {
+            include_dirs         = { "*/src" },
+            private_include_dirs = { "*/src" },
+        },
         windows = {
-            include_dirs         = { "*/visualc/include" },
-            private_include_dirs = { "*/visualc/include" },
+            include_dirs         = { "*/src", "*/visualc/include" },
+            private_include_dirs = { "*/src", "*/visualc/include" },
             cflags               = { "-D_CRT_SECURE_NO_WARNINGS" },
         },
 

@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "libusb quickstart"
+[template]
 description = "Print the libusb library version."
-features    = ["libusb"]

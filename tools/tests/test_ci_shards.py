@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ci_shards import ARM_LEGS, LEGS, MINUTES, OPENKAL_LEGS, plan  # noqa: E402
-from mwrap_repo import NOT_ON, module_names  # noqa: E402
+from mwrap_repo import NOT_ON, module_names, not_on, platforms  # noqa: E402
+from umbrella_features import left_out  # noqa: E402
 
 ALL = module_names()
 
@@ -50,6 +51,29 @@ class Plan(unittest.TestCase):
 
     def test_every_weighted_library_exists(self):
         self.assertEqual(sorted(set(MINUTES) - set(ALL)), [])
+
+
+
+class Platforms(unittest.TestCase):
+    def test_windows_on_arm64_is_windows_too(self):
+        self.assertEqual(platforms("windows-11-arm", "windows-11-arm"), ("windows", "windows-arm64"))
+        self.assertEqual(platforms("win32", "ARM64"), ("windows", "windows-arm64"))
+        self.assertEqual(platforms("windows-2025", "windows-2025"), ("windows",))
+        self.assertEqual(platforms("win32", "X64"), ("windows",))
+        self.assertEqual(platforms("darwin", "arm64"), ("macos",))
+        self.assertEqual(platforms("linux", "aarch64"), ("linux",))
+
+    def test_a_windows_entry_holds_on_arm64_and_an_arm64_entry_on_arm64_only(self):
+        arm, x64 = ("windows", "windows-arm64"), ("windows",)
+        self.assertTrue(not_on("grpc", arm))
+        self.assertTrue(not_on("abseil", arm))
+        self.assertIsNone(not_on("abseil", x64))
+        self.assertIsNone(not_on("zlib", arm))
+
+    def test_the_umbrella_turns_off_every_feature_of_a_library_left_out(self):
+        known = module_names()
+        self.assertEqual(left_out(["zlib", "imgui", "imgui-docking", "concurrentqueue-c-api"], known),
+                         ["imgui", "imgui-docking", "concurrentqueue-c-api"])
 
 
 if __name__ == "__main__":

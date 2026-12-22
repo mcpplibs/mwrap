@@ -26,8 +26,8 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/LICENSE" },
-        include_dirs  = { "*/include", "mcpp_generated", "*" },
-        private_include_dirs = { "mcpp_generated", "*" },
+        -- The private directories are in each platform block: there they reach this package's own translation units only.
+        include_dirs  = { "*/include" },
 
         generated_files = {
             ["mcpp_generated/port/port_config.h"] = [==[
@@ -101,17 +101,24 @@ package = {
 
         cxxflags = { "-DLEVELDB_HAS_PORT_CONFIG_H=1", "-DLEVELDB_COMPILE_LIBRARY=1" },
 
+        -- Android has no libpthread: its bionic libc carries them.
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
         linux = {
+            include_dirs         = { "mcpp_generated", "*" },
+            private_include_dirs = { "mcpp_generated", "*" },
             sources  = { "*/util/env_posix.cc" },
             cxxflags = { "-DLEVELDB_PLATFORM_POSIX=1", "-fPIC" },
-            ldflags  = { "-lpthread" },
         },
         macosx = {
+            include_dirs         = { "mcpp_generated", "*" },
+            private_include_dirs = { "mcpp_generated", "*" },
             sources  = { "*/util/env_posix.cc" },
             cxxflags = { "-DLEVELDB_PLATFORM_POSIX=1" },
             ldflags  = { "-lpthread" },
         },
         windows = {
+            include_dirs         = { "mcpp_generated", "*" },
+            private_include_dirs = { "mcpp_generated", "*" },
             sources  = { "*/util/env_windows.cc" },
             cxxflags = { "-DLEVELDB_PLATFORM_WINDOWS=1", "-DUNICODE", "-D_UNICODE", "-DWIN32_LEAN_AND_MEAN", "-DNOMINMAX" },
         },

@@ -20,8 +20,8 @@ UTest a_cube_is_six_faces{"a cube is six faces of two triangles", tag{"api"}, []
     expect(near(cube.Volume(), 8.0, 1e-9));
     expect(near(cube.SurfaceArea(), 24.0, 1e-9));
     const manifold::Box box = cube.BoundingBox();
-    expect(eq(box.min, vec3(-1.0)));
-    expect(eq(box.max, vec3(1.0)));
+    expect(box.min == vec3(-1.0));
+    expect(box.max == vec3(1.0));
 }};
 
 UTest booleans_keep_volumes{"booleans keep the volumes they should", tag{"api"}, [] {

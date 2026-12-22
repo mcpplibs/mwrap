@@ -33,6 +33,6 @@ package = {
         sources         = { "mcpp_generated/usearch_anchor.c" },
         targets         = { usearch = { kind = "lib" } },
         deps            = {},
-        linux           = { ldflags = { "-lpthread" } },
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
     },
 }

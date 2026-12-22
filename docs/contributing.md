@@ -195,6 +195,23 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 - Not yet in mtest's way: the older tests that count their own failures in a `main` and return it. They are rewritten as
   they are touched; a new test is never written that way.
 
+## Windows on ARM64 and cl.exe
+
+On Windows on ARM64 mcpp builds with cl.exe (`msvc@system`); on x86_64 it is one of the toolchains a user may select. A library
+that does not build with it, or whose upstream has no ARM64 build, is listed with its reason in `NOT_ON`
+(`tools/mwrap_repo.py`, key `windows-arm64`): that is the list of the features that do not work there, and the umbrella's CI leg
+turns them off (`tools/umbrella_features.py`). Remove an entry when its reason ends.
+
+What a descriptor or a manifest has to say for cl.exe, which the other compilers do not need:
+
+| Need | Form |
+|---|---|
+| A system library | `runtime = { libraries = { "ws2_32" } }`: link.exe ignores `-l` and `-L` in `ldflags` |
+| A flag only cl.exe takes, or must not get | `target_cfg = { ['cfg(compiler = "msvc")'] = { cflags = { "/std:c17" } } }` and `cfg(not(compiler = "msvc"))`; in `mcpp.toml`, `[target.'cfg(not(compiler = "msvc"))'.build]`. A `-Wno-*` flag is an error for cl.exe (D8021) |
+| A header included first | `/FI<header>`; `-include` is ignored |
+| The C standard | `c_standard` is not passed to cl.exe: give `/std:c17` |
+| `__cplusplus`, variadic macros | `/Zc:__cplusplus` (else it reads 199711), `/Zc:preprocessor` |
+
 ## Submitting a mwrap version to mcpp-index
 
 The compat descriptors go with it, in the same pull request, and a person opens it:
@@ -306,6 +323,8 @@ application issue once there is a record of maintaining it and of writing about 
   lines, and the mcpp pinned in `xlings.toml` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,
   the library's templates. Windows on ARM64
-  (`windows-11-arm`, `aarch64-windows-msvc`) is experimental: `core` and the umbrella report it on every run, each library only in a
-  manual run, and none of it fails the check `CI`. It becomes a required leg when a full run is green on it.
+  (`windows-11-arm`, `aarch64-windows-msvc`) is built with cl.exe, mcpp's default there: `core` and the umbrella on every run,
+  each library in a manual run. A library that does not build there is listed with its reason in `NOT_ON`
+  (`tools/mwrap_repo.py`, key `windows-arm64`), which also turns it off in the umbrella
+  ([Windows on ARM64](#windows-on-arm64-and-clexe)).
 - A full run of `main` every Monday (`ci.yml`); a failure opens or updates an issue labelled `weekly-run`.

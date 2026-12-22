@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import NOT_ON, ROOT, feature_module, load_toml, module_names  # noqa: E402
+from mwrap_repo import ROOT, feature_module, load_toml, module_names, not_on, platforms  # noqa: E402
 
 
 # What mcpp says, as a warning that leaves the exit status 0, of a `forward` to a feature the package lacks.
@@ -45,8 +46,10 @@ DANGLING = "does not declare requested feature"
 HOOK_BEFORE_ITS_STACK = "[glx-runtime] failed: install hook failed"
 
 
-def here() -> str:
-    return "windows" if sys.platform.startswith("win") else "macos" if sys.platform == "darwin" else "linux"
+def here() -> tuple[str, ...]:
+    """The names NOT_ON knows this machine by."""
+    # A runner says its architecture; a process emulated on ARM64 may report x86_64.
+    return platforms(sys.platform, os.environ.get("RUNNER_ARCH") or platform.machine())
 
 
 def is_standalone(name: str) -> bool:
@@ -59,8 +62,9 @@ def resolve_feature(name: str, mcpp: str, known: list[str], timeout: float | Non
     """A consumer project that depends on this package by path with the feature and its sub-features on, resolved: the package
     the feature pins is a release of the index on this platform, its own dependencies resolve with it, and each sub-feature
     forwards to a feature the package has."""
-    if here() in NOT_ON.get(name, {}):
-        print(f"==> {name}: the feature is not resolved on {here()}: {NOT_ON[name][here()]}", flush=True)
+    reason = not_on(name, here())
+    if reason:
+        print(f"==> {name}: the feature is not resolved on {here()[-1]}: {reason}", flush=True)
         return True
     manifest = load_toml(ROOT / "mcpp.toml").get("features", {})
     features = [name, *sorted(f for f in manifest if f != name and feature_module(f, known) == name)]
@@ -111,13 +115,14 @@ def test_library(name: str, mcpp: str, known: list[str], extra: list[str], tests
     # its templates (templates/<lib>, templates/<lib>-<name>).
     projects = [project, *([] if tests_only else sorted(p.parent for p in project.glob("*/mcpp.toml")))]
     for directory in projects:
-        if here() in NOT_ON.get(name, {}):
-            print(f"==> {name}: {directory.relative_to(ROOT)} is not run on {here()}: {NOT_ON[name][here()]}", flush=True)
+        reason = not_on(name, here())
+        if reason:
+            print(f"==> {name}: {directory.relative_to(ROOT)} is not run on {here()[-1]}: {reason}", flush=True)
             continue
         print(f"==> {name}: {directory.relative_to(ROOT)}", flush=True)
         if not run([mcpp, "test", "--strict", *extra], directory):
             failed.append(f"{name} ({directory.relative_to(ROOT)})")
-    templates = [] if tests_only else [p.name for p in sorted((ROOT / "templates").glob("*"))
+    templates = [] if tests_only or not_on(name, here()) else [p.name for p in sorted((ROOT / "templates").glob("*"))
                                        if p.is_dir() and (p.name == name or p.name.startswith(name + "-"))
                                        and feature_module(p.name, known) == name]
     if templates and not run([sys.executable, str(ROOT / "tools" / "test_template.py"), *templates], ROOT):

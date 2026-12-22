@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "hidapi quickstart"
+[template]
 description = "Print the HIDAPI library version."
-features    = ["hidapi"]

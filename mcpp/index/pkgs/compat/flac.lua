@@ -27,8 +27,8 @@ package = {
         import_std           = false,
         c_standard           = "c11",
         license_files        = { "*/COPYING.Xiph" },
-        include_dirs         = { "*/include", "mcpp_generated", "*/src/libFLAC/include" },
-        private_include_dirs = { "mcpp_generated", "*/src/libFLAC/include" },
+        -- The private directories are in each platform block: there they reach this package's own translation units only.
+        include_dirs         = { "*/include" },
 
         generated_files = {
             ["mcpp_generated/config.h"] = [==[
@@ -109,12 +109,26 @@ package = {
         cflags = { "-DHAVE_CONFIG_H", "-DFLAC__NO_DLL", "-DFLAC__NO_ASM" },
 
         linux = {
+            include_dirs         = { "mcpp_generated", "*/src/libFLAC/include" },
+            private_include_dirs = { "mcpp_generated", "*/src/libFLAC/include" },
             cflags  = { "-fPIC" },
             ldflags = { "-lm" },
         },
+        macosx = {
+            include_dirs         = { "mcpp_generated", "*/src/libFLAC/include" },
+            private_include_dirs = { "mcpp_generated", "*/src/libFLAC/include" },
+        },
         windows = {
+            include_dirs         = { "mcpp_generated", "*/src/libFLAC/include" },
+            private_include_dirs = { "mcpp_generated", "*/src/libFLAC/include" },
             sources = { "*/src/share/win_utf8_io/win_utf8_io.c" },
             cflags  = { "-D_CRT_SECURE_NO_WARNINGS", "-DWIN32_LEAN_AND_MEAN" },
+        },
+
+        -- A static library: without this a Windows consumer of <FLAC/*.h> declares the functions dllimport.
+        features = {
+            ["default"] = { implies = { "static" } },
+            ["static"]  = { defines = { "FLAC__NO_DLL" } },
         },
 
         targets = { FLAC = { kind = "lib" } },

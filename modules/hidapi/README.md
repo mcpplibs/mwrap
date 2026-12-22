@@ -23,6 +23,8 @@ int main() {
 
 ## What to know
 
+- **libudev on Linux is libudev-zero.** `compat.libudev` builds a shared `libudev.so.1` from libudev-zero, which stands in
+  for the system's libudev for the whole process; hotplug monitoring is more limited than with systemd's.
 - **Platform backends.** Linux compiles `linux/hid.c` (hidraw) against `compat.libudev`
   (`libudev-zero` 1.0.5, adopted from `mcpp-index` into `mcpp/index/owned.toml`, ISC) and
   `-lpthread`. macOS compiles `mac/hid.c` against `IOKit` and `CoreFoundation`. Windows compiles

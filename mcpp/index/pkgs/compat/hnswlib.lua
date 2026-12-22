@@ -33,6 +33,6 @@ package = {
         sources         = { "mcpp_generated/hnswlib_anchor.c" },
         targets         = { hnswlib = { kind = "lib" } },
         deps            = {},
-        linux           = { ldflags = { "-lpthread" } },
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
     },
 }

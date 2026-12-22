@@ -18,6 +18,7 @@
 每个库是同一个包的一个 feature。开启后，`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`：封装把库自己的头文件放进 C++23 模块，
 上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
 大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库、在那里维护，这里的 feature 只转发依赖。
+Windows ARM64 上 mcpp 使用 cl.exe 构建，[部分库暂时还构建不了](docs/contributing.md#windows-on-arm64-and-clexe)。
 
 ## 快速开始
 

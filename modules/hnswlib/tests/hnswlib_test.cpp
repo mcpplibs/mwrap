@@ -60,3 +60,21 @@ UTest inner_product_and_bruteforce{"InnerProductSpace and BruteforceSearch match
     expect(fatal(eq(res.size(), std::size_t{1})));
     expect(eq(res.top().second, static_cast<hnswlib::labeltype>(100)));
 }};
+
+// The distance functions pick a SIMD path by the dimension: 16 and above by blocks of 16, a residual for what is left.
+UTest distances_by_dimension{"L2 and inner-product distances match the scalar sums at dimensions 4, 7, 16, 17, 32 and 35", tag{"api"}, [] {
+    for (std::size_t dim : {4uz, 7uz, 16uz, 17uz, 32uz, 35uz}) {
+        std::vector<float> a(dim), b(dim);
+        float l2 = 0.0f, dot = 0.0f;
+        for (std::size_t i = 0; i < dim; ++i) {
+            a[i] = static_cast<float>(i % 5) * 0.25f;
+            b[i] = static_cast<float>(i % 3) * 0.5f;
+            l2 += (a[i] - b[i]) * (a[i] - b[i]);
+            dot += a[i] * b[i];
+        }
+        hnswlib::L2Space l2_space(dim);
+        hnswlib::InnerProductSpace ip_space(dim);
+        expect(near(l2_space.get_dist_func()(a.data(), b.data(), l2_space.get_dist_func_param()), l2, 1e-3f));
+        expect(near(ip_space.get_dist_func()(a.data(), b.data(), ip_space.get_dist_func_param()), 1.0f - dot, 1e-3f));
+    }
+}};

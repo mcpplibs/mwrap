@@ -12,7 +12,9 @@ package = {
     namespace   = "compat",
     name        = "glad",
     description = "OpenGL 4.1 Core Profile loader (libigl-glad fork)",
-    licenses    = {"MIT"},
+    -- The code glad generates is any of public domain, WTFPL or CC0 (Dav1dde/glad, README); the GL specification is
+    -- Apache-2.0 and KHR/khrplatform.h carries the Khronos MIT-style notice.
+    licenses    = {"CC0-1.0", "Apache-2.0", "MIT"},
     repo        = "https://github.com/libigl/libigl-glad",
     type        = "package",
 

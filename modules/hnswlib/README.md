@@ -32,6 +32,8 @@ int main() {
   marks 36 namespace-scope `static` helper functions and SIMD function-pointer variables across `hnswlib.h`,
   `space_l2.h` and `space_ip.h` (including the x86 SSE/AVX/AVX-512 branches) as `inline` so GCC 16, Clang and MSVC do
   not expose TU-local entities from the module interface.
+- **Unaligned SIMD stores.** [patches/0002-unaligned-simd-stores.patch](patches/0002-unaligned-simd-stores.patch) stores the
+  partial sums with the `storeu` intrinsics, which do not require the stack array to be aligned; the values are the same.
 - **Compat header test.** `compat.hnswlib` is authored in this repository (plain upstream URL, not yet in `mcpp-index`)
   and tested directly in [tests/compat/](tests/compat).
 - **Every `#include` before the first `import`.** Including `<hnswlib/hnswlib.h>` before `import mcpplibs.mwrap.hnswlib;`

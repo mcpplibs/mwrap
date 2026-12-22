@@ -21,6 +21,8 @@ wrapper puts the library's own headers behind a C++23 module, and every upstream
 still applies. Nothing is on by default, and `import mcpplibs.mwrap;` brings in every library whose feature is on. Most wrappers
 are built into this repository and tested with GCC and Clang on Linux, macOS and Windows; a complex one (opencv, ffmpeg, ...) stays
 a repository of its own, where it is maintained, and its feature here only forwards it.
+On Windows on ARM64, where mcpp builds with cl.exe,
+[some libraries do not build yet](docs/contributing.md#windows-on-arm64-and-clexe).
 
 ## Quick start
 

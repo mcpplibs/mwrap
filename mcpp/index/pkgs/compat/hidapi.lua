@@ -29,11 +29,12 @@ package = {
         license_files = { "*/LICENSE.txt", "*/LICENSE-bsd.txt" },
         include_dirs  = { "*/hidapi" },
 
+        -- Android has no libpthread: its bionic libc carries them.
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
         linux = {
             sources = { "*/linux/hid.c" },
             cflags  = { "-D_GNU_SOURCE", "-fPIC" },
             deps    = { ["compat.libudev"] = "1.0.5" },
-            ldflags = { "-lpthread" },
         },
         macosx = {
             sources = { "*/mac/hid.c" },

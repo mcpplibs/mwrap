@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "uchardet quickstart"
+[template]
 description = "Detect the character encoding of a UTF-8 sample string."
-features    = ["uchardet"]

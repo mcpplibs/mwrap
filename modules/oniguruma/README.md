@@ -28,6 +28,7 @@ int main() {
 
 ## What to know
 
+- **The upstream is archived.** kkos/oniguruma takes no more changes (last push 2025-04); 6.9.10 is its last release.
 - **No `macros.hpp` required.** All usable object-like and function-like macros from `<oniguruma.h>` are converted to
   C++23 entities under `mcpplibs::mwrap::oniguruma::macros`.
 - **Two macros skipped.** `ONIGENC_IS_MBC_WORD_ASCII` references `onigenc_is_mbc_word_ascii` (declared only in private

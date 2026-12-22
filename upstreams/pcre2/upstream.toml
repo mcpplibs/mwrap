@@ -8,10 +8,10 @@ provider = "compat.pcre2@10.44"
 
 [[document]]
 path   = "pcre2/LICENCE"
-source = "TODO: the URL of pcre2/LICENCE at the release tag"
+source = "https://raw.githubusercontent.com/PCRE2Project/pcre2/pcre2-10.44/LICENCE"
 sha256 = "030087e2e8dd7c1bdd26057d25d4ded8f45bbf01ad458d68665ad04b8b0fbedf"
 
 [[document]]
 path   = "pcre2/README"
-source = "TODO: the URL of pcre2/README at the release tag"
+source = "https://raw.githubusercontent.com/PCRE2Project/pcre2/pcre2-10.44/README"
 sha256 = "93c342cbc4c93974b0837cd6a6a5918245b848a90506a28ee1906a0dc5ae8072"

@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "leveldb quickstart"
+[template]
 description = "Open a LevelDB database, write a key, and read it back."
-features    = ["leveldb"]

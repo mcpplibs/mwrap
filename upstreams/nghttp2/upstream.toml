@@ -8,10 +8,10 @@ provider = "compat.nghttp2@1.71.0"
 
 [[document]]
 path   = "nghttp2/COPYING"
-source = "TODO: the URL of nghttp2/COPYING at the release tag"
+source = "https://raw.githubusercontent.com/nghttp2/nghttp2/v1.71.0/COPYING"
 sha256 = "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
 
 [[document]]
 path   = "nghttp2/README.rst"
-source = "TODO: the URL of nghttp2/README.rst at the release tag"
+source = "https://raw.githubusercontent.com/nghttp2/nghttp2/v1.71.0/README.rst"
 sha256 = "ad4dd2cb76a2bc7e937c32c6c51d62e3ec316276a95381f0dfe8661c23969380"

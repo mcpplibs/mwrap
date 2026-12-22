@@ -32,7 +32,9 @@ int main() {
   `libusb.h` have external linkage and can be exported from the module.
 - **Compat header test.** `compat.libusb` is authored in this repository (plain upstream URL, not
   yet in `mcpp-index`) and tested directly in [tests/compat/](tests/compat).
-- **License note.** libusb is licensed under `LGPL-2.1-or-later`.
+- **License note.** libusb is licensed under `LGPL-2.1-or-later` and is linked statically here. A program distributed with it
+  has to give its recipients the means to relink it against a changed libusb (LGPL 2.1, section 6): the object files or the
+  sources of the program, besides libusb's sources and licence.
 - **Every `#include` before the first `import`.** Including `<libusb.h>` before
   `import mcpplibs.mwrap.libusb;` names the same entities ([header_mix_test.cpp](tests/header_mix_test.cpp)).
 

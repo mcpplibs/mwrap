@@ -64,6 +64,7 @@ package = {
     },
 
     mcpp = {
+        license_files = { "*/LICENSE" },
         language   = "c++23",
         import_std = false,
         c_standard = "c11",

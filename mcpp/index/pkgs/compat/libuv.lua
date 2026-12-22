@@ -64,6 +64,8 @@ package = {
 
         -- Linux: 18 unix TUs + proctitle.c + the linux block. Defines and link
         -- libs mirror upstream CMakeLists' Linux block.
+        -- Android has no libpthread or librt: its bionic libc carries them.
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread", "-lrt" } } },
         linux = {
             sources = {
                 "*/src/unix/async.c", "*/src/unix/core.c", "*/src/unix/dl.c",
@@ -77,7 +79,7 @@ package = {
                 "*/src/unix/random-getrandom.c", "*/src/unix/random-sysctl-linux.c",
             },
             cflags  = { "-D_FILE_OFFSET_BITS=64", "-D_LARGEFILE_SOURCE", "-D_GNU_SOURCE", "-D_POSIX_C_SOURCE=200112" },
-            ldflags = { "-lpthread", "-ldl", "-lrt" },
+            ldflags = { "-ldl" },
         },
 
         -- macOS: 18 unix TUs + proctitle + the APPLE-or-BSD extras + darwin set.

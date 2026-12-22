@@ -27,8 +27,8 @@ package = {
         import_std           = false,
         c_standard           = "c11",
         license_files        = { "*/COPYING" },
-        include_dirs         = { "*/libusb", "mcpp_generated" },
-        private_include_dirs = { "mcpp_generated" },
+        -- The private directories are in each platform block: there they reach this package's own translation units only.
+        include_dirs         = { "*/libusb" },
 
         generated_files = {
             ["mcpp_generated/config.h"] = [==[
@@ -80,7 +80,11 @@ package = {
         },
         cflags = { "-DHAVE_CONFIG_H" },
 
+        -- Android has no libpthread: its bionic libc carries them.
+        target_cfg = { ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } } },
         linux = {
+            include_dirs         = { "mcpp_generated" },
+            private_include_dirs = { "mcpp_generated" },
             sources = {
                 "*/libusb/os/events_posix.c",
                 "*/libusb/os/threads_posix.c",
@@ -88,9 +92,10 @@ package = {
                 "*/libusb/os/linux_netlink.c",
             },
             cflags  = { "-fPIC" },
-            ldflags = { "-lpthread" },
         },
         macosx = {
+            include_dirs         = { "mcpp_generated" },
+            private_include_dirs = { "mcpp_generated" },
             sources = {
                 "*/libusb/os/events_posix.c",
                 "*/libusb/os/threads_posix.c",
@@ -99,6 +104,8 @@ package = {
             ldflags = { "-lpthread", "-lobjc", "-framework", "IOKit", "-framework", "CoreFoundation", "-framework", "Security" },
         },
         windows = {
+            include_dirs         = { "mcpp_generated" },
+            private_include_dirs = { "mcpp_generated" },
             sources = {
                 "*/libusb/os/events_windows.c",
                 "*/libusb/os/threads_windows.c",

@@ -3,7 +3,7 @@ name    = "uchardet-compat-tests"
 version = "0.0.0"
 
 [dependencies]
-compat.uchardet = "0.0.8"
+compat.uchardet = { version = "0.0.8", patches = ["../../patches/0001-std-header-outside-extern-c.patch"], patch_root = "uchardet-v0.0.8" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"

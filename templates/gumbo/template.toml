@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "gumbo quickstart"
+[template]
 description = "Parse a small HTML5 document with gumbo-parser."
-features    = ["gumbo"]

@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "flac quickstart"
+[template]
 description = "Print the libFLAC version and API level."
-features    = ["flac"]

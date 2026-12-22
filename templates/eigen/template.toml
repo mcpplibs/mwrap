@@ -1,4 +1,2 @@
-id          = "quickstart"
-title       = "eigen quickstart"
+[template]
 description = "Solve a 2x2 linear system with Eigen dense matrices."
-features    = ["eigen"]

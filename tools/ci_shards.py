@@ -16,13 +16,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import NOT_ON  # noqa: E402
+from mwrap_repo import not_on, platforms  # noqa: E402
 
 # (runner, toolchain, most shards). The slower legs have more.
 LEGS = (("ubuntu-24.04", "gcc@16.2.0", 4), ("ubuntu-24.04", "llvm@23.1.3", 2), ("macos-15", "llvm@23.1.3", 2),
         ("windows-2025", "llvm@23.1.3", 4))
-# Windows on ARM64: experimental, tested library by library in a manual run only (.github/workflows/ci.yml).
-ARM_LEGS = (("windows-11-arm", "llvm@23.1.3", 4),)
+# Windows on ARM64, with cl.exe (msvc@system): tested library by library in a manual run only (.github/workflows/ci.yml).
+ARM_LEGS = (("windows-11-arm", "msvc@system", 4),)
 # openkal runs on one kind of runner (.github/workflows/openkal.yml).
 OPENKAL_LEGS = (("ubuntu-24.04", "llvm@23.1.3", 2),)
 MINUTES_PER_SHARD = 20
@@ -36,13 +36,9 @@ MINUTES = {
 DEFAULT = 1.5
 
 
-def platform(runner: str) -> str:
-    return "windows" if runner.startswith("windows") else "macos" if runner.startswith("macos") else "linux"
-
-
 def minutes(name: str, runner: str) -> float:
     """The work a library is on this runner: none when its tests are not run there."""
-    return 0 if platform(runner) in NOT_ON.get(name, {}) else MINUTES.get(name, DEFAULT)
+    return 0 if not_on(name, platforms(runner, runner)) else MINUTES.get(name, DEFAULT)
 
 
 def pack(modules: list[str], count: int, runner: str) -> list[list[str]]:

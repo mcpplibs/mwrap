@@ -8,10 +8,10 @@ provider = "compat.flac@1.5.0"
 
 [[document]]
 path   = "flac/COPYING.Xiph"
-source = "https://github.com/xiph/flac/blob/1.5.0/COPYING.Xiph"
+source = "https://raw.githubusercontent.com/xiph/flac/1.5.0/COPYING.Xiph"
 sha256 = "7866ee98760fc1f0156b4fe6bf530257e02be487ab3fd94e2b63799dd32d6b2c"
 
 [[document]]
 path   = "flac/README.md"
-source = "https://github.com/xiph/flac/blob/1.5.0/README.md"
+source = "https://raw.githubusercontent.com/xiph/flac/1.5.0/README.md"
 sha256 = "60f6958863c656e55017928edfda20ec26f60b06d673a68cc0030fd24f27f544"
