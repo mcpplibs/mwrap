@@ -31,6 +31,9 @@ int main() {
 }
 ```
 
+With cl.exe, `linalg`'s free operators are not found through the module (`==` between two vectors is C2676): compare
+components, or `#include` the headers for them.
+
 Templates: [`manifold`](../../templates/manifold) (`mcpp new app --template mcpplibs.mwrap@<version>:manifold`).
 
 Tests: [tests/](tests) (`python3 tools/test_module.py manifold`); [tests/compat](tests/compat) is the descriptor's own header test.
