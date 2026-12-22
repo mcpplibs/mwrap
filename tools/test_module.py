@@ -59,11 +59,12 @@ def is_standalone(name: str) -> bool:
 def consumer_environment() -> dict:
     """The environment of the consumer project. nanobind asks for the xim:python package, and in a project that is not below
     this checkout mcpp does not find the Python that xlings.toml installs here: the headers of the Python running this tool are
-    named for it, unless the caller named some."""
+    named for it, unless the caller named some. With forward slashes: the build program that reads the name does not take apart
+    a Windows path written with backslashes."""
     environment = dict(os.environ)
     include = Path(sysconfig.get_paths()["include"])
     if (include / "Python.h").is_file():
-        environment.setdefault("MCPP_PYTHON_INCLUDE_DIR", str(include))
+        environment.setdefault("MCPP_PYTHON_INCLUDE_DIR", include.as_posix())
     return environment
 
 
