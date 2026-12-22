@@ -81,7 +81,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`
 - Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
-- Logging, testing and tooling: `spdlog`
+- Logging, testing and tooling: `libgit2`, `spdlog`
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
