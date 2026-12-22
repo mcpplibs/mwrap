@@ -22,9 +22,9 @@ int main() {
 
 ## What to know
 
-- **The upstream is archived.** google/gumbo-parser takes no more changes; 0.10.1 is its last release.
-- **Upstream maintenance status.** Google archived `google/gumbo-parser` at `v0.10.1` (2015); it
-  remains a widely known dependency-free HTML5 parser in C99.
+- **The upstream is archived.** Google archived `google/gumbo-parser`; 0.10.1 is its last release. It
+  remains a widely known dependency-free HTML5 parser in C99. The collection maintains the module
+  wrapper only: it keeps no fork and makes no new upstream releases.
 - **Zero dependencies.** Compiles the 11 C99 files under `src/`. On Windows, `visualc/include`
   supplies the bundled `strings.h` shim (kept private via `private_include_dirs`).
 - **Compat header test.** `compat.gumbo` is authored in this repository (plain upstream URL, not
