@@ -1,0 +1,3 @@
+[template]
+description  = "OpenGL 4.1 loader with import mcpplibs.mwrap.glad: inspect loader symbols and GL constants"
+post_message = "Run `mcpp run` to verify GLAD module constants and loader entry points."
