@@ -10,6 +10,10 @@ version = "0.0.0"
 [target.'cfg(not(compiler = "msvc"))'.build]
 cxxflags = ["-Wno-expose-global-module-tu-local"]
 
+# A consumer that includes godot-cpp's headers with cl.exe sets __cplusplus, as godot-cpp itself does.
+[target.'cfg(compiler = "msvc")'.build]
+cxxflags = ["/Zc:__cplusplus", "/bigobj"]
+
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["godot_cpp"] }
 
