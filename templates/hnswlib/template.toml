@@ -1,0 +1,3 @@
+[template]
+description  = "Approximate nearest-neighbor vector search with import mcpplibs.mwrap.hnswlib"
+post_message = "Run `mcpp run` to index vectors in an HNSW L2 space and query the nearest neighbor."
