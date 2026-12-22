@@ -28,13 +28,19 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on four legs (GCC and Clang on Linux, macOS, Windows), and its export audit when it has a `surface.toml` |
 | `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
 | `tests/`, `templates/quickstart/` | the core package |
-| the generated block of `src/mwrap.cppm` (the umbrella: one entry for each feature) | the libraries whose entries changed, and the core, whose job builds the umbrella with every library on; a change outside the block is everything |
-| `xlings.toml` (the pinned mcpp and Python) | the core, whose umbrella job builds the libraries together with the new tools on four legs (but those `tests/all-features` leaves out), and the tests of `zlib`, `cjson`, `sqlite3`, `abseil`; the rest by a manual full run (below) and the weekly run |
-| the rest of `src/`, `.github/workflows/`, `.github/actions/`, `mcpp/index/index.toml`, the scripts the workflow runs | everything |
+| what CI runs with: `.github/workflows/`, `.github/actions/`, `xlings.toml` (the pinned mcpp and Python), the scripts the workflow runs | the core, whose umbrella job builds every library together on four legs (but those `tests/all-features` leaves out), and the tests of a few representative libraries (`zlib`, `cjson`, `sqlite3`, `abseil`, `quickjs_ng`, `slint`); the rest by a manual full run (below) and the weekly run |
+| the package itself: `src/`, `build.mcpp`, `mcpp/index/index.toml`, `mcpp.toml` outside the libraries' features | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
 | every Monday, on `main` (a schedule) | everything; a failure opens or updates the issue labelled `weekly-run` |
 | every Sunday, on `main` (a schedule), and a change to what a listed library is built from | the libraries of [`tools/openkal_members.toml`](../tools/openkal_members.toml) on openkal, in `openkal.yml`: not a required check, see below; a failure of the Sunday run opens or updates the issue labelled `openkal-run` |
+
+### Jobs
+
+The selected libraries do not get a job each: a matrix holds 256 jobs, and the organization runs 20 at once (5 on macOS).
+[`tools/ci_shards.py`](../tools/ci_shards.py) puts them into a few jobs for each leg: at most 4 for GCC and for Windows, 2 for Clang
+on Linux and for macOS, and one a leg when they are few. A job tests its libraries one after another, goes on after a failure and
+lists each with its time in the job summary. To run one library again, run the workflow by hand with its name.
 
 ### openkal
 
@@ -49,7 +55,7 @@ measures it the same way, as a label and not as a condition of merging).
 - The platform is pinned in the workflow (`OPENKAL_PLATFORM`): the one the pinned mcpp ships names openkal 0.26.2, while mtest's `mcpplibs.os` asks for 0.27.1 or later.
 - What it covers that mcpp-index's `openkal-compat` does not: the C++23 module of each wrapper (macros, `import std` over openkal's libc++), and a descriptor of this
   repository on the day it changes here, not at the next release sync.
-- A pull request tests the listed libraries it touches; the workflow's own files, the pins and the tools select every listed library. A manual run takes `all` or library names.
+- A pull request tests the listed libraries it touches, in at most two jobs; a change to the workflow, the pins or the tools selects the representative libraries that are listed. A manual run takes `all` or library names.
 
 The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3 --no-declare`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
 

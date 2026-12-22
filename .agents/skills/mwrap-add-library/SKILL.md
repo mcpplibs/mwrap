@@ -20,7 +20,7 @@ confirmation for them.
 - One library, one pull request. Branch each from `origin/main` (`git fetch && git switch -c add-<lib> origin/main`), never from
   another pull request's branch. Start the next library when the previous pull request's CI is green; if an earlier one merged,
   rebase and re-run `gen_readme.py` instead of resolving the generated blocks by hand.
-- A change to `tools/`, `.github/`, `docs/` or `xlings.toml` that you find necessary is its own pull request: it tests everything.
+- A change to `tools/`, `.github/`, `docs/` or `xlings.toml` that you find necessary is its own pull request: CI tries it on the core and a few libraries, and a full run is started by hand.
   Leave `xlings.toml` (the mcpp pin) alone in a library's pull request; if a new pin is truly needed, say so in the section
   "Outside the library" of the description: the error, the version that requires it, what ran with it.
 - At the end, give the person one table: library, issue, pull request link, draft or ready, CI state, and what they have to review.
