@@ -31,6 +31,10 @@ from mwrap_repo import NOT_ON, ROOT, feature_module, load_toml, module_names  # 
 
 # What mcpp says, as a warning that leaves the exit status 0, of a `forward` to a feature the package lacks.
 DANGLING = "does not declare requested feature"
+# On a machine with no GL stack yet, mcpp 2026.12.22.1 runs the install hook of compat.glx-runtime before `xim:graphics` is
+# complete: the first resolve fails and the next one passes (mcpp#1115, W5). Every CI runner is such a machine, so this failure,
+# and no other, is tried a second time. Remove when mcpp orders the two.
+HOOK_BEFORE_ITS_STACK = "[glx-runtime] failed: install hook failed"
 
 
 def here() -> str:
@@ -60,7 +64,12 @@ def resolve_feature(name: str, mcpp: str, known: list[str]) -> bool:
         (project / "mcpp.toml").write_text(
             f"[package]\nname    = \"{name}-feature\"\nversion = \"0.0.0\"\n\n[dependencies]\n"
             f"mcpplibs.mwrap = {{ path = '{ROOT.as_posix()}', features = {json.dumps(features)} }}\n", encoding="utf-8")
-        result = subprocess.run([mcpp, "resolve", "--explain"], cwd=project, capture_output=True, text=True)
+        command = [mcpp, "resolve", "--explain"]
+        result = subprocess.run(command, cwd=project, capture_output=True, text=True)
+        if result.returncode != 0 and HOOK_BEFORE_ITS_STACK in result.stdout + result.stderr:
+            print(result.stdout + result.stderr, end="")
+            print(f"==> {name}: glx-runtime's hook ran before its stack was complete (mcpp#1115); resolving once more", flush=True)
+            result = subprocess.run(command, cwd=project, capture_output=True, text=True)
     print(result.stdout, end="")
     print(result.stderr, end="", file=sys.stderr)
     if DANGLING in result.stdout + result.stderr:
