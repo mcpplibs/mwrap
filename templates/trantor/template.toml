@@ -1,0 +1,3 @@
+[template]
+description  = "A TCP echo server and its client with import mcpplibs.mwrap.trantor, over loopback"
+post_message = "Run `mcpp run`."

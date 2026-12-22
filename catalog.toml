@@ -1380,3 +1380,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "1.9.7"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "trantor"
+title                 = "Trantor"
+summary               = "Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon)"
+summary_zh            = "基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库）"
+homepage              = "https://github.com/an-tao/trantor"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.5.29"
+maintainers           = ["Sunrisepeak"]
