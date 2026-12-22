@@ -158,6 +158,7 @@ utfcpp      = { sources = ["modules/utfcpp/src/*.cppm"] }
 nanosvg     = { sources = ["modules/nanosvg/src/*.cppm"] }
 yaml_cpp    = { sources = ["modules/yaml_cpp/src/*.cppm"] }
 nghttp2     = { sources = ["modules/nghttp2/src/*.cppm"] }
+libuv       = { sources = ["modules/libuv/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -399,6 +400,9 @@ compat.yaml-cpp = { version = "0.9.0", patches = ["modules/yaml_cpp/patches/0001
 
 [feature-deps.nghttp2]
 compat.nghttp2 = "1.71.0"
+
+[feature-deps.libuv]
+compat.libuv = { version = "1.53.0", patches = ["modules/libuv/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libuv-1.53.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

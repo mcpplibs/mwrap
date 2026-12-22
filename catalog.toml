@@ -1061,3 +1061,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.71.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libuv"
+title                 = "libuv"
+summary               = "Multi-platform asynchronous I/O library with event loops, networking, files and threading"
+summary_zh            = "跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池"
+homepage              = "https://github.com/libuv/libuv"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.53.0"
+associate-maintainers = ["simewei"]
