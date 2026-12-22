@@ -69,6 +69,7 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
+- 3D graphics and GPU: `spirv_reflect`
 - Audio and video: `dr_libs`, `ffmpeg`, `libvpx`, `miniaudio`, `opus`
 - Base libraries and runtime: `abseil`, `boost`, `libc`
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
@@ -85,7 +86,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Mathematics and numerics: `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
 - Networking: `c_ares`, `llhttp`, `wslay`
-- Parsing and data formats: `cjson`, `md4c`, `pugixml`
+- Parsing and data formats: `cjson`, `md4c`, `pugixml`, `yyjson`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`, `grpc`, `protobuf`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`

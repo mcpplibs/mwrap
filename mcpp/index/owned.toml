@@ -39,6 +39,7 @@ adopted = [
     "rapidcsv",
     "recastnavigation",
     "sheenbidi",
+    "spirv-reflect",
     "sqlite3",
     "spdlog",
     "tinygltf",
@@ -60,6 +61,7 @@ adopted = [
     "xtrans",
     "xxhash",
     "xz",
+    "yyjson",
     "zlib",
     "zstd",
 ]

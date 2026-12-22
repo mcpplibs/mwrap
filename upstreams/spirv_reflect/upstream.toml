@@ -1,0 +1,17 @@
+# Where modules/spirv_reflect comes from. tools/check_repo.py checks the documents below.
+name     = "SPIRV-Reflect"
+version  = "1.4.357.0"
+license  = "Apache-2.0"
+source   = "https://github.com/KhronosGroup/SPIRV-Reflect/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz"
+sha256   = "c865bd55459c5b8020a6ac962e462fc33eb4bf2dae8bf7c474357c58ce22a95d"
+provider = "compat.spirv-reflect@1.4.357.0"
+
+[[document]]
+path   = "spirv_reflect/LICENSE"
+source = "https://github.com/KhronosGroup/SPIRV-Reflect/blob/vulkan-sdk-1.4.357.0/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "spirv_reflect/README.md"
+source = "https://github.com/KhronosGroup/SPIRV-Reflect/blob/vulkan-sdk-1.4.357.0/README.md"
+sha256 = "2d9c2392bd1ec29af8502900f4a5ae404b3340a7dc3e7f6f2230eae1d6d93db1"
