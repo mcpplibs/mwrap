@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-73 libraries in 21 categories: 60 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+74 libraries in 21 categories: 61 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -201,13 +201,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 3</summary>
+<summary>Base libraries and runtime · 4</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Abseil | `abseil` | Google's C++ common libraries | [`import mcpplibs.mwrap.abseil;`](modules/abseil/src/abseil.cppm) | [20250512.1](https://github.com/abseil/abseil-cpp) |
 | Boost | [`boost`](modules/boost/README.md) | Peer-reviewed portable C++ libraries | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
+| libusb | `libusb` | Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later) | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 
 </details>
 

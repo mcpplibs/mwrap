@@ -1,0 +1,15 @@
+[package]
+name    = "libusb-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libusb = "1.0.30"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
