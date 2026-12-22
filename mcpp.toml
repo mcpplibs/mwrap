@@ -170,6 +170,7 @@ tinyobjloader = { sources = ["modules/tinyobjloader/src/*.cppm"] }
 lmdb    = { sources = ["modules/lmdb/src/*.cppm"] }
 cglm    = { sources = ["modules/cglm/src/*.{cppm,cpp}"] }
 kissfft = { sources = ["modules/kissfft/src/*.cppm"] }
+libspng = { sources = ["modules/libspng/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -447,6 +448,9 @@ compat.cglm = "0.9.7"
 
 [feature-deps.kissfft]
 compat.kissfft = "131.2.0"
+
+[feature-deps.libspng]
+compat.libspng = { version = "0.7.4", patches = ["modules/libspng/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libspng-0.7.4" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
