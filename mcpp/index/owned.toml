@@ -32,6 +32,7 @@ adopted = [
     "mimalloc",
     "miniaudio",
     "ogg",
+    "oniguruma",
     "opengl",
     "opus",
     "opusfile",

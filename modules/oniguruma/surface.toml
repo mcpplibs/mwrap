@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check oniguruma).
+headers  = ["oniguruma-6.9.10/src/oniguruma.h"]
+include  = ["oniguruma-6.9.10/src"]
+defines  = ["ONIG_STATIC"]
+prefixes = ["onig", "Onig", "ONIG"]
+
+[skip]
+ONIG_EXTERN                   = "symbol visibility attribute macro"
+ONIGENC_IS_MBC_WORD_ASCII     = "calls onigenc_is_mbc_word_ascii, declared only in private regenc.h"
+ONIG_IS_CAPTURE_HISTORY_GROUP = "references removed OnigRegion::list member (obsolete in Oniguruma 6.9.10)"

@@ -1,0 +1,17 @@
+# Where modules/oniguruma comes from. tools/check_repo.py checks the documents below.
+name     = "Oniguruma"
+version  = "6.9.10"
+license  = "BSD-2-Clause"
+source   = "https://github.com/kkos/oniguruma/archive/refs/tags/v6.9.10.tar.gz"
+sha256   = "ad92309d0d13eebc27f6592e875f3efbfa3dda2bf6da5952e00f0a2120c921a8"
+provider = "compat.oniguruma@6.9.10"
+
+[[document]]
+path   = "oniguruma/COPYING"
+source = "https://raw.githubusercontent.com/kkos/oniguruma/v6.9.10/COPYING"
+sha256 = "70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f"
+
+[[document]]
+path   = "oniguruma/README.md"
+source = "https://raw.githubusercontent.com/kkos/oniguruma/v6.9.10/README.md"
+sha256 = "d8f9a4019f073dfb91dea6ac49b07674e5792c0c59d47d96a68d5ceee613547d"
