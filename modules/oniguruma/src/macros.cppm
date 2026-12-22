@@ -127,7 +127,6 @@ inline constexpr auto value_ONIG_ENCODING_ISO_8859_6 = (ONIG_ENCODING_ISO_8859_6
 inline constexpr auto value_ONIG_ENCODING_ISO_8859_7 = (ONIG_ENCODING_ISO_8859_7);
 inline constexpr auto value_ONIG_ENCODING_ISO_8859_8 = (ONIG_ENCODING_ISO_8859_8);
 inline constexpr auto value_ONIG_ENCODING_ISO_8859_9 = (ONIG_ENCODING_ISO_8859_9);
-inline constexpr auto value_ONIG_ENCODING_KOI8 = (ONIG_ENCODING_KOI8);
 inline constexpr auto value_ONIG_ENCODING_KOI8_R = (ONIG_ENCODING_KOI8_R);
 inline constexpr auto value_ONIG_ENCODING_SJIS = (ONIG_ENCODING_SJIS);
 inline constexpr auto value_ONIG_ENCODING_UNDEF = (ONIG_ENCODING_UNDEF);
@@ -414,7 +413,6 @@ inline constexpr auto value_ONIG_VALUE_IS_NOT_SET = (ONIG_VALUE_IS_NOT_SET);
 #undef ONIG_ENCODING_ISO_8859_7
 #undef ONIG_ENCODING_ISO_8859_8
 #undef ONIG_ENCODING_ISO_8859_9
-#undef ONIG_ENCODING_KOI8
 #undef ONIG_ENCODING_KOI8_R
 #undef ONIG_ENCODING_SJIS
 #undef ONIG_ENCODING_UNDEF
@@ -751,7 +749,6 @@ inline constexpr auto ONIG_ENCODING_ISO_8859_6 = mwrap_oniguruma_capture::value_
 inline constexpr auto ONIG_ENCODING_ISO_8859_7 = mwrap_oniguruma_capture::value_ONIG_ENCODING_ISO_8859_7;
 inline constexpr auto ONIG_ENCODING_ISO_8859_8 = mwrap_oniguruma_capture::value_ONIG_ENCODING_ISO_8859_8;
 inline constexpr auto ONIG_ENCODING_ISO_8859_9 = mwrap_oniguruma_capture::value_ONIG_ENCODING_ISO_8859_9;
-inline constexpr auto ONIG_ENCODING_KOI8 = mwrap_oniguruma_capture::value_ONIG_ENCODING_KOI8;
 inline constexpr auto ONIG_ENCODING_KOI8_R = mwrap_oniguruma_capture::value_ONIG_ENCODING_KOI8_R;
 inline constexpr auto ONIG_ENCODING_SJIS = mwrap_oniguruma_capture::value_ONIG_ENCODING_SJIS;
 inline constexpr auto ONIG_ENCODING_UNDEF = mwrap_oniguruma_capture::value_ONIG_ENCODING_UNDEF;

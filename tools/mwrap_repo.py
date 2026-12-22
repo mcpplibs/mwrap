@@ -30,6 +30,7 @@ NOT_ON = {
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},
     "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
+    "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},

@@ -263,7 +263,6 @@ export using ::OnigEncodingISO_8859_6;
 export using ::OnigEncodingISO_8859_7;
 export using ::OnigEncodingISO_8859_8;
 export using ::OnigEncodingISO_8859_9;
-export using ::OnigEncodingKOI8;
 export using ::OnigEncodingKOI8_R;
 export using ::OnigEncodingSJIS;
 export using ::OnigEncodingUTF16_BE;
