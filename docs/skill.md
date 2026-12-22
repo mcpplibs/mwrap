@@ -88,7 +88,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Networking: `c_ares`, `llhttp`, `wslay`
 - Parsing and data formats: `cjson`, `jsoncpp`, `md4c`, `pugixml`, `simdjson`, `yyjson`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
-- Serialization and RPC: `glaze`, `grpc`, `protobuf`
+- Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `protobuf`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`, `utfcpp`
 - Sub-features: `cjson-utils`, `clipper2-usingz`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`
 

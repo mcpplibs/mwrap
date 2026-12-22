@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-73 libraries in 21 categories: 60 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+74 libraries in 21 categories: 61 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -395,10 +395,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Serialization and RPC · 3</summary>
+<summary>Serialization and RPC · 4</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| FlatBuffers | `flatbuffers` | Header-only C++ runtime for Google FlatBuffers zero-copy serialization (without flatc) | [`import mcpplibs.mwrap.flatbuffers;`](modules/flatbuffers/src/flatbuffers.cppm) | [26.12.11](https://github.com/google/flatbuffers) |
 | Glaze | `glaze` | Fast C++23 serialization, reflection and RPC (JSON, BEVE, CBOR, MessagePack, TOML, YAML) | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
 | gRPC | [`grpc`](modules/grpc/README.md) | RPC over HTTP/2 with Protocol Buffers | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers serialization | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |

@@ -1,0 +1,44 @@
+# The export audit (tools/surface.py check flatbuffers).
+lang       = "c++"
+std        = "c++23"
+headers    = ["flatbuffers-26.12.11/include/flatbuffers/flatbuffers.h"]
+include    = ["flatbuffers-26.12.11/include"]
+prefixes   = ["FLATBUFFERS_"]
+namespaces = ["flatbuffers"]
+# Made external-linkage by patches/0001-inline-helpers-for-modules.patch (static -> inline in upstream).
+extra = [
+  "flatbuffers::GetCstring",
+  "flatbuffers::GetString",
+  "flatbuffers::GetStringView",
+  "flatbuffers::StringLessThan",
+  "flatbuffers::kFileIdentifierLength",
+]
+
+[skip]
+# Internal / compiler-detection / keyword / attribute macros
+FLATBUFFERS_ASSERT                     = "expands to assert(); internal runtime check macro"
+FLATBUFFERS_ATTRIBUTE                  = "C++ attribute pass-through syntax macro"
+FLATBUFFERS_BYTESWAP16                 = "internal byteswap builtin/intrinsic alias defined inside EndianSwap"
+FLATBUFFERS_BYTESWAP32                 = "internal byteswap builtin/intrinsic alias defined inside EndianSwap"
+FLATBUFFERS_BYTESWAP64                 = "internal byteswap builtin/intrinsic alias defined inside EndianSwap"
+FLATBUFFERS_CLANG                      = "compiler version detection macro"
+FLATBUFFERS_CONSTEXPR                  = "C++11 keyword compatibility macro (always constexpr in C++23)"
+FLATBUFFERS_CONSTEXPR_CPP11            = "C++11 keyword compatibility macro (always constexpr in C++23)"
+FLATBUFFERS_CONSTEXPR_CPP14            = "C++14 keyword compatibility macro (always constexpr in C++23)"
+FLATBUFFERS_DELETE_FUNC                = "declaration syntax macro expanding to `func = delete`"
+FLATBUFFERS_EXPLICIT_CPP11             = "C++11 keyword compatibility macro (always explicit in C++23)"
+FLATBUFFERS_FALLTHROUGH                = "statement attribute macro expanding to [[fallthrough]]"
+FLATBUFFERS_FINAL_CLASS                = "C++11 keyword compatibility macro (always final in C++23)"
+FLATBUFFERS_GCC                        = "compiler version detection macro"
+FLATBUFFERS_NOEXCEPT                   = "C++11 keyword compatibility macro (always noexcept in C++23)"
+FLATBUFFERS_OVERRIDE                   = "C++11 keyword compatibility macro (always override in C++23)"
+FLATBUFFERS_STRING                     = "preprocessor stringification helper"
+FLATBUFFERS_STRING_EXPAND              = "preprocessor stringification helper"
+FLATBUFFERS_SUPPRESS_UBSAN             = "compiler no_sanitize attribute macro"
+FLATBUFFERS_VTABLE_UNDERLYING_TYPE     = "colon-prefixed enum base syntax fragment (`: ::flatbuffers::voffset_t`)"
+# Generated-code / X-macro helpers (not needed for direct module consumers)
+FLATBUFFERS_DEFINE_BITMASK_OPERATORS   = "declaration macro generating bitmask operator overloads for generated enums"
+FLATBUFFERS_ET                         = "internal X-macro element helper for ElementaryType"
+FLATBUFFERS_GEN_ELEMENTARY_TYPES       = "internal X-macro list of elementary types"
+FLATBUFFERS_MANUALLY_ALIGNED_STRUCT    = "pragma-pack struct declaration prefix used by flatc-generated headers"
+FLATBUFFERS_STRUCT_END                 = "pragma-pack struct closing suffix used by flatc-generated headers"

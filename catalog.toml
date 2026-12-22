@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "flatbuffers"
+title                 = "FlatBuffers"
+summary               = "Header-only C++ runtime for Google FlatBuffers zero-copy serialization (without flatc)"
+summary_zh            = "Google FlatBuffers 零拷贝序列化纯头文件 C++ 运行时（不含 flatc 编译器）"
+homepage              = "https://github.com/google/flatbuffers"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "26.12.11"
+associate-maintainers = ["simewei"]
