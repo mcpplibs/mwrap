@@ -1,0 +1,16 @@
+# compat.hnswlib by itself, through its headers.
+[package]
+name    = "hnswlib-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.hnswlib = { version = "0.9.0", patches = ["../../patches/0001-inline-helpers-for-modules.patch"], patch_root = "hnswlib-0.9.0" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

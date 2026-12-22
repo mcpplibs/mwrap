@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check hnswlib).
+lang               = "c++"
+std                = "c++23"
+headers            = ["hnswlib-0.9.0/hnswlib/hnswlib.h"]
+include            = ["hnswlib-0.9.0"]
+prefixes           = ["HNSWLIB_"]
+namespaces         = ["hnswlib"]
+exclude-namespaces = []
+
+[skip]
+# NAME = "why it is left out"
