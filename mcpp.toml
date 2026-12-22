@@ -148,6 +148,7 @@ pocketfft   = { sources = ["modules/pocketfft/src/*.cppm", "modules/pocketfft/sr
 giflib      = { sources = ["modules/giflib/src/*.cppm"] }
 libsodium   = { sources = ["modules/libsodium/src/*.cppm"] }
 noise_c     = { sources = ["modules/noise_c/src/*.cppm"] }
+yyjson      = { sources = ["modules/yyjson/src/*.cppm", "modules/yyjson/src/*.cpp"] }
 spirv_reflect = { sources = ["modules/spirv_reflect/src/*.cppm"] }
 
 [feature-deps.cjson]
@@ -360,6 +361,9 @@ compat.libsodium = "1.0.22"
 
 [feature-deps.noise_c]
 compat.noise-c = "2023.12.06"
+
+[feature-deps.yyjson]
+compat.yyjson = "0.13.0"
 
 [feature-deps.spirv_reflect]
 compat.spirv-reflect = "1.4.357.0"

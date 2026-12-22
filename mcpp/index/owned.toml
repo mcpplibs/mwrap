@@ -60,6 +60,7 @@ adopted = [
     "xtrans",
     "xxhash",
     "xz",
+    "yyjson",
     "zlib",
     "zstd",
 ]
