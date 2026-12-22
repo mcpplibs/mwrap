@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "lodepng"
+title                 = "LodePNG"
+summary               = "Zero-dependency PNG image encoder and decoder with C and C++ APIs"
+summary_zh            = "零依赖 PNG 图像编解码库（同时提供 C 与 C++ 接口）"
+homepage              = "https://github.com/lvandeve/lodepng"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.0.0-95678a9"
+associate-maintainers = ["simewei"]
