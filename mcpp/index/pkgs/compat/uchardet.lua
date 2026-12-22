@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.0.8"] = {
-                url    = "https://gitlab.freedesktop.org/uchardet/uchardet/-/archive/v0.0.8/uchardet-v0.0.8.tar.gz",
+                url = {
+                    GLOBAL = "https://gitlab.freedesktop.org/uchardet/uchardet/-/archive/v0.0.8/uchardet-v0.0.8.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/uchardet/releases/download/0.0.8/uchardet-0.0.8.tar.gz",
+                },
                 sha256 = "5aa402a1b5b1dbb8d81096f141ff1224e079f4d3a1db0f79ecca782756d3a416",
             },
         },

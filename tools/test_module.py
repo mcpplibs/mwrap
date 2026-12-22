@@ -179,7 +179,7 @@ def main() -> int:
     actions = os.environ.get("GITHUB_ACTIONS") == "true"
     timeout = options.timeout * 60 if options.timeout else None
     failed = []
-    summary(f"| library ({here()}) | result | minutes |\n|---|---|---|")
+    summary(f"| library ({here()[-1]}) | result | minutes |\n|---|---|---|")
     for name in wanted:
         if actions:
             print(f"::group::{name}", flush=True)

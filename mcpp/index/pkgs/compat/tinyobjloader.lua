@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["2.0.1"] = {
-                url    = "https://github.com/tinyobjloader/tinyobjloader/archive/refs/tags/v2.0.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/tinyobjloader/tinyobjloader/archive/refs/tags/v2.0.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/tinyobjloader/releases/download/2.0.1/tinyobjloader-2.0.1.tar.gz",
+                },
                 sha256 = "ef3b16bf969698337a1107e2f1d16c7cf7c50d87b881ccf2721e02f1244fb116",
             },
         },

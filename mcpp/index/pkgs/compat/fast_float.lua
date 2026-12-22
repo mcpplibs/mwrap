@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["9.0.1"] = {
-                url    = "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/fast_float/releases/download/9.0.1/fast_float-9.0.1.tar.gz",
+                },
                 sha256 = "d17f29096a4a05562eff5f9480deac1173ba860c39c44e46e974de7536a5ae8c",
             },
         },

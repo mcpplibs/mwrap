@@ -100,6 +100,10 @@ package = {
         -- was not declared in this scope", c++20/c++23 compile. The package
         -- builds as c++23, so it holds today, but on a transitive include; this
         -- makes it hold on purpose. Harmless for 0.9.0.
-        cxxflags = { "-include", "cstdint" },
+        -- cl.exe ignores -include and reads its argument as a source file: it takes /FI.
+        target_cfg = {
+            ["cfg(not(compiler = \"msvc\"))"] = { cxxflags = { "-include", "cstdint" } },
+            ["cfg(compiler = \"msvc\")"]      = { cxxflags = { "/FIcstdint" } },
+        },
     },
 }

@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["2.0.1"] = {
-                url    = "https://github.com/mjansson/rpmalloc/archive/refs/tags/2.0.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/mjansson/rpmalloc/archive/refs/tags/2.0.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/rpmalloc/releases/download/2.0.1/rpmalloc-2.0.1.tar.gz",
+                },
                 sha256 = "7e91cac119f34a4c49f74c9c6eef305601871f470f65c76dd31f0c5c49db7360",
             },
         },

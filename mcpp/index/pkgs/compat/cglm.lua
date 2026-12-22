@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.9.7"] = {
-                url    = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/cglm/releases/download/0.9.7/cglm-0.9.7.tar.gz",
+                },
                 sha256 = "cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475",
             },
         },
@@ -53,10 +56,12 @@ package = {
 ]==],
         },
         sources       = { "*/src/*.c", "*/src/clipspace/*.c" },
-        cflags        = { "-DCGLM_STATIC" },
+        -- CGLM_ALL_UNALIGNED, here and for consumers: GCC 16 drops the alignment attribute of a typedef (vec4) read through a
+        -- module, so an importer may put a vector at any float boundary.
+        cflags        = { "-DCGLM_STATIC", "-DCGLM_ALL_UNALIGNED" },
         features = {
             ["default"] = { implies = { "static" } },
-            ["static"]  = { defines = { "CGLM_STATIC" } },
+            ["static"]  = { defines = { "CGLM_STATIC", "CGLM_ALL_UNALIGNED" } },
         },
         targets       = { cglm = { kind = "lib" } },
         deps          = {},

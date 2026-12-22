@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["2.26.6"] = {
-                url    = "https://github.com/unum-cloud/USearch/archive/refs/tags/v2.26.6.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/unum-cloud/USearch/archive/refs/tags/v2.26.6.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/usearch/releases/download/2.26.6/usearch-2.26.6.tar.gz",
+                },
                 sha256 = "a92f5894c98564c04c9028fa9b2f29822e9ee5e94c3f16ad60937e92c77b2f62",
             },
         },

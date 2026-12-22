@@ -21,7 +21,10 @@ package = {
     xpm = {
         linux = {
             ["2025.4.15"] = {
-                url    = "https://github.com/libigl/libigl-glad/archive/651a425101365aa6e8504988ef9bb363d066c5ee.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libigl/libigl-glad/archive/651a425101365aa6e8504988ef9bb363d066c5ee.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/glad/releases/download/2025.4.15/glad-2025.4.15.tar.gz",
+                },
                 sha256 = "e144575e32f0b4bad311e5912ee4c7bed4f926d63359ae290bf34067c3dfb003",
             },
         },

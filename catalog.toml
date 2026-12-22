@@ -1294,17 +1294,6 @@ upstream              = "10.44"
 associate-maintainers = ["simewei"]
 
 [[library]]
-name                  = "eigen"
-title                 = "Eigen"
-summary               = "Header-only C++ template library for dense linear algebra (<Eigen/Dense>)"
-summary_zh            = "纯头文件 C++ 稠密线性代数模板库（<Eigen/Dense>）"
-homepage              = "https://gitlab.com/libeigen/eigen"
-category              = "math"
-kind                  = "builtin"
-upstream              = "5.0.1"
-associate-maintainers = ["simewei"]
-
-[[library]]
 name                  = "hidapi"
 title                 = "HIDAPI"
 summary               = "Cross-platform C library for communicating with USB and Bluetooth HID devices"

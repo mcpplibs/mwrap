@@ -186,7 +186,6 @@ expat  = { sources = ["modules/expat/src/*.cppm"] }
 usearch = { sources = ["modules/usearch/src/*.cppm"] }
 flatbuffers = { sources = ["modules/flatbuffers/src/*.cppm"] }
 pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
-eigen       = { sources = ["modules/eigen/src/*.cppm"] }
 hidapi      = { sources = ["modules/hidapi/src/*.cppm"] }
 leveldb     = { sources = ["modules/leveldb/src/*.cppm"] }
 libusb      = { sources = ["modules/libusb/src/*.cppm"] }
@@ -451,7 +450,7 @@ compat.re2 = "2022-04-01"
 compat.glad = "2025.4.15"
 
 [feature-deps.hnswlib]
-compat.hnswlib = { version = "0.9.0", patches = ["modules/hnswlib/patches/0001-inline-helpers-for-modules.patch", "modules/hnswlib/patches/0002-unaligned-simd-stores.patch"], patch_root = "hnswlib-0.9.0" }
+compat.hnswlib = { version = "0.9.0", patches = ["modules/hnswlib/patches/0001-inline-helpers-for-modules.patch", "modules/hnswlib/patches/0002-unaligned-simd-access.patch"], patch_root = "hnswlib-0.9.0" }
 
 [feature-deps.libyaml]
 compat.libyaml = "0.2.7"
@@ -497,9 +496,6 @@ compat.flatbuffers = { version = "26.12.11", patches = ["modules/flatbuffers/pat
 
 [feature-deps.pcre2]
 compat.pcre2 = "10.44"
-
-[feature-deps.eigen]
-compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch"], patch_root = "eigen-5.0.1" }
 
 [feature-deps.hidapi]
 compat.hidapi = "0.16.0"

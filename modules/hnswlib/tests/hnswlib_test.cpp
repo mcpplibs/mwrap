@@ -64,7 +64,9 @@ UTest inner_product_and_bruteforce{"InnerProductSpace and BruteforceSearch match
 // The distance functions pick a SIMD path by the dimension: 16 and above by blocks of 16, a residual for what is left.
 UTest distances_by_dimension{"L2 and inner-product distances match the scalar sums at dimensions 4, 7, 16, 17, 32 and 35", tag{"api"}, [] {
     for (std::size_t dim : {4uz, 7uz, 16uz, 17uz, 32uz, 35uz}) {
-        std::vector<float> a(dim), b(dim);
+        // One float past the start of the vectors: no SIMD path may assume aligned input.
+        std::vector<float> a_store(dim + 1), b_store(dim + 1);
+        const std::span<float> a(a_store.data() + 1, dim), b(b_store.data() + 1, dim);
         float l2 = 0.0f, dot = 0.0f;
         for (std::size_t i = 0; i < dim; ++i) {
             a[i] = static_cast<float>(i % 5) * 0.25f;

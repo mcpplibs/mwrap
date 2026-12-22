@@ -66,3 +66,15 @@ UTest mat_quat_cam_api{"mat4 transform, quaternion rotation and perspective proj
     expect(proj[0][0] > 0.0f);
     expect(near(proj[2][3], -1.0f, 1e-5f));
 }};
+
+// A vec4 one float past a 16-byte boundary, which is where an importer may put one: GCC 16's modules drop the alignment
+// attribute of the typedef, so the library is built to take any alignment (CGLM_ALL_UNALIGNED).
+UTest unaligned_vectors{"the compiled functions take vectors at any float boundary", tag{"vec"}, [] {
+    struct alignas(16) Block {
+        float pad;
+        vec4 a, b, out;
+    } block{0.0f, {1.0f, 2.0f, 3.0f, 4.0f}, {5.0f, 6.0f, 7.0f, 8.0f}, {}};
+    glmc_vec4_add(block.a, block.b, block.out);
+    expect(eq(block.out[0], 6.0f));
+    expect(eq(block.out[3], 12.0f));
+}};

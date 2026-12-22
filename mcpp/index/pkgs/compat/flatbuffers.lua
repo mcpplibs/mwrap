@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["26.12.11"] = {
-                url    = "https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/flatbuffers/releases/download/26.12.11/flatbuffers-26.12.11.tar.gz",
+                },
                 sha256 = "e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301",
             },
         },

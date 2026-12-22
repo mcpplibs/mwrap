@@ -24,6 +24,8 @@ int main() {
 
 ## What to know
 
+- **Vectors are not over-aligned.** The library and its consumers are built with upstream's `CGLM_ALL_UNALIGNED`: GCC 16
+  drops the alignment attribute of `vec4` and its kin when they are read through a module.
 - **GCC 16 `extern "C"` protection.** Upstream `<cglm/call.h>` opens `extern "C"` before including `common.h` and
   `call/io.h`. The wrapper header in `compat.cglm` pre-includes `<stdint.h>`, `<stddef.h>`, `<stdlib.h>`,
   `<math.h>`, `<float.h>`, `<stdbool.h>`, `<stdalign.h>`, and `<stdio.h>` outside `extern "C"` under C++.

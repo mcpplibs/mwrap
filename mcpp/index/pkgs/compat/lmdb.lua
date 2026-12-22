@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["1.0.2"] = {
-                url    = "https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_1.0.2.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_1.0.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/lmdb/releases/download/1.0.2/lmdb-1.0.2.tar.gz",
+                },
                 sha256 = "17e4cb8e80874fccc1ff6f7d5fdb62f029624967d001ff40c47c0fb7a5b42d7d",
             },
         },

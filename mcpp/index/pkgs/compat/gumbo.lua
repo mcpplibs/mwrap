@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.10.1"] = {
-                url    = "https://github.com/google/gumbo-parser/archive/refs/tags/v0.10.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/google/gumbo-parser/archive/refs/tags/v0.10.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/gumbo/releases/download/0.10.1/gumbo-0.10.1.tar.gz",
+                },
                 sha256 = "28463053d44a5dfbc4b77bcf49c8cee119338ffa636cc17fc3378421d714efad",
             },
         },

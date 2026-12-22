@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.16.0"] = {
-                url    = "https://github.com/libusb/hidapi/archive/refs/tags/hidapi-0.16.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libusb/hidapi/archive/refs/tags/hidapi-0.16.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hidapi/releases/download/0.16.0/hidapi-0.16.0.tar.gz",
+                },
                 sha256 = "bc599d295792fe515778f19ce86a49760b0ea5fc114e5258245d470609632bbf",
             },
         },

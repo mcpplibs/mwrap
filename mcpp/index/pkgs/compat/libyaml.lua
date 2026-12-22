@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.2.7"] = {
-                url    = "https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libyaml/releases/download/0.2.7/libyaml-0.2.7.tar.gz",
+                },
                 sha256 = "0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13",
             },
         },

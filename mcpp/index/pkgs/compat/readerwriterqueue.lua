@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["1.0.7"] = {
-                url    = "https://github.com/cameron314/readerwriterqueue/archive/refs/tags/v1.0.7.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/cameron314/readerwriterqueue/archive/refs/tags/v1.0.7.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/readerwriterqueue/releases/download/1.0.7/readerwriterqueue-1.0.7.tar.gz",
+                },
                 sha256 = "532224ed052bcd5f4c6be0ed9bb2b8c88dfe7e26e3eb4dd9335303b059df6691",
             },
         },

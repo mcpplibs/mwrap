@@ -12,6 +12,7 @@ A library states what to read in modules/<lib>/surface.toml:
     include  = ["cJSON-1.7.19"]           # include directories, inside the archive
     prefixes = ["cJSON", "CJSON_"]        # a public name starts with one of these
     defines  = []                         # what the build defines for a consumer
+    preinclude = []                       # standard headers a library header misses (the build patches it in)
     [skip]                                # a name left out on purpose, and why
     CJSON_NESTING_LIMIT = "a build setting of cJSON.c, not part of the interface"
 
@@ -145,7 +146,8 @@ def compile_unit(archive: Path, config: dict, *extra: str) -> str:
     cxx = is_cxx(config)
     with tempfile.TemporaryDirectory() as scratch:
         unit = Path(scratch) / ("surface.cpp" if cxx else "surface.c")
-        unit.write_text("".join(f'#include "{h.as_posix()}"\n' for h in headers), encoding="utf-8")
+        first = "".join(f"#include <{h}>\n" for h in config.get("preinclude", []))
+        unit.write_text(first + "".join(f'#include "{h.as_posix()}"\n' for h in headers), encoding="utf-8")
         compiler = os.environ.get("CXX", "clang++") if cxx else os.environ.get("CC", "cc")
         command = [compiler, "-x", "c++" if cxx else "c", f"-std={config.get('std', 'c++23' if cxx else 'c11')}", *extra]
         command += [f"-I{archive / i}" for i in config.get("include", [])]

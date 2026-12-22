@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["1.23"] = {
-                url    = "https://github.com/google/leveldb/archive/refs/tags/1.23.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/google/leveldb/archive/refs/tags/1.23.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/leveldb/releases/download/1.23/leveldb-1.23.tar.gz",
+                },
                 sha256 = "9a37f8a6174f09bd622bc723b55881dc541cd50747cbd08831c2a82d620f6d76",
             },
         },

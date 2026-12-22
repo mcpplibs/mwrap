@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["0.9.0"] = {
-                url    = "https://github.com/nmslib/hnswlib/archive/refs/tags/v0.9.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/nmslib/hnswlib/archive/refs/tags/v0.9.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hnswlib/releases/download/0.9.0/hnswlib-0.9.0.tar.gz",
+                },
                 sha256 = "65dfb6639cb7d1acbdaeec1429b978fb657a9bf368ebb8353109167394537823",
             },
         },

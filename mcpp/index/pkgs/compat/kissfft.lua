@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["131.2.0"] = {
-                url    = "https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/kissfft/releases/download/131.2.0/kissfft-131.2.0.tar.gz",
+                },
                 sha256 = "205a8f6a448ef12b091f8ac6a514b5091bb5f6b0b543431ed75f673116cf5cbf",
             },
         },

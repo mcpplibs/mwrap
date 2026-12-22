@@ -78,7 +78,5 @@ adopted = [
     "glad",
     "expat",
     "pcre2",
-    "eigen",
-    "openblas",
     "libudev",
 ]

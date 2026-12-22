@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["1.0.30"] = {
-                url    = "https://github.com/libusb/libusb/archive/refs/tags/v1.0.30.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libusb/libusb/archive/refs/tags/v1.0.30.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libusb/releases/download/1.0.30/libusb-1.0.30.tar.gz",
+                },
                 sha256 = "2ae28adb0bb9558c86135c4e1c11b320b0805461e207a64a6e520a114094bf07",
             },
         },
@@ -40,6 +43,8 @@ package = {
 #if defined(_WIN32)
 #define DEFAULT_VISIBILITY
 #define PLATFORM_WINDOWS 1
+// The UCRT declares timespec; without this libusb declares its own (threads_windows.h).
+#define HAVE_STRUCT_TIMESPEC 1
 #define PRINTF_FORMAT(a, b)
 #else
 #define DEFAULT_VISIBILITY __attribute__((visibility("default")))
@@ -57,6 +62,7 @@ package = {
 #endif
 #elif defined(__linux__)
 #define HAVE_ASM_TYPES_H 1
+#define HAVE_CLOCK_GETTIME 1
 #define HAVE_EVENTFD 1
 #define HAVE_OS_TIMER 1
 #define HAVE_PIPE2 1

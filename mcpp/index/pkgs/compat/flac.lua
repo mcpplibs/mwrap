@@ -14,7 +14,10 @@ package = {
     xpm = {
         linux = {
             ["1.5.0"] = {
-                url    = "https://github.com/xiph/flac/archive/refs/tags/1.5.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/xiph/flac/archive/refs/tags/1.5.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/flac/releases/download/1.5.0/flac-1.5.0.tar.gz",
+                },
                 sha256 = "aea54ed186ad07a34750399cb27fc216a2b62d0ffcd6dc2e3064a3518c3146f8",
             },
         },
