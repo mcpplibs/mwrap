@@ -1,0 +1,17 @@
+# Where modules/libyaml comes from. tools/check_repo.py checks the documents below.
+name     = "libyaml"
+version  = "0.2.7"
+license  = "MIT"
+source   = "https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz"
+sha256   = "0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13"
+provider = "compat.libyaml@0.2.7"
+
+[[document]]
+path   = "libyaml/License"
+source = "https://raw.githubusercontent.com/yaml/libyaml/0.2.7/License"
+sha256 = "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29"
+
+[[document]]
+path   = "libyaml/ReadMe.md"
+source = "https://raw.githubusercontent.com/yaml/libyaml/0.2.7/ReadMe.md"
+sha256 = "2599eb83c4a5c2ae6f939344bc893ffd45b6761fd593e0f7630c850e23957a83"
