@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libspng"
+title                 = "libspng"
+summary               = "Simple, modern C library for decoding and encoding PNG images using zlib"
+summary_zh            = "基于 zlib 的简洁现代 PNG 编解码 C 库"
+homepage              = "https://github.com/randy408/libspng"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.7.4"
+associate-maintainers = ["simewei"]

@@ -1,0 +1,7 @@
+import std;
+import mcpplibs.mwrap.libspng;
+
+int main() {
+    std::println("libspng {}", spng_version_string());
+    return 0;
+}
