@@ -31,6 +31,15 @@ class Resolve(unittest.TestCase):
         self.assertEqual(self.resolve(OTHER), (False, 1))
         self.assertEqual(self.resolve(PASSED), (True, 1))
 
+    def test_the_consumer_project_is_told_where_the_python_headers_are(self):
+        with tempfile.TemporaryDirectory() as include:
+            (Path(include) / "Python.h").write_text("", encoding="utf-8")
+            with mock.patch.object(test_module.sysconfig, "get_paths", return_value={"include": include}), \
+                    mock.patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(test_module.consumer_environment(), {"MCPP_PYTHON_INCLUDE_DIR": include})
+                os.environ["MCPP_PYTHON_INCLUDE_DIR"] = "named-by-the-caller"
+                self.assertEqual(test_module.consumer_environment()["MCPP_PYTHON_INCLUDE_DIR"], "named-by-the-caller")
+
 
 class SeveralLibraries(unittest.TestCase):
     """What a job that runs a shard relies on: every library is tried, each in a clean tree and within its time."""

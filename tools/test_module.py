@@ -29,6 +29,7 @@ import os
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import time
 from pathlib import Path
@@ -55,6 +56,17 @@ def is_standalone(name: str) -> bool:
     return listed.get("kind") == "standalone"
 
 
+def consumer_environment() -> dict:
+    """The environment of the consumer project. nanobind asks for the xim:python package, and in a project that is not below
+    this checkout mcpp does not find the Python that xlings.toml installs here: the headers of the Python running this tool are
+    named for it, unless the caller named some."""
+    environment = dict(os.environ)
+    include = Path(sysconfig.get_paths()["include"])
+    if (include / "Python.h").is_file():
+        environment.setdefault("MCPP_PYTHON_INCLUDE_DIR", str(include))
+    return environment
+
+
 def resolve_feature(name: str, mcpp: str, known: list[str], timeout: float | None = None) -> bool:
     """A consumer project that depends on this package by path with the feature and its sub-features on, resolved: the package
     the feature pins is a release of the index on this platform, its own dependencies resolve with it, and each sub-feature
@@ -73,11 +85,11 @@ def resolve_feature(name: str, mcpp: str, known: list[str], timeout: float | Non
             f"[package]\nname    = \"{name}-feature\"\nversion = \"0.0.0\"\n\n[dependencies]\n"
             f"mcpplibs.mwrap = {{ path = '{ROOT.as_posix()}', features = {json.dumps(features)} }}\n", encoding="utf-8")
         command = [mcpp, "resolve", "--explain"]
-        result = subprocess.run(command, cwd=project, capture_output=True, text=True, timeout=timeout)
+        result = subprocess.run(command, cwd=project, capture_output=True, text=True, timeout=timeout, env=consumer_environment())
         if result.returncode != 0 and HOOK_BEFORE_ITS_STACK in result.stdout + result.stderr:
             print(result.stdout + result.stderr, end="")
             print(f"==> {name}: glx-runtime's hook ran before its stack was complete (mcpp#1115); resolving once more", flush=True)
-            result = subprocess.run(command, cwd=project, capture_output=True, text=True, timeout=timeout)
+            result = subprocess.run(command, cwd=project, capture_output=True, text=True, timeout=timeout, env=consumer_environment())
     print(result.stdout, end="")
     print(result.stderr, end="", file=sys.stderr)
     if DANGLING in result.stdout + result.stderr:

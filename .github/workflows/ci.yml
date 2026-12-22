@@ -258,8 +258,14 @@ jobs:
 
       - name: Build and run the program that imports the umbrella module
         working-directory: tests/all-features
+        # A download that sends nothing for 45 s fails the build, and xorg.freedesktop.org does that to GitHub's runners now and
+        # then (mcpp#1115, W4): that failure, and no other, is tried again.
         run: |
-          mcpp build --strict
+          for attempt in 1 2 3; do
+            mcpp build --strict 2>&1 | tee "$RUNNER_TEMP/build.log" && break
+            [ "$attempt" != 3 ] && grep -q 'made no byte progress' "$RUNNER_TEMP/build.log" || exit 1
+            echo "::warning::a download stalled; building again"
+          done
           mcpp run
 
   spec:
