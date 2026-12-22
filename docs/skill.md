@@ -84,7 +84,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Logging, testing and tooling: `spdlog`
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `pocketfft`
-- Memory and concurrency: `concurrentqueue`, `mimalloc`
+- Memory and concurrency: `concurrentqueue`, `mimalloc`, `readerwriterqueue`
 - Networking: `c_ares`, `llhttp`, `wslay`
 - Parsing and data formats: `cjson`, `jsoncpp`, `md4c`, `pugixml`, `simdjson`, `yyjson`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`

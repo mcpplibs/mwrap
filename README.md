@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-73 libraries in 21 categories: 60 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+74 libraries in 21 categories: 61 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -348,12 +348,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Memory and concurrency · 2</summary>
+<summary>Memory and concurrency · 3</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | mimalloc | `mimalloc` | A compact, fast general-purpose allocator | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | A fast lock-free multi-producer multi-consumer queue | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
+| readerwriterqueue | `readerwriterqueue` | Fast header-only single-producer, single-consumer lock-free queue for C++ | [`import mcpplibs.mwrap.readerwriterqueue;`](modules/readerwriterqueue/src/readerwriterqueue.cppm) | [1.0.7](https://github.com/cameron314/readerwriterqueue) |
 
 </details>
 

@@ -1,0 +1,17 @@
+# Where modules/readerwriterqueue comes from. tools/check_repo.py checks the documents below.
+name     = "readerwriterqueue"
+version  = "1.0.7"
+license  = "BSD-2-Clause"
+source   = "https://github.com/cameron314/readerwriterqueue/archive/refs/tags/v1.0.7.tar.gz"
+sha256   = "532224ed052bcd5f4c6be0ed9bb2b8c88dfe7e26e3eb4dd9335303b059df6691"
+provider = "compat.readerwriterqueue@1.0.7"
+
+[[document]]
+path   = "readerwriterqueue/LICENSE.md"
+source = "https://github.com/cameron314/readerwriterqueue/blob/v1.0.7/LICENSE.md"
+sha256 = "018fb474bdf10bc068f5e3f2c61e18df8326d60b46db3eb017b4411eda189afc"
+
+[[document]]
+path   = "readerwriterqueue/README.md"
+source = "https://github.com/cameron314/readerwriterqueue/blob/v1.0.7/README.md"
+sha256 = "7d66fca926dc9fa7868287f2f4c419a5c8c608a1bfd4b2e1f4a051689513587f"
