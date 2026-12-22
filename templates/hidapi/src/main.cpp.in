@@ -1,0 +1,8 @@
+import std;
+import mcpplibs.mwrap.hidapi;
+
+int main() {
+    const auto* ver = hid_version();
+    std::println("hidapi {}.{}.{} ({})", ver->major, ver->minor, ver->patch, hid_version_str());
+    return 0;
+}

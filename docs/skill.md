@@ -71,7 +71,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 
 - 3D graphics and GPU: `spirv_reflect`
 - Audio and video: `dr_libs`, `ffmpeg`, `libvpx`, `miniaudio`, `opus`
-- Base libraries and runtime: `abseil`, `boost`, `libc`
+- Base libraries and runtime: `abseil`, `boost`, `hidapi`, `libc`
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`
