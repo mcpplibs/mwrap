@@ -1,0 +1,3054 @@
+diff --git a/Eigen/src/Cholesky/LLT.h b/Eigen/src/Cholesky/LLT.h
+index 4fabf90..404a90e 100644
+--- a/Eigen/src/Cholesky/LLT.h
++++ b/Eigen/src/Cholesky/LLT.h
+@@ -76,7 +76,7 @@ class LLT : public SolverBase<LLT<MatrixType_, UpLo_> > {
+   EIGEN_GENERIC_PUBLIC_INTERFACE(LLT)
+   enum { MaxColsAtCompileTime = MatrixType::MaxColsAtCompileTime };
+ 
+-  enum { PacketSize = internal::packet_traits<Scalar>::size, AlignmentMask = int(PacketSize) - 1, UpLo = UpLo_ };
++  enum { PacketSize = int(internal::packet_traits<Scalar>::size), AlignmentMask = int(int(PacketSize) - 1), UpLo = int(UpLo_) };
+ 
+   typedef internal::LLT_Traits<MatrixType, UpLo> Traits;
+ 
+diff --git a/Eigen/src/Core/ArrayWrapper.h b/Eigen/src/Core/ArrayWrapper.h
+index c9a194e..6b917ae 100644
+--- a/Eigen/src/Core/ArrayWrapper.h
++++ b/Eigen/src/Core/ArrayWrapper.h
+@@ -32,9 +32,9 @@ struct traits<ArrayWrapper<ExpressionType> > : public traits<remove_all_t<typena
+   typedef ArrayXpr XprKind;
+   // Let's remove NestByRefBit
+   enum {
+-    Flags0 = traits<remove_all_t<typename ExpressionType::Nested> >::Flags,
+-    LvalueBitFlag = is_lvalue<ExpressionType>::value ? LvalueBit : 0,
+-    Flags = (Flags0 & ~(NestByRefBit | LvalueBit)) | LvalueBitFlag
++    Flags0 = int(traits<remove_all_t<typename ExpressionType::Nested> >::Flags),
++    LvalueBitFlag = int(is_lvalue<ExpressionType>::value ? LvalueBit : 0),
++    Flags = int((Flags0 & ~(NestByRefBit | LvalueBit)) | LvalueBitFlag)
+   };
+ };
+ }  // namespace internal
+@@ -107,9 +107,9 @@ struct traits<MatrixWrapper<ExpressionType> > : public traits<remove_all_t<typen
+   typedef MatrixXpr XprKind;
+   // Let's remove NestByRefBit
+   enum {
+-    Flags0 = traits<remove_all_t<typename ExpressionType::Nested> >::Flags,
+-    LvalueBitFlag = is_lvalue<ExpressionType>::value ? LvalueBit : 0,
+-    Flags = (Flags0 & ~(NestByRefBit | LvalueBit)) | LvalueBitFlag
++    Flags0 = int(traits<remove_all_t<typename ExpressionType::Nested> >::Flags),
++    LvalueBitFlag = int(is_lvalue<ExpressionType>::value ? LvalueBit : 0),
++    Flags = int((Flags0 & ~(NestByRefBit | LvalueBit)) | LvalueBitFlag)
+   };
+ };
+ }  // namespace internal
+diff --git a/Eigen/src/Core/Assign_MKL.h b/Eigen/src/Core/Assign_MKL.h
+index 7636445..57fad25 100644
+--- a/Eigen/src/Core/Assign_MKL.h
++++ b/Eigen/src/Core/Assign_MKL.h
+@@ -45,22 +45,22 @@ template <typename Dst, typename Src>
+ class vml_assign_traits {
+  private:
+   enum {
+-    DstHasDirectAccess = Dst::Flags & DirectAccessBit,
+-    SrcHasDirectAccess = Src::Flags & DirectAccessBit,
+-    StorageOrdersAgree = (int(Dst::IsRowMajor) == int(Src::IsRowMajor)),
+-    InnerSize = int(Dst::IsVectorAtCompileTime) ? int(Dst::SizeAtCompileTime)
++    DstHasDirectAccess = int(Dst::Flags & DirectAccessBit),
++    SrcHasDirectAccess = int(Src::Flags & DirectAccessBit),
++    StorageOrdersAgree = int((int(Dst::IsRowMajor) == int(Src::IsRowMajor))),
++    InnerSize = int(int(Dst::IsVectorAtCompileTime) ? int(Dst::SizeAtCompileTime)
+                 : int(Dst::Flags) & RowMajorBit ? int(Dst::ColsAtCompileTime)
+-                                                : int(Dst::RowsAtCompileTime),
+-    InnerMaxSize = int(Dst::IsVectorAtCompileTime) ? int(Dst::MaxSizeAtCompileTime)
++                                                : int(Dst::RowsAtCompileTime)),
++    InnerMaxSize = int(int(Dst::IsVectorAtCompileTime) ? int(Dst::MaxSizeAtCompileTime)
+                    : int(Dst::Flags) & RowMajorBit ? int(Dst::MaxColsAtCompileTime)
+-                                                   : int(Dst::MaxRowsAtCompileTime),
+-    MaxSizeAtCompileTime = Dst::SizeAtCompileTime,
+-
+-    MightEnableVml = bool(StorageOrdersAgree) && bool(DstHasDirectAccess) && bool(SrcHasDirectAccess) &&
+-                     Src::InnerStrideAtCompileTime == 1 && Dst::InnerStrideAtCompileTime == 1,
+-    MightLinearize = bool(MightEnableVml) && (int(Dst::Flags) & int(Src::Flags) & LinearAccessBit),
+-    VmlSize = bool(MightLinearize) ? MaxSizeAtCompileTime : InnerMaxSize,
+-    LargeEnough = (VmlSize == Dynamic) || VmlSize >= EIGEN_MKL_VML_THRESHOLD
++                                                   : int(Dst::MaxRowsAtCompileTime)),
++    MaxSizeAtCompileTime = int(Dst::SizeAtCompileTime),
++
++    MightEnableVml = int(bool(StorageOrdersAgree) && bool(DstHasDirectAccess) && bool(SrcHasDirectAccess) &&
++                     Src::InnerStrideAtCompileTime == 1 && Dst::InnerStrideAtCompileTime == 1),
++    MightLinearize = int(bool(MightEnableVml) && (int(Dst::Flags) & int(Src::Flags) & LinearAccessBit)),
++    VmlSize = int(bool(MightLinearize) ? MaxSizeAtCompileTime : InnerMaxSize),
++    LargeEnough = int((VmlSize == Dynamic) || VmlSize >= EIGEN_MKL_VML_THRESHOLD)
+   };
+ 
+  public:
+diff --git a/Eigen/src/Core/BandMatrix.h b/Eigen/src/Core/BandMatrix.h
+index 57b0322..f868731 100644
+--- a/Eigen/src/Core/BandMatrix.h
++++ b/Eigen/src/Core/BandMatrix.h
+@@ -89,14 +89,14 @@ class BandMatrixBase : public EigenBase<Derived> {
+   struct DiagonalIntReturnType {
+     enum {
+       ReturnOpposite =
+-          (int(Options) & int(SelfAdjoint)) && (((Index) > 0 && Supers == 0) || ((Index) < 0 && Subs == 0)),
+-      Conjugate = ReturnOpposite && NumTraits<Scalar>::IsComplex,
+-      ActualIndex = ReturnOpposite ? -Index : Index,
++          int((int(Options) & int(SelfAdjoint)) && (((Index) > 0 && Supers == 0) || ((Index) < 0 && Subs == 0))),
++      Conjugate = int(ReturnOpposite && NumTraits<Scalar>::IsComplex),
++      ActualIndex = int(ReturnOpposite ? -Index : Index),
+       DiagonalSize =
+-          (RowsAtCompileTime == Dynamic || ColsAtCompileTime == Dynamic)
++          int((RowsAtCompileTime == Dynamic || ColsAtCompileTime == Dynamic)
+               ? Dynamic
+               : (ActualIndex < 0 ? min_size_prefer_dynamic(ColsAtCompileTime, RowsAtCompileTime + ActualIndex)
+-                                 : min_size_prefer_dynamic(RowsAtCompileTime, ColsAtCompileTime - ActualIndex))
++                                 : min_size_prefer_dynamic(RowsAtCompileTime, ColsAtCompileTime - ActualIndex)))
+     };
+     typedef Block<CoefficientsType, 1, DiagonalSize> BuildType;
+     typedef std::conditional_t<Conjugate, CwiseUnaryOp<internal::scalar_conjugate_op<Scalar>, BuildType>, BuildType>
+@@ -174,16 +174,16 @@ struct traits<BandMatrix<Scalar_, Rows_, Cols_, Supers_, Subs_, Options_> > {
+   typedef Dense StorageKind;
+   typedef Eigen::Index StorageIndex;
+   enum {
+-    CoeffReadCost = NumTraits<Scalar>::ReadCost,
+-    RowsAtCompileTime = Rows_,
+-    ColsAtCompileTime = Cols_,
+-    MaxRowsAtCompileTime = Rows_,
+-    MaxColsAtCompileTime = Cols_,
+-    Flags = LvalueBit,
+-    Supers = Supers_,
+-    Subs = Subs_,
+-    Options = Options_,
+-    DataRowsAtCompileTime = ((Supers != Dynamic) && (Subs != Dynamic)) ? 1 + Supers + Subs : Dynamic
++    CoeffReadCost = int(NumTraits<Scalar>::ReadCost),
++    RowsAtCompileTime = int(Rows_),
++    ColsAtCompileTime = int(Cols_),
++    MaxRowsAtCompileTime = int(Rows_),
++    MaxColsAtCompileTime = int(Cols_),
++    Flags = int(LvalueBit),
++    Supers = int(Supers_),
++    Subs = int(Subs_),
++    Options = int(Options_),
++    DataRowsAtCompileTime = int(((Supers != Dynamic) && (Subs != Dynamic)) ? 1 + Supers + Subs : Dynamic)
+   };
+   typedef Matrix<Scalar, DataRowsAtCompileTime, ColsAtCompileTime, int(Options) & int(RowMajor) ? RowMajor : ColMajor>
+       CoefficientsType;
+@@ -230,16 +230,16 @@ struct traits<BandMatrixWrapper<CoefficientsType_, Rows_, Cols_, Supers_, Subs_,
+   typedef typename CoefficientsType_::StorageKind StorageKind;
+   typedef typename CoefficientsType_::StorageIndex StorageIndex;
+   enum {
+-    CoeffReadCost = internal::traits<CoefficientsType_>::CoeffReadCost,
+-    RowsAtCompileTime = Rows_,
+-    ColsAtCompileTime = Cols_,
+-    MaxRowsAtCompileTime = Rows_,
+-    MaxColsAtCompileTime = Cols_,
+-    Flags = LvalueBit,
+-    Supers = Supers_,
+-    Subs = Subs_,
+-    Options = Options_,
+-    DataRowsAtCompileTime = ((Supers != Dynamic) && (Subs != Dynamic)) ? 1 + Supers + Subs : Dynamic
++    CoeffReadCost = int(internal::traits<CoefficientsType_>::CoeffReadCost),
++    RowsAtCompileTime = int(Rows_),
++    ColsAtCompileTime = int(Cols_),
++    MaxRowsAtCompileTime = int(Rows_),
++    MaxColsAtCompileTime = int(Cols_),
++    Flags = int(LvalueBit),
++    Supers = int(Supers_),
++    Subs = int(Subs_),
++    Options = int(Options_),
++    DataRowsAtCompileTime = int(((Supers != Dynamic) && (Subs != Dynamic)) ? 1 + Supers + Subs : Dynamic)
+   };
+   typedef CoefficientsType_ CoefficientsType;
+ };
+diff --git a/Eigen/src/Core/Block.h b/Eigen/src/Core/Block.h
+index 39abff7..f97abdf 100644
+--- a/Eigen/src/Core/Block.h
++++ b/Eigen/src/Core/Block.h
+@@ -25,40 +25,40 @@ struct traits<Block<XprType_, BlockRows, BlockCols, InnerPanel_>> : traits<XprTy
+   typedef typename ref_selector<XprType_>::type XprTypeNested;
+   typedef std::remove_reference_t<XprTypeNested> XprTypeNested_;
+   enum {
+-    MatrixRows = traits<XprType_>::RowsAtCompileTime,
+-    MatrixCols = traits<XprType_>::ColsAtCompileTime,
+-    RowsAtCompileTime = MatrixRows == 0 ? 0 : BlockRows,
+-    ColsAtCompileTime = MatrixCols == 0 ? 0 : BlockCols,
+-    MaxRowsAtCompileTime = BlockRows == 0                 ? 0
++    MatrixRows = int(traits<XprType_>::RowsAtCompileTime),
++    MatrixCols = int(traits<XprType_>::ColsAtCompileTime),
++    RowsAtCompileTime = int(MatrixRows == 0 ? 0 : BlockRows),
++    ColsAtCompileTime = int(MatrixCols == 0 ? 0 : BlockCols),
++    MaxRowsAtCompileTime = int(BlockRows == 0                 ? 0
+                            : RowsAtCompileTime != Dynamic ? int(RowsAtCompileTime)
+-                                                          : int(traits<XprType_>::MaxRowsAtCompileTime),
+-    MaxColsAtCompileTime = BlockCols == 0                 ? 0
++                                                          : int(traits<XprType_>::MaxRowsAtCompileTime)),
++    MaxColsAtCompileTime = int(BlockCols == 0                 ? 0
+                            : ColsAtCompileTime != Dynamic ? int(ColsAtCompileTime)
+-                                                          : int(traits<XprType_>::MaxColsAtCompileTime),
++                                                          : int(traits<XprType_>::MaxColsAtCompileTime)),
+ 
+-    XprTypeIsRowMajor = (int(traits<XprType_>::Flags) & RowMajorBit) != 0,
+-    IsRowMajor = (MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
++    XprTypeIsRowMajor = int((int(traits<XprType_>::Flags) & RowMajorBit) != 0),
++    IsRowMajor = int((MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
+                  : (MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1) ? 0
+-                                                                            : XprTypeIsRowMajor,
+-    HasSameStorageOrderAsXprType = (IsRowMajor == XprTypeIsRowMajor),
+-    InnerSize = IsRowMajor ? int(ColsAtCompileTime) : int(RowsAtCompileTime),
+-    InnerStrideAtCompileTime = HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType_>::ret)
+-                                                            : int(outer_stride_at_compile_time<XprType_>::ret),
+-    OuterStrideAtCompileTime = HasSameStorageOrderAsXprType ? int(outer_stride_at_compile_time<XprType_>::ret)
+-                                                            : int(inner_stride_at_compile_time<XprType_>::ret),
++                                                                            : XprTypeIsRowMajor),
++    HasSameStorageOrderAsXprType = int((IsRowMajor == XprTypeIsRowMajor)),
++    InnerSize = int(IsRowMajor ? int(ColsAtCompileTime) : int(RowsAtCompileTime)),
++    InnerStrideAtCompileTime = int(HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType_>::ret)
++                                                            : int(outer_stride_at_compile_time<XprType_>::ret)),
++    OuterStrideAtCompileTime = int(HasSameStorageOrderAsXprType ? int(outer_stride_at_compile_time<XprType_>::ret)
++                                                            : int(inner_stride_at_compile_time<XprType_>::ret)),
+ 
+     // FIXME, this traits is rather specialized for dense object and it needs to be cleaned further
+-    FlagsLvalueBit = is_lvalue<XprType_>::value ? LvalueBit : 0,
+-    FlagsRowMajorBit = IsRowMajor ? RowMajorBit : 0,
+-    Flags = (traits<XprType_>::Flags & (DirectAccessBit | (InnerPanel_ ? CompressedAccessBit : 0))) | FlagsLvalueBit |
+-            FlagsRowMajorBit,
++    FlagsLvalueBit = int(is_lvalue<XprType_>::value ? LvalueBit : 0),
++    FlagsRowMajorBit = int(IsRowMajor ? RowMajorBit : 0),
++    Flags = int((traits<XprType_>::Flags & (DirectAccessBit | (InnerPanel_ ? CompressedAccessBit : 0))) | FlagsLvalueBit |
++            FlagsRowMajorBit),
+     // FIXME DirectAccessBit should not be handled by expressions
+     //
+     // Alignment is needed by MapBase's assertions
+     // We can sefely set it to false here. Internal alignment errors will be detected by an eigen_internal_assert in the
+     // respective evaluator
+     Alignment = 0,
+-    InnerPanel = InnerPanel_ ? 1 : 0
++    InnerPanel = int(InnerPanel_ ? 1 : 0)
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/CoreEvaluators.h b/Eigen/src/Core/CoreEvaluators.h
+index 60857e2..1c9afec 100644
+--- a/Eigen/src/Core/CoreEvaluators.h
++++ b/Eigen/src/Core/CoreEvaluators.h
+@@ -631,12 +631,12 @@ struct unary_evaluator<CwiseUnaryOp<core_cast_op<SrcType, DstType>, ArgType>, In
+   static constexpr int SrcPacketBytes = SrcPacketSize * sizeof(SrcType);
+ 
+   enum {
+-    CoeffReadCost = int(evaluator<ArgType>::CoeffReadCost) + int(functor_traits<CastOp>::Cost),
+-    PacketAccess = functor_traits<CastOp>::PacketAccess,
+-    ActualPacketAccessBit = PacketAccess ? PacketAccessBit : 0,
+-    Flags = evaluator<ArgType>::Flags & (HereditaryBits | LinearAccessBit | ActualPacketAccessBit),
+-    IsRowMajor = (evaluator<ArgType>::Flags & RowMajorBit),
+-    Alignment = evaluator<ArgType>::Alignment
++    CoeffReadCost = int(int(evaluator<ArgType>::CoeffReadCost) + int(functor_traits<CastOp>::Cost)),
++    PacketAccess = int(functor_traits<CastOp>::PacketAccess),
++    ActualPacketAccessBit = int(PacketAccess ? PacketAccessBit : 0),
++    Flags = int(evaluator<ArgType>::Flags & (HereditaryBits | LinearAccessBit | ActualPacketAccessBit)),
++    IsRowMajor = int((evaluator<ArgType>::Flags & RowMajorBit)),
++    Alignment = int(evaluator<ArgType>::Alignment)
+   };
+ 
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE explicit unary_evaluator(const XprType& xpr)
+@@ -970,24 +970,24 @@ struct ternary_evaluator<CwiseTernaryOp<TernaryOp, Arg1, Arg2, Arg3>, IndexBased
+   typedef CwiseTernaryOp<TernaryOp, Arg1, Arg2, Arg3> XprType;
+ 
+   enum {
+-    CoeffReadCost = int(evaluator<Arg1>::CoeffReadCost) + int(evaluator<Arg2>::CoeffReadCost) +
+-                    int(evaluator<Arg3>::CoeffReadCost) + int(functor_traits<TernaryOp>::Cost),
+-
+-    Arg1Flags = evaluator<Arg1>::Flags,
+-    Arg2Flags = evaluator<Arg2>::Flags,
+-    Arg3Flags = evaluator<Arg3>::Flags,
+-    SameType = is_same<typename Arg1::Scalar, typename Arg2::Scalar>::value &&
+-               is_same<typename Arg1::Scalar, typename Arg3::Scalar>::value,
+-    StorageOrdersAgree = (int(Arg1Flags) & RowMajorBit) == (int(Arg2Flags) & RowMajorBit) &&
+-                         (int(Arg1Flags) & RowMajorBit) == (int(Arg3Flags) & RowMajorBit),
+-    Flags0 = (int(Arg1Flags) | int(Arg2Flags) | int(Arg3Flags)) &
++    CoeffReadCost = int(int(evaluator<Arg1>::CoeffReadCost) + int(evaluator<Arg2>::CoeffReadCost) +
++                    int(evaluator<Arg3>::CoeffReadCost) + int(functor_traits<TernaryOp>::Cost)),
++
++    Arg1Flags = int(evaluator<Arg1>::Flags),
++    Arg2Flags = int(evaluator<Arg2>::Flags),
++    Arg3Flags = int(evaluator<Arg3>::Flags),
++    SameType = int(is_same<typename Arg1::Scalar, typename Arg2::Scalar>::value &&
++               is_same<typename Arg1::Scalar, typename Arg3::Scalar>::value),
++    StorageOrdersAgree = int((int(Arg1Flags) & RowMajorBit) == (int(Arg2Flags) & RowMajorBit) &&
++                         (int(Arg1Flags) & RowMajorBit) == (int(Arg3Flags) & RowMajorBit)),
++    Flags0 = int((int(Arg1Flags) | int(Arg2Flags) | int(Arg3Flags)) &
+              (HereditaryBits |
+               (int(Arg1Flags) & int(Arg2Flags) & int(Arg3Flags) &
+                ((StorageOrdersAgree ? LinearAccessBit : 0) |
+-                (functor_traits<TernaryOp>::PacketAccess && StorageOrdersAgree && SameType ? PacketAccessBit : 0)))),
+-    Flags = (Flags0 & ~RowMajorBit) | (Arg1Flags & RowMajorBit),
+-    Alignment = plain_enum_min(plain_enum_min(evaluator<Arg1>::Alignment, evaluator<Arg2>::Alignment),
+-                               evaluator<Arg3>::Alignment)
++                (functor_traits<TernaryOp>::PacketAccess && StorageOrdersAgree && SameType ? PacketAccessBit : 0))))),
++    Flags = int((Flags0 & ~RowMajorBit) | (Arg1Flags & RowMajorBit)),
++    Alignment = int(plain_enum_min(plain_enum_min(evaluator<Arg1>::Alignment, evaluator<Arg2>::Alignment),
++                               evaluator<Arg3>::Alignment))
+   };
+ 
+   EIGEN_DEVICE_FUNC explicit ternary_evaluator(const XprType& xpr) : m_d(xpr) {
+@@ -1098,19 +1098,19 @@ struct binary_evaluator<CwiseBinaryOp<BinaryOp, Lhs, Rhs>, IndexBased, IndexBase
+ 
+   enum {
+     CoeffReadCost =
+-        int(evaluator<Lhs>::CoeffReadCost) + int(evaluator<Rhs>::CoeffReadCost) + int(functor_traits<BinaryOp>::Cost),
++        int(int(evaluator<Lhs>::CoeffReadCost) + int(evaluator<Rhs>::CoeffReadCost) + int(functor_traits<BinaryOp>::Cost)),
+ 
+-    LhsFlags = evaluator<Lhs>::Flags,
+-    RhsFlags = evaluator<Rhs>::Flags,
+-    SameType = is_same<typename Lhs::Scalar, typename Rhs::Scalar>::value,
+-    StorageOrdersAgree = (int(LhsFlags) & RowMajorBit) == (int(RhsFlags) & RowMajorBit),
+-    Flags0 = (int(LhsFlags) | int(RhsFlags)) &
++    LhsFlags = int(evaluator<Lhs>::Flags),
++    RhsFlags = int(evaluator<Rhs>::Flags),
++    SameType = int(is_same<typename Lhs::Scalar, typename Rhs::Scalar>::value),
++    StorageOrdersAgree = int((int(LhsFlags) & RowMajorBit) == (int(RhsFlags) & RowMajorBit)),
++    Flags0 = int((int(LhsFlags) | int(RhsFlags)) &
+              (HereditaryBits |
+               (int(LhsFlags) & int(RhsFlags) &
+                ((StorageOrdersAgree ? LinearAccessBit : 0) |
+-                (functor_traits<BinaryOp>::PacketAccess && StorageOrdersAgree && SameType ? PacketAccessBit : 0)))),
+-    Flags = (Flags0 & ~RowMajorBit) | (LhsFlags & RowMajorBit),
+-    Alignment = plain_enum_min(evaluator<Lhs>::Alignment, evaluator<Rhs>::Alignment)
++                (functor_traits<BinaryOp>::PacketAccess && StorageOrdersAgree && SameType ? PacketAccessBit : 0))))),
++    Flags = int((Flags0 & ~RowMajorBit) | (LhsFlags & RowMajorBit)),
++    Alignment = int(plain_enum_min(evaluator<Lhs>::Alignment, evaluator<Rhs>::Alignment))
+   };
+ 
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE explicit binary_evaluator(const XprType& xpr) : m_d(xpr) {
+@@ -1330,23 +1330,23 @@ struct evaluator<Map<PlainObjectType, MapOptions, StrideType>>
+   typedef typename packet_traits<Scalar>::type PacketScalar;
+ 
+   enum {
+-    InnerStrideAtCompileTime = StrideType::InnerStrideAtCompileTime == 0
++    InnerStrideAtCompileTime = int(StrideType::InnerStrideAtCompileTime == 0
+                                    ? int(PlainObjectType::InnerStrideAtCompileTime)
+-                                   : int(StrideType::InnerStrideAtCompileTime),
+-    OuterStrideAtCompileTime = StrideType::OuterStrideAtCompileTime == 0
++                                   : int(StrideType::InnerStrideAtCompileTime)),
++    OuterStrideAtCompileTime = int(StrideType::OuterStrideAtCompileTime == 0
+                                    ? int(PlainObjectType::OuterStrideAtCompileTime)
+-                                   : int(StrideType::OuterStrideAtCompileTime),
+-    HasNoInnerStride = InnerStrideAtCompileTime == 1,
+-    HasNoOuterStride = StrideType::OuterStrideAtCompileTime == 0,
+-    HasNoStride = HasNoInnerStride && HasNoOuterStride,
+-    IsDynamicSize = PlainObjectType::SizeAtCompileTime == Dynamic,
++                                   : int(StrideType::OuterStrideAtCompileTime)),
++    HasNoInnerStride = int(InnerStrideAtCompileTime == 1),
++    HasNoOuterStride = int(StrideType::OuterStrideAtCompileTime == 0),
++    HasNoStride = int(HasNoInnerStride && HasNoOuterStride),
++    IsDynamicSize = int(PlainObjectType::SizeAtCompileTime == Dynamic),
+ 
+-    PacketAccessMask = bool(HasNoInnerStride) ? ~int(0) : ~int(PacketAccessBit),
++    PacketAccessMask = int(bool(HasNoInnerStride) ? ~int(0) : ~int(PacketAccessBit)),
+     LinearAccessMask =
+-        bool(HasNoStride) || bool(PlainObjectType::IsVectorAtCompileTime) ? ~int(0) : ~int(LinearAccessBit),
+-    Flags = int(evaluator<PlainObjectType>::Flags) & (LinearAccessMask & PacketAccessMask),
++        int(bool(HasNoStride) || bool(PlainObjectType::IsVectorAtCompileTime) ? ~int(0) : ~int(LinearAccessBit)),
++    Flags = int(int(evaluator<PlainObjectType>::Flags) & (LinearAccessMask & PacketAccessMask)),
+ 
+-    Alignment = int(MapOptions) & int(AlignedMask)
++    Alignment = int(int(MapOptions) & int(AlignedMask))
+   };
+ 
+   EIGEN_DEVICE_FUNC explicit evaluator(const XprType& map) : mapbase_evaluator<XprType, PlainObjectType>(map) {}
+@@ -1383,39 +1383,39 @@ struct evaluator<Block<ArgType, BlockRows, BlockCols, InnerPanel>>
+   typedef typename packet_traits<Scalar>::type PacketScalar;
+ 
+   enum {
+-    CoeffReadCost = evaluator<ArgType>::CoeffReadCost,
++    CoeffReadCost = int(evaluator<ArgType>::CoeffReadCost),
+ 
+-    RowsAtCompileTime = traits<XprType>::RowsAtCompileTime,
+-    ColsAtCompileTime = traits<XprType>::ColsAtCompileTime,
+-    MaxRowsAtCompileTime = traits<XprType>::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = traits<XprType>::MaxColsAtCompileTime,
++    RowsAtCompileTime = int(traits<XprType>::RowsAtCompileTime),
++    ColsAtCompileTime = int(traits<XprType>::ColsAtCompileTime),
++    MaxRowsAtCompileTime = int(traits<XprType>::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(traits<XprType>::MaxColsAtCompileTime),
+ 
+-    ArgTypeIsRowMajor = (int(evaluator<ArgType>::Flags) & RowMajorBit) != 0,
+-    IsRowMajor = (MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
++    ArgTypeIsRowMajor = int((int(evaluator<ArgType>::Flags) & RowMajorBit) != 0),
++    IsRowMajor = int((MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
+                  : (MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1) ? 0
+-                                                                            : ArgTypeIsRowMajor,
+-    HasSameStorageOrderAsArgType = (IsRowMajor == ArgTypeIsRowMajor),
+-    InnerSize = IsRowMajor ? int(ColsAtCompileTime) : int(RowsAtCompileTime),
+-    InnerStrideAtCompileTime = HasSameStorageOrderAsArgType ? int(inner_stride_at_compile_time<ArgType>::ret)
+-                                                            : int(outer_stride_at_compile_time<ArgType>::ret),
+-    OuterStrideAtCompileTime = HasSameStorageOrderAsArgType ? int(outer_stride_at_compile_time<ArgType>::ret)
+-                                                            : int(inner_stride_at_compile_time<ArgType>::ret),
+-    MaskPacketAccessBit = (InnerStrideAtCompileTime == 1 || HasSameStorageOrderAsArgType) ? PacketAccessBit : 0,
+-
+-    FlagsLinearAccessBit = (RowsAtCompileTime == 1 || ColsAtCompileTime == 1 ||
++                                                                            : ArgTypeIsRowMajor),
++    HasSameStorageOrderAsArgType = int((IsRowMajor == ArgTypeIsRowMajor)),
++    InnerSize = int(IsRowMajor ? int(ColsAtCompileTime) : int(RowsAtCompileTime)),
++    InnerStrideAtCompileTime = int(HasSameStorageOrderAsArgType ? int(inner_stride_at_compile_time<ArgType>::ret)
++                                                            : int(outer_stride_at_compile_time<ArgType>::ret)),
++    OuterStrideAtCompileTime = int(HasSameStorageOrderAsArgType ? int(outer_stride_at_compile_time<ArgType>::ret)
++                                                            : int(inner_stride_at_compile_time<ArgType>::ret)),
++    MaskPacketAccessBit = int((InnerStrideAtCompileTime == 1 || HasSameStorageOrderAsArgType) ? PacketAccessBit : 0),
++
++    FlagsLinearAccessBit = int((RowsAtCompileTime == 1 || ColsAtCompileTime == 1 ||
+                             (InnerPanel && (evaluator<ArgType>::Flags & LinearAccessBit)))
+                                ? LinearAccessBit
+-                               : 0,
+-    FlagsRowMajorBit = XprType::Flags & RowMajorBit,
+-    Flags0 = evaluator<ArgType>::Flags & ((HereditaryBits & ~RowMajorBit) | DirectAccessBit | MaskPacketAccessBit),
+-    Flags = Flags0 | FlagsLinearAccessBit | FlagsRowMajorBit,
++                               : 0),
++    FlagsRowMajorBit = int(XprType::Flags & RowMajorBit),
++    Flags0 = int(evaluator<ArgType>::Flags & ((HereditaryBits & ~RowMajorBit) | DirectAccessBit | MaskPacketAccessBit)),
++    Flags = int(Flags0 | FlagsLinearAccessBit | FlagsRowMajorBit),
+ 
+-    PacketAlignment = unpacket_traits<PacketScalar>::alignment,
+-    Alignment0 = (InnerPanel && (OuterStrideAtCompileTime != Dynamic) && (OuterStrideAtCompileTime != 0) &&
++    PacketAlignment = int(unpacket_traits<PacketScalar>::alignment),
++    Alignment0 = int((InnerPanel && (OuterStrideAtCompileTime != Dynamic) && (OuterStrideAtCompileTime != 0) &&
+                   (((OuterStrideAtCompileTime * int(sizeof(Scalar))) % int(PacketAlignment)) == 0))
+                      ? int(PacketAlignment)
+-                     : 0,
+-    Alignment = plain_enum_min(evaluator<ArgType>::Alignment, Alignment0)
++                     : 0),
++    Alignment = int(plain_enum_min(evaluator<ArgType>::Alignment, Alignment0))
+   };
+   typedef block_evaluator<ArgType, BlockRows, BlockCols, InnerPanel> block_evaluator_type;
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE explicit evaluator(const XprType& block) : block_evaluator_type(block) {
+@@ -1588,12 +1588,12 @@ struct unary_evaluator<Replicate<ArgType, RowFactor, ColFactor>>
+   typedef remove_all_t<ArgTypeNested> ArgTypeNestedCleaned;
+ 
+   enum {
+-    CoeffReadCost = evaluator<ArgTypeNestedCleaned>::CoeffReadCost,
+-    LinearAccessMask = XprType::IsVectorAtCompileTime ? LinearAccessBit : 0,
+-    Flags = (evaluator<ArgTypeNestedCleaned>::Flags & (HereditaryBits | LinearAccessMask) & ~RowMajorBit) |
+-            (traits<XprType>::Flags & RowMajorBit),
++    CoeffReadCost = int(evaluator<ArgTypeNestedCleaned>::CoeffReadCost),
++    LinearAccessMask = int(XprType::IsVectorAtCompileTime ? LinearAccessBit : 0),
++    Flags = int((evaluator<ArgTypeNestedCleaned>::Flags & (HereditaryBits | LinearAccessMask) & ~RowMajorBit) |
++            (traits<XprType>::Flags & RowMajorBit)),
+ 
+-    Alignment = evaluator<ArgTypeNestedCleaned>::Alignment
++    Alignment = int(evaluator<ArgTypeNestedCleaned>::Alignment)
+   };
+ 
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE explicit unary_evaluator(const XprType& replicate)
+@@ -1764,25 +1764,25 @@ struct unary_evaluator<Reverse<ArgType, Direction>> : evaluator_base<Reverse<Arg
+   typedef typename XprType::CoeffReturnType CoeffReturnType;
+ 
+   enum {
+-    IsRowMajor = XprType::IsRowMajor,
+-    IsColMajor = !IsRowMajor,
+-    ReverseRow = (Direction == Vertical) || (Direction == BothDirections),
+-    ReverseCol = (Direction == Horizontal) || (Direction == BothDirections),
+-    ReversePacket = (Direction == BothDirections) || ((Direction == Vertical) && IsColMajor) ||
+-                    ((Direction == Horizontal) && IsRowMajor),
++    IsRowMajor = int(XprType::IsRowMajor),
++    IsColMajor = int(!IsRowMajor),
++    ReverseRow = int((Direction == Vertical) || (Direction == BothDirections)),
++    ReverseCol = int((Direction == Horizontal) || (Direction == BothDirections)),
++    ReversePacket = int((Direction == BothDirections) || ((Direction == Vertical) && IsColMajor) ||
++                    ((Direction == Horizontal) && IsRowMajor)),
+ 
+-    CoeffReadCost = evaluator<ArgType>::CoeffReadCost,
++    CoeffReadCost = int(evaluator<ArgType>::CoeffReadCost),
+ 
+     // let's enable LinearAccess only with vectorization because of the product overhead
+     // FIXME enable DirectAccess with negative strides?
+-    Flags0 = evaluator<ArgType>::Flags,
++    Flags0 = int(evaluator<ArgType>::Flags),
+     LinearAccess =
+-        ((Direction == BothDirections) && (int(Flags0) & PacketAccessBit)) ||
++        int(((Direction == BothDirections) && (int(Flags0) & PacketAccessBit)) ||
+                 ((ReverseRow && XprType::ColsAtCompileTime == 1) || (ReverseCol && XprType::RowsAtCompileTime == 1))
+             ? LinearAccessBit
+-            : 0,
++            : 0),
+ 
+-    Flags = int(Flags0) & (HereditaryBits | PacketAccessBit | LinearAccess),
++    Flags = int(int(Flags0) & (HereditaryBits | PacketAccessBit | LinearAccess)),
+ 
+     Alignment = 0  // FIXME in some rare cases, Alignment could be preserved, like a Vector4f.
+   };
+diff --git a/Eigen/src/Core/CwiseUnaryView.h b/Eigen/src/Core/CwiseUnaryView.h
+index 7dd7623..f43139f 100644
+--- a/Eigen/src/Core/CwiseUnaryView.h
++++ b/Eigen/src/Core/CwiseUnaryView.h
+@@ -24,26 +24,26 @@ struct traits<CwiseUnaryView<ViewOp, MatrixType, StrideType> > : traits<MatrixTy
+   typedef typename MatrixType::Nested MatrixTypeNested;
+   typedef remove_all_t<MatrixTypeNested> MatrixTypeNested_;
+   enum {
+-    FlagsLvalueBit = is_lvalue<MatrixType>::value ? LvalueBit : 0,
++    FlagsLvalueBit = int(is_lvalue<MatrixType>::value ? LvalueBit : 0),
+     Flags =
+-        traits<MatrixTypeNested_>::Flags &
+-        (RowMajorBit | FlagsLvalueBit | DirectAccessBit),  // FIXME DirectAccessBit should not be handled by expressions
+-    MatrixTypeInnerStride = inner_stride_at_compile_time<MatrixType>::ret,
++        int(traits<MatrixTypeNested_>::Flags &
++        (RowMajorBit | FlagsLvalueBit | DirectAccessBit)),  // FIXME DirectAccessBit should not be handled by expressions
++    MatrixTypeInnerStride = int(inner_stride_at_compile_time<MatrixType>::ret),
+     // need to cast the sizeof's from size_t to int explicitly, otherwise:
+     // "error: no integral type can represent all of the enumerator values
+     InnerStrideAtCompileTime =
+-        StrideType::InnerStrideAtCompileTime == 0
++        int(StrideType::InnerStrideAtCompileTime == 0
+             ? (MatrixTypeInnerStride == Dynamic
+                    ? int(Dynamic)
+                    : int(MatrixTypeInnerStride) * int(sizeof(typename traits<MatrixType>::Scalar) / sizeof(Scalar)))
+-            : int(StrideType::InnerStrideAtCompileTime),
++            : int(StrideType::InnerStrideAtCompileTime)),
+ 
+-    OuterStrideAtCompileTime = StrideType::OuterStrideAtCompileTime == 0
++    OuterStrideAtCompileTime = int(StrideType::OuterStrideAtCompileTime == 0
+                                    ? (outer_stride_at_compile_time<MatrixType>::ret == Dynamic
+                                           ? int(Dynamic)
+                                           : outer_stride_at_compile_time<MatrixType>::ret *
+                                                 int(sizeof(typename traits<MatrixType>::Scalar) / sizeof(Scalar)))
+-                                   : int(StrideType::OuterStrideAtCompileTime)
++                                   : int(StrideType::OuterStrideAtCompileTime))
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/DenseBase.h b/Eigen/src/Core/DenseBase.h
+index c81e1d1..d479544 100644
+--- a/Eigen/src/Core/DenseBase.h
++++ b/Eigen/src/Core/DenseBase.h
+@@ -93,24 +93,24 @@ class DenseBase
+ 
+   enum {
+ 
+-    RowsAtCompileTime = internal::traits<Derived>::RowsAtCompileTime,
++    RowsAtCompileTime = int(internal::traits<Derived>::RowsAtCompileTime),
+     /**< The number of rows at compile-time. This is just a copy of the value provided
+      * by the \a Derived type. If a value is not known at compile-time,
+      * it is set to the \a Dynamic constant.
+      * \sa MatrixBase::rows(), MatrixBase::cols(), ColsAtCompileTime, SizeAtCompileTime */
+ 
+-    ColsAtCompileTime = internal::traits<Derived>::ColsAtCompileTime,
++    ColsAtCompileTime = int(internal::traits<Derived>::ColsAtCompileTime),
+     /**< The number of columns at compile-time. This is just a copy of the value provided
+      * by the \a Derived type. If a value is not known at compile-time,
+      * it is set to the \a Dynamic constant.
+      * \sa MatrixBase::rows(), MatrixBase::cols(), RowsAtCompileTime, SizeAtCompileTime */
+ 
+-    SizeAtCompileTime = (internal::size_of_xpr_at_compile_time<Derived>::ret),
++    SizeAtCompileTime = int((internal::size_of_xpr_at_compile_time<Derived>::ret)),
+     /**< This is equal to the number of coefficients, i.e. the number of
+      * rows times the number of columns, or to \a Dynamic if this is not
+      * known at compile-time. \sa RowsAtCompileTime, ColsAtCompileTime */
+ 
+-    MaxRowsAtCompileTime = internal::traits<Derived>::MaxRowsAtCompileTime,
++    MaxRowsAtCompileTime = int(internal::traits<Derived>::MaxRowsAtCompileTime),
+     /**< This value is equal to the maximum possible number of rows that this expression
+      * might have. If this expression might have an arbitrarily high number of rows,
+      * this value is set to \a Dynamic.
+@@ -121,7 +121,7 @@ class DenseBase
+      * \sa RowsAtCompileTime, MaxColsAtCompileTime, MaxSizeAtCompileTime
+      */
+ 
+-    MaxColsAtCompileTime = internal::traits<Derived>::MaxColsAtCompileTime,
++    MaxColsAtCompileTime = int(internal::traits<Derived>::MaxColsAtCompileTime),
+     /**< This value is equal to the maximum possible number of columns that this expression
+      * might have. If this expression might have an arbitrarily high number of columns,
+      * this value is set to \a Dynamic.
+@@ -132,8 +132,8 @@ class DenseBase
+      * \sa ColsAtCompileTime, MaxRowsAtCompileTime, MaxSizeAtCompileTime
+      */
+ 
+-    MaxSizeAtCompileTime = internal::size_at_compile_time(internal::traits<Derived>::MaxRowsAtCompileTime,
+-                                                          internal::traits<Derived>::MaxColsAtCompileTime),
++    MaxSizeAtCompileTime = int(internal::size_at_compile_time(internal::traits<Derived>::MaxRowsAtCompileTime,
++                                                          internal::traits<Derived>::MaxColsAtCompileTime)),
+     /**< This value is equal to the maximum possible number of coefficients that this expression
+      * might have. If this expression might have an arbitrarily high number of coefficients,
+      * this value is set to \a Dynamic.
+@@ -145,32 +145,32 @@ class DenseBase
+      */
+ 
+     IsVectorAtCompileTime =
+-        internal::traits<Derived>::RowsAtCompileTime == 1 || internal::traits<Derived>::ColsAtCompileTime == 1,
++        int(internal::traits<Derived>::RowsAtCompileTime == 1 || internal::traits<Derived>::ColsAtCompileTime == 1),
+     /**< This is set to true if either the number of rows or the number of
+      * columns is known at compile-time to be equal to 1. Indeed, in that case,
+      * we are dealing with a column-vector (if there is only one column) or with
+      * a row-vector (if there is only one row). */
+ 
+-    NumDimensions = int(MaxSizeAtCompileTime) == 1 ? 0
++    NumDimensions = int(int(MaxSizeAtCompileTime) == 1 ? 0
+                     : bool(IsVectorAtCompileTime)  ? 1
+-                                                   : 2,
++                                                   : 2),
+     /**< This value is equal to Tensor::NumDimensions, i.e. 0 for scalars, 1 for vectors,
+      * and 2 for matrices.
+      */
+ 
+-    Flags = internal::traits<Derived>::Flags,
++    Flags = int(internal::traits<Derived>::Flags),
+     /**< This stores expression \ref flags flags which may or may not be inherited by new expressions
+      * constructed from this one. See the \ref flags "list of flags".
+      */
+ 
+-    IsRowMajor = int(Flags) & RowMajorBit, /**< True if this expression has row-major storage order. */
++    IsRowMajor = int(int(Flags) & RowMajorBit), /**< True if this expression has row-major storage order. */
+ 
+-    InnerSizeAtCompileTime = int(IsVectorAtCompileTime) ? int(SizeAtCompileTime)
++    InnerSizeAtCompileTime = int(int(IsVectorAtCompileTime) ? int(SizeAtCompileTime)
+                              : int(IsRowMajor)          ? int(ColsAtCompileTime)
+-                                                        : int(RowsAtCompileTime),
++                                                        : int(RowsAtCompileTime)),
+ 
+-    InnerStrideAtCompileTime = internal::inner_stride_at_compile_time<Derived>::ret,
+-    OuterStrideAtCompileTime = internal::outer_stride_at_compile_time<Derived>::ret
++    InnerStrideAtCompileTime = int(internal::inner_stride_at_compile_time<Derived>::ret),
++    OuterStrideAtCompileTime = int(internal::outer_stride_at_compile_time<Derived>::ret)
+   };
+ 
+   typedef typename internal::find_best_packet<Scalar, SizeAtCompileTime>::type PacketScalar;
+diff --git a/Eigen/src/Core/Diagonal.h b/Eigen/src/Core/Diagonal.h
+index ff8611c..bf26d79 100644
+--- a/Eigen/src/Core/Diagonal.h
++++ b/Eigen/src/Core/Diagonal.h
+@@ -42,23 +42,23 @@ struct traits<Diagonal<MatrixType, DiagIndex> > : traits<MatrixType> {
+   typedef std::remove_reference_t<MatrixTypeNested> MatrixTypeNested_;
+   typedef typename MatrixType::StorageKind StorageKind;
+   enum {
+-    RowsAtCompileTime = (int(DiagIndex) == DynamicIndex || int(MatrixType::SizeAtCompileTime) == Dynamic)
++    RowsAtCompileTime = int((int(DiagIndex) == DynamicIndex || int(MatrixType::SizeAtCompileTime) == Dynamic)
+                             ? Dynamic
+                             : (plain_enum_min(MatrixType::RowsAtCompileTime - plain_enum_max(-DiagIndex, 0),
+-                                              MatrixType::ColsAtCompileTime - plain_enum_max(DiagIndex, 0))),
++                                              MatrixType::ColsAtCompileTime - plain_enum_max(DiagIndex, 0)))),
+     ColsAtCompileTime = 1,
+     MaxRowsAtCompileTime =
+-        int(MatrixType::MaxSizeAtCompileTime) == Dynamic ? Dynamic
++        int(int(MatrixType::MaxSizeAtCompileTime) == Dynamic ? Dynamic
+         : DiagIndex == DynamicIndex
+             ? min_size_prefer_fixed(MatrixType::MaxRowsAtCompileTime, MatrixType::MaxColsAtCompileTime)
+             : (plain_enum_min(MatrixType::MaxRowsAtCompileTime - plain_enum_max(-DiagIndex, 0),
+-                              MatrixType::MaxColsAtCompileTime - plain_enum_max(DiagIndex, 0))),
++                              MatrixType::MaxColsAtCompileTime - plain_enum_max(DiagIndex, 0)))),
+     MaxColsAtCompileTime = 1,
+-    MaskLvalueBit = is_lvalue<MatrixType>::value ? LvalueBit : 0,
+-    Flags = (unsigned int)MatrixTypeNested_::Flags & (RowMajorBit | MaskLvalueBit | DirectAccessBit) &
+-            ~RowMajorBit,  // FIXME DirectAccessBit should not be handled by expressions
+-    MatrixTypeOuterStride = outer_stride_at_compile_time<MatrixType>::ret,
+-    InnerStrideAtCompileTime = MatrixTypeOuterStride == Dynamic ? Dynamic : MatrixTypeOuterStride + 1,
++    MaskLvalueBit = int(is_lvalue<MatrixType>::value ? LvalueBit : 0),
++    Flags = int((unsigned int)MatrixTypeNested_::Flags & (RowMajorBit | MaskLvalueBit | DirectAccessBit) &
++            ~RowMajorBit),  // FIXME DirectAccessBit should not be handled by expressions
++    MatrixTypeOuterStride = int(outer_stride_at_compile_time<MatrixType>::ret),
++    InnerStrideAtCompileTime = int(MatrixTypeOuterStride == Dynamic ? Dynamic : MatrixTypeOuterStride + 1),
+     OuterStrideAtCompileTime = 0
+   };
+ };
+diff --git a/Eigen/src/Core/GeneralProduct.h b/Eigen/src/Core/GeneralProduct.h
+index e4c51d2..b7b55d1 100644
+--- a/Eigen/src/Core/GeneralProduct.h
++++ b/Eigen/src/Core/GeneralProduct.h
+@@ -37,14 +37,14 @@ template <int Size, int MaxSize>
+ struct product_size_category {
+   enum {
+ #ifndef EIGEN_GPU_COMPILE_PHASE
+-    is_large = MaxSize == Dynamic || Size >= EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD ||
+-               (Size == Dynamic && MaxSize >= EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD),
++    is_large = int(MaxSize == Dynamic || Size >= EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD ||
++               (Size == Dynamic && MaxSize >= EIGEN_CACHEFRIENDLY_PRODUCT_THRESHOLD)),
+ #else
+     is_large = 0,
+ #endif
+-    value = is_large    ? Large
++    value = int(is_large    ? Large
+             : Size == 1 ? 1
+-                        : Small
++                        : Small)
+   };
+ };
+ 
+@@ -295,9 +295,9 @@ struct gemv_dense_selector<OnTheRight, ColMajor, true> {
+     enum {
+       // FIXME find a way to allow an inner stride on the result if packet_traits<Scalar>::size==1
+       // on, the other hand it is good for the cache to pack the vector anyways...
+-      EvalToDestAtCompileTime = (ActualDest::InnerStrideAtCompileTime == 1),
+-      ComplexByReal = (NumTraits<LhsScalar>::IsComplex) && (!NumTraits<RhsScalar>::IsComplex),
+-      MightCannotUseDest = ((!EvalToDestAtCompileTime) || ComplexByReal) && (ActualDest::MaxSizeAtCompileTime != 0)
++      EvalToDestAtCompileTime = int((ActualDest::InnerStrideAtCompileTime == 1)),
++      ComplexByReal = int((NumTraits<LhsScalar>::IsComplex) && (!NumTraits<RhsScalar>::IsComplex)),
++      MightCannotUseDest = int(((!EvalToDestAtCompileTime) || ComplexByReal) && (ActualDest::MaxSizeAtCompileTime != 0))
+     };
+ 
+     typedef const_blas_data_mapper<LhsScalar, Index, ColMajor> LhsMapper;
+diff --git a/Eigen/src/Core/GenericPacketMath.h b/Eigen/src/Core/GenericPacketMath.h
+index 64e1123..22cb29c 100644
+--- a/Eigen/src/Core/GenericPacketMath.h
++++ b/Eigen/src/Core/GenericPacketMath.h
+@@ -212,11 +212,11 @@ struct type_casting_traits {
+ template <typename Src, typename Tgt>
+ struct vectorized_type_casting_traits {
+   enum : int {
+-    DefaultSrcPacketSize = packet_traits<Src>::size,
+-    DefaultTgtPacketSize = packet_traits<Tgt>::size,
++    DefaultSrcPacketSize = int(packet_traits<Src>::size),
++    DefaultTgtPacketSize = int(packet_traits<Tgt>::size),
+     VectorizedCast = 1,
+-    SrcCoeffRatio = plain_enum_max(DefaultTgtPacketSize / DefaultSrcPacketSize, 1),
+-    TgtCoeffRatio = plain_enum_max(DefaultSrcPacketSize / DefaultTgtPacketSize, 1)
++    SrcCoeffRatio = int(plain_enum_max(DefaultTgtPacketSize / DefaultSrcPacketSize, 1)),
++    TgtCoeffRatio = int(plain_enum_max(DefaultSrcPacketSize / DefaultTgtPacketSize, 1))
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/IndexedView.h b/Eigen/src/Core/IndexedView.h
+index 10562c1..ef8f024 100644
+--- a/Eigen/src/Core/IndexedView.h
++++ b/Eigen/src/Core/IndexedView.h
+@@ -22,53 +22,53 @@ struct traits<IndexedView<XprType, RowIndices, ColIndices>> : traits<XprType> {
+   enum {
+     RowsAtCompileTime = int(IndexedViewHelper<RowIndices>::SizeAtCompileTime),
+     ColsAtCompileTime = int(IndexedViewHelper<ColIndices>::SizeAtCompileTime),
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
+ 
+-    XprTypeIsRowMajor = (int(traits<XprType>::Flags) & RowMajorBit) != 0,
+-    IsRowMajor = (MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
++    XprTypeIsRowMajor = int((int(traits<XprType>::Flags) & RowMajorBit) != 0),
++    IsRowMajor = int((MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? 1
+                  : (MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1) ? 0
+-                                                                            : XprTypeIsRowMajor,
++                                                                            : XprTypeIsRowMajor),
+ 
+     RowIncr = int(IndexedViewHelper<RowIndices>::IncrAtCompileTime),
+     ColIncr = int(IndexedViewHelper<ColIndices>::IncrAtCompileTime),
+-    InnerIncr = IsRowMajor ? ColIncr : RowIncr,
+-    OuterIncr = IsRowMajor ? RowIncr : ColIncr,
++    InnerIncr = int(IsRowMajor ? ColIncr : RowIncr),
++    OuterIncr = int(IsRowMajor ? RowIncr : ColIncr),
+ 
+-    HasSameStorageOrderAsXprType = (IsRowMajor == XprTypeIsRowMajor),
+-    XprInnerStride = HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType>::ret)
+-                                                  : int(outer_stride_at_compile_time<XprType>::ret),
+-    XprOuterstride = HasSameStorageOrderAsXprType ? int(outer_stride_at_compile_time<XprType>::ret)
+-                                                  : int(inner_stride_at_compile_time<XprType>::ret),
++    HasSameStorageOrderAsXprType = int((IsRowMajor == XprTypeIsRowMajor)),
++    XprInnerStride = int(HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType>::ret)
++                                                  : int(outer_stride_at_compile_time<XprType>::ret)),
++    XprOuterstride = int(HasSameStorageOrderAsXprType ? int(outer_stride_at_compile_time<XprType>::ret)
++                                                  : int(inner_stride_at_compile_time<XprType>::ret)),
+ 
+-    InnerSize = XprTypeIsRowMajor ? ColsAtCompileTime : RowsAtCompileTime,
+-    IsBlockAlike = InnerIncr == 1 && OuterIncr == 1,
+-    IsInnerPannel = HasSameStorageOrderAsXprType &&
+-                    is_same<AllRange<InnerSize>, std::conditional_t<XprTypeIsRowMajor, ColIndices, RowIndices>>::value,
++    InnerSize = int(XprTypeIsRowMajor ? ColsAtCompileTime : RowsAtCompileTime),
++    IsBlockAlike = int(InnerIncr == 1 && OuterIncr == 1),
++    IsInnerPannel = int(HasSameStorageOrderAsXprType &&
++                    is_same<AllRange<InnerSize>, std::conditional_t<XprTypeIsRowMajor, ColIndices, RowIndices>>::value),
+ 
+     InnerStrideAtCompileTime =
+-        InnerIncr < 0 || InnerIncr == DynamicIndex || XprInnerStride == Dynamic || InnerIncr == Undefined
++        int(InnerIncr < 0 || InnerIncr == DynamicIndex || XprInnerStride == Dynamic || InnerIncr == Undefined
+             ? Dynamic
+-            : XprInnerStride * InnerIncr,
++            : XprInnerStride * InnerIncr),
+     OuterStrideAtCompileTime =
+-        OuterIncr < 0 || OuterIncr == DynamicIndex || XprOuterstride == Dynamic || OuterIncr == Undefined
++        int(OuterIncr < 0 || OuterIncr == DynamicIndex || XprOuterstride == Dynamic || OuterIncr == Undefined
+             ? Dynamic
+-            : XprOuterstride * OuterIncr,
++            : XprOuterstride * OuterIncr),
+ 
+-    ReturnAsScalar = is_single_range<RowIndices>::value && is_single_range<ColIndices>::value,
+-    ReturnAsBlock = (!ReturnAsScalar) && IsBlockAlike,
+-    ReturnAsIndexedView = (!ReturnAsScalar) && (!ReturnAsBlock),
++    ReturnAsScalar = int(is_single_range<RowIndices>::value && is_single_range<ColIndices>::value),
++    ReturnAsBlock = int((!ReturnAsScalar) && IsBlockAlike),
++    ReturnAsIndexedView = int((!ReturnAsScalar) && (!ReturnAsBlock)),
+ 
+     // FIXME we deal with compile-time strides if and only if we have DirectAccessBit flag,
+     // but this is too strict regarding negative strides...
+-    DirectAccessMask = (int(InnerIncr) != Undefined && int(OuterIncr) != Undefined && InnerIncr >= 0 && OuterIncr >= 0)
++    DirectAccessMask = int((int(InnerIncr) != Undefined && int(OuterIncr) != Undefined && InnerIncr >= 0 && OuterIncr >= 0)
+                            ? DirectAccessBit
+-                           : 0,
+-    FlagsRowMajorBit = IsRowMajor ? RowMajorBit : 0,
+-    FlagsLvalueBit = is_lvalue<XprType>::value ? LvalueBit : 0,
+-    FlagsLinearAccessBit = (RowsAtCompileTime == 1 || ColsAtCompileTime == 1) ? LinearAccessBit : 0,
+-    Flags = (traits<XprType>::Flags & (HereditaryBits | DirectAccessMask)) | FlagsLvalueBit | FlagsRowMajorBit |
+-            FlagsLinearAccessBit
++                           : 0),
++    FlagsRowMajorBit = int(IsRowMajor ? RowMajorBit : 0),
++    FlagsLvalueBit = int(is_lvalue<XprType>::value ? LvalueBit : 0),
++    FlagsLinearAccessBit = int((RowsAtCompileTime == 1 || ColsAtCompileTime == 1) ? LinearAccessBit : 0),
++    Flags = int((traits<XprType>::Flags & (HereditaryBits | DirectAccessMask)) | FlagsLvalueBit | FlagsRowMajorBit |
++            FlagsLinearAccessBit)
+   };
+ 
+   typedef Block<XprType, RowsAtCompileTime, ColsAtCompileTime, IsInnerPannel> BlockType;
+@@ -246,15 +246,15 @@ struct unary_evaluator<IndexedView<ArgType, RowIndices, ColIndices>, IndexBased>
+   typedef IndexedView<ArgType, RowIndices, ColIndices> XprType;
+ 
+   enum {
+-    CoeffReadCost = evaluator<ArgType>::CoeffReadCost /* TODO + cost of row/col index */,
++    CoeffReadCost = int(evaluator<ArgType>::CoeffReadCost) /* TODO + cost of row/col index */,
+ 
+     FlagsLinearAccessBit =
+-        (traits<XprType>::RowsAtCompileTime == 1 || traits<XprType>::ColsAtCompileTime == 1) ? LinearAccessBit : 0,
++        int((traits<XprType>::RowsAtCompileTime == 1 || traits<XprType>::ColsAtCompileTime == 1) ? LinearAccessBit : 0),
+ 
+-    FlagsRowMajorBit = traits<XprType>::FlagsRowMajorBit,
++    FlagsRowMajorBit = int(traits<XprType>::FlagsRowMajorBit),
+ 
+-    Flags = (evaluator<ArgType>::Flags & (HereditaryBits & ~RowMajorBit /*| LinearAccessBit | DirectAccessBit*/)) |
+-            FlagsLinearAccessBit | FlagsRowMajorBit,
++    Flags = int((evaluator<ArgType>::Flags & (HereditaryBits & ~RowMajorBit /*| LinearAccessBit | DirectAccessBit*/)) |
++            FlagsLinearAccessBit | FlagsRowMajorBit),
+ 
+     Alignment = 0
+   };
+diff --git a/Eigen/src/Core/Map.h b/Eigen/src/Core/Map.h
+index c740da7..3a97c48 100644
+--- a/Eigen/src/Core/Map.h
++++ b/Eigen/src/Core/Map.h
+@@ -21,21 +21,21 @@ template <typename PlainObjectType, int MapOptions, typename StrideType>
+ struct traits<Map<PlainObjectType, MapOptions, StrideType> > : public traits<PlainObjectType> {
+   typedef traits<PlainObjectType> TraitsBase;
+   enum {
+-    PlainObjectTypeInnerSize = ((traits<PlainObjectType>::Flags & RowMajorBit) == RowMajorBit)
++    PlainObjectTypeInnerSize = int(((traits<PlainObjectType>::Flags & RowMajorBit) == RowMajorBit)
+                                    ? PlainObjectType::ColsAtCompileTime
+-                                   : PlainObjectType::RowsAtCompileTime,
++                                   : PlainObjectType::RowsAtCompileTime),
+ 
+-    InnerStrideAtCompileTime = StrideType::InnerStrideAtCompileTime == 0
++    InnerStrideAtCompileTime = int(StrideType::InnerStrideAtCompileTime == 0
+                                    ? int(PlainObjectType::InnerStrideAtCompileTime)
+-                                   : int(StrideType::InnerStrideAtCompileTime),
+-    OuterStrideAtCompileTime = StrideType::OuterStrideAtCompileTime == 0
++                                   : int(StrideType::InnerStrideAtCompileTime)),
++    OuterStrideAtCompileTime = int(StrideType::OuterStrideAtCompileTime == 0
+                                    ? (InnerStrideAtCompileTime == Dynamic || PlainObjectTypeInnerSize == Dynamic
+                                           ? Dynamic
+                                           : int(InnerStrideAtCompileTime) * int(PlainObjectTypeInnerSize))
+-                                   : int(StrideType::OuterStrideAtCompileTime),
+-    Alignment = int(MapOptions) & int(AlignedMask),
+-    Flags0 = TraitsBase::Flags & (~NestByRefBit),
+-    Flags = is_lvalue<PlainObjectType>::value ? int(Flags0) : (int(Flags0) & ~LvalueBit)
++                                   : int(StrideType::OuterStrideAtCompileTime)),
++    Alignment = int(int(MapOptions) & int(AlignedMask)),
++    Flags0 = int(TraitsBase::Flags & (~NestByRefBit)),
++    Flags = int(is_lvalue<PlainObjectType>::value ? int(Flags0) : (int(Flags0) & ~LvalueBit))
+   };
+ 
+  private:
+diff --git a/Eigen/src/Core/MathFunctions.h b/Eigen/src/Core/MathFunctions.h
+index 0d542db..9248ef8 100644
+--- a/Eigen/src/Core/MathFunctions.h
++++ b/Eigen/src/Core/MathFunctions.h
+@@ -602,11 +602,11 @@ enum { meta_floor_log2_terminate, meta_floor_log2_move_up, meta_floor_log2_move_
+ template <unsigned int n, int lower, int upper>
+ struct meta_floor_log2_selector {
+   enum {
+-    middle = (lower + upper) / 2,
+-    value = (upper <= lower + 1)  ? int(meta_floor_log2_terminate)
++    middle = int((lower + upper) / 2),
++    value = int((upper <= lower + 1)  ? int(meta_floor_log2_terminate)
+             : (n < (1 << middle)) ? int(meta_floor_log2_move_down)
+             : (n == 0)            ? int(meta_floor_log2_bogus)
+-                                  : int(meta_floor_log2_move_up)
++                                  : int(meta_floor_log2_move_up))
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/Matrix.h b/Eigen/src/Core/Matrix.h
+index a2c8eba..77897e5 100644
+--- a/Eigen/src/Core/Matrix.h
++++ b/Eigen/src/Core/Matrix.h
+@@ -23,16 +23,16 @@ struct traits<Matrix<Scalar_, Rows_, Cols_, Options_, MaxRows_, MaxCols_>> {
+   constexpr static int size = internal::size_at_compile_time(Rows_, Cols_);
+   typedef typename find_best_packet<Scalar_, size>::type PacketScalar;
+   enum {
+-    row_major_bit = Options_ & RowMajor ? RowMajorBit : 0,
+-    is_dynamic_size_storage = MaxRows_ == Dynamic || MaxCols_ == Dynamic,
+-    max_size = is_dynamic_size_storage ? Dynamic : MaxRows_ * MaxCols_,
+-    default_alignment = compute_default_alignment<Scalar_, max_size>::value,
+-    actual_alignment = ((Options_ & DontAlign) == 0) ? default_alignment : 0,
+-    required_alignment = unpacket_traits<PacketScalar>::alignment,
+-    packet_access_bit = (packet_traits<Scalar_>::Vectorizable &&
++    row_major_bit = int(Options_ & RowMajor ? RowMajorBit : 0),
++    is_dynamic_size_storage = int(MaxRows_ == Dynamic || MaxCols_ == Dynamic),
++    max_size = int(is_dynamic_size_storage ? Dynamic : MaxRows_ * MaxCols_),
++    default_alignment = int(compute_default_alignment<Scalar_, max_size>::value),
++    actual_alignment = int(((Options_ & DontAlign) == 0) ? default_alignment : 0),
++    required_alignment = int(unpacket_traits<PacketScalar>::alignment),
++    packet_access_bit = int((packet_traits<Scalar_>::Vectorizable &&
+                          (EIGEN_UNALIGNED_VECTORIZE || (int(actual_alignment) >= int(required_alignment))))
+                             ? PacketAccessBit
+-                            : 0
++                            : 0)
+   };
+ 
+  public:
+@@ -41,18 +41,18 @@ struct traits<Matrix<Scalar_, Rows_, Cols_, Options_, MaxRows_, MaxCols_>> {
+   typedef Eigen::Index StorageIndex;
+   typedef MatrixXpr XprKind;
+   enum {
+-    RowsAtCompileTime = Rows_,
+-    ColsAtCompileTime = Cols_,
+-    MaxRowsAtCompileTime = MaxRows_,
+-    MaxColsAtCompileTime = MaxCols_,
+-    Flags = compute_matrix_flags(Options_),
+-    Options = Options_,
++    RowsAtCompileTime = int(Rows_),
++    ColsAtCompileTime = int(Cols_),
++    MaxRowsAtCompileTime = int(MaxRows_),
++    MaxColsAtCompileTime = int(MaxCols_),
++    Flags = int(compute_matrix_flags(Options_)),
++    Options = int(Options_),
+     InnerStrideAtCompileTime = 1,
+-    OuterStrideAtCompileTime = (int(Options) & int(RowMajor)) ? ColsAtCompileTime : RowsAtCompileTime,
++    OuterStrideAtCompileTime = int((int(Options) & int(RowMajor)) ? ColsAtCompileTime : RowsAtCompileTime),
+ 
+     // FIXME, the following flag in only used to define NeedsToAlign in PlainObjectBase
+-    EvaluatorFlags = LinearAccessBit | DirectAccessBit | packet_access_bit | row_major_bit,
+-    Alignment = actual_alignment
++    EvaluatorFlags = int(LinearAccessBit | DirectAccessBit | packet_access_bit | row_major_bit),
++    Alignment = int(actual_alignment)
+   };
+ };
+ }  // namespace internal
+diff --git a/Eigen/src/Core/PartialReduxEvaluator.h b/Eigen/src/Core/PartialReduxEvaluator.h
+index 1f638f9..cc7df9c 100644
+--- a/Eigen/src/Core/PartialReduxEvaluator.h
++++ b/Eigen/src/Core/PartialReduxEvaluator.h
+@@ -43,10 +43,10 @@ namespace internal {
+ template <typename Func, typename Evaluator>
+ struct packetwise_redux_traits {
+   enum {
+-    OuterSize = int(Evaluator::IsRowMajor) ? Evaluator::RowsAtCompileTime : Evaluator::ColsAtCompileTime,
+-    Cost = OuterSize == Dynamic ? HugeCost
+-                                : OuterSize * Evaluator::CoeffReadCost + (OuterSize - 1) * functor_traits<Func>::Cost,
+-    Unrolling = Cost <= EIGEN_UNROLLING_LIMIT ? CompleteUnrolling : NoUnrolling
++    OuterSize = int(int(Evaluator::IsRowMajor) ? Evaluator::RowsAtCompileTime : Evaluator::ColsAtCompileTime),
++    Cost = int(OuterSize == Dynamic ? HugeCost
++                                : OuterSize * Evaluator::CoeffReadCost + (OuterSize - 1) * functor_traits<Func>::Cost),
++    Unrolling = int(Cost <= EIGEN_UNROLLING_LIMIT ? CompleteUnrolling : NoUnrolling)
+   };
+ };
+ 
+@@ -151,19 +151,19 @@ struct evaluator<PartialReduxExpr<ArgType, MemberOp, Direction> >
+   };
+   typedef typename MemberOp::template Cost<int(TraversalSize)> CostOpType;
+   enum {
+-    CoeffReadCost = TraversalSize == Dynamic ? HugeCost
++    CoeffReadCost = int(TraversalSize == Dynamic ? HugeCost
+                     : TraversalSize == 0
+                         ? 1
+-                        : int(TraversalSize) * int(evaluator<ArgType>::CoeffReadCost) + int(CostOpType::value),
++                        : int(TraversalSize) * int(evaluator<ArgType>::CoeffReadCost) + int(CostOpType::value)),
+ 
+-    ArgFlags_ = evaluator<ArgType>::Flags,
++    ArgFlags_ = int(evaluator<ArgType>::Flags),
+ 
+-    Vectorizable_ = bool(int(ArgFlags_) & PacketAccessBit) && bool(MemberOp::Vectorizable) &&
++    Vectorizable_ = int(bool(int(ArgFlags_) & PacketAccessBit) && bool(MemberOp::Vectorizable) &&
+                     (Direction == int(Vertical) ? bool(ArgFlags_ & RowMajorBit) : (ArgFlags_ & RowMajorBit) == 0) &&
+-                    (TraversalSize != 0),
++                    (TraversalSize != 0)),
+ 
+-    Flags = (traits<XprType>::Flags & RowMajorBit) | (evaluator<ArgType>::Flags & (HereditaryBits & (~RowMajorBit))) |
+-            (Vectorizable_ ? PacketAccessBit : 0) | LinearAccessBit,
++    Flags = int((traits<XprType>::Flags & RowMajorBit) | (evaluator<ArgType>::Flags & (HereditaryBits & (~RowMajorBit))) |
++            (Vectorizable_ ? PacketAccessBit : 0) | LinearAccessBit),
+ 
+     Alignment = 0  // FIXME this will need to be improved once PartialReduxExpr is vectorized
+   };
+diff --git a/Eigen/src/Core/Product.h b/Eigen/src/Core/Product.h
+index e16c7cc..36466ec 100644
+--- a/Eigen/src/Core/Product.h
++++ b/Eigen/src/Core/Product.h
+@@ -37,33 +37,33 @@ struct traits<Product<Lhs, Rhs, Option>> {
+       StorageIndex;
+ 
+   enum {
+-    RowsAtCompileTime = LhsTraits::RowsAtCompileTime,
+-    ColsAtCompileTime = RhsTraits::ColsAtCompileTime,
+-    MaxRowsAtCompileTime = LhsTraits::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = RhsTraits::MaxColsAtCompileTime,
++    RowsAtCompileTime = int(LhsTraits::RowsAtCompileTime),
++    ColsAtCompileTime = int(RhsTraits::ColsAtCompileTime),
++    MaxRowsAtCompileTime = int(LhsTraits::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(RhsTraits::MaxColsAtCompileTime),
+ 
+     // FIXME: only needed by GeneralMatrixMatrixTriangular
+-    InnerSize = min_size_prefer_fixed(LhsTraits::ColsAtCompileTime, RhsTraits::RowsAtCompileTime),
++    InnerSize = int(min_size_prefer_fixed(LhsTraits::ColsAtCompileTime, RhsTraits::RowsAtCompileTime)),
+ 
+     // The storage order is somewhat arbitrary here. The correct one will be determined through the evaluator.
+-    Flags = (MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? RowMajorBit
++    Flags = int((MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1)   ? RowMajorBit
+             : (MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1) ? 0
+             : (((LhsTraits::Flags & NoPreferredStorageOrderBit) && (RhsTraits::Flags & RowMajorBit)) ||
+                ((RhsTraits::Flags & NoPreferredStorageOrderBit) && (LhsTraits::Flags & RowMajorBit)))
+                 ? RowMajorBit
+-                : NoPreferredStorageOrderBit
++                : NoPreferredStorageOrderBit)
+   };
+ };
+ 
+ struct TransposeProductEnum {
+   // convenience enumerations to specialize transposed products
+   enum : int {
+-    Default = 0x00,
+-    Matrix = 0x01,
+-    Permutation = 0x02,
+-    MatrixMatrix = (Matrix << 8) | Matrix,
+-    MatrixPermutation = (Matrix << 8) | Permutation,
+-    PermutationMatrix = (Permutation << 8) | Matrix
++    Default = int(0x00),
++    Matrix = int(0x01),
++    Permutation = int(0x02),
++    MatrixMatrix = int((Matrix << 8) | Matrix),
++    MatrixPermutation = int((Matrix << 8) | Permutation),
++    PermutationMatrix = int((Permutation << 8) | Matrix)
+   };
+ };
+ template <typename Xpr>
+@@ -281,9 +281,9 @@ class ProductImpl<Lhs, Rhs, Option, Dense> : public internal::dense_product_base
+   EIGEN_DENSE_PUBLIC_INTERFACE(Derived)
+  protected:
+   enum {
+-    IsOneByOne = (RowsAtCompileTime == 1 || RowsAtCompileTime == Dynamic) &&
+-                 (ColsAtCompileTime == 1 || ColsAtCompileTime == Dynamic),
+-    EnableCoeff = IsOneByOne || Option == LazyProduct
++    IsOneByOne = int((RowsAtCompileTime == 1 || RowsAtCompileTime == Dynamic) &&
++                 (ColsAtCompileTime == 1 || ColsAtCompileTime == Dynamic)),
++    EnableCoeff = int(IsOneByOne || Option == LazyProduct)
+   };
+ 
+  public:
+diff --git a/Eigen/src/Core/ProductEvaluators.h b/Eigen/src/Core/ProductEvaluators.h
+index be55be5..e467557 100644
+--- a/Eigen/src/Core/ProductEvaluators.h
++++ b/Eigen/src/Core/ProductEvaluators.h
+@@ -538,53 +538,53 @@ struct product_evaluator<Product<Lhs, Rhs, LazyProduct>, ProductTag, DenseShape,
+ 
+   enum {
+ 
+-    LhsCoeffReadCost = LhsEtorType::CoeffReadCost,
+-    RhsCoeffReadCost = RhsEtorType::CoeffReadCost,
+-    CoeffReadCost = InnerSize == 0 ? NumTraits<Scalar>::ReadCost
++    LhsCoeffReadCost = int(LhsEtorType::CoeffReadCost),
++    RhsCoeffReadCost = int(RhsEtorType::CoeffReadCost),
++    CoeffReadCost = int(InnerSize == 0 ? NumTraits<Scalar>::ReadCost
+                     : InnerSize == Dynamic
+                         ? HugeCost
+                         : InnerSize * (NumTraits<Scalar>::MulCost + int(LhsCoeffReadCost) + int(RhsCoeffReadCost)) +
+-                              (InnerSize - 1) * NumTraits<Scalar>::AddCost,
++                              (InnerSize - 1) * NumTraits<Scalar>::AddCost),
+ 
+-    Unroll = CoeffReadCost <= EIGEN_UNROLLING_LIMIT,
++    Unroll = int(CoeffReadCost <= EIGEN_UNROLLING_LIMIT),
+ 
+-    LhsFlags = LhsEtorType::Flags,
+-    RhsFlags = RhsEtorType::Flags,
++    LhsFlags = int(LhsEtorType::Flags),
++    RhsFlags = int(RhsEtorType::Flags),
+ 
+-    LhsRowMajor = LhsFlags & RowMajorBit,
+-    RhsRowMajor = RhsFlags & RowMajorBit,
++    LhsRowMajor = int(LhsFlags & RowMajorBit),
++    RhsRowMajor = int(RhsFlags & RowMajorBit),
+ 
+-    LhsVecPacketSize = unpacket_traits<LhsVecPacketType>::size,
+-    RhsVecPacketSize = unpacket_traits<RhsVecPacketType>::size,
++    LhsVecPacketSize = int(unpacket_traits<LhsVecPacketType>::size),
++    RhsVecPacketSize = int(unpacket_traits<RhsVecPacketType>::size),
+ 
+     // Here, we don't care about alignment larger than the usable packet size.
+     LhsAlignment =
+-        plain_enum_min(LhsEtorType::Alignment, LhsVecPacketSize* int(sizeof(typename LhsNestedCleaned::Scalar))),
++        int(plain_enum_min(LhsEtorType::Alignment, LhsVecPacketSize* int(sizeof(typename LhsNestedCleaned::Scalar)))),
+     RhsAlignment =
+-        plain_enum_min(RhsEtorType::Alignment, RhsVecPacketSize* int(sizeof(typename RhsNestedCleaned::Scalar))),
++        int(plain_enum_min(RhsEtorType::Alignment, RhsVecPacketSize* int(sizeof(typename RhsNestedCleaned::Scalar)))),
+ 
+-    SameType = is_same<typename LhsNestedCleaned::Scalar, typename RhsNestedCleaned::Scalar>::value,
++    SameType = int(is_same<typename LhsNestedCleaned::Scalar, typename RhsNestedCleaned::Scalar>::value),
+ 
+-    CanVectorizeRhs = bool(RhsRowMajor) && (RhsFlags & PacketAccessBit) && (ColsAtCompileTime != 1),
+-    CanVectorizeLhs = (!LhsRowMajor) && (LhsFlags & PacketAccessBit) && (RowsAtCompileTime != 1),
++    CanVectorizeRhs = int(bool(RhsRowMajor) && (RhsFlags & PacketAccessBit) && (ColsAtCompileTime != 1)),
++    CanVectorizeLhs = int((!LhsRowMajor) && (LhsFlags & PacketAccessBit) && (RowsAtCompileTime != 1)),
+ 
+-    EvalToRowMajor = (MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1) ? 1
++    EvalToRowMajor = int((MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1) ? 1
+                      : (MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1)
+                          ? 0
+-                         : (bool(RhsRowMajor) && !CanVectorizeLhs),
++                         : (bool(RhsRowMajor) && !CanVectorizeLhs)),
+ 
+-    Flags = ((int(LhsFlags) | int(RhsFlags)) & HereditaryBits & ~RowMajorBit) |
++    Flags = int(((int(LhsFlags) | int(RhsFlags)) & HereditaryBits & ~RowMajorBit) |
+             (EvalToRowMajor ? RowMajorBit : 0)
+             // TODO enable vectorization for mixed types
+             | (SameType && (CanVectorizeLhs || CanVectorizeRhs) ? PacketAccessBit : 0) |
+-            (XprType::IsVectorAtCompileTime ? LinearAccessBit : 0),
++            (XprType::IsVectorAtCompileTime ? LinearAccessBit : 0)),
+ 
+     LhsOuterStrideBytes =
+-        int(LhsNestedCleaned::OuterStrideAtCompileTime) * int(sizeof(typename LhsNestedCleaned::Scalar)),
++        int(int(LhsNestedCleaned::OuterStrideAtCompileTime) * int(sizeof(typename LhsNestedCleaned::Scalar))),
+     RhsOuterStrideBytes =
+-        int(RhsNestedCleaned::OuterStrideAtCompileTime) * int(sizeof(typename RhsNestedCleaned::Scalar)),
++        int(int(RhsNestedCleaned::OuterStrideAtCompileTime) * int(sizeof(typename RhsNestedCleaned::Scalar))),
+ 
+-    Alignment = bool(CanVectorizeLhs)
++    Alignment = int(bool(CanVectorizeLhs)
+                     ? (LhsOuterStrideBytes <= 0 || (int(LhsOuterStrideBytes) % plain_enum_max(1, LhsAlignment)) != 0
+                            ? 0
+                            : LhsAlignment)
+@@ -592,16 +592,16 @@ struct product_evaluator<Product<Lhs, Rhs, LazyProduct>, ProductTag, DenseShape,
+                     ? (RhsOuterStrideBytes <= 0 || (int(RhsOuterStrideBytes) % plain_enum_max(1, RhsAlignment)) != 0
+                            ? 0
+                            : RhsAlignment)
+-                    : 0,
++                    : 0),
+ 
+     /* CanVectorizeInner deserves special explanation. It does not affect the product flags. It is not used outside
+      * of Product. If the Product itself is not a packet-access expression, there is still a chance that the inner
+      * loop of the product might be vectorized. This is the meaning of CanVectorizeInner. Since it doesn't affect
+      * the Flags, it is safe to make this value depend on ActualPacketAccessBit, that doesn't affect the ABI.
+      */
+-    CanVectorizeInner = SameType && LhsRowMajor && (!RhsRowMajor) &&
++    CanVectorizeInner = int(SameType && LhsRowMajor && (!RhsRowMajor) &&
+                         (int(LhsFlags) & int(RhsFlags) & ActualPacketAccessBit) &&
+-                        (int(InnerSize) % packet_traits<Scalar>::size == 0)
++                        (int(InnerSize) % packet_traits<Scalar>::size == 0))
+   };
+ 
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE const CoeffReturnType coeff(Index row, Index col) const {
+@@ -873,38 +873,38 @@ struct diagonal_product_evaluator_base : evaluator_base<Derived> {
+ 
+  public:
+   enum {
+-    CoeffReadCost = int(NumTraits<Scalar>::MulCost) + int(evaluator<MatrixType>::CoeffReadCost) +
+-                    int(evaluator<DiagonalType>::CoeffReadCost),
++    CoeffReadCost = int(int(NumTraits<Scalar>::MulCost) + int(evaluator<MatrixType>::CoeffReadCost) +
++                    int(evaluator<DiagonalType>::CoeffReadCost)),
+ 
+-    MatrixFlags = evaluator<MatrixType>::Flags,
+-    DiagFlags = evaluator<DiagonalType>::Flags,
++    MatrixFlags = int(evaluator<MatrixType>::Flags),
++    DiagFlags = int(evaluator<DiagonalType>::Flags),
+ 
+-    StorageOrder_ = (Derived::MaxRowsAtCompileTime == 1 && Derived::MaxColsAtCompileTime != 1)   ? RowMajor
++    StorageOrder_ = int((Derived::MaxRowsAtCompileTime == 1 && Derived::MaxColsAtCompileTime != 1)   ? RowMajor
+                     : (Derived::MaxColsAtCompileTime == 1 && Derived::MaxRowsAtCompileTime != 1) ? ColMajor
+                     : MatrixFlags & RowMajorBit                                                  ? RowMajor
+-                                                                                                 : ColMajor,
+-    SameStorageOrder_ = int(StorageOrder_) == ((MatrixFlags & RowMajorBit) ? RowMajor : ColMajor),
++                                                                                                 : ColMajor),
++    SameStorageOrder_ = int(int(StorageOrder_) == ((MatrixFlags & RowMajorBit) ? RowMajor : ColMajor)),
+ 
+-    ScalarAccessOnDiag_ = !((int(StorageOrder_) == ColMajor && int(ProductOrder) == OnTheLeft) ||
+-                            (int(StorageOrder_) == RowMajor && int(ProductOrder) == OnTheRight)),
+-    SameTypes_ = is_same<typename MatrixType::Scalar, typename DiagonalType::Scalar>::value,
++    ScalarAccessOnDiag_ = int(!((int(StorageOrder_) == ColMajor && int(ProductOrder) == OnTheLeft) ||
++                            (int(StorageOrder_) == RowMajor && int(ProductOrder) == OnTheRight))),
++    SameTypes_ = int(is_same<typename MatrixType::Scalar, typename DiagonalType::Scalar>::value),
+     // FIXME currently we need same types, but in the future the next rule should be the one
+     // Vectorizable_ = bool(int(MatrixFlags)&PacketAccessBit) && ((!_PacketOnDiag) || (SameTypes_ &&
+     // bool(int(DiagFlags)&PacketAccessBit))),
+-    Vectorizable_ = bool(int(MatrixFlags) & PacketAccessBit) && SameTypes_ &&
++    Vectorizable_ = int(bool(int(MatrixFlags) & PacketAccessBit) && SameTypes_ &&
+                     (SameStorageOrder_ || (MatrixFlags & LinearAccessBit) == LinearAccessBit) &&
+-                    (ScalarAccessOnDiag_ || (bool(int(DiagFlags) & PacketAccessBit))),
++                    (ScalarAccessOnDiag_ || (bool(int(DiagFlags) & PacketAccessBit)))),
+     LinearAccessMask_ =
+-        (MatrixType::RowsAtCompileTime == 1 || MatrixType::ColsAtCompileTime == 1) ? LinearAccessBit : 0,
++        int((MatrixType::RowsAtCompileTime == 1 || MatrixType::ColsAtCompileTime == 1) ? LinearAccessBit : 0),
+     Flags =
+-        ((HereditaryBits | LinearAccessMask_) & (unsigned int)(MatrixFlags)) | (Vectorizable_ ? PacketAccessBit : 0),
+-    Alignment = evaluator<MatrixType>::Alignment,
++        int(((HereditaryBits | LinearAccessMask_) & (unsigned int)(MatrixFlags)) | (Vectorizable_ ? PacketAccessBit : 0)),
++    Alignment = int(evaluator<MatrixType>::Alignment),
+ 
+     AsScalarProduct =
+-        (DiagonalType::SizeAtCompileTime == 1) ||
++        int((DiagonalType::SizeAtCompileTime == 1) ||
+         (DiagonalType::SizeAtCompileTime == Dynamic && MatrixType::RowsAtCompileTime == 1 &&
+          ProductOrder == OnTheLeft) ||
+-        (DiagonalType::SizeAtCompileTime == Dynamic && MatrixType::ColsAtCompileTime == 1 && ProductOrder == OnTheRight)
++        (DiagonalType::SizeAtCompileTime == Dynamic && MatrixType::ColsAtCompileTime == 1 && ProductOrder == OnTheRight))
+   };
+ 
+   EIGEN_DEVICE_FUNC diagonal_product_evaluator_base(const MatrixType& mat, const DiagonalType& diag)
+@@ -930,10 +930,10 @@ struct diagonal_product_evaluator_base : evaluator_base<Derived> {
+   template <int LoadMode, typename PacketType>
+   EIGEN_STRONG_INLINE PacketType packet_impl(Index row, Index col, Index id, internal::false_type) const {
+     enum {
+-      InnerSize = (MatrixType::Flags & RowMajorBit) ? MatrixType::ColsAtCompileTime : MatrixType::RowsAtCompileTime,
+-      DiagonalPacketLoadMode = plain_enum_min(
++      InnerSize = int((MatrixType::Flags & RowMajorBit) ? MatrixType::ColsAtCompileTime : MatrixType::RowsAtCompileTime),
++      DiagonalPacketLoadMode = int(plain_enum_min(
+           LoadMode,
+-          ((InnerSize % 16) == 0) ? int(Aligned16) : int(evaluator<DiagonalType>::Alignment))  // FIXME hardcoded 16!!
++          ((InnerSize % 16) == 0) ? int(Aligned16) : int(evaluator<DiagonalType>::Alignment)))  // FIXME hardcoded 16!!
+     };
+     return internal::pmul(m_matImpl.template packet<LoadMode, PacketType>(row, col),
+                           m_diagImpl.template packet<DiagonalPacketLoadMode, PacketType>(id));
+@@ -950,10 +950,10 @@ struct diagonal_product_evaluator_base : evaluator_base<Derived> {
+   EIGEN_STRONG_INLINE PacketType packet_segment_impl(Index row, Index col, Index id, Index begin, Index count,
+                                                      internal::false_type) const {
+     enum {
+-      InnerSize = (MatrixType::Flags & RowMajorBit) ? MatrixType::ColsAtCompileTime : MatrixType::RowsAtCompileTime,
+-      DiagonalPacketLoadMode = plain_enum_min(
++      InnerSize = int((MatrixType::Flags & RowMajorBit) ? MatrixType::ColsAtCompileTime : MatrixType::RowsAtCompileTime),
++      DiagonalPacketLoadMode = int(plain_enum_min(
+           LoadMode,
+-          ((InnerSize % 16) == 0) ? int(Aligned16) : int(evaluator<DiagonalType>::Alignment))  // FIXME hardcoded 16!!
++          ((InnerSize % 16) == 0) ? int(Aligned16) : int(evaluator<DiagonalType>::Alignment)))  // FIXME hardcoded 16!!
+     };
+     return internal::pmul(m_matImpl.template packetSegment<LoadMode, PacketType>(row, col, begin, count),
+                           m_diagImpl.template packetSegment<DiagonalPacketLoadMode, PacketType>(id, begin, count));
+diff --git a/Eigen/src/Core/Redux.h b/Eigen/src/Core/Redux.h
+index 4e9ab0e..0f132f1 100644
+--- a/Eigen/src/Core/Redux.h
++++ b/Eigen/src/Core/Redux.h
+@@ -31,19 +31,19 @@ struct redux_traits {
+  public:
+   typedef typename find_best_packet<typename Evaluator::Scalar, Evaluator::SizeAtCompileTime>::type PacketType;
+   enum {
+-    PacketSize = unpacket_traits<PacketType>::size,
+-    InnerMaxSize = int(Evaluator::IsRowMajor) ? Evaluator::MaxColsAtCompileTime : Evaluator::MaxRowsAtCompileTime,
+-    OuterMaxSize = int(Evaluator::IsRowMajor) ? Evaluator::MaxRowsAtCompileTime : Evaluator::MaxColsAtCompileTime,
+-    SliceVectorizedWork = int(InnerMaxSize) == Dynamic   ? Dynamic
++    PacketSize = int(unpacket_traits<PacketType>::size),
++    InnerMaxSize = int(int(Evaluator::IsRowMajor) ? Evaluator::MaxColsAtCompileTime : Evaluator::MaxRowsAtCompileTime),
++    OuterMaxSize = int(int(Evaluator::IsRowMajor) ? Evaluator::MaxRowsAtCompileTime : Evaluator::MaxColsAtCompileTime),
++    SliceVectorizedWork = int(int(InnerMaxSize) == Dynamic   ? Dynamic
+                           : int(OuterMaxSize) == Dynamic ? (int(InnerMaxSize) >= int(PacketSize) ? Dynamic : 0)
+-                                                         : (int(InnerMaxSize) / int(PacketSize)) * int(OuterMaxSize)
++                                                         : (int(InnerMaxSize) / int(PacketSize)) * int(OuterMaxSize))
+   };
+ 
+   enum {
+-    MayLinearize = (int(Evaluator::Flags) & LinearAccessBit),
+-    MightVectorize = (int(Evaluator::Flags) & ActualPacketAccessBit) && (functor_traits<Func>::PacketAccess),
+-    MayLinearVectorize = bool(MightVectorize) && bool(MayLinearize),
+-    MaySliceVectorize = bool(MightVectorize) && (int(SliceVectorizedWork) == Dynamic || int(SliceVectorizedWork) >= 3)
++    MayLinearize = int((int(Evaluator::Flags) & LinearAccessBit)),
++    MightVectorize = int((int(Evaluator::Flags) & ActualPacketAccessBit) && (functor_traits<Func>::PacketAccess)),
++    MayLinearVectorize = int(bool(MightVectorize) && bool(MayLinearize)),
++    MaySliceVectorize = int(bool(MightVectorize) && (int(SliceVectorizedWork) == Dynamic || int(SliceVectorizedWork) >= 3))
+   };
+ 
+  public:
+diff --git a/Eigen/src/Core/Ref.h b/Eigen/src/Core/Ref.h
+index 30ec277..a31e920 100644
+--- a/Eigen/src/Core/Ref.h
++++ b/Eigen/src/Core/Ref.h
+@@ -33,27 +33,27 @@ struct traits<Ref<PlainObjectType_, Options_, StrideType_> >
+   template <typename Derived>
+   struct match {
+     enum {
+-      IsVectorAtCompileTime = PlainObjectType::IsVectorAtCompileTime || Derived::IsVectorAtCompileTime,
+-      HasDirectAccess = internal::has_direct_access<Derived>::ret,
++      IsVectorAtCompileTime = int(PlainObjectType::IsVectorAtCompileTime || Derived::IsVectorAtCompileTime),
++      HasDirectAccess = int(internal::has_direct_access<Derived>::ret),
+       StorageOrderMatch =
+-          IsVectorAtCompileTime || ((PlainObjectType::Flags & RowMajorBit) == (Derived::Flags & RowMajorBit)),
+-      InnerStrideMatch = int(InnerStrideAtCompileTime) == int(Dynamic) ||
++          int(IsVectorAtCompileTime || ((PlainObjectType::Flags & RowMajorBit) == (Derived::Flags & RowMajorBit))),
++      InnerStrideMatch = int(int(InnerStrideAtCompileTime) == int(Dynamic) ||
+                          int(InnerStrideAtCompileTime) == int(Derived::InnerStrideAtCompileTime) ||
+-                         (int(InnerStrideAtCompileTime) == 0 && int(Derived::InnerStrideAtCompileTime) == 1),
+-      OuterStrideMatch = IsVectorAtCompileTime || int(OuterStrideAtCompileTime) == int(Dynamic) ||
+-                         int(OuterStrideAtCompileTime) == int(Derived::OuterStrideAtCompileTime),
++                         (int(InnerStrideAtCompileTime) == 0 && int(Derived::InnerStrideAtCompileTime) == 1)),
++      OuterStrideMatch = int(IsVectorAtCompileTime || int(OuterStrideAtCompileTime) == int(Dynamic) ||
++                         int(OuterStrideAtCompileTime) == int(Derived::OuterStrideAtCompileTime)),
+       // NOTE, this indirection of evaluator<Derived>::Alignment is needed
+       // to workaround a very strange bug in MSVC related to the instantiation
+       // of has_*ary_operator in evaluator<CwiseNullaryOp>.
+       // This line is surprisingly very sensitive. For instance, simply adding parenthesis
+       // as "DerivedAlignment = (int(evaluator<Derived>::Alignment))," will make MSVC fail...
+       DerivedAlignment = int(evaluator<Derived>::Alignment),
+-      AlignmentMatch = (int(traits<PlainObjectType>::Alignment) == int(Unaligned)) ||
+-                       (DerivedAlignment >= int(Alignment)),  // FIXME the first condition is not very clear, it should
++      AlignmentMatch = int((int(traits<PlainObjectType>::Alignment) == int(Unaligned)) ||
++                       (DerivedAlignment >= int(Alignment))),  // FIXME the first condition is not very clear, it should
+                                                               // be replaced by the required alignment
+-      ScalarTypeMatch = internal::is_same<typename PlainObjectType::Scalar, typename Derived::Scalar>::value,
+-      MatchAtCompileTime = HasDirectAccess && StorageOrderMatch && InnerStrideMatch && OuterStrideMatch &&
+-                           AlignmentMatch && ScalarTypeMatch
++      ScalarTypeMatch = int(internal::is_same<typename PlainObjectType::Scalar, typename Derived::Scalar>::value),
++      MatchAtCompileTime = int(HasDirectAccess && StorageOrderMatch && InnerStrideMatch && OuterStrideMatch &&
++                           AlignmentMatch && ScalarTypeMatch)
+     };
+     typedef std::conditional_t<MatchAtCompileTime, internal::true_type, internal::false_type> type;
+   };
+diff --git a/Eigen/src/Core/Replicate.h b/Eigen/src/Core/Replicate.h
+index 3415045..9f3bda4 100644
+--- a/Eigen/src/Core/Replicate.h
++++ b/Eigen/src/Core/Replicate.h
+@@ -24,22 +24,22 @@ struct traits<Replicate<MatrixType, RowFactor, ColFactor> > : traits<MatrixType>
+   typedef typename ref_selector<MatrixType>::type MatrixTypeNested;
+   typedef std::remove_reference_t<MatrixTypeNested> MatrixTypeNested_;
+   enum {
+-    RowsAtCompileTime = RowFactor == Dynamic || int(MatrixType::RowsAtCompileTime) == Dynamic
++    RowsAtCompileTime = int(RowFactor == Dynamic || int(MatrixType::RowsAtCompileTime) == Dynamic
+                             ? Dynamic
+-                            : RowFactor * MatrixType::RowsAtCompileTime,
+-    ColsAtCompileTime = ColFactor == Dynamic || int(MatrixType::ColsAtCompileTime) == Dynamic
++                            : RowFactor * MatrixType::RowsAtCompileTime),
++    ColsAtCompileTime = int(ColFactor == Dynamic || int(MatrixType::ColsAtCompileTime) == Dynamic
+                             ? Dynamic
+-                            : ColFactor * MatrixType::ColsAtCompileTime,
++                            : ColFactor * MatrixType::ColsAtCompileTime),
+     // FIXME we don't propagate the max sizes !!!
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
+-    IsRowMajor = MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1   ? 1
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
++    IsRowMajor = int(MaxRowsAtCompileTime == 1 && MaxColsAtCompileTime != 1   ? 1
+                  : MaxColsAtCompileTime == 1 && MaxRowsAtCompileTime != 1 ? 0
+                  : (MatrixType::Flags & RowMajorBit)                      ? 1
+-                                                                          : 0,
++                                                                          : 0),
+ 
+     // FIXME enable DirectAccess with negative strides?
+-    Flags = IsRowMajor ? RowMajorBit : 0
++    Flags = int(IsRowMajor ? RowMajorBit : 0)
+   };
+ };
+ }  // namespace internal
+diff --git a/Eigen/src/Core/Reshaped.h b/Eigen/src/Core/Reshaped.h
+index 22acdc0..cb3fa24 100644
+--- a/Eigen/src/Core/Reshaped.h
++++ b/Eigen/src/Core/Reshaped.h
+@@ -53,37 +53,37 @@ struct traits<Reshaped<XprType, Rows, Cols, Order> > : traits<XprType> {
+   typedef typename traits<XprType>::StorageKind StorageKind;
+   typedef typename traits<XprType>::XprKind XprKind;
+   enum {
+-    MatrixRows = traits<XprType>::RowsAtCompileTime,
+-    MatrixCols = traits<XprType>::ColsAtCompileTime,
+-    RowsAtCompileTime = Rows,
+-    ColsAtCompileTime = Cols,
+-    MaxRowsAtCompileTime = Rows,
+-    MaxColsAtCompileTime = Cols,
+-    XpxStorageOrder = ((int(traits<XprType>::Flags) & RowMajorBit) == RowMajorBit) ? RowMajor : ColMajor,
+-    ReshapedStorageOrder = (RowsAtCompileTime == 1 && ColsAtCompileTime != 1)   ? RowMajor
++    MatrixRows = int(traits<XprType>::RowsAtCompileTime),
++    MatrixCols = int(traits<XprType>::ColsAtCompileTime),
++    RowsAtCompileTime = int(Rows),
++    ColsAtCompileTime = int(Cols),
++    MaxRowsAtCompileTime = int(Rows),
++    MaxColsAtCompileTime = int(Cols),
++    XpxStorageOrder = int(((int(traits<XprType>::Flags) & RowMajorBit) == RowMajorBit) ? RowMajor : ColMajor),
++    ReshapedStorageOrder = int((RowsAtCompileTime == 1 && ColsAtCompileTime != 1)   ? RowMajor
+                            : (ColsAtCompileTime == 1 && RowsAtCompileTime != 1) ? ColMajor
+-                                                                                : XpxStorageOrder,
+-    HasSameStorageOrderAsXprType = (ReshapedStorageOrder == XpxStorageOrder),
+-    InnerSize = (ReshapedStorageOrder == int(RowMajor)) ? int(ColsAtCompileTime) : int(RowsAtCompileTime),
+-    InnerStrideAtCompileTime = HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType>::ret) : Dynamic,
+-    OuterStrideAtCompileTime = Dynamic,
++                                                                                : XpxStorageOrder),
++    HasSameStorageOrderAsXprType = int((ReshapedStorageOrder == XpxStorageOrder)),
++    InnerSize = int((ReshapedStorageOrder == int(RowMajor)) ? int(ColsAtCompileTime) : int(RowsAtCompileTime)),
++    InnerStrideAtCompileTime = int(HasSameStorageOrderAsXprType ? int(inner_stride_at_compile_time<XprType>::ret) : Dynamic),
++    OuterStrideAtCompileTime = int(Dynamic),
+ 
+-    HasDirectAccess = internal::has_direct_access<XprType>::ret && (Order == int(XpxStorageOrder)) &&
+-                      ((evaluator<XprType>::Flags & LinearAccessBit) == LinearAccessBit),
++    HasDirectAccess = int(internal::has_direct_access<XprType>::ret && (Order == int(XpxStorageOrder)) &&
++                      ((evaluator<XprType>::Flags & LinearAccessBit) == LinearAccessBit)),
+ 
+     MaskPacketAccessBit =
+-        (InnerSize == Dynamic || (InnerSize % packet_traits<Scalar>::size) == 0) && (InnerStrideAtCompileTime == 1)
++        int((InnerSize == Dynamic || (InnerSize % packet_traits<Scalar>::size) == 0) && (InnerStrideAtCompileTime == 1)
+             ? PacketAccessBit
+-            : 0,
++            : 0),
+     // MaskAlignedBit = ((OuterStrideAtCompileTime!=Dynamic) && (((OuterStrideAtCompileTime * int(sizeof(Scalar))) % 16)
+     // == 0)) ? AlignedBit : 0,
+-    FlagsLinearAccessBit = (RowsAtCompileTime == 1 || ColsAtCompileTime == 1) ? LinearAccessBit : 0,
+-    FlagsLvalueBit = is_lvalue<XprType>::value ? LvalueBit : 0,
+-    FlagsRowMajorBit = (ReshapedStorageOrder == int(RowMajor)) ? RowMajorBit : 0,
+-    FlagsDirectAccessBit = HasDirectAccess ? DirectAccessBit : 0,
+-    Flags0 = traits<XprType>::Flags & ((HereditaryBits & ~RowMajorBit) | MaskPacketAccessBit),
++    FlagsLinearAccessBit = int((RowsAtCompileTime == 1 || ColsAtCompileTime == 1) ? LinearAccessBit : 0),
++    FlagsLvalueBit = int(is_lvalue<XprType>::value ? LvalueBit : 0),
++    FlagsRowMajorBit = int((ReshapedStorageOrder == int(RowMajor)) ? RowMajorBit : 0),
++    FlagsDirectAccessBit = int(HasDirectAccess ? DirectAccessBit : 0),
++    Flags0 = int(traits<XprType>::Flags & ((HereditaryBits & ~RowMajorBit) | MaskPacketAccessBit)),
+ 
+-    Flags = (Flags0 | FlagsLinearAccessBit | FlagsLvalueBit | FlagsRowMajorBit | FlagsDirectAccessBit)
++    Flags = int((Flags0 | FlagsLinearAccessBit | FlagsLvalueBit | FlagsRowMajorBit | FlagsDirectAccessBit))
+   };
+ };
+ 
+@@ -239,8 +239,8 @@ struct evaluator<Reshaped<ArgType, Rows, Cols, Order> >
+   typedef typename packet_traits<Scalar>::type PacketScalar;
+ 
+   enum {
+-    CoeffReadCost = evaluator<ArgType>::CoeffReadCost,
+-    HasDirectAccess = traits<XprType>::HasDirectAccess,
++    CoeffReadCost = int(evaluator<ArgType>::CoeffReadCost),
++    HasDirectAccess = int(traits<XprType>::HasDirectAccess),
+ 
+     //     RowsAtCompileTime = traits<XprType>::RowsAtCompileTime,
+     //     ColsAtCompileTime = traits<XprType>::ColsAtCompileTime,
+@@ -253,16 +253,16 @@ struct evaluator<Reshaped<ArgType, Rows, Cols, Order> >
+     //     OuterStrideAtCompileTime = Dynamic,
+ 
+     FlagsLinearAccessBit =
+-        (traits<XprType>::RowsAtCompileTime == 1 || traits<XprType>::ColsAtCompileTime == 1 || HasDirectAccess)
++        int((traits<XprType>::RowsAtCompileTime == 1 || traits<XprType>::ColsAtCompileTime == 1 || HasDirectAccess)
+             ? LinearAccessBit
+-            : 0,
+-    FlagsRowMajorBit = (traits<XprType>::ReshapedStorageOrder == int(RowMajor)) ? RowMajorBit : 0,
+-    FlagsDirectAccessBit = HasDirectAccess ? DirectAccessBit : 0,
+-    Flags0 = evaluator<ArgType>::Flags & (HereditaryBits & ~RowMajorBit),
+-    Flags = Flags0 | FlagsLinearAccessBit | FlagsRowMajorBit | FlagsDirectAccessBit,
+-
+-    PacketAlignment = unpacket_traits<PacketScalar>::alignment,
+-    Alignment = evaluator<ArgType>::Alignment
++            : 0),
++    FlagsRowMajorBit = int((traits<XprType>::ReshapedStorageOrder == int(RowMajor)) ? RowMajorBit : 0),
++    FlagsDirectAccessBit = int(HasDirectAccess ? DirectAccessBit : 0),
++    Flags0 = int(evaluator<ArgType>::Flags & (HereditaryBits & ~RowMajorBit)),
++    Flags = int(Flags0 | FlagsLinearAccessBit | FlagsRowMajorBit | FlagsDirectAccessBit),
++
++    PacketAlignment = int(unpacket_traits<PacketScalar>::alignment),
++    Alignment = int(evaluator<ArgType>::Alignment)
+   };
+   typedef reshaped_evaluator<ArgType, Rows, Cols, Order, HasDirectAccess> reshaped_evaluator_type;
+   EIGEN_DEVICE_FUNC explicit evaluator(const XprType& xpr) : reshaped_evaluator_type(xpr) {
+diff --git a/Eigen/src/Core/Reverse.h b/Eigen/src/Core/Reverse.h
+index d11ba16..6958d9e 100644
+--- a/Eigen/src/Core/Reverse.h
++++ b/Eigen/src/Core/Reverse.h
+@@ -71,14 +71,14 @@ class Reverse : public internal::dense_xpr_base<Reverse<MatrixType, Direction> >
+ 
+  protected:
+   enum {
+-    PacketSize = internal::packet_traits<Scalar>::size,
+-    IsColMajor = !IsRowMajor,
+-    ReverseRow = (Direction == Vertical) || (Direction == BothDirections),
+-    ReverseCol = (Direction == Horizontal) || (Direction == BothDirections),
+-    OffsetRow = ReverseRow && IsColMajor ? PacketSize : 1,
+-    OffsetCol = ReverseCol && IsRowMajor ? PacketSize : 1,
+-    ReversePacket = (Direction == BothDirections) || ((Direction == Vertical) && IsColMajor) ||
+-                    ((Direction == Horizontal) && IsRowMajor)
++    PacketSize = int(internal::packet_traits<Scalar>::size),
++    IsColMajor = int(!IsRowMajor),
++    ReverseRow = int((Direction == Vertical) || (Direction == BothDirections)),
++    ReverseCol = int((Direction == Horizontal) || (Direction == BothDirections)),
++    OffsetRow = int(ReverseRow && IsColMajor ? PacketSize : 1),
++    OffsetCol = int(ReverseCol && IsRowMajor ? PacketSize : 1),
++    ReversePacket = int((Direction == BothDirections) || ((Direction == Vertical) && IsColMajor) ||
++                    ((Direction == Horizontal) && IsRowMajor))
+   };
+   typedef internal::reverse_packet_cond<PacketScalar, ReversePacket> reverse_packet;
+ 
+diff --git a/Eigen/src/Core/SelfAdjointView.h b/Eigen/src/Core/SelfAdjointView.h
+index 16f0e75..a4e0934 100644
+--- a/Eigen/src/Core/SelfAdjointView.h
++++ b/Eigen/src/Core/SelfAdjointView.h
+@@ -39,10 +39,10 @@ struct traits<SelfAdjointView<MatrixType, UpLo> > : traits<MatrixType> {
+   typedef MatrixType ExpressionType;
+   typedef typename MatrixType::PlainObject FullMatrixType;
+   enum {
+-    Mode = UpLo | SelfAdjoint,
+-    FlagsLvalueBit = is_lvalue<MatrixType>::value ? LvalueBit : 0,
+-    Flags = MatrixTypeNestedCleaned::Flags & (HereditaryBits | FlagsLvalueBit) &
+-            (~(PacketAccessBit | DirectAccessBit | LinearAccessBit))  // FIXME these flags should be preserved
++    Mode = int(UpLo | SelfAdjoint),
++    FlagsLvalueBit = int(is_lvalue<MatrixType>::value ? LvalueBit : 0),
++    Flags = int(MatrixTypeNestedCleaned::Flags & (HereditaryBits | FlagsLvalueBit) &
++            (~(PacketAccessBit | DirectAccessBit | LinearAccessBit)))  // FIXME these flags should be preserved
+   };
+ };
+ }  // namespace internal
+@@ -65,9 +65,9 @@ class SelfAdjointView : public TriangularBase<SelfAdjointView<MatrixType_, UpLo>
+   typedef SelfAdjointView<std::add_const_t<MatrixType>, UpLo> ConstSelfAdjointView;
+ 
+   enum {
+-    Mode = internal::traits<SelfAdjointView>::Mode,
+-    Flags = internal::traits<SelfAdjointView>::Flags,
+-    TransposeMode = ((int(Mode) & int(Upper)) ? Lower : 0) | ((int(Mode) & int(Lower)) ? Upper : 0)
++    Mode = int(internal::traits<SelfAdjointView>::Mode),
++    Flags = int(internal::traits<SelfAdjointView>::Flags),
++    TransposeMode = int(((int(Mode) & int(Upper)) ? Lower : 0) | ((int(Mode) & int(Lower)) ? Upper : 0))
+   };
+   typedef typename MatrixType::PlainObject PlainObject;
+ 
+diff --git a/Eigen/src/Core/SolveTriangular.h b/Eigen/src/Core/SolveTriangular.h
+index 9d31874..41eac3c 100644
+--- a/Eigen/src/Core/SolveTriangular.h
++++ b/Eigen/src/Core/SolveTriangular.h
+@@ -120,9 +120,9 @@ struct triangular_solver_unroller;
+ template <typename Lhs, typename Rhs, int Mode, int LoopIndex, int Size>
+ struct triangular_solver_unroller<Lhs, Rhs, Mode, LoopIndex, Size, false> {
+   enum {
+-    IsLower = ((Mode & Lower) == Lower),
+-    DiagIndex = IsLower ? LoopIndex : Size - LoopIndex - 1,
+-    StartIndex = IsLower ? 0 : DiagIndex + 1
++    IsLower = int(((Mode & Lower) == Lower)),
++    DiagIndex = int(IsLower ? LoopIndex : Size - LoopIndex - 1),
++    StartIndex = int(IsLower ? 0 : DiagIndex + 1)
+   };
+   static EIGEN_DEVICE_FUNC void run(const Lhs& lhs, Rhs& rhs) {
+     if (LoopIndex > 0)
+diff --git a/Eigen/src/Core/SolverBase.h b/Eigen/src/Core/SolverBase.h
+index 5a6dfd4..9e3a08e 100644
+--- a/Eigen/src/Core/SolverBase.h
++++ b/Eigen/src/Core/SolverBase.h
+@@ -87,18 +87,18 @@ class SolverBase : public EigenBase<Derived> {
+   }
+ 
+   enum {
+-    RowsAtCompileTime = internal::traits<Derived>::RowsAtCompileTime,
+-    ColsAtCompileTime = internal::traits<Derived>::ColsAtCompileTime,
+-    SizeAtCompileTime = (internal::size_of_xpr_at_compile_time<Derived>::ret),
+-    MaxRowsAtCompileTime = internal::traits<Derived>::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = internal::traits<Derived>::MaxColsAtCompileTime,
+-    MaxSizeAtCompileTime = internal::size_at_compile_time(internal::traits<Derived>::MaxRowsAtCompileTime,
+-                                                          internal::traits<Derived>::MaxColsAtCompileTime),
++    RowsAtCompileTime = int(internal::traits<Derived>::RowsAtCompileTime),
++    ColsAtCompileTime = int(internal::traits<Derived>::ColsAtCompileTime),
++    SizeAtCompileTime = int((internal::size_of_xpr_at_compile_time<Derived>::ret)),
++    MaxRowsAtCompileTime = int(internal::traits<Derived>::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(internal::traits<Derived>::MaxColsAtCompileTime),
++    MaxSizeAtCompileTime = int(internal::size_at_compile_time(internal::traits<Derived>::MaxRowsAtCompileTime,
++                                                          internal::traits<Derived>::MaxColsAtCompileTime)),
+     IsVectorAtCompileTime =
+-        internal::traits<Derived>::MaxRowsAtCompileTime == 1 || internal::traits<Derived>::MaxColsAtCompileTime == 1,
+-    NumDimensions = int(MaxSizeAtCompileTime) == 1 ? 0
++        int(internal::traits<Derived>::MaxRowsAtCompileTime == 1 || internal::traits<Derived>::MaxColsAtCompileTime == 1),
++    NumDimensions = int(int(MaxSizeAtCompileTime) == 1 ? 0
+                     : bool(IsVectorAtCompileTime)  ? 1
+-                                                   : 2
++                                                   : 2)
+   };
+ 
+   /** Default constructor */
+diff --git a/Eigen/src/Core/Transpose.h b/Eigen/src/Core/Transpose.h
+index 0676a25..80c82a2 100644
+--- a/Eigen/src/Core/Transpose.h
++++ b/Eigen/src/Core/Transpose.h
+@@ -22,16 +22,16 @@ struct traits<Transpose<MatrixType> > : public traits<MatrixType> {
+   typedef typename ref_selector<MatrixType>::type MatrixTypeNested;
+   typedef std::remove_reference_t<MatrixTypeNested> MatrixTypeNestedPlain;
+   enum {
+-    RowsAtCompileTime = MatrixType::ColsAtCompileTime,
+-    ColsAtCompileTime = MatrixType::RowsAtCompileTime,
+-    MaxRowsAtCompileTime = MatrixType::MaxColsAtCompileTime,
+-    MaxColsAtCompileTime = MatrixType::MaxRowsAtCompileTime,
+-    FlagsLvalueBit = is_lvalue<MatrixType>::value ? LvalueBit : 0,
+-    Flags0 = traits<MatrixTypeNestedPlain>::Flags & ~(LvalueBit | NestByRefBit),
+-    Flags1 = Flags0 | FlagsLvalueBit,
+-    Flags = Flags1 ^ RowMajorBit,
+-    InnerStrideAtCompileTime = inner_stride_at_compile_time<MatrixType>::ret,
+-    OuterStrideAtCompileTime = outer_stride_at_compile_time<MatrixType>::ret
++    RowsAtCompileTime = int(MatrixType::ColsAtCompileTime),
++    ColsAtCompileTime = int(MatrixType::RowsAtCompileTime),
++    MaxRowsAtCompileTime = int(MatrixType::MaxColsAtCompileTime),
++    MaxColsAtCompileTime = int(MatrixType::MaxRowsAtCompileTime),
++    FlagsLvalueBit = int(is_lvalue<MatrixType>::value ? LvalueBit : 0),
++    Flags0 = int(traits<MatrixTypeNestedPlain>::Flags & ~(LvalueBit | NestByRefBit)),
++    Flags1 = int(Flags0 | FlagsLvalueBit),
++    Flags = int(Flags1 ^ RowMajorBit),
++    InnerStrideAtCompileTime = int(inner_stride_at_compile_time<MatrixType>::ret),
++    OuterStrideAtCompileTime = int(outer_stride_at_compile_time<MatrixType>::ret)
+   };
+ };
+ }  // namespace internal
+diff --git a/Eigen/src/Core/TriangularMatrix.h b/Eigen/src/Core/TriangularMatrix.h
+index 27ad78e..e3de393 100644
+--- a/Eigen/src/Core/TriangularMatrix.h
++++ b/Eigen/src/Core/TriangularMatrix.h
+@@ -151,10 +151,10 @@ struct traits<TriangularView<MatrixType, Mode_>> : traits<MatrixType> {
+   typedef typename MatrixType::PlainObject FullMatrixType;
+   typedef MatrixType ExpressionType;
+   enum {
+-    Mode = Mode_,
+-    FlagsLvalueBit = is_lvalue<MatrixType>::value ? LvalueBit : 0,
+-    Flags = (MatrixTypeNestedCleaned::Flags & (HereditaryBits | FlagsLvalueBit) &
+-             (~(PacketAccessBit | DirectAccessBit | LinearAccessBit)))
++    Mode = int(Mode_),
++    FlagsLvalueBit = int(is_lvalue<MatrixType>::value ? LvalueBit : 0),
++    Flags = int((MatrixTypeNestedCleaned::Flags & (HereditaryBits | FlagsLvalueBit) &
++             (~(PacketAccessBit | DirectAccessBit | LinearAccessBit))))
+   };
+ };
+ }  // namespace internal
+@@ -182,11 +182,11 @@ class TriangularView
+   typedef typename internal::traits<TriangularView>::MatrixTypeNestedCleaned NestedExpression;
+ 
+   enum {
+-    Mode = Mode_,
+-    Flags = internal::traits<TriangularView>::Flags,
+-    TransposeMode = (int(Mode) & int(Upper) ? Lower : 0) | (int(Mode) & int(Lower) ? Upper : 0) |
+-                    (int(Mode) & int(UnitDiag)) | (int(Mode) & int(ZeroDiag)),
+-    IsVectorAtCompileTime = false
++    Mode = int(Mode_),
++    Flags = int(internal::traits<TriangularView>::Flags),
++    TransposeMode = int((int(Mode) & int(Upper) ? Lower : 0) | (int(Mode) & int(Lower) ? Upper : 0) |
++                    (int(Mode) & int(UnitDiag)) | (int(Mode) & int(ZeroDiag))),
++    IsVectorAtCompileTime = int(false)
+   };
+ 
+   EIGEN_DEVICE_FUNC explicit inline TriangularView(MatrixType& matrix) : m_matrix(matrix) {}
+diff --git a/Eigen/src/Core/VectorwiseOp.h b/Eigen/src/Core/VectorwiseOp.h
+index 688b49b..394b591 100644
+--- a/Eigen/src/Core/VectorwiseOp.h
++++ b/Eigen/src/Core/VectorwiseOp.h
+@@ -44,12 +44,12 @@ struct traits<PartialReduxExpr<MatrixType, MemberOp, Direction> > : traits<Matri
+   typedef typename traits<MatrixType>::XprKind XprKind;
+   typedef typename MatrixType::Scalar InputScalar;
+   enum {
+-    RowsAtCompileTime = Direction == Vertical ? 1 : MatrixType::RowsAtCompileTime,
+-    ColsAtCompileTime = Direction == Horizontal ? 1 : MatrixType::ColsAtCompileTime,
+-    MaxRowsAtCompileTime = Direction == Vertical ? 1 : MatrixType::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = Direction == Horizontal ? 1 : MatrixType::MaxColsAtCompileTime,
+-    Flags = RowsAtCompileTime == 1 ? RowMajorBit : 0,
+-    TraversalSize = Direction == Vertical ? MatrixType::RowsAtCompileTime : MatrixType::ColsAtCompileTime
++    RowsAtCompileTime = int(Direction == Vertical ? 1 : MatrixType::RowsAtCompileTime),
++    ColsAtCompileTime = int(Direction == Horizontal ? 1 : MatrixType::ColsAtCompileTime),
++    MaxRowsAtCompileTime = int(Direction == Vertical ? 1 : MatrixType::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(Direction == Horizontal ? 1 : MatrixType::MaxColsAtCompileTime),
++    Flags = int(RowsAtCompileTime == 1 ? RowMajorBit : 0),
++    TraversalSize = int(Direction == Vertical ? MatrixType::RowsAtCompileTime : MatrixType::ColsAtCompileTime)
+   };
+ };
+ }  // namespace internal
+@@ -675,9 +675,9 @@ class VectorwiseOp {
+   EIGEN_DEVICE_FUNC const CrossReturnType cross(const MatrixBase<OtherDerived>& other) const;
+ 
+   enum {
+-    HNormalized_Size = Direction == Vertical ? internal::traits<ExpressionType>::RowsAtCompileTime
+-                                             : internal::traits<ExpressionType>::ColsAtCompileTime,
+-    HNormalized_SizeMinusOne = HNormalized_Size == Dynamic ? Dynamic : HNormalized_Size - 1
++    HNormalized_Size = int(Direction == Vertical ? internal::traits<ExpressionType>::RowsAtCompileTime
++                                             : internal::traits<ExpressionType>::ColsAtCompileTime),
++    HNormalized_SizeMinusOne = int(HNormalized_Size == Dynamic ? Dynamic : HNormalized_Size - 1)
+   };
+   typedef Block<const ExpressionType,
+                 Direction == Vertical ? int(HNormalized_SizeMinusOne)
+diff --git a/Eigen/src/Core/functors/BinaryFunctors.h b/Eigen/src/Core/functors/BinaryFunctors.h
+index 85e1584..2bcb678 100644
+--- a/Eigen/src/Core/functors/BinaryFunctors.h
++++ b/Eigen/src/Core/functors/BinaryFunctors.h
+@@ -431,8 +431,8 @@ struct functor_traits<scalar_quotient_op<LhsScalar, RhsScalar>> {
+   typedef typename scalar_quotient_op<LhsScalar, RhsScalar>::result_type result_type;
+   enum {
+     PacketAccess =
+-        is_same<LhsScalar, RhsScalar>::value && packet_traits<LhsScalar>::HasDiv && packet_traits<RhsScalar>::HasDiv,
+-    Cost = scalar_div_cost<result_type, PacketAccess>::value
++        int(is_same<LhsScalar, RhsScalar>::value && packet_traits<LhsScalar>::HasDiv && packet_traits<RhsScalar>::HasDiv),
++    Cost = int(scalar_div_cost<result_type, PacketAccess>::value)
+   };
+ };
+ 
+@@ -684,9 +684,9 @@ template <typename LhsScalar, typename RhsScalar>
+ struct functor_traits<scalar_atan2_op<LhsScalar, RhsScalar>> {
+   using Scalar = LhsScalar;
+   enum {
+-    PacketAccess = is_same<LhsScalar, RhsScalar>::value && packet_traits<Scalar>::HasATan &&
+-                   packet_traits<Scalar>::HasDiv && !NumTraits<Scalar>::IsInteger && !NumTraits<Scalar>::IsComplex,
+-    Cost = int(scalar_div_cost<Scalar, PacketAccess>::value) + int(functor_traits<scalar_atan_op<Scalar>>::Cost)
++    PacketAccess = int(is_same<LhsScalar, RhsScalar>::value && packet_traits<Scalar>::HasATan &&
++                   packet_traits<Scalar>::HasDiv && !NumTraits<Scalar>::IsInteger && !NumTraits<Scalar>::IsComplex),
++    Cost = int(int(scalar_div_cost<Scalar, PacketAccess>::value) + int(functor_traits<scalar_atan_op<Scalar>>::Cost))
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/functors/UnaryFunctors.h b/Eigen/src/Core/functors/UnaryFunctors.h
+index ba7d97a..abfc8f9 100644
+--- a/Eigen/src/Core/functors/UnaryFunctors.h
++++ b/Eigen/src/Core/functors/UnaryFunctors.h
+@@ -431,7 +431,7 @@ struct scalar_log_op {
+ template <typename Scalar>
+ struct functor_traits<scalar_log_op<Scalar>> {
+   enum {
+-    PacketAccess = packet_traits<Scalar>::HasLog,
++    PacketAccess = int(packet_traits<Scalar>::HasLog),
+     Cost = (PacketAccess
+   // The following numbers are based on the AVX implementation.
+ #ifdef EIGEN_VECTORIZE_FMA
+@@ -819,12 +819,12 @@ struct scalar_inverse_op {
+ template <typename Scalar>
+ struct functor_traits<scalar_inverse_op<Scalar>> {
+   enum {
+-    PacketAccess = packet_traits<Scalar>::HasDiv,
++    PacketAccess = int(packet_traits<Scalar>::HasDiv),
+     // If packet_traits<Scalar>::HasReciprocal then the Estimated cost is that
+     // of computing an approximation plus a single Newton-Raphson step, which
+     // consists of 1 pmul + 1 pmadd.
+-    Cost = (packet_traits<Scalar>::HasReciprocal ? 4 * NumTraits<Scalar>::MulCost
+-                                                 : scalar_div_cost<Scalar, PacketAccess>::value)
++    Cost = int((packet_traits<Scalar>::HasReciprocal ? 4 * NumTraits<Scalar>::MulCost
++                                                 : scalar_div_cost<Scalar, PacketAccess>::value))
+   };
+ };
+ 
+@@ -1405,11 +1405,11 @@ struct scalar_unary_pow_op<Scalar, ExponentScalar, BaseIsInteger, true, false, f
+ template <typename Scalar, typename ExponentScalar>
+ struct functor_traits<scalar_unary_pow_op<Scalar, ExponentScalar>> {
+   enum {
+-    GenPacketAccess = functor_traits<scalar_pow_op<Scalar, ExponentScalar>>::PacketAccess,
+-    IntPacketAccess = !NumTraits<Scalar>::IsComplex && packet_traits<Scalar>::HasMul &&
+-                      (packet_traits<Scalar>::HasDiv || NumTraits<Scalar>::IsInteger) && packet_traits<Scalar>::HasCmp,
+-    PacketAccess = NumTraits<ExponentScalar>::IsInteger ? IntPacketAccess : (IntPacketAccess && GenPacketAccess),
+-    Cost = functor_traits<scalar_pow_op<Scalar, ExponentScalar>>::Cost
++    GenPacketAccess = int(functor_traits<scalar_pow_op<Scalar, ExponentScalar>>::PacketAccess),
++    IntPacketAccess = int(!NumTraits<Scalar>::IsComplex && packet_traits<Scalar>::HasMul &&
++                      (packet_traits<Scalar>::HasDiv || NumTraits<Scalar>::IsInteger) && packet_traits<Scalar>::HasCmp),
++    PacketAccess = int(NumTraits<ExponentScalar>::IsInteger ? IntPacketAccess : (IntPacketAccess && GenPacketAccess)),
++    Cost = int(functor_traits<scalar_pow_op<Scalar, ExponentScalar>>::Cost)
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/products/GeneralBlockPanelKernel.h b/Eigen/src/Core/products/GeneralBlockPanelKernel.h
+index e72c6b4..9baecd6 100644
+--- a/Eigen/src/Core/products/GeneralBlockPanelKernel.h
++++ b/Eigen/src/Core/products/GeneralBlockPanelKernel.h
+@@ -406,32 +406,32 @@ class gebp_traits {
+   PACKET_DECL_COND_POSTFIX(_, Res, PacketSize_);
+ 
+   enum {
+-    ConjLhs = ConjLhs_,
+-    ConjRhs = ConjRhs_,
+-    Vectorizable = unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable,
+-    LhsPacketSize = Vectorizable ? unpacket_traits<LhsPacket_>::size : 1,
+-    RhsPacketSize = Vectorizable ? unpacket_traits<RhsPacket_>::size : 1,
+-    ResPacketSize = Vectorizable ? unpacket_traits<ResPacket_>::size : 1,
++    ConjLhs = int(ConjLhs_),
++    ConjRhs = int(ConjRhs_),
++    Vectorizable = int(unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable),
++    LhsPacketSize = int(Vectorizable ? unpacket_traits<LhsPacket_>::size : 1),
++    RhsPacketSize = int(Vectorizable ? unpacket_traits<RhsPacket_>::size : 1),
++    ResPacketSize = int(Vectorizable ? unpacket_traits<ResPacket_>::size : 1),
+ 
+-    NumberOfRegisters = EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS,
++    NumberOfRegisters = int(EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS),
+ 
+     // register block size along the N direction must be 1 or 4
+     nr = 4,
+ 
+     // register block size along the M direction (currently, this one cannot be modified)
+-    default_mr = (plain_enum_min(16, NumberOfRegisters) / 2 / nr) * LhsPacketSize,
++    default_mr = int((plain_enum_min(16, NumberOfRegisters) / 2 / nr) * LhsPacketSize),
+ #if defined(EIGEN_HAS_SINGLE_INSTRUCTION_MADD) && !defined(EIGEN_VECTORIZE_ALTIVEC) && \
+     !defined(EIGEN_VECTORIZE_VSX) && ((!EIGEN_COMP_MSVC) || (EIGEN_COMP_MSVC >= 1914))
+     // we assume 16 registers or more
+     // See bug 992, if the scalar type is not vectorizable but that EIGEN_HAS_SINGLE_INSTRUCTION_MADD is defined,
+     // then using 3*LhsPacketSize triggers non-implemented paths in syrk.
+     // Bug 1515: MSVC prior to v19.14 yields to register spilling.
+-    mr = Vectorizable ? 3 * LhsPacketSize : default_mr,
++    mr = int(Vectorizable ? 3 * LhsPacketSize : default_mr),
+ #else
+-    mr = default_mr,
++    mr = int(default_mr),
+ #endif
+ 
+-    LhsProgress = LhsPacketSize,
++    LhsProgress = int(LhsPacketSize),
+     RhsProgress = 1
+   };
+ 
+@@ -519,23 +519,23 @@ class gebp_traits<std::complex<RealScalar>, RealScalar, ConjLhs_, false, Arch, P
+   PACKET_DECL_COND_POSTFIX(_, Res, PacketSize_);
+ 
+   enum {
+-    ConjLhs = ConjLhs_,
+-    ConjRhs = false,
+-    Vectorizable = unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable,
+-    LhsPacketSize = Vectorizable ? unpacket_traits<LhsPacket_>::size : 1,
+-    RhsPacketSize = Vectorizable ? unpacket_traits<RhsPacket_>::size : 1,
+-    ResPacketSize = Vectorizable ? unpacket_traits<ResPacket_>::size : 1,
+-
+-    NumberOfRegisters = EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS,
++    ConjLhs = int(ConjLhs_),
++    ConjRhs = int(false),
++    Vectorizable = int(unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable),
++    LhsPacketSize = int(Vectorizable ? unpacket_traits<LhsPacket_>::size : 1),
++    RhsPacketSize = int(Vectorizable ? unpacket_traits<RhsPacket_>::size : 1),
++    ResPacketSize = int(Vectorizable ? unpacket_traits<ResPacket_>::size : 1),
++
++    NumberOfRegisters = int(EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS),
+     nr = 4,
+ #if defined(EIGEN_HAS_SINGLE_INSTRUCTION_MADD) && !defined(EIGEN_VECTORIZE_ALTIVEC) && !defined(EIGEN_VECTORIZE_VSX)
+     // we assume 16 registers
+-    mr = 3 * LhsPacketSize,
++    mr = int(3 * LhsPacketSize),
+ #else
+-    mr = (plain_enum_min(16, NumberOfRegisters) / 2 / nr) * LhsPacketSize,
++    mr = int((plain_enum_min(16, NumberOfRegisters) / 2 / nr) * LhsPacketSize),
+ #endif
+ 
+-    LhsProgress = LhsPacketSize,
++    LhsProgress = int(LhsPacketSize),
+     RhsProgress = 1
+   };
+ 
+@@ -712,19 +712,19 @@ class gebp_traits<std::complex<RealScalar>, std::complex<RealScalar>, ConjLhs_,
+   PACKET_DECL_COND_SCALAR(PacketSize_);
+ 
+   enum {
+-    ConjLhs = ConjLhs_,
+-    ConjRhs = ConjRhs_,
+-    Vectorizable = unpacket_traits<RealPacket>::vectorizable && unpacket_traits<ScalarPacket>::vectorizable,
+-    ResPacketSize = Vectorizable ? unpacket_traits<ResPacket_>::size : 1,
+-    LhsPacketSize = Vectorizable ? unpacket_traits<LhsPacket_>::size : 1,
+-    RhsPacketSize = Vectorizable ? unpacket_traits<RhsScalar>::size : 1,
+-    RealPacketSize = Vectorizable ? unpacket_traits<RealPacket>::size : 1,
+-    NumberOfRegisters = EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS,
++    ConjLhs = int(ConjLhs_),
++    ConjRhs = int(ConjRhs_),
++    Vectorizable = int(unpacket_traits<RealPacket>::vectorizable && unpacket_traits<ScalarPacket>::vectorizable),
++    ResPacketSize = int(Vectorizable ? unpacket_traits<ResPacket_>::size : 1),
++    LhsPacketSize = int(Vectorizable ? unpacket_traits<LhsPacket_>::size : 1),
++    RhsPacketSize = int(Vectorizable ? unpacket_traits<RhsScalar>::size : 1),
++    RealPacketSize = int(Vectorizable ? unpacket_traits<RealPacket>::size : 1),
++    NumberOfRegisters = int(EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS),
+ 
+     nr = 4,
+-    mr = (plain_enum_min(16, NumberOfRegisters) / 2 / nr) * ResPacketSize,
++    mr = int((plain_enum_min(16, NumberOfRegisters) / 2 / nr) * ResPacketSize),
+ 
+-    LhsProgress = ResPacketSize,
++    LhsProgress = int(ResPacketSize),
+     RhsProgress = 1
+   };
+ 
+@@ -860,19 +860,19 @@ class gebp_traits<RealScalar, std::complex<RealScalar>, false, ConjRhs_, Arch, P
+ #undef PACKET_DECL_COND
+ 
+   enum {
+-    ConjLhs = false,
+-    ConjRhs = ConjRhs_,
+-    Vectorizable = unpacket_traits<RealPacket_>::vectorizable && unpacket_traits<ScalarPacket_>::vectorizable,
+-    LhsPacketSize = Vectorizable ? unpacket_traits<LhsPacket_>::size : 1,
+-    RhsPacketSize = Vectorizable ? unpacket_traits<RhsPacket_>::size : 1,
+-    ResPacketSize = Vectorizable ? unpacket_traits<ResPacket_>::size : 1,
+-
+-    NumberOfRegisters = EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS,
++    ConjLhs = int(false),
++    ConjRhs = int(ConjRhs_),
++    Vectorizable = int(unpacket_traits<RealPacket_>::vectorizable && unpacket_traits<ScalarPacket_>::vectorizable),
++    LhsPacketSize = int(Vectorizable ? unpacket_traits<LhsPacket_>::size : 1),
++    RhsPacketSize = int(Vectorizable ? unpacket_traits<RhsPacket_>::size : 1),
++    ResPacketSize = int(Vectorizable ? unpacket_traits<ResPacket_>::size : 1),
++
++    NumberOfRegisters = int(EIGEN_ARCH_DEFAULT_NUMBER_OF_REGISTERS),
+     // FIXME: should depend on NumberOfRegisters
+     nr = 4,
+-    mr = (plain_enum_min(16, NumberOfRegisters) / 2 / nr) * ResPacketSize,
++    mr = int((plain_enum_min(16, NumberOfRegisters) / 2 / nr) * ResPacketSize),
+ 
+-    LhsProgress = ResPacketSize,
++    LhsProgress = int(ResPacketSize),
+     RhsProgress = 1
+   };
+ 
+@@ -2573,11 +2573,11 @@ EIGEN_DONT_INLINE void gemm_pack_lhs<Scalar, Index, DataMapper, Pack1, Pack2, Pa
+   typedef typename unpacket_traits<Packet>::half HalfPacket;
+   typedef typename unpacket_traits<typename unpacket_traits<Packet>::half>::half QuarterPacket;
+   enum {
+-    PacketSize = unpacket_traits<Packet>::size,
+-    HalfPacketSize = unpacket_traits<HalfPacket>::size,
+-    QuarterPacketSize = unpacket_traits<QuarterPacket>::size,
+-    HasHalf = (int)HalfPacketSize < (int)PacketSize,
+-    HasQuarter = (int)QuarterPacketSize < (int)HalfPacketSize
++    PacketSize = int(unpacket_traits<Packet>::size),
++    HalfPacketSize = int(unpacket_traits<HalfPacket>::size),
++    QuarterPacketSize = int(unpacket_traits<QuarterPacket>::size),
++    HasHalf = int((int)HalfPacketSize < (int)PacketSize),
++    HasQuarter = int((int)QuarterPacketSize < (int)HalfPacketSize)
+   };
+ 
+   EIGEN_ASM_COMMENT("EIGEN PRODUCT PACK LHS");
+@@ -2722,11 +2722,11 @@ EIGEN_DONT_INLINE void gemm_pack_lhs<Scalar, Index, DataMapper, Pack1, Pack2, Pa
+   typedef typename unpacket_traits<Packet>::half HalfPacket;
+   typedef typename unpacket_traits<typename unpacket_traits<Packet>::half>::half QuarterPacket;
+   enum {
+-    PacketSize = unpacket_traits<Packet>::size,
+-    HalfPacketSize = unpacket_traits<HalfPacket>::size,
+-    QuarterPacketSize = unpacket_traits<QuarterPacket>::size,
+-    HasHalf = (int)HalfPacketSize < (int)PacketSize,
+-    HasQuarter = (int)QuarterPacketSize < (int)HalfPacketSize
++    PacketSize = int(unpacket_traits<Packet>::size),
++    HalfPacketSize = int(unpacket_traits<HalfPacket>::size),
++    QuarterPacketSize = int(unpacket_traits<QuarterPacket>::size),
++    HasHalf = int((int)HalfPacketSize < (int)PacketSize),
++    HasQuarter = int((int)QuarterPacketSize < (int)HalfPacketSize)
+   };
+ 
+   EIGEN_ASM_COMMENT("EIGEN PRODUCT PACK LHS");
+diff --git a/Eigen/src/Core/products/GeneralMatrixMatrix.h b/Eigen/src/Core/products/GeneralMatrixMatrix.h
+index ebfac01..c434ffc 100644
+--- a/Eigen/src/Core/products/GeneralMatrixMatrix.h
++++ b/Eigen/src/Core/products/GeneralMatrixMatrix.h
+@@ -253,9 +253,9 @@ class gemm_blocking_space<StorageOrder, LhsScalar_, RhsScalar_, MaxRows, MaxCols
+     : public level3_blocking<std::conditional_t<StorageOrder == RowMajor, RhsScalar_, LhsScalar_>,
+                              std::conditional_t<StorageOrder == RowMajor, LhsScalar_, RhsScalar_>> {
+   enum {
+-    Transpose = StorageOrder == RowMajor,
+-    ActualRows = Transpose ? MaxCols : MaxRows,
+-    ActualCols = Transpose ? MaxRows : MaxCols
++    Transpose = int(StorageOrder == RowMajor),
++    ActualRows = int(Transpose ? MaxCols : MaxRows),
++    ActualCols = int(Transpose ? MaxRows : MaxCols)
+   };
+   typedef std::conditional_t<Transpose, RhsScalar_, LhsScalar_> LhsScalar;
+   typedef std::conditional_t<Transpose, LhsScalar_, RhsScalar_> RhsScalar;
+diff --git a/Eigen/src/Core/products/GeneralMatrixVector.h b/Eigen/src/Core/products/GeneralMatrixVector.h
+index ba72a8a..fcf6dbc 100644
+--- a/Eigen/src/Core/products/GeneralMatrixVector.h
++++ b/Eigen/src/Core/products/GeneralMatrixVector.h
+@@ -50,11 +50,11 @@ class gemv_traits {
+ 
+  public:
+   enum {
+-    Vectorizable = unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable &&
+-                   int(unpacket_traits<LhsPacket_>::size) == int(unpacket_traits<RhsPacket_>::size),
+-    LhsPacketSize = Vectorizable ? unpacket_traits<LhsPacket_>::size : 1,
+-    RhsPacketSize = Vectorizable ? unpacket_traits<RhsPacket_>::size : 1,
+-    ResPacketSize = Vectorizable ? unpacket_traits<ResPacket_>::size : 1
++    Vectorizable = int(unpacket_traits<LhsPacket_>::vectorizable && unpacket_traits<RhsPacket_>::vectorizable &&
++                   int(unpacket_traits<LhsPacket_>::size) == int(unpacket_traits<RhsPacket_>::size)),
++    LhsPacketSize = int(Vectorizable ? unpacket_traits<LhsPacket_>::size : 1),
++    RhsPacketSize = int(Vectorizable ? unpacket_traits<RhsPacket_>::size : 1),
++    ResPacketSize = int(Vectorizable ? unpacket_traits<ResPacket_>::size : 1)
+   };
+ 
+   typedef std::conditional_t<Vectorizable, LhsPacket_, LhsScalar> LhsPacket;
+@@ -123,13 +123,13 @@ general_matrix_vector_product<Index, LhsScalar, LhsMapper, ColMajor, ConjugateLh
+   const Index lhsStride = lhs.stride();
+   // TODO: for padded aligned inputs, we could enable aligned reads
+   enum {
+-    LhsAlignment = Unaligned,
+-    ResPacketSize = Traits::ResPacketSize,
+-    ResPacketSizeHalf = HalfTraits::ResPacketSize,
+-    ResPacketSizeQuarter = QuarterTraits::ResPacketSize,
+-    LhsPacketSize = Traits::LhsPacketSize,
+-    HasHalf = (int)ResPacketSizeHalf < (int)ResPacketSize,
+-    HasQuarter = (int)ResPacketSizeQuarter < (int)ResPacketSizeHalf
++    LhsAlignment = int(Unaligned),
++    ResPacketSize = int(Traits::ResPacketSize),
++    ResPacketSizeHalf = int(HalfTraits::ResPacketSize),
++    ResPacketSizeQuarter = int(QuarterTraits::ResPacketSize),
++    LhsPacketSize = int(Traits::LhsPacketSize),
++    HasHalf = int((int)ResPacketSizeHalf < (int)ResPacketSize),
++    HasQuarter = int((int)ResPacketSizeQuarter < (int)ResPacketSizeHalf)
+   };
+ 
+   const Index n8 = rows - 8 * ResPacketSize + 1;
+@@ -319,15 +319,15 @@ general_matrix_vector_product<Index, LhsScalar, LhsMapper, RowMajor, ConjugateLh
+ 
+   // TODO: for padded aligned inputs, we could enable aligned reads
+   enum {
+-    LhsAlignment = Unaligned,
+-    ResPacketSize = Traits::ResPacketSize,
+-    ResPacketSizeHalf = HalfTraits::ResPacketSize,
+-    ResPacketSizeQuarter = QuarterTraits::ResPacketSize,
+-    LhsPacketSize = Traits::LhsPacketSize,
+-    LhsPacketSizeHalf = HalfTraits::LhsPacketSize,
+-    LhsPacketSizeQuarter = QuarterTraits::LhsPacketSize,
+-    HasHalf = (int)ResPacketSizeHalf < (int)ResPacketSize,
+-    HasQuarter = (int)ResPacketSizeQuarter < (int)ResPacketSizeHalf
++    LhsAlignment = int(Unaligned),
++    ResPacketSize = int(Traits::ResPacketSize),
++    ResPacketSizeHalf = int(HalfTraits::ResPacketSize),
++    ResPacketSizeQuarter = int(QuarterTraits::ResPacketSize),
++    LhsPacketSize = int(Traits::LhsPacketSize),
++    LhsPacketSizeHalf = int(HalfTraits::LhsPacketSize),
++    LhsPacketSizeQuarter = int(QuarterTraits::LhsPacketSize),
++    HasHalf = int((int)ResPacketSizeHalf < (int)ResPacketSize),
++    HasQuarter = int((int)ResPacketSizeQuarter < (int)ResPacketSizeHalf)
+   };
+ 
+   using UnsignedIndex = typename make_unsigned<Index>::type;
+diff --git a/Eigen/src/Core/products/SelfadjointMatrixMatrix.h b/Eigen/src/Core/products/SelfadjointMatrixMatrix.h
+index 899283d..631df6c 100644
+--- a/Eigen/src/Core/products/SelfadjointMatrixMatrix.h
++++ b/Eigen/src/Core/products/SelfadjointMatrixMatrix.h
+@@ -45,11 +45,11 @@ struct symm_pack_lhs {
+     typedef typename unpacket_traits<typename unpacket_traits<typename packet_traits<Scalar>::type>::half>::half
+         QuarterPacket;
+     enum {
+-      PacketSize = packet_traits<Scalar>::size,
+-      HalfPacketSize = unpacket_traits<HalfPacket>::size,
+-      QuarterPacketSize = unpacket_traits<QuarterPacket>::size,
+-      HasHalf = (int)HalfPacketSize < (int)PacketSize,
+-      HasQuarter = (int)QuarterPacketSize < (int)HalfPacketSize
++      PacketSize = int(packet_traits<Scalar>::size),
++      HalfPacketSize = int(unpacket_traits<HalfPacket>::size),
++      QuarterPacketSize = int(unpacket_traits<QuarterPacket>::size),
++      HasHalf = int((int)HalfPacketSize < (int)PacketSize),
++      HasQuarter = int((int)QuarterPacketSize < (int)HalfPacketSize)
+     };
+ 
+     const_blas_data_mapper<Scalar, Index, StorageOrder> lhs(lhs_, lhsStride);
+diff --git a/Eigen/src/Core/products/SelfadjointMatrixVector.h b/Eigen/src/Core/products/SelfadjointMatrixVector.h
+index 580f6a8..9df064d 100644
+--- a/Eigen/src/Core/products/SelfadjointMatrixVector.h
++++ b/Eigen/src/Core/products/SelfadjointMatrixVector.h
+@@ -46,9 +46,9 @@ selfadjoint_matrix_vector_product<Scalar, Index, StorageOrder, UpLo, ConjugateLh
+   const Index PacketSize = sizeof(Packet) / sizeof(Scalar);
+ 
+   enum {
+-    IsRowMajor = StorageOrder == RowMajor ? 1 : 0,
+-    IsLower = UpLo == Lower ? 1 : 0,
+-    FirstTriangular = IsRowMajor == IsLower
++    IsRowMajor = int(StorageOrder == RowMajor ? 1 : 0),
++    IsLower = int(UpLo == Lower ? 1 : 0),
++    FirstTriangular = int(IsRowMajor == IsLower)
+   };
+ 
+   conj_helper<Scalar, Scalar, NumTraits<Scalar>::IsComplex && logical_xor(ConjugateLhs, IsRowMajor), ConjugateRhs> cj0;
+diff --git a/Eigen/src/Core/util/BlasUtil.h b/Eigen/src/Core/util/BlasUtil.h
+index 19d9917..4ea2dcf 100644
+--- a/Eigen/src/Core/util/BlasUtil.h
++++ b/Eigen/src/Core/util/BlasUtil.h
+@@ -486,7 +486,7 @@ struct blas_traits<CwiseUnaryOp<scalar_conjugate_op<Scalar>, NestedXpr> > : blas
+   typedef CwiseUnaryOp<scalar_conjugate_op<Scalar>, NestedXpr> XprType;
+   typedef typename Base::ExtractType ExtractType;
+ 
+-  enum { IsComplex = NumTraits<Scalar>::IsComplex, NeedToConjugate = Base::NeedToConjugate ? 0 : IsComplex };
++  enum { IsComplex = int(NumTraits<Scalar>::IsComplex), NeedToConjugate = int(Base::NeedToConjugate ? 0 : IsComplex) };
+   EIGEN_DEVICE_FUNC static inline ExtractType extract(const XprType& x) { return Base::extract(x.nestedExpression()); }
+   EIGEN_DEVICE_FUNC static inline Scalar extractScalarFactor(const XprType& x) {
+     return conj(Base::extractScalarFactor(x.nestedExpression()));
+diff --git a/Eigen/src/Core/util/Constants.h b/Eigen/src/Core/util/Constants.h
+index 58e3e78..6218109 100644
+--- a/Eigen/src/Core/util/Constants.h
++++ b/Eigen/src/Core/util/Constants.h
+@@ -208,25 +208,25 @@ inline constexpr unsigned int HereditaryBits = RowMajorBit | EvalBeforeNestingBi
+  * MatrixBase::selfadjointView() and MatrixBase::triangularView(), and selfadjoint solvers. */
+ enum UpLoType {
+   /** View matrix as a lower triangular matrix. */
+-  Lower = 0x1,
++  Lower = int(0x1),
+   /** View matrix as an upper triangular matrix. */
+-  Upper = 0x2,
++  Upper = int(0x2),
+   /** %Matrix has ones on the diagonal; to be used in combination with #Lower or #Upper. */
+-  UnitDiag = 0x4,
++  UnitDiag = int(0x4),
+   /** %Matrix has zeros on the diagonal; to be used in combination with #Lower or #Upper. */
+-  ZeroDiag = 0x8,
++  ZeroDiag = int(0x8),
+   /** View matrix as a lower triangular matrix with ones on the diagonal. */
+-  UnitLower = UnitDiag | Lower,
++  UnitLower = int(UnitDiag | Lower),
+   /** View matrix as an upper triangular matrix with ones on the diagonal. */
+-  UnitUpper = UnitDiag | Upper,
++  UnitUpper = int(UnitDiag | Upper),
+   /** View matrix as a lower triangular matrix with zeros on the diagonal. */
+-  StrictlyLower = ZeroDiag | Lower,
++  StrictlyLower = int(ZeroDiag | Lower),
+   /** View matrix as an upper triangular matrix with zeros on the diagonal. */
+-  StrictlyUpper = ZeroDiag | Upper,
++  StrictlyUpper = int(ZeroDiag | Upper),
+   /** Used in BandMatrix and SelfAdjointView to indicate that the matrix is self-adjoint. */
+-  SelfAdjoint = 0x10,
++  SelfAdjoint = int(0x10),
+   /** Used to support symmetric, non-selfadjoint, complex matrices. */
+-  Symmetric = 0x20
++  Symmetric = int(0x20)
+ };
+ 
+ /** \ingroup enums
+@@ -382,51 +382,51 @@ enum AccessorLevels {
+  * Enum with options to give to various decompositions. */
+ enum DecompositionOptions {
+   /** \internal Not used (meant for LDLT?). */
+-  Pivoting = 0x01,
++  Pivoting = int(0x01),
+   /** \internal Not used (meant for LDLT?). */
+-  NoPivoting = 0x02,
++  NoPivoting = int(0x02),
+   /** Used in JacobiSVD to indicate that the square matrix U is to be computed. */
+-  ComputeFullU = 0x04,
++  ComputeFullU = int(0x04),
+   /** Used in JacobiSVD to indicate that the thin matrix U is to be computed. */
+-  ComputeThinU = 0x08,
++  ComputeThinU = int(0x08),
+   /** Used in JacobiSVD to indicate that the square matrix V is to be computed. */
+-  ComputeFullV = 0x10,
++  ComputeFullV = int(0x10),
+   /** Used in JacobiSVD to indicate that the thin matrix V is to be computed. */
+-  ComputeThinV = 0x20,
++  ComputeThinV = int(0x20),
+   /** Used in SelfAdjointEigenSolver and GeneralizedSelfAdjointEigenSolver to specify
+    * that only the eigenvalues are to be computed and not the eigenvectors. */
+-  EigenvaluesOnly = 0x40,
++  EigenvaluesOnly = int(0x40),
+   /** Used in SelfAdjointEigenSolver and GeneralizedSelfAdjointEigenSolver to specify
+    * that both the eigenvalues and the eigenvectors are to be computed. */
+-  ComputeEigenvectors = 0x80,
++  ComputeEigenvectors = int(0x80),
+   /** \internal */
+-  EigVecMask = EigenvaluesOnly | ComputeEigenvectors,
++  EigVecMask = int(EigenvaluesOnly | ComputeEigenvectors),
+   /** Used in GeneralizedSelfAdjointEigenSolver to indicate that it should
+    * solve the generalized eigenproblem \f$ Ax = \lambda B x \f$. */
+-  Ax_lBx = 0x100,
++  Ax_lBx = int(0x100),
+   /** Used in GeneralizedSelfAdjointEigenSolver to indicate that it should
+    * solve the generalized eigenproblem \f$ ABx = \lambda x \f$. */
+-  ABx_lx = 0x200,
++  ABx_lx = int(0x200),
+   /** Used in GeneralizedSelfAdjointEigenSolver to indicate that it should
+    * solve the generalized eigenproblem \f$ BAx = \lambda x \f$. */
+-  BAx_lx = 0x400,
++  BAx_lx = int(0x400),
+   /** \internal */
+-  GenEigMask = Ax_lBx | ABx_lx | BAx_lx
++  GenEigMask = int(Ax_lBx | ABx_lx | BAx_lx)
+ };
+ 
+ /** \ingroup enums
+  * Possible values for the \p QRPreconditioner template parameter of JacobiSVD. */
+ enum QRPreconditioners {
+   /** Use a QR decomposition with column pivoting as the first step. */
+-  ColPivHouseholderQRPreconditioner = 0x0,
++  ColPivHouseholderQRPreconditioner = int(0x0),
+   /** Do not specify what is to be done if the SVD of a non-square matrix is asked for. */
+-  NoQRPreconditioner = 0x40,
++  NoQRPreconditioner = int(0x40),
+   /** Use a QR decomposition without pivoting as the first step. */
+-  HouseholderQRPreconditioner = 0x80,
++  HouseholderQRPreconditioner = int(0x80),
+   /** Use a QR decomposition with full pivoting as the first step. */
+-  FullPivHouseholderQRPreconditioner = 0xC0,
++  FullPivHouseholderQRPreconditioner = int(0xC0),
+   /** Used to disable the QR Preconditioner in BDCSVD. */
+-  DisableQRDecomposition = NoQRPreconditioner
++  DisableQRDecomposition = int(NoQRPreconditioner)
+ };
+ 
+ #ifdef Success
+@@ -452,29 +452,29 @@ enum ComputationInfo {
+  * \sa Transform, Hyperplane::transform(). */
+ enum TransformTraits {
+   /** Transformation is an isometry. */
+-  Isometry = 0x1,
++  Isometry = int(0x1),
+   /** Transformation is an affine transformation stored as a (Dim+1)^2 matrix whose last row is
+    * assumed to be [0 ... 0 1]. */
+-  Affine = 0x2,
++  Affine = int(0x2),
+   /** Transformation is an affine transformation stored as a (Dim) x (Dim+1) matrix. */
+-  AffineCompact = 0x10 | Affine,
++  AffineCompact = int(0x10 | Affine),
+   /** Transformation is a general projective transformation stored as a (Dim+1)^2 matrix. */
+-  Projective = 0x20
++  Projective = int(0x20)
+ };
+ 
+ /** \internal \ingroup enums
+  * Enum used to choose between implementation depending on the computer architecture. */
+ namespace Architecture {
+ enum Type {
+-  Generic = 0x0,
+-  SSE = 0x1,
+-  AltiVec = 0x2,
+-  VSX = 0x3,
+-  NEON = 0x4,
+-  MSA = 0x5,
+-  SVE = 0x6,
+-  HVX = 0x7,
+-  LSX = 0x8,
++  Generic = int(0x0),
++  SSE = int(0x1),
++  AltiVec = int(0x2),
++  VSX = int(0x3),
++  NEON = int(0x4),
++  MSA = int(0x5),
++  SVE = int(0x6),
++  HVX = int(0x7),
++  LSX = int(0x8),
+ #if defined EIGEN_VECTORIZE_SSE
+   Target = SSE
+ #elif defined EIGEN_VECTORIZE_ALTIVEC
+diff --git a/Eigen/src/Core/util/ForwardDeclarations.h b/Eigen/src/Core/util/ForwardDeclarations.h
+index e0bc57e..9c77efe 100644
+--- a/Eigen/src/Core/util/ForwardDeclarations.h
++++ b/Eigen/src/Core/util/ForwardDeclarations.h
+@@ -35,10 +35,10 @@ struct has_direct_access {
+ template <typename Derived>
+ struct accessors_level {
+   enum {
+-    has_direct_access = (traits<Derived>::Flags & DirectAccessBit) ? 1 : 0,
+-    has_write_access = (traits<Derived>::Flags & LvalueBit) ? 1 : 0,
+-    value = has_direct_access ? (has_write_access ? DirectWriteAccessors : DirectAccessors)
+-                              : (has_write_access ? WriteAccessors : ReadOnlyAccessors)
++    has_direct_access = int((traits<Derived>::Flags & DirectAccessBit) ? 1 : 0),
++    has_write_access = int((traits<Derived>::Flags & LvalueBit) ? 1 : 0),
++    value = int(has_direct_access ? (has_write_access ? DirectWriteAccessors : DirectAccessors)
++                              : (has_write_access ? WriteAccessors : ReadOnlyAccessors))
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/util/Meta.h b/Eigen/src/Core/util/Meta.h
+index ddbc898..40622eb 100644
+--- a/Eigen/src/Core/util/Meta.h
++++ b/Eigen/src/Core/util/Meta.h
+@@ -461,10 +461,10 @@ template <int Y, int InfX = 0, int SupX = ((Y == 1) ? 1 : Y / 2),
+           bool Done = ((SupX - InfX) <= 1 || ((SupX * SupX <= Y) && ((SupX + 1) * (SupX + 1) > Y)))>
+ class meta_sqrt {
+   enum {
+-    MidX = (InfX + SupX) / 2,
+-    TakeInf = MidX * MidX > Y ? 1 : 0,
+-    NewInf = int(TakeInf) ? InfX : int(MidX),
+-    NewSup = int(TakeInf) ? int(MidX) : SupX
++    MidX = int((InfX + SupX) / 2),
++    TakeInf = int(MidX * MidX > Y ? 1 : 0),
++    NewInf = int(int(TakeInf) ? InfX : int(MidX)),
++    NewSup = int(int(TakeInf) ? int(MidX) : SupX)
+   };
+ 
+  public:
+diff --git a/Eigen/src/Core/util/ReshapedHelper.h b/Eigen/src/Core/util/ReshapedHelper.h
+index c449889..de4d358 100644
+--- a/Eigen/src/Core/util/ReshapedHelper.h
++++ b/Eigen/src/Core/util/ReshapedHelper.h
+@@ -33,8 +33,8 @@ Index get_runtime_reshape_size(SizeType size, Index /*other*/, Index /*total*/)
+ template <typename OtherSize, int TotalSize>
+ struct get_compiletime_reshape_size<AutoSize_t, OtherSize, TotalSize> {
+   enum {
+-    other_size = get_fixed_value<OtherSize>::value,
+-    value = (TotalSize == Dynamic || other_size == Dynamic) ? Dynamic : TotalSize / other_size
++    other_size = int(get_fixed_value<OtherSize>::value),
++    value = int((TotalSize == Dynamic || other_size == Dynamic) ? Dynamic : TotalSize / other_size)
+   };
+ };
+ 
+diff --git a/Eigen/src/Core/util/XprHelper.h b/Eigen/src/Core/util/XprHelper.h
+index a0e160e..11e1537 100644
+--- a/Eigen/src/Core/util/XprHelper.h
++++ b/Eigen/src/Core/util/XprHelper.h
+@@ -351,11 +351,11 @@ template <typename Scalar_, int Rows_, int Cols_,
+           int MaxRows_ = Rows_, int MaxCols_ = Cols_>
+ class make_proper_matrix_type {
+   enum {
+-    IsColVector = Cols_ == 1 && Rows_ != 1,
+-    IsRowVector = Rows_ == 1 && Cols_ != 1,
+-    Options = IsColVector   ? (Options_ | ColMajor) & ~RowMajor
++    IsColVector = int(Cols_ == 1 && Rows_ != 1),
++    IsRowVector = int(Rows_ == 1 && Cols_ != 1),
++    Options = int(IsColVector   ? (Options_ | ColMajor) & ~RowMajor
+               : IsRowVector ? (Options_ | RowMajor) & ~ColMajor
+-                            : Options_
++                            : Options_)
+   };
+ 
+  public:
+@@ -532,18 +532,18 @@ struct transfer_constness {
+ template <typename T, int n, typename PlainObject = typename plain_object_eval<T>::type>
+ struct nested_eval {
+   enum {
+-    ScalarReadCost = NumTraits<typename traits<T>::Scalar>::ReadCost,
++    ScalarReadCost = int(NumTraits<typename traits<T>::Scalar>::ReadCost),
+     CoeffReadCost =
+-        evaluator<T>::CoeffReadCost,  // NOTE What if an evaluator evaluate itself into a temporary?
++        int(evaluator<T>::CoeffReadCost),  // NOTE What if an evaluator evaluate itself into a temporary?
+                                       //      Then CoeffReadCost will be small (e.g., 1) but we still have to evaluate,
+                                       //      especially if n>1. This situation is already taken care by the
+                                       //      EvalBeforeNestingBit flag, which is turned ON for all evaluator creating a
+                                       //      temporary. This flag is then propagated by the parent evaluators. Another
+                                       //      solution could be to count the number of temps?
+-    NAsInteger = n == Dynamic ? HugeCost : n,
+-    CostEval = (NAsInteger + 1) * ScalarReadCost + CoeffReadCost,
+-    CostNoEval = int(NAsInteger) * int(CoeffReadCost),
+-    Evaluate = (int(evaluator<T>::Flags) & EvalBeforeNestingBit) || (int(CostEval) < int(CostNoEval))
++    NAsInteger = int(n == Dynamic ? HugeCost : n),
++    CostEval = int((NAsInteger + 1) * ScalarReadCost + CoeffReadCost),
++    CostNoEval = int(int(NAsInteger) * int(CoeffReadCost)),
++    Evaluate = int((int(evaluator<T>::Flags) & EvalBeforeNestingBit) || (int(CostEval) < int(CostNoEval)))
+   };
+ 
+   typedef std::conditional_t<Evaluate, PlainObject, typename ref_selector<T>::type> type;
+diff --git a/Eigen/src/Eigenvalues/HessenbergDecomposition.h b/Eigen/src/Eigenvalues/HessenbergDecomposition.h
+index f79ee33..0c441fc 100644
+--- a/Eigen/src/Eigenvalues/HessenbergDecomposition.h
++++ b/Eigen/src/Eigenvalues/HessenbergDecomposition.h
+@@ -64,11 +64,11 @@ class HessenbergDecomposition {
+   typedef MatrixType_ MatrixType;
+ 
+   enum {
+-    Size = MatrixType::RowsAtCompileTime,
+-    SizeMinusOne = Size == Dynamic ? Dynamic : Size - 1,
+-    Options = internal::traits<MatrixType>::Options,
+-    MaxSize = MatrixType::MaxRowsAtCompileTime,
+-    MaxSizeMinusOne = MaxSize == Dynamic ? Dynamic : MaxSize - 1
++    Size = int(MatrixType::RowsAtCompileTime),
++    SizeMinusOne = int(Size == Dynamic ? Dynamic : Size - 1),
++    Options = int(internal::traits<MatrixType>::Options),
++    MaxSize = int(MatrixType::MaxRowsAtCompileTime),
++    MaxSizeMinusOne = int(MaxSize == Dynamic ? Dynamic : MaxSize - 1)
+   };
+ 
+   /** \brief Scalar type for matrices of type #MatrixType. */
+diff --git a/Eigen/src/Eigenvalues/Tridiagonalization.h b/Eigen/src/Eigenvalues/Tridiagonalization.h
+index 9cc9201..539dfd4 100644
+--- a/Eigen/src/Eigenvalues/Tridiagonalization.h
++++ b/Eigen/src/Eigenvalues/Tridiagonalization.h
+@@ -73,11 +73,11 @@ class Tridiagonalization {
+   typedef Eigen::Index Index;  ///< \deprecated since Eigen 3.3
+ 
+   enum {
+-    Size = MatrixType::RowsAtCompileTime,
+-    SizeMinusOne = Size == Dynamic ? Dynamic : (Size > 1 ? Size - 1 : 1),
+-    Options = internal::traits<MatrixType>::Options,
+-    MaxSize = MatrixType::MaxRowsAtCompileTime,
+-    MaxSizeMinusOne = MaxSize == Dynamic ? Dynamic : (MaxSize > 1 ? MaxSize - 1 : 1)
++    Size = int(MatrixType::RowsAtCompileTime),
++    SizeMinusOne = int(Size == Dynamic ? Dynamic : (Size > 1 ? Size - 1 : 1)),
++    Options = int(internal::traits<MatrixType>::Options),
++    MaxSize = int(MatrixType::MaxRowsAtCompileTime),
++    MaxSizeMinusOne = int(MaxSize == Dynamic ? Dynamic : (MaxSize > 1 ? MaxSize - 1 : 1))
+   };
+ 
+   typedef Matrix<Scalar, SizeMinusOne, 1, Options & ~RowMajor, MaxSizeMinusOne, 1> CoeffVectorType;
+diff --git a/Eigen/src/Geometry/Homogeneous.h b/Eigen/src/Geometry/Homogeneous.h
+index 4159dc6..cb71176 100644
+--- a/Eigen/src/Geometry/Homogeneous.h
++++ b/Eigen/src/Geometry/Homogeneous.h
+@@ -38,16 +38,16 @@ struct traits<Homogeneous<MatrixType, Direction> > : traits<MatrixType> {
+   typedef typename ref_selector<MatrixType>::type MatrixTypeNested;
+   typedef std::remove_reference_t<MatrixTypeNested> MatrixTypeNested_;
+   enum {
+-    RowsPlusOne = (MatrixType::RowsAtCompileTime != Dynamic) ? int(MatrixType::RowsAtCompileTime) + 1 : Dynamic,
+-    ColsPlusOne = (MatrixType::ColsAtCompileTime != Dynamic) ? int(MatrixType::ColsAtCompileTime) + 1 : Dynamic,
+-    RowsAtCompileTime = Direction == Vertical ? RowsPlusOne : MatrixType::RowsAtCompileTime,
+-    ColsAtCompileTime = Direction == Horizontal ? ColsPlusOne : MatrixType::ColsAtCompileTime,
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
+-    TmpFlags = MatrixTypeNested_::Flags & HereditaryBits,
+-    Flags = ColsAtCompileTime == 1   ? (TmpFlags & ~RowMajorBit)
++    RowsPlusOne = int((MatrixType::RowsAtCompileTime != Dynamic) ? int(MatrixType::RowsAtCompileTime) + 1 : Dynamic),
++    ColsPlusOne = int((MatrixType::ColsAtCompileTime != Dynamic) ? int(MatrixType::ColsAtCompileTime) + 1 : Dynamic),
++    RowsAtCompileTime = int(Direction == Vertical ? RowsPlusOne : MatrixType::RowsAtCompileTime),
++    ColsAtCompileTime = int(Direction == Horizontal ? ColsPlusOne : MatrixType::ColsAtCompileTime),
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
++    TmpFlags = int(MatrixTypeNested_::Flags & HereditaryBits),
++    Flags = int(ColsAtCompileTime == 1   ? (TmpFlags & ~RowMajorBit)
+             : RowsAtCompileTime == 1 ? (TmpFlags | RowMajorBit)
+-                                     : TmpFlags
++                                     : TmpFlags)
+   };
+ };
+ 
+diff --git a/Eigen/src/Geometry/Transform.h b/Eigen/src/Geometry/Transform.h
+index a5d7b60..e9a8370 100644
+--- a/Eigen/src/Geometry/Transform.h
++++ b/Eigen/src/Geometry/Transform.h
+@@ -22,10 +22,10 @@ namespace internal {
+ template <typename Transform>
+ struct transform_traits {
+   enum {
+-    Dim = Transform::Dim,
+-    HDim = Transform::HDim,
+-    Mode = Transform::Mode,
+-    IsProjective = (int(Mode) == int(Projective))
++    Dim = int(Transform::Dim),
++    HDim = int(Transform::HDim),
++    Mode = int(Transform::Mode),
++    IsProjective = int((int(Mode) == int(Projective)))
+   };
+ };
+ 
+@@ -57,11 +57,11 @@ struct traits<Transform<Scalar_, Dim_, Mode_, Options_> > {
+   typedef Eigen::Index StorageIndex;
+   typedef Dense StorageKind;
+   enum {
+-    Dim1 = Dim_ == Dynamic ? Dim_ : Dim_ + 1,
+-    RowsAtCompileTime = Mode_ == Projective ? Dim1 : Dim_,
+-    ColsAtCompileTime = Dim1,
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
++    Dim1 = int(Dim_ == Dynamic ? Dim_ : Dim_ + 1),
++    RowsAtCompileTime = int(Mode_ == Projective ? Dim1 : Dim_),
++    ColsAtCompileTime = int(Dim1),
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
+     Flags = 0
+   };
+ };
+@@ -194,11 +194,11 @@ class Transform {
+   EIGEN_MAKE_ALIGNED_OPERATOR_NEW_IF_VECTORIZABLE_FIXED_SIZE(Scalar_,
+                                                              Dim_ == Dynamic ? Dynamic : (Dim_ + 1) * (Dim_ + 1))
+   enum {
+-    Mode = Mode_,
+-    Options = Options_,
+-    Dim = Dim_,       ///< space dimension in which the transformation holds
+-    HDim = Dim_ + 1,  ///< size of a respective homogeneous vector
+-    Rows = int(Mode) == (AffineCompact) ? Dim : HDim
++    Mode = int(Mode_),
++    Options = int(Options_),
++    Dim = int(Dim_),       ///< space dimension in which the transformation holds
++    HDim = int(Dim_ + 1),  ///< size of a respective homogeneous vector
++    Rows = int(int(Mode) == (AffineCompact) ? Dim : HDim)
+   };
+   /** the scalar type of the coefficients */
+   typedef Scalar_ Scalar;
+@@ -1330,10 +1330,10 @@ struct transform_right_product_impl<TransformType, MatrixType, 2, 1>  // rhs is
+ {
+   typedef typename TransformType::MatrixType TransformMatrix;
+   enum {
+-    Dim = TransformType::Dim,
+-    HDim = TransformType::HDim,
+-    OtherRows = MatrixType::RowsAtCompileTime,
+-    WorkingRows = plain_enum_min(TransformMatrix::RowsAtCompileTime, HDim)
++    Dim = int(TransformType::Dim),
++    HDim = int(TransformType::HDim),
++    OtherRows = int(MatrixType::RowsAtCompileTime),
++    WorkingRows = int(plain_enum_min(TransformMatrix::RowsAtCompileTime, HDim))
+   };
+ 
+   typedef typename MatrixType::PlainObject ResultType;
+diff --git a/Eigen/src/Geometry/Umeyama.h b/Eigen/src/Geometry/Umeyama.h
+index 8ed6344..2b2115c 100644
+--- a/Eigen/src/Geometry/Umeyama.h
++++ b/Eigen/src/Geometry/Umeyama.h
+@@ -33,11 +33,11 @@ template <typename MatrixType, typename OtherMatrixType>
+ struct umeyama_transform_matrix_type {
+   enum {
+     MinRowsAtCompileTime =
+-        internal::min_size_prefer_dynamic(MatrixType::RowsAtCompileTime, OtherMatrixType::RowsAtCompileTime),
++        int(internal::min_size_prefer_dynamic(MatrixType::RowsAtCompileTime, OtherMatrixType::RowsAtCompileTime)),
+ 
+     // When possible we want to choose some small fixed size value since the result
+     // is likely to fit on the stack. So here, min_size_prefer_dynamic is not what we want.
+-    HomogeneousDimension = int(MinRowsAtCompileTime) == Dynamic ? Dynamic : int(MinRowsAtCompileTime) + 1
++    HomogeneousDimension = int(int(MinRowsAtCompileTime) == Dynamic ? Dynamic : int(MinRowsAtCompileTime) + 1)
+   };
+ 
+   typedef Matrix<typename traits<MatrixType>::Scalar, HomogeneousDimension, HomogeneousDimension,
+diff --git a/Eigen/src/Householder/HouseholderSequence.h b/Eigen/src/Householder/HouseholderSequence.h
+index d49c961..afe254d 100644
+--- a/Eigen/src/Householder/HouseholderSequence.h
++++ b/Eigen/src/Householder/HouseholderSequence.h
+@@ -66,11 +66,11 @@ struct traits<HouseholderSequence<VectorsType, CoeffsType, Side> > {
+   typedef typename VectorsType::StorageKind StorageKind;
+   enum {
+     RowsAtCompileTime =
+-        Side == OnTheLeft ? traits<VectorsType>::RowsAtCompileTime : traits<VectorsType>::ColsAtCompileTime,
+-    ColsAtCompileTime = RowsAtCompileTime,
++        int(Side == OnTheLeft ? traits<VectorsType>::RowsAtCompileTime : traits<VectorsType>::ColsAtCompileTime),
++    ColsAtCompileTime = int(RowsAtCompileTime),
+     MaxRowsAtCompileTime =
+-        Side == OnTheLeft ? traits<VectorsType>::MaxRowsAtCompileTime : traits<VectorsType>::MaxColsAtCompileTime,
+-    MaxColsAtCompileTime = MaxRowsAtCompileTime,
++        int(Side == OnTheLeft ? traits<VectorsType>::MaxRowsAtCompileTime : traits<VectorsType>::MaxColsAtCompileTime),
++    MaxColsAtCompileTime = int(MaxRowsAtCompileTime),
+     Flags = 0
+   };
+ };
+diff --git a/Eigen/src/SVD/BDCSVD.h b/Eigen/src/SVD/BDCSVD.h
+index db1e4a2..e442cc8 100644
+--- a/Eigen/src/SVD/BDCSVD.h
++++ b/Eigen/src/SVD/BDCSVD.h
+@@ -98,16 +98,16 @@ class BDCSVD : public SVDBase<BDCSVD<MatrixType_, Options_> > {
+   typedef typename NumTraits<RealScalar>::Literal Literal;
+   typedef typename Base::Index Index;
+   enum {
+-    Options = Options_,
+-    QRDecomposition = Options & internal::QRPreconditionerBits,
+-    ComputationOptions = Options & internal::ComputationOptionsBits,
+-    RowsAtCompileTime = Base::RowsAtCompileTime,
+-    ColsAtCompileTime = Base::ColsAtCompileTime,
+-    DiagSizeAtCompileTime = Base::DiagSizeAtCompileTime,
+-    MaxRowsAtCompileTime = Base::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = Base::MaxColsAtCompileTime,
+-    MaxDiagSizeAtCompileTime = Base::MaxDiagSizeAtCompileTime,
+-    MatrixOptions = Base::MatrixOptions
++    Options = int(Options_),
++    QRDecomposition = int(Options & internal::QRPreconditionerBits),
++    ComputationOptions = int(Options & internal::ComputationOptionsBits),
++    RowsAtCompileTime = int(Base::RowsAtCompileTime),
++    ColsAtCompileTime = int(Base::ColsAtCompileTime),
++    DiagSizeAtCompileTime = int(Base::DiagSizeAtCompileTime),
++    MaxRowsAtCompileTime = int(Base::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(Base::MaxColsAtCompileTime),
++    MaxDiagSizeAtCompileTime = int(Base::MaxDiagSizeAtCompileTime),
++    MatrixOptions = int(Base::MatrixOptions)
+   };
+ 
+   typedef typename Base::MatrixUType MatrixUType;
+diff --git a/Eigen/src/SVD/JacobiSVD.h b/Eigen/src/SVD/JacobiSVD.h
+index dfcb6df..266b70b 100644
+--- a/Eigen/src/SVD/JacobiSVD.h
++++ b/Eigen/src/SVD/JacobiSVD.h
+@@ -35,12 +35,12 @@ enum { PreconditionIfMoreColsThanRows, PreconditionIfMoreRowsThanCols };
+ template <typename MatrixType, int QRPreconditioner, int Case>
+ struct qr_preconditioner_should_do_anything {
+   enum {
+-    a = MatrixType::RowsAtCompileTime != Dynamic && MatrixType::ColsAtCompileTime != Dynamic &&
+-        MatrixType::ColsAtCompileTime <= MatrixType::RowsAtCompileTime,
+-    b = MatrixType::RowsAtCompileTime != Dynamic && MatrixType::ColsAtCompileTime != Dynamic &&
+-        MatrixType::RowsAtCompileTime <= MatrixType::ColsAtCompileTime,
+-    ret = !((QRPreconditioner == NoQRPreconditioner) || (Case == PreconditionIfMoreColsThanRows && bool(a)) ||
+-            (Case == PreconditionIfMoreRowsThanCols && bool(b)))
++    a = int(MatrixType::RowsAtCompileTime != Dynamic && MatrixType::ColsAtCompileTime != Dynamic &&
++        MatrixType::ColsAtCompileTime <= MatrixType::RowsAtCompileTime),
++    b = int(MatrixType::RowsAtCompileTime != Dynamic && MatrixType::ColsAtCompileTime != Dynamic &&
++        MatrixType::RowsAtCompileTime <= MatrixType::ColsAtCompileTime),
++    ret = int(!((QRPreconditioner == NoQRPreconditioner) || (Case == PreconditionIfMoreColsThanRows && bool(a)) ||
++            (Case == PreconditionIfMoreRowsThanCols && bool(b))))
+   };
+ };
+ 
+@@ -505,15 +505,15 @@ class JacobiSVD : public SVDBase<JacobiSVD<MatrixType_, Options_> > {
+   typedef typename Base::Scalar Scalar;
+   typedef typename Base::RealScalar RealScalar;
+   enum : int {
+-    Options = Options_,
+-    QRPreconditioner = internal::get_qr_preconditioner(Options),
+-    RowsAtCompileTime = Base::RowsAtCompileTime,
+-    ColsAtCompileTime = Base::ColsAtCompileTime,
+-    DiagSizeAtCompileTime = Base::DiagSizeAtCompileTime,
+-    MaxRowsAtCompileTime = Base::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = Base::MaxColsAtCompileTime,
+-    MaxDiagSizeAtCompileTime = Base::MaxDiagSizeAtCompileTime,
+-    MatrixOptions = Base::MatrixOptions
++    Options = int(Options_),
++    QRPreconditioner = int(internal::get_qr_preconditioner(Options)),
++    RowsAtCompileTime = int(Base::RowsAtCompileTime),
++    ColsAtCompileTime = int(Base::ColsAtCompileTime),
++    DiagSizeAtCompileTime = int(Base::DiagSizeAtCompileTime),
++    MaxRowsAtCompileTime = int(Base::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(Base::MaxColsAtCompileTime),
++    MaxDiagSizeAtCompileTime = int(Base::MaxDiagSizeAtCompileTime),
++    MatrixOptions = int(Base::MatrixOptions)
+   };
+ 
+   typedef typename Base::MatrixUType MatrixUType;
+diff --git a/Eigen/src/SVD/SVDBase.h b/Eigen/src/SVD/SVDBase.h
+index dcb4dba..565d71e 100644
+--- a/Eigen/src/SVD/SVDBase.h
++++ b/Eigen/src/SVD/SVDBase.h
+@@ -73,13 +73,13 @@ struct svd_traits : traits<MatrixType> {
+   static constexpr bool ShouldComputeThinV = internal::should_svd_compute_thin_v(Options);
+   enum {
+     DiagSizeAtCompileTime =
+-        internal::min_size_prefer_dynamic(MatrixType::RowsAtCompileTime, MatrixType::ColsAtCompileTime),
++        int(internal::min_size_prefer_dynamic(MatrixType::RowsAtCompileTime, MatrixType::ColsAtCompileTime)),
+     MaxDiagSizeAtCompileTime =
+-        internal::min_size_prefer_dynamic(MatrixType::MaxRowsAtCompileTime, MatrixType::MaxColsAtCompileTime),
+-    MatrixUColsAtCompileTime = ShouldComputeThinU ? DiagSizeAtCompileTime : MatrixType::RowsAtCompileTime,
+-    MatrixVColsAtCompileTime = ShouldComputeThinV ? DiagSizeAtCompileTime : MatrixType::ColsAtCompileTime,
+-    MatrixUMaxColsAtCompileTime = ShouldComputeThinU ? MaxDiagSizeAtCompileTime : MatrixType::MaxRowsAtCompileTime,
+-    MatrixVMaxColsAtCompileTime = ShouldComputeThinV ? MaxDiagSizeAtCompileTime : MatrixType::MaxColsAtCompileTime
++        int(internal::min_size_prefer_dynamic(MatrixType::MaxRowsAtCompileTime, MatrixType::MaxColsAtCompileTime)),
++    MatrixUColsAtCompileTime = int(ShouldComputeThinU ? DiagSizeAtCompileTime : MatrixType::RowsAtCompileTime),
++    MatrixVColsAtCompileTime = int(ShouldComputeThinV ? DiagSizeAtCompileTime : MatrixType::ColsAtCompileTime),
++    MatrixUMaxColsAtCompileTime = int(ShouldComputeThinU ? MaxDiagSizeAtCompileTime : MatrixType::MaxRowsAtCompileTime),
++    MatrixVMaxColsAtCompileTime = int(ShouldComputeThinV ? MaxDiagSizeAtCompileTime : MatrixType::MaxColsAtCompileTime)
+   };
+ };
+ }  // namespace internal
+@@ -132,17 +132,17 @@ class SVDBase : public SolverBase<SVDBase<Derived> > {
+   static constexpr bool ShouldComputeThinV = internal::traits<Derived>::ShouldComputeThinV;
+ 
+   enum {
+-    RowsAtCompileTime = MatrixType::RowsAtCompileTime,
+-    ColsAtCompileTime = MatrixType::ColsAtCompileTime,
+-    DiagSizeAtCompileTime = internal::min_size_prefer_dynamic(RowsAtCompileTime, ColsAtCompileTime),
+-    MaxRowsAtCompileTime = MatrixType::MaxRowsAtCompileTime,
+-    MaxColsAtCompileTime = MatrixType::MaxColsAtCompileTime,
+-    MaxDiagSizeAtCompileTime = internal::min_size_prefer_fixed(MaxRowsAtCompileTime, MaxColsAtCompileTime),
+-    MatrixOptions = internal::traits<MatrixType>::Options,
+-    MatrixUColsAtCompileTime = internal::traits<Derived>::MatrixUColsAtCompileTime,
+-    MatrixVColsAtCompileTime = internal::traits<Derived>::MatrixVColsAtCompileTime,
+-    MatrixUMaxColsAtCompileTime = internal::traits<Derived>::MatrixUMaxColsAtCompileTime,
+-    MatrixVMaxColsAtCompileTime = internal::traits<Derived>::MatrixVMaxColsAtCompileTime
++    RowsAtCompileTime = int(MatrixType::RowsAtCompileTime),
++    ColsAtCompileTime = int(MatrixType::ColsAtCompileTime),
++    DiagSizeAtCompileTime = int(internal::min_size_prefer_dynamic(RowsAtCompileTime, ColsAtCompileTime)),
++    MaxRowsAtCompileTime = int(MatrixType::MaxRowsAtCompileTime),
++    MaxColsAtCompileTime = int(MatrixType::MaxColsAtCompileTime),
++    MaxDiagSizeAtCompileTime = int(internal::min_size_prefer_fixed(MaxRowsAtCompileTime, MaxColsAtCompileTime)),
++    MatrixOptions = int(internal::traits<MatrixType>::Options),
++    MatrixUColsAtCompileTime = int(internal::traits<Derived>::MatrixUColsAtCompileTime),
++    MatrixVColsAtCompileTime = int(internal::traits<Derived>::MatrixVColsAtCompileTime),
++    MatrixUMaxColsAtCompileTime = int(internal::traits<Derived>::MatrixUMaxColsAtCompileTime),
++    MatrixVMaxColsAtCompileTime = int(internal::traits<Derived>::MatrixVMaxColsAtCompileTime)
+   };
+ 
+   EIGEN_STATIC_ASSERT(!(ShouldComputeFullU && ShouldComputeThinU), "SVDBase: Cannot request both full and thin U")
+diff --git a/Eigen/src/SVD/UpperBidiagonalization.h b/Eigen/src/SVD/UpperBidiagonalization.h
+index 6df6318..5aa6a8a 100644
+--- a/Eigen/src/SVD/UpperBidiagonalization.h
++++ b/Eigen/src/SVD/UpperBidiagonalization.h
+@@ -25,9 +25,9 @@ class UpperBidiagonalization {
+  public:
+   typedef MatrixType_ MatrixType;
+   enum {
+-    RowsAtCompileTime = MatrixType::RowsAtCompileTime,
+-    ColsAtCompileTime = MatrixType::ColsAtCompileTime,
+-    ColsAtCompileTimeMinusOne = internal::decrement_size<ColsAtCompileTime>::ret
++    RowsAtCompileTime = int(MatrixType::RowsAtCompileTime),
++    ColsAtCompileTime = int(MatrixType::ColsAtCompileTime),
++    ColsAtCompileTimeMinusOne = int(internal::decrement_size<ColsAtCompileTime>::ret)
+   };
+   typedef typename MatrixType::Scalar Scalar;
+   typedef typename MatrixType::RealScalar RealScalar;
+diff --git a/Eigen/src/SparseCore/SparseMatrixBase.h b/Eigen/src/SparseCore/SparseMatrixBase.h
+index ccbbe98..9bcaa5d 100644
+--- a/Eigen/src/SparseCore/SparseMatrixBase.h
++++ b/Eigen/src/SparseCore/SparseMatrixBase.h
+@@ -56,54 +56,54 @@ class SparseMatrixBase : public EigenBase<Derived> {
+ 
+   enum {
+ 
+-    RowsAtCompileTime = internal::traits<Derived>::RowsAtCompileTime,
++    RowsAtCompileTime = int(internal::traits<Derived>::RowsAtCompileTime),
+     /**< The number of rows at compile-time. This is just a copy of the value provided
+      * by the \a Derived type. If a value is not known at compile-time,
+      * it is set to the \a Dynamic constant.
+      * \sa MatrixBase::rows(), MatrixBase::cols(), ColsAtCompileTime, SizeAtCompileTime */
+ 
+-    ColsAtCompileTime = internal::traits<Derived>::ColsAtCompileTime,
++    ColsAtCompileTime = int(internal::traits<Derived>::ColsAtCompileTime),
+     /**< The number of columns at compile-time. This is just a copy of the value provided
+      * by the \a Derived type. If a value is not known at compile-time,
+      * it is set to the \a Dynamic constant.
+      * \sa MatrixBase::rows(), MatrixBase::cols(), RowsAtCompileTime, SizeAtCompileTime */
+ 
+-    SizeAtCompileTime = (internal::size_of_xpr_at_compile_time<Derived>::ret),
++    SizeAtCompileTime = int((internal::size_of_xpr_at_compile_time<Derived>::ret)),
+     /**< This is equal to the number of coefficients, i.e. the number of
+      * rows times the number of columns, or to \a Dynamic if this is not
+      * known at compile-time. \sa RowsAtCompileTime, ColsAtCompileTime */
+ 
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
+ 
+-    MaxSizeAtCompileTime = internal::size_at_compile_time(MaxRowsAtCompileTime, MaxColsAtCompileTime),
++    MaxSizeAtCompileTime = int(internal::size_at_compile_time(MaxRowsAtCompileTime, MaxColsAtCompileTime)),
+ 
+-    IsVectorAtCompileTime = RowsAtCompileTime == 1 || ColsAtCompileTime == 1,
++    IsVectorAtCompileTime = int(RowsAtCompileTime == 1 || ColsAtCompileTime == 1),
+     /**< This is set to true if either the number of rows or the number of
+      * columns is known at compile-time to be equal to 1. Indeed, in that case,
+      * we are dealing with a column-vector (if there is only one column) or with
+      * a row-vector (if there is only one row). */
+ 
+-    NumDimensions = int(MaxSizeAtCompileTime) == 1 ? 0
++    NumDimensions = int(int(MaxSizeAtCompileTime) == 1 ? 0
+                     : bool(IsVectorAtCompileTime)  ? 1
+-                                                   : 2,
++                                                   : 2),
+     /**< This value is equal to Tensor::NumDimensions, i.e. 0 for scalars, 1 for vectors,
+      * and 2 for matrices.
+      */
+ 
+-    Flags = internal::traits<Derived>::Flags,
++    Flags = int(internal::traits<Derived>::Flags),
+     /**< This stores expression \ref flags flags which may or may not be inherited by new expressions
+      * constructed from this one. See the \ref flags "list of flags".
+      */
+ 
+-    IsRowMajor = Flags & RowMajorBit ? 1 : 0,
++    IsRowMajor = int(Flags & RowMajorBit ? 1 : 0),
+ 
+-    InnerSizeAtCompileTime = int(IsVectorAtCompileTime) ? int(SizeAtCompileTime)
++    InnerSizeAtCompileTime = int(int(IsVectorAtCompileTime) ? int(SizeAtCompileTime)
+                              : int(IsRowMajor)          ? int(ColsAtCompileTime)
+-                                                        : int(RowsAtCompileTime),
++                                                        : int(RowsAtCompileTime)),
+ 
+ #ifndef EIGEN_PARSED_BY_DOXYGEN
+-    HasDirectAccess_ = (int(Flags) & DirectAccessBit) ? 1 : 0  // workaround sunCC
++    HasDirectAccess_ = int((int(Flags) & DirectAccessBit) ? 1 : 0)  // workaround sunCC
+ #endif
+   };
+ 
+diff --git a/Eigen/src/SparseCore/SparseRef.h b/Eigen/src/SparseCore/SparseRef.h
+index c205e6d..9761512 100644
+--- a/Eigen/src/SparseCore/SparseRef.h
++++ b/Eigen/src/SparseCore/SparseRef.h
+@@ -34,9 +34,9 @@ struct traits<Ref<SparseMatrix<MatScalar, MatOptions, MatIndex>, Options_, Strid
+   template <typename Derived>
+   struct match {
+     enum {
+-      StorageOrderMatch = PlainObjectType::IsVectorAtCompileTime || Derived::IsVectorAtCompileTime ||
+-                          ((PlainObjectType::Flags & RowMajorBit) == (Derived::Flags & RowMajorBit)),
+-      MatchAtCompileTime = (Derived::Flags & CompressedAccessBit) && StorageOrderMatch
++      StorageOrderMatch = int(PlainObjectType::IsVectorAtCompileTime || Derived::IsVectorAtCompileTime ||
++                          ((PlainObjectType::Flags & RowMajorBit) == (Derived::Flags & RowMajorBit))),
++      MatchAtCompileTime = int((Derived::Flags & CompressedAccessBit) && StorageOrderMatch)
+     };
+     typedef std::conditional_t<MatchAtCompileTime, internal::true_type, internal::false_type> type;
+   };
+diff --git a/Eigen/src/SparseCore/SparseSelfAdjointView.h b/Eigen/src/SparseCore/SparseSelfAdjointView.h
+index 05b3de5..e626e17 100644
+--- a/Eigen/src/SparseCore/SparseSelfAdjointView.h
++++ b/Eigen/src/SparseCore/SparseSelfAdjointView.h
+@@ -52,10 +52,10 @@ template <typename MatrixType, unsigned int Mode_>
+ class SparseSelfAdjointView : public EigenBase<SparseSelfAdjointView<MatrixType, Mode_> > {
+  public:
+   enum {
+-    Mode = Mode_,
+-    TransposeMode = ((int(Mode) & int(Upper)) ? Lower : 0) | ((int(Mode) & int(Lower)) ? Upper : 0),
+-    RowsAtCompileTime = internal::traits<SparseSelfAdjointView>::RowsAtCompileTime,
+-    ColsAtCompileTime = internal::traits<SparseSelfAdjointView>::ColsAtCompileTime
++    Mode = int(Mode_),
++    TransposeMode = int(((int(Mode) & int(Upper)) ? Lower : 0) | ((int(Mode) & int(Lower)) ? Upper : 0)),
++    RowsAtCompileTime = int(internal::traits<SparseSelfAdjointView>::RowsAtCompileTime),
++    ColsAtCompileTime = int(internal::traits<SparseSelfAdjointView>::ColsAtCompileTime)
+   };
+ 
+   typedef EigenBase<SparseSelfAdjointView> Base;
+@@ -284,10 +284,10 @@ inline void sparse_selfadjoint_time_dense_product(const SparseLhsType& lhs, cons
+   typedef typename SparseLhsType::Scalar LhsScalar;
+ 
+   enum {
+-    LhsIsRowMajor = (LhsEval::Flags & RowMajorBit) == RowMajorBit,
+-    ProcessFirstHalf = ((Mode & (Upper | Lower)) == (Upper | Lower)) || ((Mode & Upper) && !LhsIsRowMajor) ||
+-                       ((Mode & Lower) && LhsIsRowMajor),
+-    ProcessSecondHalf = !ProcessFirstHalf
++    LhsIsRowMajor = int((LhsEval::Flags & RowMajorBit) == RowMajorBit),
++    ProcessFirstHalf = int(((Mode & (Upper | Lower)) == (Upper | Lower)) || ((Mode & Upper) && !LhsIsRowMajor) ||
++                       ((Mode & Lower) && LhsIsRowMajor)),
++    ProcessSecondHalf = int(!ProcessFirstHalf)
+   };
+ 
+   SparseLhsTypeNested lhs_nested(lhs);
+@@ -494,10 +494,10 @@ void permute_symm_to_symm(const MatrixType& mat,
+   typedef typename evaluator<MatrixType>::InnerIterator MatIterator;
+ 
+   enum {
+-    SrcOrder = MatrixType::IsRowMajor ? RowMajor : ColMajor,
+-    StorageOrderMatch = int(SrcOrder) == int(DstOrder),
+-    DstMode = DstOrder == RowMajor ? (DstMode_ == Upper ? Lower : Upper) : DstMode_,
+-    SrcMode = SrcOrder == RowMajor ? (SrcMode_ == Upper ? Lower : Upper) : SrcMode_
++    SrcOrder = int(MatrixType::IsRowMajor ? RowMajor : ColMajor),
++    StorageOrderMatch = int(int(SrcOrder) == int(DstOrder)),
++    DstMode = int(DstOrder == RowMajor ? (DstMode_ == Upper ? Lower : Upper) : DstMode_),
++    SrcMode = int(SrcOrder == RowMajor ? (SrcMode_ == Upper ? Lower : Upper) : SrcMode_)
+   };
+ 
+   MatEval matEval(mat);
+diff --git a/Eigen/src/SparseCore/SparseTriangularView.h b/Eigen/src/SparseCore/SparseTriangularView.h
+index a6c3eaa..ca1e633 100644
+--- a/Eigen/src/SparseCore/SparseTriangularView.h
++++ b/Eigen/src/SparseCore/SparseTriangularView.h
+@@ -30,10 +30,10 @@ template <typename MatrixType, unsigned int Mode>
+ class TriangularViewImpl<MatrixType, Mode, Sparse> : public SparseMatrixBase<TriangularView<MatrixType, Mode> > {
+   enum {
+     SkipFirst =
+-        ((Mode & Lower) && !(MatrixType::Flags & RowMajorBit)) || ((Mode & Upper) && (MatrixType::Flags & RowMajorBit)),
+-    SkipLast = !SkipFirst,
+-    SkipDiag = (Mode & ZeroDiag) ? 1 : 0,
+-    HasUnitDiag = (Mode & UnitDiag) ? 1 : 0
++        int(((Mode & Lower) && !(MatrixType::Flags & RowMajorBit)) || ((Mode & Upper) && (MatrixType::Flags & RowMajorBit))),
++    SkipLast = int(!SkipFirst),
++    SkipDiag = int((Mode & ZeroDiag) ? 1 : 0),
++    HasUnitDiag = int((Mode & UnitDiag) ? 1 : 0)
+   };
+ 
+   typedef TriangularView<MatrixType, Mode> TriangularViewType;
+@@ -80,10 +80,10 @@ struct unary_evaluator<TriangularView<ArgType, Mode>, IteratorBased> : evaluator
+ 
+   enum {
+     SkipFirst =
+-        ((Mode & Lower) && !(ArgType::Flags & RowMajorBit)) || ((Mode & Upper) && (ArgType::Flags & RowMajorBit)),
+-    SkipLast = !SkipFirst,
+-    SkipDiag = (Mode & ZeroDiag) ? 1 : 0,
+-    HasUnitDiag = (Mode & UnitDiag) ? 1 : 0
++        int(((Mode & Lower) && !(ArgType::Flags & RowMajorBit)) || ((Mode & Upper) && (ArgType::Flags & RowMajorBit))),
++    SkipLast = int(!SkipFirst),
++    SkipDiag = int((Mode & ZeroDiag) ? 1 : 0),
++    HasUnitDiag = int((Mode & UnitDiag) ? 1 : 0)
+   };
+ 
+  public:
+diff --git a/Eigen/src/SparseCore/SparseVector.h b/Eigen/src/SparseCore/SparseVector.h
+index c8d34e3..38824f2 100644
+--- a/Eigen/src/SparseCore/SparseVector.h
++++ b/Eigen/src/SparseCore/SparseVector.h
+@@ -36,14 +36,14 @@ struct traits<SparseVector<Scalar_, Options_, StorageIndex_> > {
+   typedef Sparse StorageKind;
+   typedef MatrixXpr XprKind;
+   enum {
+-    IsColVector = (Options_ & RowMajorBit) ? 0 : 1,
+-
+-    RowsAtCompileTime = IsColVector ? Dynamic : 1,
+-    ColsAtCompileTime = IsColVector ? 1 : Dynamic,
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
+-    Flags = Options_ | NestByRefBit | LvalueBit | (IsColVector ? 0 : RowMajorBit) | CompressedAccessBit,
+-    SupportedAccessPatterns = InnerRandomAccessPattern
++    IsColVector = int((Options_ & RowMajorBit) ? 0 : 1),
++
++    RowsAtCompileTime = int(IsColVector ? Dynamic : 1),
++    ColsAtCompileTime = int(IsColVector ? 1 : Dynamic),
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
++    Flags = int(Options_ | NestByRefBit | LvalueBit | (IsColVector ? 0 : RowMajorBit) | CompressedAccessBit),
++    SupportedAccessPatterns = int(InnerRandomAccessPattern)
+   };
+ };
+ 
+diff --git a/unsupported/Eigen/CXX11/src/Tensor/TensorBlock.h b/unsupported/Eigen/CXX11/src/Tensor/TensorBlock.h
+index 0b068a7..5e4b447 100644
+--- a/unsupported/Eigen/CXX11/src/Tensor/TensorBlock.h
++++ b/unsupported/Eigen/CXX11/src/Tensor/TensorBlock.h
+@@ -903,10 +903,10 @@ class StridedLinearBufferCopy {
+   typedef typename packet_traits<Scalar>::type Packet;
+   typedef typename unpacket_traits<Packet>::half HalfPacket;
+   enum {
+-    Vectorizable = packet_traits<Scalar>::Vectorizable,
+-    PacketSize = packet_traits<Scalar>::size,
+-    HalfPacketSize = unpacket_traits<HalfPacket>::size,
+-    HasHalfPacket = static_cast<int>(HalfPacketSize) < static_cast<int>(PacketSize)
++    Vectorizable = int(packet_traits<Scalar>::Vectorizable),
++    PacketSize = int(packet_traits<Scalar>::size),
++    HalfPacketSize = int(unpacket_traits<HalfPacket>::size),
++    HasHalfPacket = int(static_cast<int>(HalfPacketSize) < static_cast<int>(PacketSize))
+   };
+ 
+  public:
+diff --git a/unsupported/Eigen/CXX11/src/Tensor/TensorChipping.h b/unsupported/Eigen/CXX11/src/Tensor/TensorChipping.h
+index 977f96f..c0dfd4d 100644
+--- a/unsupported/Eigen/CXX11/src/Tensor/TensorChipping.h
++++ b/unsupported/Eigen/CXX11/src/Tensor/TensorChipping.h
+@@ -110,19 +110,19 @@ struct TensorEvaluator<const TensorChippingOp<DimId, ArgType>, Device> {
+   enum {
+     // Alignment can't be guaranteed at compile time since it depends on the
+     // slice offsets.
+-    IsAligned = false,
+-    PacketAccess = TensorEvaluator<ArgType, Device>::PacketAccess,
+-    BlockAccess = TensorEvaluator<ArgType, Device>::BlockAccess,
++    IsAligned = int(false),
++    PacketAccess = int(TensorEvaluator<ArgType, Device>::PacketAccess),
++    BlockAccess = int(TensorEvaluator<ArgType, Device>::BlockAccess),
+     // Chipping of outer-most dimension is a trivial operation, because we can
+     // read and write directly from the underlying tensor using single offset.
+-    IsOuterChipping = (Layout == ColMajor && DimId == NumInputDims - 1) || (Layout == RowMajor && DimId == 0),
++    IsOuterChipping = int((Layout == ColMajor && DimId == NumInputDims - 1) || (Layout == RowMajor && DimId == 0)),
+     // Chipping inner-most dimension.
+-    IsInnerChipping = (Layout == ColMajor && DimId == 0) || (Layout == RowMajor && DimId == NumInputDims - 1),
++    IsInnerChipping = int((Layout == ColMajor && DimId == 0) || (Layout == RowMajor && DimId == NumInputDims - 1)),
+     // Prefer block access if the underlying expression prefers it, otherwise
+     // only if chipping is not trivial.
+-    PreferBlockAccess = TensorEvaluator<ArgType, Device>::PreferBlockAccess || !IsOuterChipping,
+-    CoordAccess = false,  // to be implemented
+-    RawAccess = false
++    PreferBlockAccess = int(TensorEvaluator<ArgType, Device>::PreferBlockAccess || !IsOuterChipping),
++    CoordAccess = int(false),  // to be implemented
++    RawAccess = int(false)
+   };
+ 
+   typedef std::remove_const_t<Scalar> ScalarNoConst;
+diff --git a/unsupported/Eigen/CXX11/src/Tensor/TensorTraits.h b/unsupported/Eigen/CXX11/src/Tensor/TensorTraits.h
+index f5954d6..f051fe5 100644
+--- a/unsupported/Eigen/CXX11/src/Tensor/TensorTraits.h
++++ b/unsupported/Eigen/CXX11/src/Tensor/TensorTraits.h
+@@ -34,7 +34,7 @@ class compute_tensor_flags {
+                                                       0
+ #endif
+                                                       )),
+-    packet_access_bit = packet_traits<Scalar>::Vectorizable && is_aligned ? PacketAccessBit : 0
++    packet_access_bit = int(packet_traits<Scalar>::Vectorizable && is_aligned ? PacketAccessBit : 0)
+   };
+ 
+  public:
+diff --git a/unsupported/Eigen/src/AutoDiff/CoherentPadOp.h b/unsupported/Eigen/src/AutoDiff/CoherentPadOp.h
+index 7d3a3fb..264e57d 100644
+--- a/unsupported/Eigen/src/AutoDiff/CoherentPadOp.h
++++ b/unsupported/Eigen/src/AutoDiff/CoherentPadOp.h
+@@ -26,13 +26,13 @@ struct traits<CoherentPadOp<XprType, SizeAtCompileTime_>> : public traits<XprTyp
+   typedef typename internal::ref_selector<XprType>::type XprNested;
+   typedef typename std::remove_reference_t<XprNested> XprNested_;
+   enum : int {
+-    IsRowMajor = traits<PlainXprType>::Flags & RowMajorBit,
+-    SizeAtCompileTime = SizeAtCompileTime_,
+-    RowsAtCompileTime = IsRowMajor ? 1 : SizeAtCompileTime,
+-    ColsAtCompileTime = IsRowMajor ? SizeAtCompileTime : 1,
+-    MaxRowsAtCompileTime = RowsAtCompileTime,
+-    MaxColsAtCompileTime = ColsAtCompileTime,
+-    Flags = traits<XprType>::Flags & ~NestByRefBit,
++    IsRowMajor = int(traits<PlainXprType>::Flags & RowMajorBit),
++    SizeAtCompileTime = int(SizeAtCompileTime_),
++    RowsAtCompileTime = int(IsRowMajor ? 1 : SizeAtCompileTime),
++    ColsAtCompileTime = int(IsRowMajor ? SizeAtCompileTime : 1),
++    MaxRowsAtCompileTime = int(RowsAtCompileTime),
++    MaxColsAtCompileTime = int(ColsAtCompileTime),
++    Flags = int(traits<XprType>::Flags & ~NestByRefBit),
+   };
+ };
+ 
+@@ -81,10 +81,10 @@ struct unary_evaluator<CoherentPadOp<ArgType, SizeAtCompileTime>>
+   typedef internal::remove_all_t<ArgTypeNested> ArgTypeNestedCleaned;
+ 
+   enum {
+-    CoeffReadCost = evaluator<ArgTypeNestedCleaned>::CoeffReadCost,
+-    LinearAccessMask = XprType::IsVectorAtCompileTime ? LinearAccessBit : 0,
+-    Flags = evaluator<ArgTypeNestedCleaned>::Flags & (HereditaryBits | LinearAccessMask | RowMajorBit),
+-    Alignment = evaluator<ArgTypeNestedCleaned>::Alignment
++    CoeffReadCost = int(evaluator<ArgTypeNestedCleaned>::CoeffReadCost),
++    LinearAccessMask = int(XprType::IsVectorAtCompileTime ? LinearAccessBit : 0),
++    Flags = int(evaluator<ArgTypeNestedCleaned>::Flags & (HereditaryBits | LinearAccessMask | RowMajorBit)),
++    Alignment = int(evaluator<ArgTypeNestedCleaned>::Alignment)
+   };
+ 
+   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE explicit unary_evaluator(const XprType& pad)
+diff --git a/unsupported/Eigen/src/EulerAngles/EulerSystem.h b/unsupported/Eigen/src/EulerAngles/EulerSystem.h
+index bf8a334..b06e312 100644
+--- a/unsupported/Eigen/src/EulerAngles/EulerSystem.h
++++ b/unsupported/Eigen/src/EulerAngles/EulerSystem.h
+@@ -133,21 +133,21 @@ class EulerSystem {
+   static constexpr int GammaAxis = _GammaAxis;
+ 
+   enum {
+-    AlphaAxisAbs = internal::Abs<AlphaAxis>::value, /*!< the first rotation axis unsigned */
+-    BetaAxisAbs = internal::Abs<BetaAxis>::value,   /*!< the second rotation axis unsigned */
+-    GammaAxisAbs = internal::Abs<GammaAxis>::value, /*!< the third rotation axis unsigned */
++    AlphaAxisAbs = int(internal::Abs<AlphaAxis>::value), /*!< the first rotation axis unsigned */
++    BetaAxisAbs = int(internal::Abs<BetaAxis>::value),   /*!< the second rotation axis unsigned */
++    GammaAxisAbs = int(internal::Abs<GammaAxis>::value), /*!< the third rotation axis unsigned */
+ 
+-    IsAlphaOpposite = (AlphaAxis < 0) ? 1 : 0, /*!< whether alpha axis is negative */
+-    IsBetaOpposite = (BetaAxis < 0) ? 1 : 0,   /*!< whether beta axis is negative */
+-    IsGammaOpposite = (GammaAxis < 0) ? 1 : 0, /*!< whether gamma axis is negative */
++    IsAlphaOpposite = int((AlphaAxis < 0) ? 1 : 0), /*!< whether alpha axis is negative */
++    IsBetaOpposite = int((BetaAxis < 0) ? 1 : 0),   /*!< whether beta axis is negative */
++    IsGammaOpposite = int((GammaAxis < 0) ? 1 : 0), /*!< whether gamma axis is negative */
+ 
+     // Parity is even if alpha axis X is followed by beta axis Y, or Y is followed
+     // by Z, or Z is followed by X; otherwise it is odd.
+-    IsOdd = ((AlphaAxisAbs) % 3 == (BetaAxisAbs - 1) % 3) ? 0 : 1, /*!< whether the Euler system is odd */
+-    IsEven = IsOdd ? 0 : 1,                                        /*!< whether the Euler system is even */
++    IsOdd = int(((AlphaAxisAbs) % 3 == (BetaAxisAbs - 1) % 3) ? 0 : 1), /*!< whether the Euler system is odd */
++    IsEven = int(IsOdd ? 0 : 1),                                        /*!< whether the Euler system is even */
+ 
+     IsTaitBryan =
+-        ((unsigned)AlphaAxisAbs != (unsigned)GammaAxisAbs) ? 1 : 0 /*!< whether the Euler system is Tait-Bryan */
++        int(((unsigned)AlphaAxisAbs != (unsigned)GammaAxisAbs) ? 1 : 0) /*!< whether the Euler system is Tait-Bryan */
+   };
+ 
+  private:
+diff --git a/unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h b/unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+index 1d29f2f..a503e13 100644
+--- a/unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
++++ b/unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+@@ -209,19 +209,19 @@ struct traits<KroneckerProductSparse<Lhs_, Rhs_> > {
+   typedef typename promote_index_type<typename Lhs::StorageIndex, typename Rhs::StorageIndex>::type StorageIndex;
+ 
+   enum {
+-    LhsFlags = Lhs::Flags,
+-    RhsFlags = Rhs::Flags,
++    LhsFlags = int(Lhs::Flags),
++    RhsFlags = int(Rhs::Flags),
+ 
+-    RowsAtCompileTime = size_at_compile_time(traits<Lhs>::RowsAtCompileTime, traits<Rhs>::RowsAtCompileTime),
+-    ColsAtCompileTime = size_at_compile_time(traits<Lhs>::ColsAtCompileTime, traits<Rhs>::ColsAtCompileTime),
+-    MaxRowsAtCompileTime = size_at_compile_time(traits<Lhs>::MaxRowsAtCompileTime, traits<Rhs>::MaxRowsAtCompileTime),
+-    MaxColsAtCompileTime = size_at_compile_time(traits<Lhs>::MaxColsAtCompileTime, traits<Rhs>::MaxColsAtCompileTime),
++    RowsAtCompileTime = int(size_at_compile_time(traits<Lhs>::RowsAtCompileTime, traits<Rhs>::RowsAtCompileTime)),
++    ColsAtCompileTime = int(size_at_compile_time(traits<Lhs>::ColsAtCompileTime, traits<Rhs>::ColsAtCompileTime)),
++    MaxRowsAtCompileTime = int(size_at_compile_time(traits<Lhs>::MaxRowsAtCompileTime, traits<Rhs>::MaxRowsAtCompileTime)),
++    MaxColsAtCompileTime = int(size_at_compile_time(traits<Lhs>::MaxColsAtCompileTime, traits<Rhs>::MaxColsAtCompileTime)),
+ 
+-    EvalToRowMajor = (int(LhsFlags) & int(RhsFlags) & RowMajorBit),
+-    RemovedBits = ~(EvalToRowMajor ? 0 : RowMajorBit),
++    EvalToRowMajor = int((int(LhsFlags) & int(RhsFlags) & RowMajorBit)),
++    RemovedBits = int(~(EvalToRowMajor ? 0 : RowMajorBit)),
+ 
+-    Flags = ((int(LhsFlags) | int(RhsFlags)) & HereditaryBits & RemovedBits) | EvalBeforeNestingBit,
+-    CoeffReadCost = HugeCost
++    Flags = int(((int(LhsFlags) | int(RhsFlags)) & HereditaryBits & RemovedBits) | EvalBeforeNestingBit),
++    CoeffReadCost = int(HugeCost)
+   };
+ 
+   typedef SparseMatrix<Scalar, 0, StorageIndex> ReturnType;
+diff --git a/unsupported/Eigen/src/Polynomials/Companion.h b/unsupported/Eigen/src/Polynomials/Companion.h
+index f080996..74ca53c 100644
+--- a/unsupported/Eigen/src/Polynomials/Companion.h
++++ b/unsupported/Eigen/src/Polynomials/Companion.h
+@@ -35,7 +35,7 @@ class companion {
+  public:
+   EIGEN_MAKE_ALIGNED_OPERATOR_NEW_IF_VECTORIZABLE_FIXED_SIZE(Scalar_, Deg_ == Dynamic ? Dynamic : Deg_)
+ 
+-  enum { Deg = Deg_, Deg_1 = decrement_if_fixed_size<Deg>::ret };
++  enum { Deg = int(Deg_), Deg_1 = int(decrement_if_fixed_size<Deg>::ret) };
+ 
+   typedef Scalar_ Scalar;
+   typedef typename NumTraits<Scalar>::Real RealScalar;
+diff --git a/unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h b/unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h
+index 6e8be84..9c4c882 100644
+--- a/unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h
++++ b/unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h
+@@ -259,15 +259,15 @@ class BlockSparseMatrix
+           Nested;
+ 
+   enum {
+-    Options = Options_,
+-    Flags = Options,
+-    BlockSize = _BlockAtCompileTime,
+-    RowsAtCompileTime = Dynamic,
+-    ColsAtCompileTime = Dynamic,
+-    MaxRowsAtCompileTime = Dynamic,
+-    MaxColsAtCompileTime = Dynamic,
++    Options = int(Options_),
++    Flags = int(Options),
++    BlockSize = int(_BlockAtCompileTime),
++    RowsAtCompileTime = int(Dynamic),
++    ColsAtCompileTime = int(Dynamic),
++    MaxRowsAtCompileTime = int(Dynamic),
++    MaxColsAtCompileTime = int(Dynamic),
+     IsVectorAtCompileTime = 0,
+-    IsColMajor = Flags & RowMajorBit ? 0 : 1
++    IsColMajor = int(Flags & RowMajorBit ? 0 : 1)
+   };
+   typedef Matrix<Scalar, _BlockAtCompileTime, _BlockAtCompileTime, IsColMajor ? ColMajor : RowMajor> BlockScalar;
+   typedef Matrix<RealScalar, _BlockAtCompileTime, _BlockAtCompileTime, IsColMajor ? ColMajor : RowMajor>
+diff --git a/unsupported/Eigen/src/SparseExtra/RandomSetter.h b/unsupported/Eigen/src/SparseExtra/RandomSetter.h
+index 2889d82..770f687 100644
+--- a/unsupported/Eigen/src/SparseExtra/RandomSetter.h
++++ b/unsupported/Eigen/src/SparseExtra/RandomSetter.h
+@@ -165,9 +165,9 @@ class RandomSetter {
+   typedef typename MapTraits<ScalarWrapper>::Type HashMapType;
+   static constexpr int OuterPacketMask = (1 << OuterPacketBits) - 1;
+   enum {
+-    SwapStorage = 1 - MapTraits<ScalarWrapper>::IsSorted,
+-    TargetRowMajor = (SparseMatrixType::Flags & RowMajorBit) ? 1 : 0,
+-    SetterRowMajor = SwapStorage ? 1 - TargetRowMajor : TargetRowMajor
++    SwapStorage = int(1 - MapTraits<ScalarWrapper>::IsSorted),
++    TargetRowMajor = int((SparseMatrixType::Flags & RowMajorBit) ? 1 : 0),
++    SetterRowMajor = int(SwapStorage ? 1 - TargetRowMajor : TargetRowMajor)
+   };
+ 
+  public:
+diff --git a/unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsFunctors.h b/unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsFunctors.h
+index 483c9ae..d02c725 100644
+--- a/unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsFunctors.h
++++ b/unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsFunctors.h
+@@ -254,7 +254,7 @@ struct scalar_erf_op {
+ template <typename Scalar>
+ struct functor_traits<scalar_erf_op<Scalar> > {
+   enum {
+-    PacketAccess = packet_traits<Scalar>::HasErf,
++    PacketAccess = int(packet_traits<Scalar>::HasErf),
+     Cost = (PacketAccess
+ #ifdef EIGEN_VECTORIZE_FMA
+                 // TODO(rmlarsen): Move the FMA cost model to a central location.

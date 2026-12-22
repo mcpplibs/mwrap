@@ -4,3 +4,5 @@ upstreams/*/upstream.toml text whitespace
 # Patch files reach mcpp's exact patch applier from the checkout: keep their LF line endings on
 # Windows too, where a CRLF checkout would make every hunk fail against LF upstream sources.
 modules/*/patches/*.patch text eol=lf
+# Eigen's PacketMathFP16.h is CRLF in the upstream archive: this patch keeps its bytes.
+modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch -text -whitespace

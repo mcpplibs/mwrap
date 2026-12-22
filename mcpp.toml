@@ -191,6 +191,7 @@ expat  = { sources = ["modules/expat/src/*.cppm"] }
 usearch = { sources = ["modules/usearch/src/*.cppm"] }
 flatbuffers = { sources = ["modules/flatbuffers/src/*.cppm"] }
 pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
+eigen       = { sources = ["modules/eigen/src/*.cppm"] }
 hidapi      = { sources = ["modules/hidapi/src/*.cppm"] }
 leveldb     = { sources = ["modules/leveldb/src/*.cppm"] }
 libusb      = { sources = ["modules/libusb/src/*.cppm"] }
@@ -502,6 +503,9 @@ compat.flatbuffers = { version = "26.12.11", patches = ["modules/flatbuffers/pat
 
 [feature-deps.pcre2]
 compat.pcre2 = "10.44"
+
+[feature-deps.eigen]
+compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch", "modules/eigen/patches/0002-external-linkage-for-namespace-scope-functions.patch", "modules/eigen/patches/0003-enum-initializers-for-modules.patch", "modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch", "modules/eigen/patches/0005-intrinsics-with-cxx-linkage.patch"], patch_root = "eigen-5.0.1" }
 
 [feature-deps.hidapi]
 compat.hidapi = "0.16.0"

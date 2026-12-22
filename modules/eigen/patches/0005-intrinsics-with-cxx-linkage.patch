@@ -1,0 +1,26 @@
+diff --git a/Eigen/src/Core/util/ConfigureVectorization.h b/Eigen/src/Core/util/ConfigureVectorization.h
+index fdc6e55..1d0a2a2 100644
+--- a/Eigen/src/Core/util/ConfigureVectorization.h
++++ b/Eigen/src/Core/util/ConfigureVectorization.h
+@@ -341,7 +341,11 @@
+ // with conflicting linkage.  The linkage for intrinsics doesn't matter, but at that stage the compiler doesn't know;
+ // so, to avoid compile errors when windows.h is included after Eigen/Core, ensure intrinsics are extern "C" here too.
+ // notice that since these are C headers, the extern "C" is theoretically needed anyways.
++// The workaround is for Windows. Elsewhere it gives these declarations another language linkage
++// than a module unit that includes the headers plainly, and GCC cannot merge the two.
++#ifdef _WIN32
+ extern "C" {
++#endif
+ // In theory we should only include immintrin.h and not the other *mmintrin.h header files directly.
+ // Doing so triggers some issues with ICC. However old gcc versions seems to not have this file, thus:
+ #if EIGEN_COMP_ICC >= 1110 || EIGEN_COMP_EMSCRIPTEN
+@@ -366,7 +370,9 @@ extern "C" {
+ #include <immintrin.h>
+ #endif
+ #endif
++#ifdef _WIN32
+ }  // end extern "C"
++#endif
+ 
+ #elif defined(__VSX__) && !defined(__APPLE__)
+ 
