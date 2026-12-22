@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "qoi"
+title                 = "QOI"
+summary               = "Quite OK Image Format: fast, lossless RGB/RGBA image encoder and decoder"
+summary_zh            = "QOI 无损图像编解码单头文件 C 库（快速、简洁的 RGB/RGBA 格式）"
+homepage              = "https://github.com/phoboslab/qoi"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.0.0-ffb2d2c"
+associate-maintainers = ["simewei"]

@@ -1,0 +1,3 @@
+[template]
+name        = "qoi"
+description = "Encode a 1x1 RGBA pixel through mcpplibs.mwrap.qoi"
