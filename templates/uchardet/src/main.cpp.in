@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.uchardet;
+
+int main() {
+    uchardet_t ud = uchardet_new();
+    const char text[] = "你好，世界！こんにちは世界";
+    uchardet_handle_data(ud, text, sizeof(text) - 1);
+    uchardet_data_end(ud);
+    std::println("detected charset: {}", uchardet_get_charset(ud));
+    uchardet_delete(ud);
+    return 0;
+}

@@ -1,0 +1,17 @@
+# Where modules/uchardet comes from. tools/check_repo.py checks the documents below.
+name     = "uchardet"
+version  = "0.0.8"
+license  = "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later"
+source   = "https://gitlab.freedesktop.org/uchardet/uchardet/-/archive/v0.0.8/uchardet-v0.0.8.tar.gz"
+sha256   = "5aa402a1b5b1dbb8d81096f141ff1224e079f4d3a1db0f79ecca782756d3a416"
+provider = "compat.uchardet@0.0.8"
+
+[[document]]
+path   = "uchardet/COPYING"
+source = "TODO: the URL of uchardet/COPYING at the release tag"
+sha256 = "107a29ccdd2d778aa2df5462f85dddfa099059abd22e064e07ec2cc9bafc37cd"
+
+[[document]]
+path   = "uchardet/README.md"
+source = "TODO: the URL of uchardet/README.md at the release tag"
+sha256 = "e8f4d10d4ac2006e9e63f08acf5498d9aa42a3a538ef654055469379872d8edc"
