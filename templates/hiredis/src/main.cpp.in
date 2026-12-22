@@ -1,0 +1,41 @@
+import std;
+import mcpplibs.mwrap.hiredis;
+
+using namespace mcpplibs::mwrap::hiredis;
+using namespace mcpplibs::mwrap::hiredis::macros;
+
+int main() {
+    std::println("hiredis {}.{}.{}", HIREDIS_MAJOR, HIREDIS_MINOR, HIREDIS_PATCH);
+
+    char *cmd = nullptr;
+    int len = redisFormatCommand(&cmd, "SET %s %s", "greeting", "hello");
+    if (len < 0 || cmd == nullptr) {
+        return 1;
+    }
+    std::println("formatted {} bytes", len);
+    redisFreeCommand(cmd);
+
+    redisReader *reader = redisReaderCreate();
+    if (reader == nullptr) {
+        return 1;
+    }
+    constexpr std::string_view wire = "+OK\r\n";
+    if (redisReaderFeed(reader, wire.data(), wire.size()) != REDIS_OK) {
+        redisReaderFree(reader);
+        return 1;
+    }
+    void *reply = nullptr;
+    if (redisReaderGetReply(reader, &reply) != REDIS_OK || reply == nullptr) {
+        redisReaderFree(reader);
+        return 1;
+    }
+    auto *r = static_cast<redisReply *>(reply);
+    std::println("reply: {}", std::string_view{r->str, r->len});
+    freeReplyObject(reply);
+    redisReaderFree(reader);
+
+    sds key = sdsnew("greeting");
+    std::println("sds len: {}", sdslen(key));
+    sdsfree(key);
+    return 0;
+}

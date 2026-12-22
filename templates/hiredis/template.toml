@@ -1,0 +1,3 @@
+[template]
+description  = "Redis protocol client with import mcpplibs.mwrap.hiredis: format a command, parse a RESP reply and use SDS strings"
+post_message = "Run `mcpp run` to format a command and parse a sample RESP2 reply offline."

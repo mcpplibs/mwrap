@@ -151,6 +151,7 @@ noise_c     = { sources = ["modules/noise_c/src/*.cppm"] }
 yyjson      = { sources = ["modules/yyjson/src/*.cppm", "modules/yyjson/src/*.cpp"] }
 spirv_reflect = { sources = ["modules/spirv_reflect/src/*.cppm"] }
 rapidcsv    = { sources = ["modules/rapidcsv/src/*.cppm"] }
+hiredis     = { sources = ["modules/hiredis/src/*.cppm", "modules/hiredis/src/*.cpp"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -371,6 +372,9 @@ compat.spirv-reflect = "1.4.357.0"
 
 [feature-deps.rapidcsv]
 compat.rapidcsv = "9.07"
+
+[feature-deps.hiredis]
+compat.hiredis = "1.5.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

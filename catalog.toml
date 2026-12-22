@@ -984,3 +984,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "9.07"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "hiredis"
+title                 = "hiredis"
+summary               = "Minimalistic C client for Redis with RESP2/RESP3 reply parser and async core"
+summary_zh            = "极简的 Redis C 客户端，含 RESP2/RESP3 协议解析器与异步核心"
+homepage              = "https://github.com/redis/hiredis"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.5.1"
+associate-maintainers = ["simewei"]
