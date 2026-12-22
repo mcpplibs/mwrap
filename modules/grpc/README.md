@@ -11,6 +11,6 @@ only forwards the dependency.
   in the repository; a program that wants one of those depends on `mcpplibs.mwrap.grpc` itself.
 - Linux and macOS only: the package has no Windows entry in the index, so the feature does not resolve on Windows.
 - The sub-feature `grpc-codegen` is the package's `codegen` (protoc, the gRPC plugin and the `grpcgen` build rule: `import grpcgen;` in a `build.mcpp`; the feature's dependency is re-exported for it).
-- The package resolves its own c-ares, an older one than the `c_ares` feature's, so a program cannot turn `grpc` and `c_ares` on together until the package moves to the same one.
+- The package takes c-ares as a range (`^1.34.5`), so `grpc` and `c_ares` can be on together and the program links one c-ares.
 
 This directory holds only this file.

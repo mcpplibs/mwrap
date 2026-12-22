@@ -15,7 +15,7 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.23.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 `import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm` 重导出
@@ -28,7 +28,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
-`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.22.1:zlib`。
+`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.23.1:zlib`。
 
 ## 两类库
 
@@ -69,7 +69,7 @@ feature 带来的是包的默认 feature；要打开包自己的某个 feature�
 - `tools/test_module.py <lib>` 解析一个打开该 feature 和所有子 feature 的程序。子 feature 转发到包里没有的 feature 时，mcpp 只给 warning、退出码 0，
   所以工具把这条 warning 当失败。
 - 包的新发布增加、改名或删掉 feature，就在一个 PR 里同时移动钉住的版本和子 feature。
-- 需要同一个依赖不同发布的两个库不能同时打开（grpc 的 c-ares 与 `c_ares` feature 的）：等包升到集合的发布；在那之前 README 写明。
+- 包与集合共用的依赖要写版本范围，不钉死某个发布（grpc：c-ares、OpenSSL、zlib）。同一依赖的两个精确发布解析不到一起，两个库就不能同时打开。
 
 ## 库怎样加入
 
@@ -158,7 +158,7 @@ template 在哪里。独立仓库库自己的 sheet 在它的仓库里。sheet�
 
 ```toml
 [dependencies]
-"mcpplibs.mwrap"       = { version = "2026.12.22.1", features = ["openssl"] }
+"mcpplibs.mwrap"       = { version = "2026.12.23.1", features = ["openssl"] }
 mcpplibs.mwrap.openssl = { version = "4.1.1", override = true }
 ```
 
