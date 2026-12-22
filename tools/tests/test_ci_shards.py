@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ci_shards import ARM_LEGS, LEGS, MINUTES, OPENKAL_LEGS, plan  # noqa: E402
+from ci_shards import ARM_LEGS, CORE_LEGS, LEGS, MINUTES, OPENKAL_LEGS, on_runners, plan  # noqa: E402
 from mwrap_repo import NOT_ON, module_names, not_on, platforms  # noqa: E402
 from umbrella_features import left_out  # noqa: E402
 
@@ -38,6 +38,13 @@ class Plan(unittest.TestCase):
         self.assertEqual(len(jobs), len(LEGS))
         self.assertEqual({job["label"] for job in jobs}, {"cjson, lz4"})
         self.assertEqual({job["modules"] for job in plan(["cjson"])}, {"cjson"})
+
+    def test_macos_only_when_asked(self):
+        for legs in (LEGS, CORE_LEGS):
+            without = on_runners(legs, macos=False)
+            self.assertEqual(on_runners(legs, macos=True), legs)
+            self.assertEqual(len(without), len(legs) - 1)
+            self.assertFalse(any(leg[0].startswith("macos") for leg in without))
 
     def test_no_library_no_job(self):
         self.assertEqual(plan([]), [])

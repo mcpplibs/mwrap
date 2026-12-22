@@ -151,7 +151,7 @@ flowchart LR
   D["drafts<br/>‹lib›.cppm · macros.cppm"]:::mod
   AI["AI agent<br/>review · fill gaps · tests · template"]:::ai
   K["export audit: surface.py check<br/>every public name is exported, mapped,<br/>kept or skipped with a reason"]:::tool
-  CI["CI on four legs<br/>GCC · Clang · macOS · Windows<br/>what the change touches"]:::ci
+  CI["CI<br/>GCC · Clang · Windows · macOS weekly<br/>what the change touches"]:::ci
   P["a person reads it<br/>ai → ai-and-human, code owner, merge"]:::human
   A --> S --> D --> AI --> K --> CI --> P
   K -.->|"a name is missing"| AI

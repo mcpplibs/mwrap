@@ -37,7 +37,7 @@ import tomllib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ci_shards import ARM_LEGS, plan  # noqa: E402
+from ci_shards import ARM_LEGS, CORE_LEGS, LEGS, on_runners, plan  # noqa: E402
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change to the package itself can change the result of every library's tests.
@@ -224,13 +224,16 @@ def main() -> int:
     selection["audit"] = audit(selection, changed_paths, with_audit)
     print(json.dumps(selection))
     output = os.environ.get("GITHUB_OUTPUT")
+    macos = os.environ.get("CI_MACOS") == "true"
     if output:
         with open(output, "a", encoding="utf-8") as stream:
             stream.write(f"core={'true' if selection['core'] else 'false'}\n")
             stream.write(f"spec={'true' if selection['spec'] else 'false'}\n")
             stream.write(f"modules={json.dumps(selection['modules'])}\n")
             stream.write(f"audit={json.dumps(selection['audit'])}\n")
-            stream.write(f"shards={json.dumps(plan(selection['modules']))}\n")
+            legs = [{"os": runner, "toolchain": toolchain} for runner, toolchain in on_runners(CORE_LEGS, macos)]
+            stream.write(f"legs={json.dumps(legs)}\n")
+            stream.write(f"shards={json.dumps(plan(selection['modules'], on_runners(LEGS, macos)))}\n")
             stream.write(f"arm_shards={json.dumps(plan(selection['modules'], ARM_LEGS))}\n")
     return 0
 

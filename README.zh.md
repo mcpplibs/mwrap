@@ -18,7 +18,7 @@
 每个库是同一个包的一个 feature。开启后，`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`：封装把库自己的头文件放进 C++23 模块，
 上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
 大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库、在那里维护，这里的 feature 只转发依赖。
-Windows ARM64 上 mcpp 使用 cl.exe 构建，[部分库暂时还构建不了](docs/contributing.md#windows-on-arm64-and-clexe)。
+Windows ARM64 上 mcpp 使用 cl.exe 构建，[部分库暂时还构建不了](docs/zh/contributing.md#windows-arm64-与-clexe)。
 
 ## 快速开始
 
@@ -139,7 +139,7 @@ flowchart LR
   D["草稿<br/>‹lib›.cppm · macros.cppm"]:::mod
   AI["AI agent<br/>审草稿 · 补缺口 · 测试 · 模板"]:::ai
   K["导出审计：surface.py check<br/>每个公开名字：已导出、已映射、<br/>已保留，或写明原因跳过"]:::tool
-  CI["四个 leg 的 CI<br/>GCC · Clang · macOS · Windows<br/>只测改动涉及的库"]:::ci
+  CI["CI<br/>GCC · Clang · Windows · macOS 每周<br/>只测改动涉及的库"]:::ci
   P["人读完<br/>ai → ai-and-human，code owner，合入"]:::human
   A --> S --> D --> AI --> K --> CI --> P
   K -.->|"缺名字"| AI

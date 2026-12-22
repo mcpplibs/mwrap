@@ -21,6 +21,9 @@ from mwrap_repo import not_on, platforms  # noqa: E402
 # (runner, toolchain, most shards). The slower legs have more.
 LEGS = (("ubuntu-24.04", "gcc@16.2.0", 4), ("ubuntu-24.04", "llvm@23.1.3", 2), ("macos-15", "llvm@23.1.3", 2),
         ("windows-2025", "llvm@23.1.3", 4))
+# The platforms of the core and umbrella jobs (.github/workflows/ci.yml).
+CORE_LEGS = (("ubuntu-24.04", "gcc@16.2.0"), ("ubuntu-24.04", "llvm@23.1.3"), ("macos-15", "llvm@23.1.3"),
+             ("windows-2025", "llvm@23.1.3"), ("windows-11-arm", "msvc@system"))
 # Windows on ARM64, with cl.exe (msvc@system): tested library by library in a manual run only (.github/workflows/ci.yml).
 ARM_LEGS = (("windows-11-arm", "msvc@system", 4),)
 # openkal runs on one kind of runner (.github/workflows/openkal.yml).
@@ -34,6 +37,12 @@ MINUTES = {
     "basis_universal": 3, "harfbuzz": 3, "libarchive": 3, "libwebp": 3, "manifold": 3,
 }
 DEFAULT = 1.5
+
+
+def on_runners(legs, macos: bool):
+    """`legs` as a run uses them. GitHub often picks up no macOS runner for a job, which fails the required check, so
+    macOS is left to the weekly run and to a manual run that asks for it."""
+    return tuple(leg for leg in legs if macos or not leg[0].startswith("macos"))
 
 
 def minutes(name: str, runner: str) -> float:

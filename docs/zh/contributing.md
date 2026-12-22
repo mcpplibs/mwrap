@@ -47,7 +47,7 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
 - 描述按[模板](../../.github/pull_request_template.md)的版式写：每个主题一节，每条事实一个要点，跑过什么用复选框，长输出放进 `<details>`；库以外的改动、没按规则做的地方各用一张表（都是可选的，没有就不写这一节）。大段文字不是描述。
 - 作者读完全部内容、看过 CI，把 PR 从 draft 点成 "Ready for review"，或评论 `/reviewed`，就是确认。机器人记下提交和 CI 状态，`ai` 变成 `ai-and-human`；
   然后由 code owner 审（见[审阅与 CI](branch-protection.md)）。
-- 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 macOS 和 Windows 上再跑一遍。
+- 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 Linux 和 Windows 上再跑一遍，macOS 每周跑。
 
 ## 内置库
 
@@ -85,7 +85,7 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
    以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
-   和这个库在 Linux（GCC、Clang）、macOS、Windows 上的测试。
+   和这个库在 Linux（GCC、Clang）、Windows 上的测试；macOS 在每周的运行里测。
 
 ### compat 描述符
 
@@ -157,6 +157,22 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 - 头文件测试（原始头文件和 import 在同一个翻译单元里）把所有 `#include` 放在第一个 `import` 之前；描述符的头文件测试
   `modules/<lib>/tests/compat/` 是同一类文件，只是 `#include <上游.h>`。
 - 还不是 mtest 写法的：旧的、在 `main` 里自己数失败再返回的测试。动到它们时改写；新测试不再这样写。
+
+## Windows ARM64 与 cl.exe
+
+mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上它是用户可选的工具链之一。用它构建不了、或上游没有 ARM64
+构建的库，在 `NOT_ON`（`tools/mwrap_repo.py`，键 `windows-arm64`）里写明原因：这就是在那里不可用的 feature 清单，CI 的伞模块
+作业会关掉它们（`tools/umbrella_features.py`）。原因消失后删掉条目。
+
+描述符或清单里要为 cl.exe 多写的内容（别的编译器不需要）：
+
+| 需要 | 写法 |
+|---|---|
+| 系统库 | `runtime = { libraries = { "ws2_32" } }`：link.exe 忽略 `ldflags` 里的 `-l` 和 `-L` |
+| 只有 cl.exe 接受、或不能给它的参数 | `target_cfg = { ['cfg(compiler = "msvc")'] = { cflags = { "/std:c17" } } }` 和 `cfg(not(compiler = "msvc"))`；`mcpp.toml` 里用 `[target.'cfg(not(compiler = "msvc"))'.build]`。`-Wno-*` 对 cl.exe 是错误（D8021） |
+| 强制先包含的头文件 | `/FI<header>`；`-include` 会被忽略 |
+| C 标准 | `c_standard` 不会传给 cl.exe：给 `/std:c17` |
+| `__cplusplus`、可变参数宏 | `/Zc:__cplusplus`（否则是 199711）、`/Zc:preprocessor` |
 
 ## 把 mwrap 新版本提交到 mcpp-index
 
@@ -247,7 +263,7 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
   `tests/all-features`（把所有库一次全开，CI 四个平台），或在 `ALL_FEATURES_EXCLUDED` 里写明原因后排除。
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `xlings.toml` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
-- `tools/test_module.py <lib>` 跑四个平台，多个库合用一个作业（`tools/ci_shards.py`）：测试工程、嵌套测试工程、该库的模板。ARM64 上的 Windows（`windows-11-arm`，
-  `aarch64-windows-msvc`）是实验性的：`core` 和伞模块每次运行都报告它，各库只在手动运行时测试，都不会让检查项 `CI` 失败。
-  一次全量运行在它上面全绿之后，它才成为必需的 leg。
+- `tools/test_module.py <lib>` 跑四个平台，多个库合用一个作业（`tools/ci_shards.py`）：测试工程、嵌套测试工程、该库的模板。Windows ARM64（`windows-11-arm`，
+  `aarch64-windows-msvc`）用 mcpp 在那里的默认工具链 cl.exe 构建：`core` 和伞模块每次运行都测，各库在手动运行时测。在那里构建不了的库在
+  `NOT_ON`（`tools/mwrap_repo.py`，键 `windows-arm64`）里写明原因，伞模块也随之关掉它（[Windows ARM64 与 cl.exe](#windows-arm64-与-clexe)）。
 - 每周一对 `main` 做一次全量运行（`ci.yml`）；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue。

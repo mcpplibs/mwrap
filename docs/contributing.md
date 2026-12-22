@@ -66,7 +66,7 @@ repository.
   commenting `/reviewed`. The bot records the commit and the state of CI, and `ai` becomes `ai-and-human`. A code owner then reviews
   ([review and CI](branch-protection.md)).
 - To set the label by hand, the author (or a maintainer) comments `/human`, `/ai` or `/ai-and-human`; on an issue too. Tests run
-  before the pull request is opened, by the agent or the author; CI repeats them on macOS and Windows.
+  before the pull request is opened, by the agent or the author; CI repeats them on Linux and Windows, and weekly on macOS.
 
 ## A built-in library
 
@@ -114,8 +114,8 @@ repository.
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
 5. `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
-   CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
-   and Windows, and nothing else.
+   CI runs the records, the export audit and this library's tests on Linux (GCC, Clang)
+   and Windows, and nothing else; macOS is tested in the weekly run.
 
 ### The compat descriptor
 

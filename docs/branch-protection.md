@@ -25,10 +25,10 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | The change touches | CI runs |
 |---|---|
 | a document (`docs/`, READMEs, `.agents/`), `catalog.toml`, the templates of issues and pull requests, `CODEOWNERS`, the rulesets | the records job only: `check_repo.py`, the README tables, the tools' unit tests |
-| `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on four legs (GCC and Clang on Linux, macOS, Windows), and its export audit when it has a `surface.toml` |
+| `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on each platform (GCC and Clang on Linux, Windows; macOS as below), and its export audit when it has a `surface.toml` |
 | `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
 | `tests/`, `templates/quickstart/` | the core package |
-| what CI runs with: `.github/workflows/`, `.github/actions/`, `xlings.toml` (the pinned mcpp and Python), the scripts the workflow runs | the core, whose umbrella job builds every library together on four legs (but those `tests/all-features` leaves out), and the tests of a few representative libraries (`zlib`, `cjson`, `sqlite3`, `abseil`, `quickjs_ng`, `slint`); the rest by a manual full run (below) and the weekly run |
+| what CI runs with: `.github/workflows/`, `.github/actions/`, `xlings.toml` (the pinned mcpp and Python), the scripts the workflow runs | the core, whose umbrella job builds every library together on each platform (but those `tests/all-features` leaves out), and the tests of a few representative libraries (`zlib`, `cjson`, `sqlite3`, `abseil`, `quickjs_ng`, `slint`); the rest by a manual full run (below) and the weekly run |
 | the package itself: `src/`, `build.mcpp`, `mcpp/index/index.toml`, `mcpp.toml` outside the libraries' features | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
@@ -36,6 +36,9 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | every Sunday, on `main` (a schedule), and a change to what a listed library is built from | the libraries of [`tools/openkal_members.toml`](../tools/openkal_members.toml) on openkal, in `openkal.yml`: not a required check, see below; a failure of the Sunday run opens or updates the issue labelled `openkal-run` |
 
 ### Jobs
+
+macOS is not tested on a pull request or a push: GitHub often picks up no macOS runner for a job, and the required check
+would fail with it. The weekly run tests it, and so does a manual run with `macos` ticked.
 
 The selected libraries do not get a job each: a matrix holds 256 jobs, and the organization runs 20 at once (5 on macOS).
 [`tools/ci_shards.py`](../tools/ci_shards.py) puts them into a few jobs for each leg: at most 4 for GCC and for Windows, 2 for Clang

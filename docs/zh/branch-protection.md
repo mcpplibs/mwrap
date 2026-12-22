@@ -24,7 +24,7 @@
 | 改动涉及 | CI 跑 |
 |---|---|
 | 文档（`docs/`、README、`.agents/`）、`catalog.toml`、issue 和 PR 模板、`CODEOWNERS`、rulesets | 只跑记录 job：`check_repo.py`、README 表格、工具的单元测试 |
-| `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库的测试和模板，四条腿（Linux 的 GCC 和 Clang、macOS、Windows）；有 `surface.toml` 时还有它的导出审计 |
+| `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库在各平台上的测试和模板（Linux 的 GCC 和 Clang、Windows；macOS 见下）；有 `surface.toml` 时还有它的导出审计 |
 | `mcpp/index/pkgs/compat/<名>.lua` | 需要这个包的库（直接依赖，或通过别的描述符依赖；在 feature 里或测试工程里） |
 | `tests/`、`templates/quickstart/` | 核心包 |
 | CI 运行所用的东西：`.github/workflows/`、`.github/actions/`、`xlings.toml`（锁定的 mcpp 和 Python）、工作流运行的脚本 | core（它的 umbrella 作业在四个 leg 上把全部库一起构建，`tests/all-features` 排除的除外），以及少数代表库（`zlib`、`cjson`、`sqlite3`、`abseil`、`quickjs_ng`、`slint`）的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
@@ -35,6 +35,8 @@
 | 每周日对 `main`（定时），以及改动了某个已列出库的构建来源 | [`tools/openkal_members.toml`](../../tools/openkal_members.toml) 里的库，在 `openkal.yml` 中跑 openkal：不是必过检查，见下；周日的运行失败会开一个或更新已有的、带 `openkal-run` 标签的 issue |
 
 ### 作业
+
+PR 和 push 不测 macOS：GitHub 经常给 macOS 作业分不到 runner，必过检查会因此失败。每周的全量运行测 macOS，手动运行时勾选 `macos` 也会测。
 
 选中的库不是一库一个作业：一个矩阵最多 256 个作业，组织同时只能运行 20 个（macOS 5 个）。
 [`tools/ci_shards.py`](../../tools/ci_shards.py) 把它们分进每个平台的少数几个作业：GCC 和 Windows 最多 4 个，Linux 的 Clang
