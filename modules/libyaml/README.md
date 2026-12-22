@@ -21,6 +21,9 @@ int main() {
 
 ## What to know
 
+- **Module compatibility patch.** [patches/0001-std-headers-outside-extern-c.patch](patches/0001-std-headers-outside-extern-c.patch)
+  includes the C standard headers `yaml.h` uses before its `extern "C"` block: inside it, GCC refuses a program that also
+  imports `std` (conflicting language linkage).
 - **Static library ABI.** `compat.libyaml` implies `staticlib` (`YAML_DECLARE_STATIC`) so Windows does not expect DLL
   imports.
 - **Compat header test.** `compat.libyaml` is authored in this repository (plain upstream URL, not yet in `mcpp-index`)

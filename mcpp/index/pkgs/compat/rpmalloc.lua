@@ -43,6 +43,8 @@ package = {
         -- Not in the linux block: an Android row reads it and bionic has no libpthread.
         target_cfg = {
             ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } },
+            -- c_standard is not passed to cl.exe, and its <stdatomic.h> is behind a switch.
+            ["cfg(compiler = \"msvc\")"] = { cflags = { "/std:c17", "/experimental:c11atomics" } },
         },
         windows = {
             runtime = { libraries = { "advapi32" } },
