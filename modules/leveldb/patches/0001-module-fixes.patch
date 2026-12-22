@@ -1,0 +1,35 @@
+--- a/include/leveldb/db.h
++++ b/include/leveldb/db.h
+@@ -15,8 +15,8 @@
+ namespace leveldb {
+ 
+ // Update CMakeLists.txt if you change these
+-static const int kMajorVersion = 1;
+-static const int kMinorVersion = 23;
++inline constexpr int kMajorVersion = 1;
++inline constexpr int kMinorVersion = 23;
+ 
+ struct Options;
+ struct ReadOptions;
+--- a/include/leveldb/c.h
++++ b/include/leveldb/c.h
+@@ -39,15 +39,15 @@
+ 
+ #ifndef STORAGE_LEVELDB_INCLUDE_C_H_
+ #define STORAGE_LEVELDB_INCLUDE_C_H_
+-
+-#ifdef __cplusplus
+-extern "C" {
+-#endif
+ 
+ #include <stdarg.h>
+ #include <stddef.h>
+ #include <stdint.h>
+ 
++#ifdef __cplusplus
++extern "C" {
++#endif
++
+ #include "leveldb/export.h"
+ 
+ /* Exported types */

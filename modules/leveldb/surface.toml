@@ -1,0 +1,24 @@
+# The export audit (tools/surface.py check leveldb).
+lang       = "c++"
+std        = "c++23"
+headers    = [
+  "leveldb-1.23/include/leveldb/db.h",
+  "leveldb-1.23/include/leveldb/cache.h",
+  "leveldb-1.23/include/leveldb/comparator.h",
+  "leveldb-1.23/include/leveldb/dumpfile.h",
+  "leveldb-1.23/include/leveldb/env.h",
+  "leveldb-1.23/include/leveldb/filter_policy.h",
+  "leveldb-1.23/include/leveldb/table.h",
+  "leveldb-1.23/include/leveldb/table_builder.h",
+  "leveldb-1.23/include/leveldb/write_batch.h",
+  "leveldb-1.23/include/leveldb/c.h",
+]
+include    = ["leveldb-1.23/include"]
+prefixes   = ["LEVELDB_"]
+namespaces = ["", "leveldb"]
+# Made external-linkage by patches/0001-module-fixes.patch (static const -> inline constexpr).
+extra = ["leveldb::kMajorVersion", "leveldb::kMinorVersion"]
+
+[skip]
+ptrdiff_t = "standard library typedef included by <leveldb/c.h>"
+size_t    = "standard library typedef included by <leveldb/c.h>"
