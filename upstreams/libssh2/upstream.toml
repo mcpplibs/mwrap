@@ -1,0 +1,17 @@
+# Where modules/libssh2 comes from. tools/check_repo.py checks the documents below.
+name     = "libssh2"
+version  = "1.11.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/libssh2/libssh2/releases/download/libssh2-1.11.1/libssh2-1.11.1.tar.gz"
+sha256   = "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7"
+provider = "compat.libssh2@1.11.1"
+
+[[document]]
+path   = "libssh2/COPYING"
+source = "https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/COPYING"
+sha256 = "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+
+[[document]]
+path   = "libssh2/README.md"
+source = "https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/README.md"
+sha256 = "f6a078174a5b360b48db13c399be5661eb24a2b1a3dcb72bd55f116fe15d5db9"

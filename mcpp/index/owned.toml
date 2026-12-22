@@ -21,6 +21,7 @@ adopted = [
     "khrplatform",
     "libarchive",
     "libpng",
+    "libssh2",
     "libvpx",
     "libwebm",
     "libwebp",

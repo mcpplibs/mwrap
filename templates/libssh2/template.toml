@@ -1,0 +1,3 @@
+[template]
+description  = "SSH2 client library with import mcpplibs.mwrap.libssh2: initialize libssh2 (mbedTLS backend) and print its version"
+post_message = "Run `mcpp run` to initialize libssh2 and print its version and crypto engine."

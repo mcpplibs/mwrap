@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "libssh2"
+title                 = "libssh2"
+summary               = "Client-side C library implementing the SSH2 protocol, SFTP and SCP with mbedTLS and zlib"
+summary_zh            = "基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts）"
+homepage              = "https://github.com/libssh2/libssh2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.11.1"
+associate-maintainers = ["simewei"]
