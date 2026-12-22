@@ -4,7 +4,7 @@ name    = "hnswlib-compat-tests"
 version = "0.0.0"
 
 [dependencies]
-compat.hnswlib = { version = "0.9.0", patches = ["../../patches/0001-inline-helpers-for-modules.patch"], patch_root = "hnswlib-0.9.0" }
+compat.hnswlib = { version = "0.9.0", patches = ["../../patches/0001-inline-helpers-for-modules.patch", "../../patches/0002-unaligned-simd-stores.patch"], patch_root = "hnswlib-0.9.0" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
