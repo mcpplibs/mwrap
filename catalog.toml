@@ -953,6 +953,39 @@ upstream              = "2023.12.06"
 associate-maintainers = ["Sunrisepeak"]
 
 [[library]]
+name                  = "yyjson"
+title                 = "yyjson"
+summary               = "High-performance ANSI C JSON reader and writer with JSON Pointer and Merge Patch"
+summary_zh            = "高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch"
+homepage              = "https://github.com/ibireme/yyjson"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.13.0"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "spirv_reflect"
+title                 = "SPIRV-Reflect"
+summary               = "Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants"
+summary_zh            = "Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量"
+homepage              = "https://github.com/KhronosGroup/SPIRV-Reflect"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357.0"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "rapidcsv"
+title                 = "rapidcsv"
+summary               = "Lightweight header-only C++ CSV parser with column, row and cell access"
+summary_zh            = "轻量级单头文件 C++ CSV 解析库，支持按列、行与单元格读写"
+homepage              = "https://github.com/d99kris/rapidcsv"
+category              = "data"
+kind                  = "builtin"
+upstream              = "9.07"
+associate-maintainers = ["simewei"]
+
+[[library]]
 name                  = "hiredis"
 title                 = "hiredis"
 summary               = "Minimalistic C client for Redis with RESP2/RESP3 reply parser and async core"

@@ -167,7 +167,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-67 libraries in 19 categories: 54 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+70 libraries in 21 categories: 57 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -177,6 +177,15 @@ flowchart LR
 | Lua | `lua` | The embeddable Lua language | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
 | SQLite | `sqlite3` | The embedded SQL database engine | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
+
+<details>
+<summary>3D graphics and GPU · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| SPIRV-Reflect | `spirv_reflect` | Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
+
+</details>
 
 <details>
 <summary>Audio and video · 5</summary>
@@ -234,6 +243,15 @@ flowchart LR
 | Noise-C | `noise_c` | The Noise Protocol Framework in C: handshakes (XX, IK, …) and encrypted channels, on libsodium | [`import mcpplibs.mwrap.noise_c;`](modules/noise_c/src/noise_c.cppm) | [2023.12.06](https://github.com/rweather/noise-c) |
 | OpenSSL | [`openssl`](modules/openssl/README.md) | TLS and general-purpose cryptography | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
 | xxHash | `xxhash` | Extremely fast non-cryptographic hashing | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
+
+</details>
+
+<details>
+<summary>Data processing and analytics · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| rapidcsv | `rapidcsv` | Lightweight header-only C++ CSV parser with column, row and cell access | [`import mcpplibs.mwrap.rapidcsv;`](modules/rapidcsv/src/rapidcsv.cppm) | [9.07](https://github.com/d99kris/rapidcsv) |
 
 </details>
 
@@ -351,13 +369,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 3</summary>
+<summary>Parsing and data formats · 4</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | cJSON | `cjson` | An ultralightweight JSON parser and printer | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | pugixml | `pugixml` | XML: a DOM parser and writer with XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
+| yyjson | `yyjson` | High-performance ANSI C JSON reader and writer with JSON Pointer and Merge Patch | [`import mcpplibs.mwrap.yyjson;`](modules/yyjson/src/yyjson.cppm) | [0.13.0](https://github.com/ibireme/yyjson) |
 
 </details>
 

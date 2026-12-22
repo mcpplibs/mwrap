@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 67 个库，19 个分类：内置 54 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 70 个库，21 个分类：内置 57 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -166,6 +166,15 @@ flowchart LR
 | Lua | `lua` | 可嵌入的 Lua 语言 | [`import mcpplibs.mwrap.lua;`](modules/lua/src/lua.cppm) | [5.4.7](https://www.lua.org/) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
+
+<details>
+<summary>3D 图形与 GPU · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
+
+</details>
 
 <details>
 <summary>音频与视频 · 5</summary>
@@ -223,6 +232,15 @@ flowchart LR
 | Noise-C | `noise_c` | Noise 协议框架的 C 实现：握手（XX、IK 等）与加密通道，基于 libsodium | [`import mcpplibs.mwrap.noise_c;`](modules/noise_c/src/noise_c.cppm) | [2023.12.06](https://github.com/rweather/noise-c) |
 | OpenSSL | [`openssl`](modules/openssl/README.md) | TLS 与通用密码学 | [`import mcpplibs.mwrap.openssl;`](https://github.com/mcpplibs/openssl-m) | [3.5.9](https://github.com/openssl/openssl) |
 | xxHash | `xxhash` | 极快的非加密哈希 | [`import mcpplibs.mwrap.xxhash;`](modules/xxhash/src/xxhash.cppm) | [0.8.3](https://github.com/Cyan4973/xxHash) |
+
+</details>
+
+<details>
+<summary>数据处理与分析 · 1</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| rapidcsv | `rapidcsv` | 轻量级单头文件 C++ CSV 解析库，支持按列、行与单元格读写 | [`import mcpplibs.mwrap.rapidcsv;`](modules/rapidcsv/src/rapidcsv.cppm) | [9.07](https://github.com/d99kris/rapidcsv) |
 
 </details>
 
@@ -340,13 +358,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 3</summary>
+<summary>解析与数据格式 · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | cJSON | `cjson` | 超轻量的 JSON 解析与输出 | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | MD4C | `md4c` | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | pugixml | `pugixml` | XML：DOM 的解析与写出，带 XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
+| yyjson | `yyjson` | 高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch | [`import mcpplibs.mwrap.yyjson;`](modules/yyjson/src/yyjson.cppm) | [0.13.0](https://github.com/ibireme/yyjson) |
 
 </details>
 
