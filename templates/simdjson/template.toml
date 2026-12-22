@@ -1,0 +1,3 @@
+[template]
+description  = "High-speed JSON parsing with import mcpplibs.mwrap.simdjson (On-Demand API)"
+post_message = "Run `mcpp run` to parse an embedded JSON document with simdjson::ondemand."

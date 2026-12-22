@@ -41,6 +41,7 @@ adopted = [
     "rapidcsv",
     "recastnavigation",
     "sheenbidi",
+    "simdjson",
     "spirv-reflect",
     "sqlite3",
     "spdlog",

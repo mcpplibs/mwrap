@@ -1,0 +1,22 @@
+# Where modules/simdjson comes from. tools/check_repo.py checks the documents below.
+name     = "simdjson"
+version  = "5.3.0"
+license  = "Apache-2.0"
+source   = "https://github.com/simdjson/simdjson/archive/refs/tags/v5.3.0.tar.gz"
+sha256   = "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced"
+provider = "compat.simdjson@5.3.0"
+
+[[document]]
+path   = "simdjson/LICENSE"
+source = "https://github.com/simdjson/simdjson/blob/v5.3.0/LICENSE"
+sha256 = "5fa8894e890bd77958f93b165433e0fb0dffa5bc982bfb147e4748e95bad24e5"
+
+[[document]]
+path   = "simdjson/LICENSE-MIT"
+source = "https://github.com/simdjson/simdjson/blob/v5.3.0/LICENSE-MIT"
+sha256 = "9ed0a34979f22fc33fc13d942233f22d44906c236d876bd05fadf18cb5abf7da"
+
+[[document]]
+path   = "simdjson/README.md"
+source = "https://github.com/simdjson/simdjson/blob/v5.3.0/README.md"
+sha256 = "30dc408e782b4e588accc43c151154c6113e09520daa8de3943d24e31d947e82"

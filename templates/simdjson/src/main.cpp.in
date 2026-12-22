@@ -1,0 +1,20 @@
+import std;
+import mcpplibs.mwrap.simdjson;
+
+using namespace mcpplibs::mwrap::simdjson::macros;
+
+int main() {
+    std::println("simdjson {}", SIMDJSON_VERSION);
+    auto json = simdjson::padded_string{std::string_view{R"({"engine":"simdjson","fast":true})"}};
+    simdjson::ondemand::parser parser;
+    simdjson::ondemand::document doc;
+    if (parser.iterate(json).get(doc) != simdjson::SUCCESS) {
+        return 1;
+    }
+    std::string_view engine;
+    if (doc["engine"].get_string().get(engine) != simdjson::SUCCESS) {
+        return 1;
+    }
+    std::println("engine: {}", engine);
+    return 0;
+}

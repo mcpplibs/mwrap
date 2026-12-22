@@ -1,0 +1,189 @@
+# The export audit (tools/surface.py check simdjson).
+lang     = "c++"
+std      = "c++23"
+headers  = ["simdjson-5.3.0/singleheader/simdjson.h"]
+include  = ["simdjson-5.3.0/singleheader"]
+defines  = ["SIMDJSON_THREADS_ENABLED=1"]
+prefixes = ["SIMDJSON_"]
+namespaces = ["simdjson"]
+exclude-namespaces = [
+    "simdjson::internal",
+    "simdjson::arm64",
+    "simdjson::haswell",
+    "simdjson::westmere",
+    "simdjson::icelake",
+    "simdjson::ppc64",
+    "simdjson::lsx",
+    "simdjson::lasx",
+    "simdjson::rvv_vls",
+    "simdjson::fallback",
+    "simdjson::builder_to_json_detail",
+    "simdjson::concepts::details",
+    "simdjson::convert::internal",
+    "simdjson::details",
+]
+extra = [
+    "simdjson::builtin::dom_parser_implementation",
+    "simdjson::builtin::implementation",
+    "simdjson::builtin::implementation_simdjson_result_base",
+    "simdjson::builtin::number_type",
+    "simdjson::builtin::open_container",
+    "simdjson::builtin::operator<<",
+    "simdjson::ondemand::array",
+    "simdjson::ondemand::array_iterator",
+    "simdjson::ondemand::array_range",
+    "simdjson::ondemand::array_range_iterator",
+    "simdjson::ondemand::depth_t",
+    "simdjson::ondemand::document",
+    "simdjson::ondemand::document_reference",
+    "simdjson::ondemand::document_stream",
+    "simdjson::ondemand::end_batch_before_invalid_tail",
+    "simdjson::ondemand::field",
+    "simdjson::ondemand::for_each_result",
+    "simdjson::ondemand::get_key_value_range",
+    "simdjson::ondemand::get_range",
+    "simdjson::ondemand::is_pointer_well_formed",
+    "simdjson::ondemand::json_iterator",
+    "simdjson::ondemand::json_type",
+    "simdjson::ondemand::key_selector",
+    "simdjson::ondemand::key_selector_type",
+    "simdjson::ondemand::narrow_integer",
+    "simdjson::ondemand::number",
+    "simdjson::ondemand::number_type",
+    "simdjson::ondemand::object",
+    "simdjson::ondemand::object_iterator",
+    "simdjson::ondemand::object_position",
+    "simdjson::ondemand::object_range",
+    "simdjson::ondemand::object_range_iterator",
+    "simdjson::ondemand::operator!=",
+    "simdjson::ondemand::operator<<",
+    "simdjson::ondemand::operator==",
+    "simdjson::ondemand::parser",
+    "simdjson::ondemand::raw_json_string",
+    "simdjson::ondemand::stream_documents_are_well_formed",
+    "simdjson::ondemand::token_iterator",
+    "simdjson::ondemand::token_position",
+    "simdjson::ondemand::value",
+    "simdjson::ondemand::value_iterator",
+    "simdjson::builder::compile_time_formattable",
+    "simdjson::builder::integer_array",
+    "simdjson::builder::key_value_text",
+    "simdjson::builder::quoted_key_text",
+    "simdjson::builder::string_builder",
+]
+
+[skip]
+"simdjson::operator type-parameter-0-0" = "Clang AST spelling of a conversion operator template"
+"simdjson::constevalutil::<deduction guide for fixed_string>" = "Clang AST deduction guide, not a nameable entity"
+"simdjson::for_each" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::for_each_at_path_with_wildcard" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::get" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::get_string" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::is" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::unescaped_key" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::visit" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::dom::get" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::dom::is" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::dom::tie" = "out-of-class member function definition misclassified at namespace scope by Clang AST walker"
+"simdjson::builder" = "exported via namespace alias definition in export namespace simdjson (surface.py matches using declarations only)"
+"simdjson::builtin" = "exported via namespace alias definition in export namespace simdjson (surface.py matches using declarations only)"
+"simdjson::ondemand" = "exported via namespace alias definition in export namespace simdjson (surface.py matches using declarations only)"
+"simdjson::DEFAULT_MAX_DEPTH" = "internal-linkage constexpr in upstream header; re-exported in mcpplibs::mwrap::simdjson"
+"simdjson::SIMDJSON_MAXSIZE_BYTES" = "internal-linkage constexpr in upstream header; re-exported in mcpplibs::mwrap::simdjson"
+"simdjson::SIMDJSON_MAX_DEPTH" = "internal-linkage constexpr in upstream header; re-exported in mcpplibs::mwrap::simdjson"
+"simdjson::SIMDJSON_PADDING" = "internal-linkage constexpr in upstream header; re-exported in mcpplibs::mwrap::simdjson"
+SIMDJSON_AVX512_ALLOWED = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_BUILTIN_IMPLEMENTATION = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_BUILTIN_IMPLEMENTATION_ID = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_ARM64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_FALLBACK = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_HASWELL = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_ICELAKE = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_LASX = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_LSX = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_PPC64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_RVV_VLS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CAN_ALWAYS_RUN_WESTMERE = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_COMPILER_SUPPORTS_VBMI2 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CONSTEVAL = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CONSTEXPR_LAMBDA = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CONSTEXPR_STRING = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS11 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS14 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS17 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS20 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_CPLUSPLUS23 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_DEVELOPMENT_CHECKS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_DISABLE_DEPRECATED_WARNING = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_DISABLE_STRICT_OVERFLOW_WARNING = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_EXPERIMENTAL_HAS_SSE2 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_HAS_PADDED_MEMORY_MAP = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_HAS_UNISTD_H = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IF_CONSTEXPR = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ARM64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_FALLBACK = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_HASWELL = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ICELAKE = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_arm64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_fallback = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_haswell = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_icelake = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_lasx = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_lsx = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_ppc64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_rvv_vls = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_ID_westmere = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_LASX = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_LSX = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_PPC64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_RVV_VLS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IMPLEMENTATION_WESTMERE = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IS_32BITS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IS_BIG_ENDIAN = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_IS_X86_64 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_KEY_SELECTOR_CONSTEVAL = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_KEY_SELECTOR_HAS_LSX = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_KEY_SELECTOR_HAS_NEON = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_KEY_SELECTOR_HAS_SSE2 = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_NO_SANITIZE_UNDEFINED = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_POP_DISABLE_UNUSED_WARNINGS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_POP_DISABLE_WARNINGS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_PUSH_DISABLE_ALL_WARNINGS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_PUSH_DISABLE_UNUSED_WARNINGS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_PUSH_DISABLE_WARNINGS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_STATIC_REFLECTION = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_CHAR8_T = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_CONCEPTS = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_CONSTEXPR_STRING = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_DESERIALIZATION = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_FLOAT32_T = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_FLOAT64_T = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_RANGES = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SUPPORTS_RESIZE_AND_OVERWRITE = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_SWAR_NUMBER_PARSING = "internal compiler, architecture, warning-control, or feature-detection macro"
+SIMDJSON_ASSUME = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_BEGIN_DEBUG_BLOCK = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_BUILTIN_IMPLEMENTATION_IS = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_CAT = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_CAT_IMPLEMENTATION_ = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_DEBUG_BLOCK = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_DEVELOPMENT_ASSERT = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_DISABLE_GCC_WARNING = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_END_DEBUG_BLOCK = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_IMPLEMENTATION_ID_FOR = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_IMPLEMENTATION_IS = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_IMPL_CONCEPT = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_ONE_PASS_CALL = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_ONE_PASS_STRING = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_ONE_PASS_WHITESPACE = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_PRAGMA = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_STRINGIFY = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_STRINGIFY_IMPLEMENTATION_ = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_TARGET_REGION = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_UNREACHABLE = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_UNTARGET_REGION = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_VALIDATE_NEXT = "internal compiler, implementation-dispatch, warning, or codegen macro"
+SIMDJSON_VISIT_NEXT = "internal compiler, implementation-dispatch, warning, or codegen macro"
