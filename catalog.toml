@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "flac"
+title                 = "libFLAC"
+summary               = "Free Lossless Audio Codec C library (without Ogg container support)"
+summary_zh            = "libFLAC 无损音频编解码 C 库（不含 Ogg 容器支持）"
+homepage              = "https://github.com/xiph/flac"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.5.0"
+associate-maintainers = ["simewei"]
