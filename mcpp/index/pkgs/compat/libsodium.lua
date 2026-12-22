@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["1.0.22"] = {
-                url = "https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libsodium/releases/download/1.0.22/libsodium-1.0.22.tar.gz",
+                },
                 sha256 = "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

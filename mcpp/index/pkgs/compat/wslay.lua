@@ -29,8 +29,13 @@ package = {
     xpm = {
         linux = {
             ["1.1.1"] = {
-                url    = "https://github.com/tatsuhiro-t/wslay/releases/download/release-1.1.1/wslay-1.1.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/tatsuhiro-t/wslay/releases/download/release-1.1.1/wslay-1.1.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/wslay/releases/download/1.1.1/wslay-1.1.1.tar.gz",
+                },
                 sha256 = "90ce68c6dfd614722d44fbb14563a3f6dacc68b548b20ae382ac4f4952c55268",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

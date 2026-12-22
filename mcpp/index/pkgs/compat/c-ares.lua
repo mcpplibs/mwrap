@@ -39,8 +39,13 @@ package = {
                 sha256 = "7d935790e9af081c25c495fd13c2cfcda4792983418e96358ef6e7320ee06346",
             },
             ["1.34.9"] = {
-                url    = "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/c-ares/releases/download/1.34.9/c-ares-1.34.9.tar.gz",
+                },
                 sha256 = "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },
