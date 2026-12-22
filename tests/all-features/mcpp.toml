@@ -23,7 +23,7 @@ mcpplibs.mwrap = { path = "../..", features = [
     "sqlite3", "stb", "glaze", "tinygltf", "tinygltf-fs", "md4c",
     "cgltf", "meshoptimizer", "manifold", "basis_universal", "acl", "clipper2", "clipper2-usingz", "nanoflann", "pocketfft", "libsodium", "noise_c",
     "recastnavigation", "recastnavigation-crowd", "recastnavigation-tilecache", "recastnavigation-debug-utils",
-    "c_ares", "pugixml", "llhttp", "wslay", "yyjson", "spirv_reflect", "rapidcsv", "hiredis", "jsoncpp", "simdjson", "utfcpp", "nanosvg", "yaml_cpp", "nghttp2", "libuv", "oniguruma"
+    "c_ares", "pugixml", "llhttp", "wslay", "yyjson", "spirv_reflect", "rapidcsv", "hiredis", "jsoncpp", "simdjson", "utfcpp", "nanosvg", "yaml_cpp", "nghttp2", "libuv", "oniguruma", "libssh2"
 ] }
 
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.

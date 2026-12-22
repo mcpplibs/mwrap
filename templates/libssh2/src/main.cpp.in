@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.libssh2;
+
+int main() {
+    if (libssh2_init(0) != 0) {
+        return 1;
+    }
+    std::println("libssh2 {} (mbedTLS={})", libssh2_version(0),
+                 libssh2_crypto_engine() == libssh2_mbedtls);
+    libssh2_exit();
+    return 0;
+}
