@@ -2,7 +2,8 @@
 
 [libgit2](https://github.com/libgit2/libgit2) 1.9.7, built in: Git as a library. A program clones and fetches (shallow, or one
 commit by its name), checks out, reads and writes objects, commits, merges and diffs, with no `git` on the machine.
-`compat.libgit2` builds it from the release archive with its own llhttp, xdiff and PCRE2, over `compat.zlib`. Upstream record:
+`compat.libgit2` builds it from the release archive over `compat.zlib`, `compat.llhttp` and, on Linux and in an ok image,
+`compat.mbedtls` and `compat.pcre2`; macOS and Windows use the PCRE2 the archive carries. Upstream record:
 [upstreams/libgit2](../../upstreams/libgit2/upstream.toml).
 
 | Feature | Modules |
@@ -44,6 +45,8 @@ int main() {
 - **SSH** is not built in, and credential helpers are not run: a private repository needs a `credentials` callback.
 - **License.** GPL-2.0 with a linking exception: a program linked with it may be distributed under any terms; a changed libgit2
   may not. The text is retained in [upstreams/libgit2](../../upstreams/libgit2).
+- **`<git2/sys/stream.h>` as a header on Windows** needs `ssize_t` declared before it (`typedef SSIZE_T ssize_t;`, `<BaseTsd.h>`):
+  the header names the type and the Windows SDK does not declare it. The module needs nothing.
 - **Every `#include` before the first `import`.** `<git2.h>` beside the module names the same entities
   ([the header-mix test](tests/header_mix_test.cpp)).
 

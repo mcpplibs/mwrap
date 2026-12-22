@@ -1,6 +1,10 @@
 // mcpplibs.mwrap.libgit2 — libgit2, the Git implementation as a library, as a C++ module: <git2.h> and <git2/sys/*.h>. Every exported name is the
 // upstream global, unchanged; the macros are in the .macros module, re-exported here.
 module;
+#if defined(_MSC_VER)    // <git2/sys/stream.h> names ssize_t, which the Windows SDK declares as SSIZE_T only
+#include <BaseTsd.h>
+typedef SSIZE_T ssize_t;
+#endif
 #include <git2/annotated_commit.h>
 #include <git2/apply.h>
 #include <git2/attr.h>

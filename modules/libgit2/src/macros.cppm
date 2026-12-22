@@ -2,6 +2,10 @@
 // their original names in mcpplibs::mwrap::libgit2::macros (a named module cannot export a macro).
 // An initializer (`GIT_CLONE_OPTIONS_INIT`) is a constant of the type it initializes.
 module;
+#if defined(_MSC_VER)    // <git2/sys/stream.h> names ssize_t, which the Windows SDK declares as SSIZE_T only
+#include <BaseTsd.h>
+typedef SSIZE_T ssize_t;
+#endif
 #include <git2/annotated_commit.h>
 #include <git2/apply.h>
 #include <git2/attr.h>
