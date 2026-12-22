@@ -15,7 +15,7 @@ organization's or a personal one, brought in from its repository; **a complex li
 repository of its own, listed and, when it is the organization's, forwarded as a feature.
 
 The tools need Python 3.13 and mcpp, both pinned in `xlings.toml` (`xlings install` in the repository installs them; CI does the
-same), and, for the export audit, Clang from xlings (`xlings install xim:llvm`; the tool reads `$CC` and `$CXX`, else
+same), and, for the export audit, Clang from xlings (`xlings install xim:llvm --no-declare`, which leaves `xlings.toml` as it is; the tool reads `$CC` and `$CXX`, else
 `cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 A library's pull request does not usually touch `xlings.toml`: it pins the mcpp and Python of every job, so a change to it makes CI

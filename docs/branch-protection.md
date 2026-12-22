@@ -51,7 +51,7 @@ measures it the same way, as a label and not as a condition of merging).
   repository on the day it changes here, not at the next release sync.
 - A pull request tests the listed libraries it touches; the workflow's own files, the pins and the tools select every listed library. A manual run takes `all` or library names.
 
-The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
+The export audit is its own job, and its tool is Clang from xlings (`xlings install xim:llvm@23.1.3 --no-declare`, as the other jobs get their tools): a C library is read by its preprocessor, a C++ library by its AST.
 
 ## Who made it: labels and comments
 

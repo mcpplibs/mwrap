@@ -47,7 +47,7 @@
 - 它覆盖了 mcpp-index 的 `openkal-compat` 没有覆盖的:每个封装的 C++23 模块(宏、openkal 的 libc++ 上的 `import std`),以及本仓库的描述符在这里被改动的当天,而不是下一次发布同步时。
 - 一个 PR 只测它碰到的已列出的库;工作流自己的文件、固定版本和工具的改动会选中所有已列出的库。手动运行可以填 `all` 或库名。
 
-导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
+导出审计是单独的 job，它用的工具是 xlings 装的 Clang（`xlings install xim:llvm@23.1.3 --no-declare`，和其他 job 取工具的方式一样）：C 库由它的预处理器读，C++ 库由它的 AST 读。
 
 ## 谁做的：标签和评论
 
