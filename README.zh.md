@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 73 个库，21 个分类：内置 60 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 74 个库，21 个分类：内置 61 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -328,10 +328,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 1</summary>
+<summary>数学与数值 · 2</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Eigen | `eigen` | 纯头文件 C++ 稠密线性代数模板库（<Eigen/Dense>） | [`import mcpplibs.mwrap.eigen;`](modules/eigen/src/eigen.cppm) | [5.0.1](https://gitlab.com/libeigen/eigen) |
 | pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 
 </details>

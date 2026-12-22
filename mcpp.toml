@@ -155,6 +155,7 @@ hiredis     = { sources = ["modules/hiredis/src/*.cppm", "modules/hiredis/src/*.
 jsoncpp     = { sources = ["modules/jsoncpp/src/*.cppm"] }
 simdjson    = { sources = ["modules/simdjson/src/*.cppm"] }
 utfcpp      = { sources = ["modules/utfcpp/src/*.cppm"] }
+eigen       = { sources = ["modules/eigen/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -387,6 +388,9 @@ compat.simdjson = { version = "5.3.0", patches = ["modules/simdjson/patches/0001
 
 [feature-deps.utfcpp]
 compat.utfcpp = { version = "5.0.0", patches = ["modules/utfcpp/patches/0001-inline-constants-for-modules.patch", "modules/utfcpp/patches/0002-order-iterators-by-difference.patch"], patch_root = "utfcpp-5.0.0" }
+
+[feature-deps.eigen]
+compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch"], patch_root = "eigen-5.0.1" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
