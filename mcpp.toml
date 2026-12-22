@@ -161,6 +161,7 @@ nghttp2     = { sources = ["modules/nghttp2/src/*.cppm"] }
 libuv       = { sources = ["modules/libuv/src/*.cppm"] }
 oniguruma   = { sources = ["modules/oniguruma/src/*.cppm"] }
 libssh2     = { sources = ["modules/libssh2/src/*.cppm"] }
+re2         = { sources = ["modules/re2/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -411,6 +412,9 @@ compat.oniguruma = "6.9.10"
 
 [feature-deps.libssh2]
 compat.libssh2 = "1.11.1"
+
+[feature-deps.re2]
+compat.re2 = "2022-04-01"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

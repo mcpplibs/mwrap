@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.re2;
+
+int main() {
+    std::string word;
+    int num = 0;
+    if (!re2::RE2::FullMatch("mwrap-2026", R"((\w+)-(\d+))", &word, &num)) {
+        return 1;
+    }
+    std::println("{} -> {}", word, num);
+    return 0;
+}
