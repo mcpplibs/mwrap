@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from select_modules import audit, manifest_changes, select, umbrella_changes  # noqa: E402
+from select_modules import PIN_CANARIES, audit, manifest_changes, select  # noqa: E402
 
 MODULES = ["cjson", "lz4", "quickjs_ng"]
 BASE = """
@@ -62,6 +62,12 @@ class Select(unittest.TestCase):
                      "tools/test_module.py"):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
 
+    def test_a_new_pin_selects_the_core_and_the_canaries(self):
+        got = chosen(["xlings.toml"])
+        self.assertEqual(got["core"], True)
+        self.assertEqual(got["modules"], sorted(set(PIN_CANARIES) & set(MODULES)))
+        self.assertLess(len(got["modules"]), len(MODULES))
+
     def test_what_reviews_and_templates_select_nothing(self):
         for path in (".github/ISSUE_TEMPLATE/add-library.md", ".github/ISSUE_TEMPLATE/maintainer-application.yml",
                      ".github/pull_request_template.md", ".github/CODEOWNERS", ".github/rulesets/main.json",
@@ -100,59 +106,14 @@ class Select(unittest.TestCase):
                          {"core": True, "modules": ["cjson", "lz4"], "spec": True})
 
 
-UMBRELLA = """export module mcpplibs.mwrap;
-
-// umbrella:begin (tools/gen_umbrella.py writes this block from the features of mcpp.toml)
-#ifdef MCPP_FEATURE_CJSON
-export import mcpplibs.mwrap.cjson;
-#endif
-#ifdef MCPP_FEATURE_LZ4
-export import mcpplibs.mwrap.lz4;
-#endif
-// umbrella:end
-
-export namespace mcpplibs::mwrap { inline constexpr int year = 2026; }
-"""
-NEW_ENTRY = "#ifdef MCPP_FEATURE_QUICKJS_NG\nexport import mcpplibs.mwrap.quickjs_ng;\n#endif\n"
-
-
-def umbrella_chosen(new, old=UMBRELLA):
-    return select(["src/mwrap.cppm"], MODULES, BASE, BASE, old_umbrella=old, new_umbrella=new)
-
-
 class Umbrella(unittest.TestCase):
-    def test_a_new_entry_selects_its_library_and_the_core(self):
-        new = UMBRELLA.replace("// umbrella:end", NEW_ENTRY + "// umbrella:end")
-        self.assertEqual(umbrella_changes(UMBRELLA, new, MODULES), {"quickjs_ng"})
-        self.assertEqual(umbrella_chosen(new), {"core": True, "modules": ["quickjs_ng"], "spec": False})
+    # The umbrella's entries are written by build.mcpp for a build's features: the module and the
+    # program are shared machinery, and a library joins by its feature (class Manifest).
+    def test_the_umbrella_module_is_everything(self):
+        self.assertEqual(chosen(["src/mwrap.cppm"]), {"core": True, "modules": MODULES, "spec": False})
 
-    def test_a_sub_module_belongs_to_its_library(self):
-        new = UMBRELLA.replace("export import mcpplibs.mwrap.lz4;", "export import mcpplibs.mwrap.lz4;\nexport import mcpplibs.mwrap.lz4.frame;")
-        self.assertEqual(umbrella_changes(UMBRELLA, new, MODULES), {"lz4"})
-
-    def test_a_removed_entry_selects_its_library(self):
-        new = UMBRELLA.replace("#ifdef MCPP_FEATURE_LZ4\nexport import mcpplibs.mwrap.lz4;\n#endif\n", "")
-        self.assertEqual(umbrella_changes(UMBRELLA, new, MODULES), {"lz4"})
-
-    def test_no_change_in_the_block_is_nothing(self):
-        self.assertEqual(umbrella_changes(UMBRELLA, UMBRELLA, MODULES), set())
-
-    def test_anything_outside_the_block_is_everything(self):
-        self.assertIsNone(umbrella_changes(UMBRELLA, UMBRELLA.replace("2026", "2027"), MODULES))
-        self.assertIsNone(umbrella_changes(UMBRELLA, UMBRELLA.replace("export module", "// x\nexport module"), MODULES))
-        self.assertEqual(umbrella_chosen(UMBRELLA.replace("2026", "2027")), {"core": True, "modules": MODULES, "spec": False})
-
-    def test_an_entry_that_names_no_library_is_everything(self):
-        new = UMBRELLA.replace("// umbrella:end", "#ifdef MCPP_FEATURE_GONE\nexport import mcpplibs.mwrap.gone;\n#endif\n// umbrella:end")
-        self.assertIsNone(umbrella_changes(UMBRELLA, new, MODULES))
-
-    def test_a_block_that_is_not_generated_is_everything(self):
-        self.assertIsNone(umbrella_changes(UMBRELLA, UMBRELLA.replace("// umbrella:end", "int x;\n// umbrella:end"), MODULES))
-        self.assertIsNone(umbrella_changes(UMBRELLA, UMBRELLA.replace("// umbrella:begin", "// umbrella:start"), MODULES))
-
-    def test_no_base_is_everything(self):
-        self.assertIsNone(umbrella_changes(None, UMBRELLA, MODULES))
-        self.assertIsNone(umbrella_changes(UMBRELLA, None, MODULES))
+    def test_the_build_program_is_everything(self):
+        self.assertEqual(chosen(["build.mcpp"]), {"core": True, "modules": MODULES, "spec": False})
 
     def test_the_rest_of_src_is_still_everything(self):
         self.assertEqual(chosen(["src/other.cppm"]), {"core": True, "modules": MODULES, "spec": False})

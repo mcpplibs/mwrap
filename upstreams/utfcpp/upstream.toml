@@ -1,0 +1,17 @@
+# Where modules/utfcpp comes from. tools/check_repo.py checks the documents below.
+name     = "UTF8-CPP"
+version  = "5.0.0"
+license  = "BSL-1.0"
+source   = "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.0.tar.gz"
+sha256   = "42c36e1ef1307b1186996e4644f9999970e26325670b99019f3408bf0d3c952a"
+provider = "compat.utfcpp@5.0.0"
+
+[[document]]
+path   = "utfcpp/LICENSE"
+source = "https://github.com/nemtrif/utfcpp/blob/v5.0.0/LICENSE"
+sha256 = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[[document]]
+path   = "utfcpp/README.md"
+source = "https://github.com/nemtrif/utfcpp/blob/v5.0.0/README.md"
+sha256 = "313c7190a3471fa018dce833cd2f9353456c9009655ad1339c4896e0dbdd3719"

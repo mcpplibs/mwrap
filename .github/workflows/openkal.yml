@@ -33,6 +33,7 @@ on:
       - "tools/openkal_members.toml"
       - ".github/workflows/openkal.yml"
       - ".github/actions/**"
+      - "xlings.toml"
 
 permissions:
   contents: read

@@ -1,0 +1,23 @@
+import std;
+import mcpplibs.mwrap.jsoncpp;
+
+using namespace mcpplibs::mwrap::jsoncpp::macros;
+
+int main() {
+    std::println("jsoncpp {}", JSONCPP_VERSION_STRING);
+
+    Json::CharReaderBuilder rb;
+    Json::Value root;
+    std::string errs;
+    std::istringstream in{R"({"project":"mcpp","module":true})"};
+    if (!Json::parseFromStream(rb, in, &root, &errs)) {
+        std::println("{}", errs);
+        return 1;
+    }
+
+    root["library"] = "jsoncpp";
+    Json::StreamWriterBuilder wb;
+    wb["indentation"] = "  ";
+    std::println("{}", Json::writeString(wb, root));
+    return 0;
+}

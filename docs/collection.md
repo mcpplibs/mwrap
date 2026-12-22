@@ -17,12 +17,12 @@ A consumer depends on the collection at one version and turns on the libraries i
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.20.2", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 `import mcpplibs.mwrap;` is the umbrella: the module re-exports the module of every feature that is on
-(`src/mwrap.cppm`, written by `tools/gen_umbrella.py` from `mcpp.toml`; mcpp defines `MCPP_FEATURE_<NAME>`
-for each active feature). With several features on, import the modules you use instead, so that the names of
+(`src/mwrap.cppm` re-exports `mcpplibs.mwrap.enabled`, which the collection's `build.mcpp` writes for the
+features of the build, so it names no library that is off and holds no conditional import). With several features on, import the modules you use instead, so that the names of
 different libraries stay apart; `tests/all-features` turns every built-in library on at once and imports the umbrella (GCC and Clang, CI on four
 legs); a library left out of it is listed there with its reason, and none is today. Two clashes it found are fixed
 upstream: `xxhash` beside `lz4` or `zstd` (their own `xxhash.h` was on the include path; mcpp-index#1017) and every
@@ -34,7 +34,7 @@ The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
 names are unchanged. No library is on by default, and a feature is never removed. A library's
 templates are `templates/<lib>` and `templates/<lib>-<name>`:
-`mcpp new app --template mcpplibs.mwrap@2026.12.20.2:zlib`.
+`mcpp new app --template mcpplibs.mwrap@2026.12.22.1:zlib`.
 
 ## Two kinds of library
 

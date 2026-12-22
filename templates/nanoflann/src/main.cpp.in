@@ -1,0 +1,46 @@
+// {{project.name}}: k-d tree search with nanoflann through import mcpplibs.mwrap.nanoflann.
+import std;
+import mcpplibs.mwrap.nanoflann;
+
+namespace {
+
+// The dataset adaptor nanoflann reads: a count and one coordinate at a time.
+struct Cloud {
+    std::vector<std::array<double, 3>> points;
+    [[nodiscard]] std::size_t kdtree_get_point_count() const { return points.size(); }
+    [[nodiscard]] double kdtree_get_pt(std::size_t index, std::size_t dimension) const { return points[index][dimension]; }
+    template <class Box>
+    bool kdtree_get_bbox(Box&) const {
+        return false;  // let the tree compute its bounding box
+    }
+};
+
+using Tree = nanoflann::KDTreeSingleIndexAdaptor<nanoflann::L2_Simple_Adaptor<double, Cloud>, Cloud, 3, std::size_t>;
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    Cloud cloud;
+    std::mt19937 engine(42);
+    std::uniform_real_distribution<double> unit(0.0, 10.0);
+    cloud.points.resize(10000);
+    for (auto& point : cloud.points) point = {unit(engine), unit(engine), unit(engine)};
+
+    const Tree tree(3, cloud, nanoflann::KDTreeSingleIndexAdaptorParams(10));
+    std::array<double, 3> query{5, 5, 5};
+    if (argc == 4)
+        for (int at = 0; at < 3; ++at) query[static_cast<std::size_t>(at)] = std::stod(argv[at + 1]);
+
+    std::array<std::size_t, 5> nearest{};
+    std::array<double, 5> squared{};
+    const std::size_t found = tree.knnSearch(query.data(), nearest.size(), nearest.data(), squared.data());
+    std::println("the {} nearest of {} points to ({}, {}, {}):", found, cloud.points.size(), query[0], query[1], query[2]);
+    for (std::size_t at = 0; at < found; ++at) {
+        const auto& point = cloud.points[nearest[at]];
+        std::println("  #{:<5} ({:.3f}, {:.3f}, {:.3f})  distance {:.4f}", nearest[at], point[0], point[1], point[2], std::sqrt(squared[at]));
+    }
+    std::vector<nanoflann::ResultItem<std::size_t, double>> within;
+    const std::size_t count = tree.radiusSearch(query.data(), 0.5 * 0.5, within);  // L2: the radius squared
+    std::println("{} points within 0.5", count);
+    return 0;
+}

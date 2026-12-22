@@ -12,7 +12,7 @@ becomes an `import`. No library is on by default.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.20.2", features = ["zlib", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "cjson"] }
 ```
 
 ```cpp
@@ -55,8 +55,8 @@ which libraries it would not touch, and ask what the user wants to know or do be
 ```
 mcpp search mwrap                                   # the packages of the collection and the standalone ones
 mcpp info mcpplibs.mwrap --fetch                    # features, versions, license
-mcpp new demo --template mcpplibs.mwrap@2026.12.20.2:zlib # a runnable project for the library
-mcpp new --list-templates mcpplibs.mwrap@2026.12.20.2
+mcpp new demo --template mcpplibs.mwrap@2026.12.22.1:zlib # a runnable project for the library
+mcpp new --list-templates mcpplibs.mwrap@2026.12.22.1
 ```
 
 A library's page is `modules/<lib>/README.md` in the package (features, modules, macros, one example);
@@ -69,25 +69,28 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
+- 3D graphics and GPU: `spirv_reflect`
 - Audio and video: `dr_libs`, `ffmpeg`, `libvpx`, `miniaudio`, `opus`
 - Base libraries and runtime: `abseil`, `boost`, `libc`
 - Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
-- Cryptography and hashing: `mbedtls`, `openssl`, `xxhash`
-- Databases: `sqlite3`
-- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `jolt`, `manifold`, `meshoptimizer`, `recastnavigation`, `tinygltf`
+- Cryptography and hashing: `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`
+- Data processing and analytics: `rapidcsv`
+- Databases: `hiredis`, `sqlite3`
+- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `godot_cpp`, `imgui`, `sdl3`, `slint`
-- Images: `basis_universal`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
+- Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libwebp`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `spdlog`
 - Machine learning runtimes: `onnxruntime`
+- Mathematics and numerics: `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`
-- Networking: `c_ares`
-- Parsing and data formats: `cjson`, `md4c`
+- Networking: `c_ares`, `llhttp`, `wslay`
+- Parsing and data formats: `cjson`, `jsoncpp`, `md4c`, `pugixml`, `simdjson`, `yyjson`
 - Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `glaze`, `grpc`, `protobuf`
-- Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`
-- Sub-features: `cjson-utils`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`
+- Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `sheenbidi`, `utf8proc`, `utfcpp`
+- Sub-features: `cjson-utils`, `clipper2-usingz`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`
 
 Standalone features (complex wrappers, each kept in a repository of its own; the feature only forwards the dependency, at the release this version of the collection locks): `boost`, `ffmpeg`, `grpc`, `jolt`, `libjpeg_turbo`, `llamacpp`, `nanobind`, `onnxruntime`, `opencv`, `openssl`, `protobuf`, `sdl3`, `slint`. `mcpp info <package> --agent-skill-doc` prints a package's own sheet and how to use it; the package is `mcpplibs.mwrap.<feature>`. A feature of the package itself that the collection mirrors is the sub-feature `<feature>-<name>` (in the list above, and in modules/<feature>/README.md); a program that wants another release, or a feature that is not mirrored, depends on the package directly.
 

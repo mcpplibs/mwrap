@@ -1,0 +1,53 @@
+// {{project.name}}: a Noise handshake and channel with Noise-C through import mcpplibs.mwrap.noise_c.
+import std;
+import mcpplibs.mwrap.noise_c;
+
+using namespace mcpplibs::mwrap::noise_c::macros;
+
+int main(int argc, char** argv) {
+    const std::string protocol = argc == 2 ? argv[1] : "Noise_XX_25519_ChaChaPoly_BLAKE2b";
+    if (noise_init() != NOISE_ERROR_NONE) return 1;
+    NoiseHandshakeState* initiator = nullptr;
+    NoiseHandshakeState* responder = nullptr;
+    if (noise_handshakestate_new_by_name(&initiator, protocol.c_str(), NOISE_ROLE_INITIATOR) != NOISE_ERROR_NONE ||
+        noise_handshakestate_new_by_name(&responder, protocol.c_str(), NOISE_ROLE_RESPONDER) != NOISE_ERROR_NONE) {
+        std::println("not a protocol Noise-C knows: {}", protocol);
+        return 1;
+    }
+    // Each side's long-term key: fresh here; a real peer loads its own.
+    noise_dhstate_generate_keypair(noise_handshakestate_get_local_keypair_dh(initiator));
+    noise_dhstate_generate_keypair(noise_handshakestate_get_local_keypair_dh(responder));
+    noise_handshakestate_start(initiator);
+    noise_handshakestate_start(responder);
+
+    // The handshake: whoever must write writes, the other reads, until both can split.
+    std::array<std::uint8_t, 1024> message{}, payload{};
+    while (noise_handshakestate_get_action(initiator) != NOISE_ACTION_SPLIT) {
+        const bool initiator_writes = noise_handshakestate_get_action(initiator) == NOISE_ACTION_WRITE_MESSAGE;
+        NoiseHandshakeState* writer = initiator_writes ? initiator : responder;
+        NoiseHandshakeState* reader = initiator_writes ? responder : initiator;
+        NoiseBuffer out{}, in{};
+        noise_buffer_set_output(out, message.data(), message.size());
+        if (noise_handshakestate_write_message(writer, &out, nullptr) != NOISE_ERROR_NONE) return 1;
+        std::println("{} -> {} bytes", initiator_writes ? "initiator" : "responder", out.size);
+        noise_buffer_set_output(in, payload.data(), payload.size());
+        if (noise_handshakestate_read_message(reader, &out, &in) != NOISE_ERROR_NONE) return 1;
+    }
+
+    // The channel: one cipher state each way.
+    NoiseCipherState *send = nullptr, *receive = nullptr, *peer_send = nullptr, *peer_receive = nullptr;
+    noise_handshakestate_split(initiator, &send, &receive);
+    noise_handshakestate_split(responder, &peer_send, &peer_receive);
+    const std::string_view text = "hello over Noise";
+    std::ranges::copy(text, message.begin());
+    NoiseBuffer buffer{};
+    noise_buffer_set_inout(buffer, message.data(), text.size(), message.size());
+    noise_cipherstate_encrypt(send, &buffer);
+    std::println("sealed {} bytes into {}", text.size(), buffer.size);
+    const bool opened = noise_cipherstate_decrypt(peer_receive, &buffer) == NOISE_ERROR_NONE;
+    std::println("opened: {} \"{}\"", opened, std::string_view(reinterpret_cast<const char*>(buffer.data), buffer.size));
+    for (NoiseCipherState* state : {send, receive, peer_send, peer_receive}) noise_cipherstate_free(state);
+    noise_handshakestate_free(initiator);
+    noise_handshakestate_free(responder);
+    return opened ? 0 : 1;
+}

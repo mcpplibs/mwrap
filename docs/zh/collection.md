@@ -15,11 +15,11 @@
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.20.2", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
-`import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm`，由
-`tools/gen_umbrella.py` 按 `mcpp.toml` 写出；mcpp 为每个开启的 feature 定义 `MCPP_FEATURE_<NAME>`）。同时开多个
+`import mcpplibs.mwrap;` 是总模块：它重导出每个已开启 feature 的模块（`src/mwrap.cppm` 重导出
+`mcpplibs.mwrap.enabled`，后者由本集合的 `build.mcpp` 按本次构建的 feature 写出，因此不指名未开启的库，也没有条件导入）。同时开多个
 feature 时，建议改为明确导入要用的模块，让不同库的名字互不干扰；`tests/all-features` 把所有内置库一次全开并导入总模块（GCC 与 Clang，CI 四个平台）；没有放进去的会在其中列出并写明原因，
 目前一个也没有。它发现的两个冲突都已在上游修复：`xxhash` 与 `lz4`、`zstd` 同开时后两者把自带的 `xxhash.h` 放进了 include
 路径（mcpp-index#1017），以及 Linux 上链接 glfw 或 GL 运行时的可执行程序，例如 `imgui` 和 `slint`（`compat.glx-runtime`
@@ -28,7 +28,7 @@ mcpp#1073）。所以集合的 `[package] mcpp` 是 `>=2026.12.12.1`。
 
 库的模块是 `mcpplibs.mwrap.<lib>`，宏常量在 `mcpplibs::mwrap::<lib>::macros`，必须保持为宏的在
 `<mwrap/<lib>/macros.hpp>`。上游名字不变。默认不启用任何库，feature 只增不删。库的模板是 `templates/<lib>` 和
-`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.20.2:zlib`。
+`templates/<lib>-<name>`：`mcpp new app --template mcpplibs.mwrap@2026.12.22.1:zlib`。
 
 ## 两类库
 

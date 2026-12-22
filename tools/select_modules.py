@@ -5,10 +5,12 @@ A change under modules/<lib>/, upstreams/<lib>/, include/mwrap/<lib>/ or templat
 tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
 library, anything else in the manifest tests everything. A change to the core tests or the
-collection's own template (templates/quickstart) tests the core package. A change to the umbrella module (src/mwrap.cppm) is read
-by block, as the manifest is: the block of a library's feature tests that library (and the core, whose job builds the umbrella with
-every library on); anything outside the generated block tests everything. A change to the shared machinery (the rest of src/,
-the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml) tests everything.
+collection's own template (templates/quickstart) tests the core package. A library's entry in the umbrella module is no file
+of the tree: build.mcpp writes it for the features of a build, so adding a library is a change of its feature. A change to the
+pinned tools (xlings.toml) tests the core (its umbrella job builds every library with the new tools) and a few
+libraries, C and C++, small and large (PIN_CANARIES); the manual full run and the weekly run test the rest. A change to the shared
+machinery (src/, build.mcpp, the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml)
+tests everything.
 A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
 directly or through another descriptor, in their features or in their test projects (none, when nobody does; everything,
 when the name is no descriptor). Documents test nothing, and neither do the
@@ -37,9 +39,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change here can change the result of every library's tests.
-EVERYTHING = ("src/", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
+EVERYTHING = ("src/", "build.mcpp", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
               "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
-# The pinned mcpp and Python are inputs of .github/actions/setup-xlings, which every job runs: a new pin tests everything.
+# A new pin of mcpp or Python (xlings.toml) tests the core, whose umbrella job builds every library with the new tools on four legs,
+# and these libraries' own tests: C and C++, small and large. A manual run of all libraries, and the weekly run on main, test the rest.
+PIN = "xlings.toml"
+PIN_CANARIES = ("zlib", "cjson", "sqlite3", "abseil")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 AUDIT_TOOL = ("tools/surface.py",)
 # The manifest sections that belong to one library, keyed by feature name.
@@ -89,44 +94,6 @@ def manifest_changes(old_text: str | None, new_text: str | None, modules: list[s
     return touched
 
 
-UMBRELLA = "src/mwrap.cppm"
-_UMBRELLA_BLOCK = re.compile(r"// umbrella:begin[^\n]*\n(.*?)// umbrella:end", re.DOTALL)
-_UMBRELLA_ENTRY = re.compile(r"#ifdef (MCPP_FEATURE_\w+)\n((?:export import [\w.]+;\n)+)#endif\n")
-
-
-def _umbrella_parts(text: str):
-    """(the text around the generated block, {feature macro: its export lines}), or None when the block is not as
-    tools/gen_umbrella.py writes it."""
-    found = _UMBRELLA_BLOCK.search(text)
-    if found is None:
-        return None
-    entries = {m.group(1): m.group(2) for m in _UMBRELLA_ENTRY.finditer(found.group(1))}
-    if _UMBRELLA_ENTRY.sub("", found.group(1)).strip():
-        return None  # something in the block that is not a feature's entry
-    return text[:found.start(1)] + text[found.end(1):], entries
-
-
-def umbrella_changes(old_text: str | None, new_text: str | None, modules: list[str]) -> set[str] | None:
-    """The libraries a change of src/mwrap.cppm touches (the entries of its generated block that differ), or None when it
-    touches everything: no base, a block that is not what gen_umbrella.py writes, or any change outside the block."""
-    if old_text is None or new_text is None:
-        return None
-    old, new = _umbrella_parts(old_text), _umbrella_parts(new_text)
-    if old is None or new is None or old[0] != new[0]:
-        return None
-    touched: set[str] = set()
-    for macro in old[1].keys() | new[1].keys():
-        if old[1].get(macro) == new[1].get(macro):
-            continue
-        for line in (old[1].get(macro, "") + new[1].get(macro, "")).splitlines():
-            # `export import mcpplibs.mwrap.<lib>[.<sub>];`: the library is the third segment
-            parts = line.removeprefix("export import ").rstrip(";").split(".")
-            if len(parts) < 3 or parts[:2] != ["mcpplibs", "mwrap"] or parts[2] not in modules:
-                return None
-            touched.add(parts[2])
-    return touched
-
-
 COMPAT = "mcpp/index/pkgs/compat/"
 
 
@@ -152,7 +119,7 @@ def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
 
 
 def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None,
-           compat_users=None, old_umbrella: str | None = None, new_umbrella: str | None = None) -> dict:
+           compat_users=None) -> dict:
     core = False
     spec = False
     everything = False
@@ -160,13 +127,9 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
     for path in changed:
         if path.startswith(SPEC):
             spec = True
-        elif path == UMBRELLA:
-            touched = umbrella_changes(old_umbrella, new_umbrella, modules)
-            if touched is None:
-                everything = True
-            else:
-                core = True  # the job that builds the umbrella with every library on
-                chosen |= touched
+        elif path == PIN:
+            core = True
+            chosen |= set(PIN_CANARIES) & set(modules)
         elif path.startswith(EVERYTHING):
             everything = True
         elif path.startswith(COMPAT) and path.endswith(".lua"):
@@ -252,8 +215,6 @@ def main() -> int:
                 _git("show", f"{arguments.base}:mcpp.toml"),
                 manifest.read_text(encoding="utf-8") if manifest.is_file() else None,
                 compat_users=lambda name: compat_libraries(name, modules),
-                old_umbrella=_git("show", f"{arguments.base}:{UMBRELLA}"),
-                new_umbrella=(ROOT / UMBRELLA).read_text(encoding="utf-8") if (ROOT / UMBRELLA).is_file() else None,
             )
 
     with_audit = [m for m in modules if (ROOT / "modules" / m / "surface.toml").is_file()]

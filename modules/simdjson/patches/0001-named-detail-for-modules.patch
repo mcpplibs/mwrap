@@ -1,0 +1,333 @@
+simdjson 5.3.0: give the unnamed namespaces wrapping `backslash_and_quote` and `ignoring_visitor`
+inline named namespaces (`mwrap_stringparsing_detail` / `mwrap_ondemand_detail`). GCC 16 rejects
+`visit_string`, `unescape` and `parser::visit` in a module's global fragment because they are
+inline templates that expose those TU-local types (C++23 [basic.link]/14). Naming them as inline
+namespaces keeps every lookup and ABI identical while giving the internal helper types external
+linkage so modules compile cleanly across all SIMD backends.
+
+--- a/singleheader/simdjson.h
++++ b/singleheader/simdjson.h
+@@ -18211,7 +18211,7 @@
+ 
+ namespace simdjson {
+ namespace arm64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -20816,7 +20816,7 @@
+ 
+ namespace simdjson {
+ namespace fallback {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ // Holds backslashes and quotes locations.
+ struct backslash_and_quote {
+@@ -24061,7 +24061,7 @@
+ 
+ namespace simdjson {
+ namespace haswell {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -27150,7 +27150,7 @@
+ 
+ namespace simdjson {
+ namespace icelake {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -30461,7 +30461,7 @@
+ 
+ namespace simdjson {
+ namespace ppc64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -34085,7 +34085,7 @@
+ 
+ namespace simdjson {
+ namespace westmere {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -37183,7 +37183,7 @@
+ 
+ namespace simdjson {
+ namespace lasx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -40248,7 +40248,7 @@
+ 
+ namespace simdjson {
+ namespace lsx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -43305,7 +43305,7 @@
+ 
+ namespace simdjson {
+ namespace rvv_vls {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -47109,7 +47109,7 @@
+ 
+ namespace simdjson {
+ namespace arm64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -49791,7 +49791,7 @@
+ 
+ namespace simdjson {
+ namespace fallback {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ // Holds backslashes and quotes locations.
+ struct backslash_and_quote {
+@@ -53113,7 +53113,7 @@
+ 
+ namespace simdjson {
+ namespace haswell {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -56279,7 +56279,7 @@
+ 
+ namespace simdjson {
+ namespace icelake {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -59667,7 +59667,7 @@
+ 
+ namespace simdjson {
+ namespace ppc64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -63368,7 +63368,7 @@
+ 
+ namespace simdjson {
+ namespace westmere {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -66505,7 +66505,7 @@
+ 
+ namespace simdjson {
+ namespace lsx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -69682,7 +69682,7 @@
+ 
+ namespace simdjson {
+ namespace lasx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -72818,7 +72818,7 @@
+ 
+ namespace simdjson {
+ namespace rvv_vls {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -76342,7 +76342,7 @@
+ 
+ namespace simdjson {
+ namespace arm64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -92057,7 +92057,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -95144,7 +95144,7 @@
+ 
+ namespace simdjson {
+ namespace fallback {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ // Holds backslashes and quotes locations.
+ struct backslash_and_quote {
+@@ -110929,7 +110929,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -114586,7 +114586,7 @@
+ 
+ namespace simdjson {
+ namespace haswell {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -130294,7 +130294,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -133872,7 +133872,7 @@
+ 
+ namespace simdjson {
+ namespace icelake {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -149640,7 +149640,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -153380,7 +153380,7 @@
+ 
+ namespace simdjson {
+ namespace ppc64 {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -169107,7 +169107,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -173201,7 +173201,7 @@
+ 
+ namespace simdjson {
+ namespace westmere {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -188911,7 +188911,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -192458,7 +192458,7 @@
+ 
+ namespace simdjson {
+ namespace lsx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -208173,7 +208173,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -211755,7 +211755,7 @@
+ 
+ namespace simdjson {
+ namespace lasx {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -227466,7 +227466,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }
+@@ -231011,7 +231011,7 @@
+ 
+ namespace simdjson {
+ namespace rvv_vls {
+-namespace {
++inline namespace mwrap_stringparsing_detail {
+ 
+ using namespace simd;
+ 
+@@ -246772,7 +246772,7 @@
+   return json_iterator(reinterpret_cast<const uint8_t *>(json.data()), this);
+ }
+ 
+-namespace {
++inline namespace mwrap_ondemand_detail {
+ struct ignoring_visitor {
+   simdjson_inline error_code on_object_start() { return SUCCESS; }
+   simdjson_inline error_code on_object_end(uint32_t) { return SUCCESS; }

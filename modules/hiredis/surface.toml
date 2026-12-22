@@ -1,0 +1,18 @@
+# The export audit (tools/surface.py check hiredis).
+headers  = ["hiredis-1.5.1/hiredis.h", "hiredis-1.5.1/async.h", "hiredis-1.5.1/read.h", "hiredis-1.5.1/sds.h", "hiredis-1.5.1/alloc.h"]
+include  = ["hiredis-1.5.1"]
+prefixes = ["redis", "REDIS_", "hiredis", "HIREDIS_", "sds", "SDS_", "hi_", "freeReplyObject"]
+
+[skip]
+HIREDIS_SONAME = "linker soname token (1.5.0), not a C++ expression"
+hi_malloc      = "static inline on POSIX (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+hi_calloc      = "static inline on POSIX (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+hi_realloc     = "static inline on POSIX (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+hi_strdup      = "static inline on POSIX (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+hi_free        = "static inline on POSIX (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdslen         = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdsavail       = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdssetlen      = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdsinclen      = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdsalloc       = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"
+sdssetalloc    = "static inline (internal linkage); adapted in mcpplibs::mwrap::hiredis (hiredis_inline.cpp)"

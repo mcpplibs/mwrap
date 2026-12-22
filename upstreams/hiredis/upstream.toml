@@ -1,0 +1,17 @@
+# Where modules/hiredis comes from. tools/check_repo.py checks the documents below.
+name     = "hiredis"
+version  = "1.5.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz"
+sha256   = "f5ec19151c0f4f15ca018c22b17b6f6739a672a4fc0c085b692aef69a154ebef"
+provider = "compat.hiredis@1.5.1"
+
+[[document]]
+path   = "hiredis/COPYING"
+source = "https://github.com/redis/hiredis/blob/v1.5.1/COPYING"
+sha256 = "dca05ce8fc87a8261783b4aed0deef8becc9350b6aa770bc714d0c1833b896eb"
+
+[[document]]
+path   = "hiredis/README.md"
+source = "https://github.com/redis/hiredis/blob/v1.5.1/README.md"
+sha256 = "87f23a9f3d5f2ea998578783f3eaf81af545e1119703ba976e6af52657185302"

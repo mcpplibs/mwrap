@@ -6,8 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
-from check_repo import (SETUP_ACTION, discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
-                        pinned_mcpp, standalone_readme_problems, subfeature_problems, workflow_jobs)
+from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
+                        standalone_readme_problems, subfeature_problems, workflow_jobs,
+                        pinned_mcpp)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -196,25 +197,9 @@ class StandaloneSubFeature(unittest.TestCase):
 
 
 class PinnedMcpp(unittest.TestCase):
-    """The mcpp release CI runs is the default of the `mcpp` input of the setup action, and nowhere else."""
-
-    def test_the_default_of_the_input(self):
-        action = 'inputs:\n  # why\n  mcpp:\n    description: "d"\n    required: false\n    default: "2026.12.20.2"\n  toolchain:\n    default: ""\n'
-        self.assertEqual(pinned_mcpp(action), "2026.12.20.2")
-
-    def test_the_default_of_another_input_is_not_it(self):
-        self.assertEqual(pinned_mcpp('inputs:\n  toolchain:\n    default: "gcc@16.2.0"\n'), "")
-
-    def test_the_repository_pins_one(self):
-        pinned = pinned_mcpp(SETUP_ACTION.read_text(encoding="utf-8"))
-        self.assertRegex(pinned, r"^\d{4}\.\d+\.\d+\.\d+$")
-
-    def test_the_checkout_declares_no_xlings_project(self):
-        """A directory with an xlings.toml (or .xlings.json) is an xlings project, and everything below it is in that project's
-        SubOS: what mcpp installs while it builds a library's tests would be written into the checkout, which is the path
-        dependency of those builds. The tools are installed by the action instead."""
-        for name in ("xlings.toml", ".xlings.json"):
-            self.assertFalse((ROOT / name).exists(), name)
+    def test_xlings_toml_declares_the_release_and_is_the_only_declaration(self):
+        self.assertRegex(pinned_mcpp(), r"^\d{4}\.\d+\.\d+\.\d+$")
+        self.assertFalse((ROOT / ".xlings.json").exists())
 
 
 if __name__ == "__main__":

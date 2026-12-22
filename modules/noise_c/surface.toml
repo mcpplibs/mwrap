@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check noise_c): the public API of Noise-C's protocol library, <noise/protocol.h> and
+# the headers it includes, as the archive that upstreams/noise_c/upstream.toml records ships it.
+headers  = ["noise-c-cfe25410979a87391bb9ac8d4d4bef64e9f268c6/include/noise/protocol.h"]
+include  = ["noise-c-cfe25410979a87391bb9ac8d4d4bef64e9f268c6/include"]
+prefixes = ["noise_", "Noise", "NOISE_"]
+
+[skip]

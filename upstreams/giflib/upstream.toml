@@ -1,0 +1,18 @@
+# Where modules/giflib comes from. Nothing of GIFLIB is vendored: the library is compat.giflib 5.2.2's, from the same
+# release archive (SourceForge, upstream's release host). tools/check_repo.py checks the documents below.
+name     = "GIFLIB"
+version  = "5.2.2"
+license  = "MIT"
+source   = "https://downloads.sourceforge.net/giflib/giflib-5.2.2.tar.gz"
+sha256   = "be7ffbd057cadebe2aa144542fd90c6838c6a083b5e8a9048b8ee3b66b29d5fb"
+provider = "compat.giflib@5.2.2"
+
+[[document]]
+path   = "giflib/COPYING"
+source = "https://sourceforge.net/p/giflib/code/ci/5.2.2/tree/COPYING"
+sha256 = "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+
+[[document]]
+path   = "giflib/README"
+source = "https://sourceforge.net/p/giflib/code/ci/5.2.2/tree/README"
+sha256 = "d062c5dcf5ac18fa21d339208fa5f1d0e32f0aed7cfc4e5bae60ec10b166a660"

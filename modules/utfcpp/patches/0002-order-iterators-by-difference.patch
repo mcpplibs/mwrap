@@ -1,0 +1,65 @@
+utfcpp 5.0.0: write the iterator ordering tests of the decoding loops and of `utf8::iterator`'s range
+checks with differences (`end - start > 0`) instead of `<` and `>`. For the random-access iterators
+`<` needs, the two are the same. GCC 16 stopped with "mangling of ... __gnu_cxx::operator<=>
+conflicts" in a program that uses `import std`, imports the module and decodes into a `std::vector`
+(`utf8::utf8to32(s.begin(), s.end(), std::back_inserter(v))`): `<` on a `std::string` iterator is
+rewritten to `operator<=>`, which the instantiation then failed to merge with std's.
+
+--- a/source/utf8/checked.h
++++ b/source/utf8/checked.h
+@@ -336,7 +336,7 @@
+     template <typename u16bit_iterator, typename octet_iterator>
+     u16bit_iterator utf8to16 (octet_iterator start, octet_iterator end, u16bit_iterator result)
+     {
+-        while (start < end) {
++        while (end - start > 0) {
+             const utfchar32_t cp = utf8::next(start, end);
+             if (cp > 0xffff) { //make a surrogate pair
+                 *result++ = static_cast<utfchar16_t>((cp >> 10)   + internal::LEAD_OFFSET);
+@@ -360,7 +360,7 @@
+     template <typename octet_iterator, typename u32bit_iterator>
+     u32bit_iterator utf8to32 (octet_iterator start, octet_iterator end, u32bit_iterator result)
+     {
+-        while (start < end)
++        while (end - start > 0)
+             (*result++) = utf8::next(start, end);
+ 
+         return result;
+@@ -384,7 +384,7 @@
+                          const octet_iterator& rangeend) :
+                it(octet_it), range_start(rangestart), range_end(rangeend)
+       {
+-          if (it < range_start || it > range_end)
++          if (it - range_start < 0 || range_end - it < 0)
+               throw std::out_of_range("Invalid utf-8 iterator position");
+       }
+       // the default "big three" are OK
+@@ -445,7 +445,7 @@
+                          const word_iterator& rangeend) :
+                it(word_it), range_start(rangestart), range_end(rangeend)
+       {
+-          if (it < range_start || it > range_end)
++          if (it - range_start < 0 || range_end - it < 0)
+               throw std::out_of_range("Invalid utf-16 iterator position");
+       }
+       // the default "big three" are OK
+--- a/source/utf8/unchecked.h
++++ b/source/utf8/unchecked.h
+@@ -271,7 +271,7 @@
+         template <typename u16bit_iterator, typename octet_iterator>
+         u16bit_iterator utf8to16(octet_iterator start, octet_iterator end, u16bit_iterator result)
+         {
+-            while (start < end) {
++            while (end - start > 0) {
+                 utfchar32_t cp = utf8::unchecked::next(start);
+                 if (cp > 0xffff) { //make a surrogate pair
+                     *result++ = static_cast<utfchar16_t>((cp >> 10)   + internal::LEAD_OFFSET);
+@@ -295,7 +295,7 @@
+         template <typename octet_iterator, typename u32bit_iterator>
+         u32bit_iterator utf8to32(octet_iterator start, octet_iterator end, u32bit_iterator result)
+         {
+-            while (start < end)
++            while (end - start > 0)
+                 (*result++) = utf8::unchecked::next(start);
+ 
+             return result;

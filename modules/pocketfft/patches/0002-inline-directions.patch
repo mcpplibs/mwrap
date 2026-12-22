@@ -1,0 +1,16 @@
+pocketfft (C++, 2b80f5e8): FORWARD and BACKWARD made `inline constexpr`. At namespace scope a `constexpr` variable that
+is not `inline` has internal linkage, which a module cannot export (Clang refuses the using-declaration; the names are
+the transforms' direction arguments, `pocketfft::FORWARD`). Nothing else changes: the same values, one object for the
+program.
+
+--- a/pocketfft_hdronly.h
++++ b/pocketfft_hdronly.h
+@@ -132,7 +132,7 @@
+ using shape_t = std::vector<size_t>;
+ using stride_t = std::vector<ptrdiff_t>;
+ 
+-constexpr bool FORWARD  = true,
++inline constexpr bool FORWARD  = true,
+                BACKWARD = false;
+ 
+ // only enable vector support for gcc>=5.0 and clang>=5.0

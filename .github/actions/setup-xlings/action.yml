@@ -1,19 +1,6 @@
 name: Set up xlings
-description: Install xlings, mcpp (mcpp-community/setup-mcpp) and Python, and optionally one toolchain as mcpp's default.
+description: Install xlings and the tools xlings.toml declares (mcpp, Python), and optionally one toolchain as mcpp's default.
 inputs:
-  # The one place that says which mcpp and which Python this repository is tested with (tools/check_repo.py reads the mcpp).
-  # They are installed for the user, not declared by a file in the checkout (no xlings.toml, no .xlings.json): xlings takes a
-  # directory with such a file for a project and everything below it for that project's SubOS, so each package that mcpp
-  # installs while it builds a library's tests (they are below the checkout root) would be written into the checkout, and mcpp
-  # stops a --strict build whose path dependency (this checkout) changed while it was built.
-  mcpp:
-    description: "The mcpp release to install, for example 2026.12.20.2"
-    required: false
-    default: "2026.12.20.2"
-  python:
-    description: "The Python release the tools run on, for example 3.13.12"
-    required: false
-    default: "3.13.12"
   toolchain:
     description: "<name>@<version>, for example gcc@16.2.0; empty for a job that compiles nothing"
     required: false
@@ -21,24 +8,17 @@ inputs:
 runs:
   using: composite
   steps:
-    # xlings and mcpp for the runner's own architecture: Linux, macOS and Windows, x86_64 and ARM64.
-    - name: Install xlings and mcpp (setup-mcpp)
+    # setup-mcpp installs xlings for the runner's own architecture (Linux, macOS and Windows, x86_64 and ARM64), the mcpp that
+    # xlings.toml declares, and then the rest of what that file declares (Python) in the checkout. The xlings release is pinned
+    # so that a run changes only with a commit; mcpp 2026.12.22.1 needs 2026.12.21.1 or later (mcpp#1115).
+    - name: Install xlings, mcpp and Python (setup-mcpp)
       uses: mcpp-community/setup-mcpp@v1
       with:
-        version: ${{ inputs.mcpp }}
+        xlings-version: "2026.12.21.3"
 
-    - name: Install Python
+    - name: Check the tools
       shell: bash
-      env:
-        XLINGS_NON_INTERACTIVE: 1
-        PYTHON: ${{ inputs.python }}
       run: |
-        for attempt in 1 2 3; do
-          xlings update > /dev/null 2>&1 || true
-          if xlings install "python@${PYTHON}" -y -g; then break; fi
-          [ "$attempt" = 3 ] && exit 1
-          sleep 30
-        done
         mcpp --version
         command -v python3
         python3 -c 'import sys; assert sys.version_info[:2] == (3, 13), sys.version; print("Python", sys.version.split()[0])'

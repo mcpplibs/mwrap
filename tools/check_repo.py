@@ -14,9 +14,10 @@
   the sub-feature `<lib>-<name>`, which implies `<lib>` and forwards to the package's `<name>` and nothing else;
 - every template is templates/quickstart or names a library (templates/<lib>[-<name>]);
 - the agent sheet named by `[package] agent_skill_doc` exists, has its front matter, stays short, and
-  the mcpp that CI sets up (the `mcpp` input of .github/actions/setup-xlings) knows the key (2026.12.6.1 and later);
-- src/mwrap.cppm (the umbrella module) is what the features of mcpp.toml say, and tests/all-features turns
-  every built-in library on at once except those listed, each with its reason;
+  the mcpp that xlings.toml declares knows the key (2026.12.6.1 and later);
+- src/mwrap.cppm (the umbrella module) re-exports mcpplibs.mwrap.enabled, the module build.mcpp writes for a
+  build's features, and tests/all-features turns every built-in library on at once except those listed, each
+  with its reason;
 - each README stays within 150 lines outside its `<details>` blocks;
 - the test projects use mtest (`mcpplibs.mtest`, at one version) and no GoogleTest;
 - mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
@@ -89,24 +90,19 @@ def check_agent_sheet(manifest: dict) -> None:
     except ValueError:
         error(f"mcpp.toml: [package] mcpp is {manifest['package'].get('mcpp')!r}; the sheet and the umbrella "
               f"module need '>=2026.12.6.1'")
-    pinned = pinned_mcpp(SETUP_ACTION.read_text(encoding="utf-8"))
+    pinned = pinned_mcpp()
     try:
         version = tuple(int(part) for part in pinned.split("."))
     except ValueError:
-        error(f"{SETUP_ACTION.relative_to(ROOT)}: the mcpp release {pinned!r} is not a version")
+        error(f"xlings.toml: [dependencies] mcpp {pinned!r} is not a version")
         return
     if version < MIN_MCPP_FOR_SHEET:
-        error(f"{SETUP_ACTION.relative_to(ROOT)}: mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
+        error(f"xlings.toml: mcpp {pinned} does not know agent_skill_doc (2026.12.6.1 and later)")
 
 
-# The mcpp release CI is run with: the default of the `mcpp` input of the action that sets up the tools of every job.
-SETUP_ACTION = ROOT / ".github" / "actions" / "setup-xlings" / "action.yml"
-
-
-def pinned_mcpp(action: str) -> str:
-    """The default of the `mcpp` input of the setup action ('' when it has none)."""
-    found = re.search(r'^  mcpp:\n(?:    .*\n)*?    default: "([^"\n]*)"', action, re.MULTILINE)
-    return found.group(1) if found else ""
+def pinned_mcpp() -> str:
+    """The mcpp release xlings.toml declares ('' when it declares none): the one CI installs and tests with."""
+    return str(load_toml(ROOT / "xlings.toml").get("dependencies", {}).get("mcpp", ""))
 
 
 README_LINES = 150
@@ -121,10 +117,11 @@ ALL_FEATURES_EXCLUDED: dict[str, str] = {
 
 
 def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
-    import gen_umbrella
-    current = gen_umbrella.TARGET.read_text(encoding="utf-8")
-    if gen_umbrella.BEGIN not in current or gen_umbrella.wanted(manifest, current) != current:
-        error("src/mwrap.cppm is not what the features of mcpp.toml say (run tools/gen_umbrella.py)")
+    current = (ROOT / "src" / "mwrap.cppm").read_text(encoding="utf-8")
+    if "\nexport import mcpplibs.mwrap.enabled;\n" not in current or "#if" in current:
+        error("src/mwrap.cppm: the umbrella re-exports mcpplibs.mwrap.enabled, without a condition")
+    if not (ROOT / "build.mcpp").is_file():
+        error("build.mcpp, which writes mcpplibs.mwrap.enabled, is missing")
     path = ROOT / "tests" / "all-features" / "mcpp.toml"
     if not path.is_file():
         error("tests/all-features/mcpp.toml is missing")

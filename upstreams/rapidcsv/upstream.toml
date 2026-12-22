@@ -1,0 +1,17 @@
+# Where modules/rapidcsv comes from. tools/check_repo.py checks the documents below.
+name     = "rapidcsv"
+version  = "9.07"
+license  = "BSD-3-Clause"
+source   = "https://github.com/d99kris/rapidcsv/archive/refs/tags/v9.07.tar.gz"
+sha256   = "442c1d60080171fcd621d0578eb9dc03ad77781b1f4e35e7f6cd6271e4c3072e"
+provider = "compat.rapidcsv@9.07"
+
+[[document]]
+path   = "rapidcsv/LICENSE"
+source = "https://github.com/d99kris/rapidcsv/blob/v9.07/LICENSE"
+sha256 = "8e60b029b7a16c4087af1e8dc695e4412f36f46819aa2fe1ef445e7776e40594"
+
+[[document]]
+path   = "rapidcsv/README.md"
+source = "https://github.com/d99kris/rapidcsv/blob/v9.07/README.md"
+sha256 = "9e426b7017f51e6ebd3123e5aca4292e6b1a9115488dcd7f1de08b6608bd1ecc"

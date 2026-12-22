@@ -852,3 +852,179 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.34.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pugixml"
+title                 = "pugixml"
+summary               = "XML: a DOM parser and writer with XPath 1.0"
+summary_zh            = "XML：DOM 的解析与写出，带 XPath 1.0"
+homepage              = "https://github.com/zeux/pugixml"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.16"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "llhttp"
+title                 = "llhttp"
+summary               = "HTTP/1.1 parser of Node.js: requests, responses, chunked bodies, upgrades, through callbacks"
+summary_zh            = "Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出"
+homepage              = "https://github.com/nodejs/llhttp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "9.5.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "wslay"
+title                 = "wslay"
+summary               = "WebSocket (RFC 6455) frames and events, the I/O left to callbacks"
+summary_zh            = "WebSocket（RFC 6455）的帧与事件，收发交给回调"
+homepage              = "https://github.com/tatsuhiro-t/wslay"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "clipper2"
+title                 = "Clipper2"
+summary               = "Polygon boolean operations, offsetting, rectangle clipping, Minkowski sums, triangulation (upstream archived; last release)"
+summary_zh            = "多边形的布尔运算、偏移、矩形裁剪、闵可夫斯基和与三角化（上游已归档，取其最后一版）"
+homepage              = "https://github.com/AngusJohnson/Clipper2"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.0.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nanoflann"
+title                 = "nanoflann"
+summary               = "k-d trees for nearest-neighbour and radius search in any number of dimensions, header only"
+summary_zh            = "k-d 树：任意维度的最近邻与半径搜索，只有头文件"
+homepage              = "https://github.com/jlblancoc/nanoflann"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "giflib"
+title                 = "GIFLIB"
+summary               = "GIF images: decoding and encoding, animations, graphics control blocks"
+summary_zh            = "GIF 图像：解码与编码、动画与图形控制块"
+homepage              = "https://giflib.sourceforge.net/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "5.2.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pocketfft"
+title                 = "pocketfft"
+summary               = "FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform"
+summary_zh            = "任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同"
+homepage              = "https://github.com/mreineck/pocketfft"
+category              = "math"
+kind                  = "builtin"
+upstream              = "2026.12.01"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsodium"
+title                 = "libsodium"
+summary               = "Modern, easy-to-use cryptography: Ed25519, X25519, ChaCha20-Poly1305 and AEGIS, BLAKE2b, Argon2, ML-KEM-768"
+summary_zh            = "现代、易用的密码学库：Ed25519、X25519、ChaCha20-Poly1305 与 AEGIS、BLAKE2b、Argon2、ML-KEM-768"
+homepage              = "https://libsodium.org"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.0.22"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "noise_c"
+title                 = "Noise-C"
+summary               = "The Noise Protocol Framework in C: handshakes (XX, IK, …) and encrypted channels, on libsodium"
+summary_zh            = "Noise 协议框架的 C 实现：握手（XX、IK 等）与加密通道，基于 libsodium"
+homepage              = "https://github.com/rweather/noise-c"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "2023.12.06"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yyjson"
+title                 = "yyjson"
+summary               = "High-performance ANSI C JSON reader and writer with JSON Pointer and Merge Patch"
+summary_zh            = "高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch"
+homepage              = "https://github.com/ibireme/yyjson"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.13.0"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "spirv_reflect"
+title                 = "SPIRV-Reflect"
+summary               = "Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants"
+summary_zh            = "Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量"
+homepage              = "https://github.com/KhronosGroup/SPIRV-Reflect"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357.0"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "rapidcsv"
+title                 = "rapidcsv"
+summary               = "Lightweight header-only C++ CSV parser with column, row and cell access"
+summary_zh            = "轻量级单头文件 C++ CSV 解析库，支持按列、行与单元格读写"
+homepage              = "https://github.com/d99kris/rapidcsv"
+category              = "data"
+kind                  = "builtin"
+upstream              = "9.07"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "hiredis"
+title                 = "hiredis"
+summary               = "Minimalistic C client for Redis with RESP2/RESP3 reply parser and async core"
+summary_zh            = "极简的 Redis C 客户端，含 RESP2/RESP3 协议解析器与异步核心"
+homepage              = "https://github.com/redis/hiredis"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.5.1"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "jsoncpp"
+title                 = "JsonCpp"
+summary               = "Classic C++ JSON parser, DOM value model and writer"
+summary_zh            = "经典的 C++ JSON 解析、DOM 值模型与写出库"
+homepage              = "https://github.com/open-source-parsers/jsoncpp"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.9.8"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "simdjson"
+title                 = "simdjson"
+summary               = "SIMD-accelerated C++ JSON parser with DOM and on-demand APIs"
+summary_zh            = "SIMD 加速的高性能 C++ JSON 解析库，提供 DOM 与 On-Demand API"
+homepage              = "https://github.com/simdjson/simdjson"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "5.3.0"
+associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "utfcpp"
+title                 = "UTF8-CPP"
+summary               = "Header-only C++ library for portable UTF-8, UTF-16 and UTF-32 validation and conversion"
+summary_zh            = "纯头文件 C++ 库，提供跨平台 UTF-8/UTF-16/UTF-32 校验、遍历与转换"
+homepage              = "https://github.com/nemtrif/utfcpp"
+category              = "text"
+kind                  = "builtin"
+upstream              = "5.0.0"
+associate-maintainers = ["simewei"]

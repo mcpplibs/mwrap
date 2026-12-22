@@ -1,0 +1,31 @@
+# The export audit (tools/surface.py check pocketfft): the public API of pocketfft's C++ version,
+# <pocketfft_hdronly.h> (header only), as the archive that upstreams/pocketfft/upstream.toml records ships it. The
+# interface is what the header brings into namespace pocketfft by using-declarations; pocketfft::detail is the code.
+lang     = "c++"
+std      = "c++23"
+headers  = ["pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d/pocketfft_hdronly.h"]
+include  = ["pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d"]
+prefixes = ["POCKETFFT_"]
+namespaces         = ["pocketfft"]
+exclude-namespaces = ["pocketfft::detail"]
+
+[skip]
+POCKETFFT_NAMESPACE = "the name of the namespace, a build setting of the header; the module's is pocketfft"
+POCKETFFT_NOINLINE = "the spelling of noinline for the compiler at hand, used in the header's code, not an interface"
+POCKETFFT_RESTRICT = "the spelling of restrict for the compiler at hand, used in the header's code, not an interface"
+POCKETFFT_THROW = "how the header's code raises an error (throw, or abort with POCKETFFT_NO_EXCEPTIONS), not an interface"
+POCKETFFT_PREP3 = "a step of the radix-3 butterfly, the header's code"
+POCKETFFT_PARTSTEP3a = "a step of the radix-3 butterfly, the header's code"
+POCKETFFT_PARTSTEP3b = "a step of the radix-3 butterfly, the header's code"
+POCKETFFT_PREP5 = "a step of the radix-5 butterfly, the header's code"
+POCKETFFT_PARTSTEP5a = "a step of the radix-5 butterfly, the header's code"
+POCKETFFT_PARTSTEP5b = "a step of the radix-5 butterfly, the header's code"
+POCKETFFT_PREP7 = "a step of the radix-7 butterfly, the header's code"
+POCKETFFT_PARTSTEP7 = "a step of the radix-7 butterfly, the header's code"
+POCKETFFT_PARTSTEP7a = "a step of the radix-7 butterfly, the header's code"
+POCKETFFT_PARTSTEP7a0 = "a step of the radix-7 butterfly, the header's code"
+POCKETFFT_PREP11 = "a step of the radix-11 butterfly, the header's code"
+POCKETFFT_PARTSTEP11 = "a step of the radix-11 butterfly, the header's code"
+POCKETFFT_PARTSTEP11a = "a step of the radix-11 butterfly, the header's code"
+POCKETFFT_PARTSTEP11a0 = "a step of the radix-11 butterfly, the header's code"
+POCKETFFT_REARRANGE = "a step of the real transforms' butterflies, the header's code"
