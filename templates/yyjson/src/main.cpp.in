@@ -1,0 +1,30 @@
+import std;
+import mcpplibs.mwrap.yyjson;
+
+using namespace mcpplibs::mwrap::yyjson;
+using namespace mcpplibs::mwrap::yyjson::macros;
+
+int main() {
+    std::println("yyjson {}.{}.{}", YYJSON_VERSION_MAJOR, YYJSON_VERSION_MINOR, YYJSON_VERSION_PATCH);
+
+    constexpr std::string_view input = R"({"name":"mcpp","tags":["c++23","modules"]})";
+    yyjson_doc *doc = yyjson_read(input.data(), input.size(), YYJSON_READ_NOFLAG);
+    if (doc == nullptr) {
+        return 1;
+    }
+    yyjson_val *tag0 = yyjson_doc_get_pointer(doc, "/tags/0");
+    std::println("first tag: {}", yyjson_get_str(tag0));
+
+    yyjson_mut_doc *mdoc = yyjson_doc_mut_copy(doc, nullptr);
+    yyjson_mut_obj_add_bool(mdoc, yyjson_mut_doc_get_root(mdoc), "wrapped", true);
+    std::size_t len = 0;
+    char *out = yyjson_mut_write(mdoc, YYJSON_WRITE_PRETTY_TWO_SPACES, &len);
+    if (out != nullptr) {
+        std::println("{}", std::string_view{out, len});
+        std::free(out);
+    }
+
+    yyjson_mut_doc_free(mdoc);
+    yyjson_doc_free(doc);
+    return 0;
+}

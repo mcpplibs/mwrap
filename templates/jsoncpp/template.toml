@@ -1,0 +1,3 @@
+[template]
+description  = "JSON with import mcpplibs.mwrap.jsoncpp: parse with CharReaderBuilder, modify Json::Value and write back"
+post_message = "Run `mcpp run` to parse a JSON document, add a field and print it."
