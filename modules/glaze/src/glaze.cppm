@@ -1245,7 +1245,9 @@ using ::glz::padding_bytes;
 using ::glz::partial_read;
 using ::glz::per_length_info;
 using ::glz::powers_of_ten_int;
+#if !defined(_MSC_VER) || defined(__clang__)  // declared for Clang and GCC only
 using ::glz::pretty_function_tail;
+#endif
 using ::glz::primes_64;
 using ::glz::quoted;
 using ::glz::quoted_key_v;

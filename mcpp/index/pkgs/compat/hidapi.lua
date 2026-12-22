@@ -49,10 +49,10 @@ package = {
                 "*/windows/hid.c",
                 "*/windows/hidapi_descriptor_reconstruct.c",
             },
+            -- No WIN32_LEAN_AND_MEAN: hidapi's headers need NTSTATUS, which the whole windows.h declares.
             cflags = {
                 "-DHIDAPI_CMAKE_V0_BUILD",
                 "-DHID_API_NO_EXPORT_DEFINE",
-                "-DWIN32_LEAN_AND_MEAN",
                 "-D_CRT_SECURE_NO_WARNINGS",
             },
         },

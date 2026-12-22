@@ -18,9 +18,10 @@ platforms   = ["linux", "macos", "windows"]
 [targets.mwrap]
 kind = "lib"
 
-# cl.exe reads __cplusplus as 199711 without /Zc:__cplusplus, and godot-cpp's headers require C++17 by it.
+# cl.exe reads __cplusplus as 199711 without /Zc:__cplusplus, and godot-cpp's headers require C++17 by it; the module has
+# more sections than an object file holds without /bigobj (C1128).
 [target.'cfg(compiler = "msvc")'.build]
-flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["/Zc:__cplusplus"] }]
+flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["/Zc:__cplusplus", "/bigobj"] }]
 
 # GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
 [target.'cfg(not(compiler = "msvc"))'.build]
