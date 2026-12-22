@@ -1,0 +1,16 @@
+import std;
+import mcpplibs.mwrap.rpmalloc;
+
+int main() {
+    if (rpmalloc_initialize(nullptr) != 0) {
+        return 1;
+    }
+    void* p = rpmalloc(128);
+    if (!p) {
+        return 1;
+    }
+    std::println("rpmalloc usable={}", rpmalloc_usable_size(p));
+    rpfree(p);
+    rpmalloc_finalize();
+    return 0;
+}
