@@ -1,0 +1,8 @@
+import std;
+import mcpplibs.mwrap.nghttp2;
+
+int main() {
+    const nghttp2_info* info = nghttp2_version(0);
+    std::println("nghttp2 {} (proto {})", info->version_str, info->proto_str);
+    return 0;
+}

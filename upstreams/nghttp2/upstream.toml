@@ -1,0 +1,17 @@
+# Where modules/nghttp2 comes from. tools/check_repo.py checks the documents below.
+name     = "nghttp2"
+version  = "1.71.0"
+license  = "MIT"
+source   = "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz"
+sha256   = "c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116"
+provider = "compat.nghttp2@1.71.0"
+
+[[document]]
+path   = "nghttp2/COPYING"
+source = "TODO: the URL of nghttp2/COPYING at the release tag"
+sha256 = "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+
+[[document]]
+path   = "nghttp2/README.rst"
+source = "TODO: the URL of nghttp2/README.rst at the release tag"
+sha256 = "ad4dd2cb76a2bc7e937c32c6c51d62e3ec316276a95381f0dfe8661c23969380"
