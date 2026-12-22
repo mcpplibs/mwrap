@@ -1,0 +1,17 @@
+import std;
+import mcpplibs.mwrap.pcre2;
+
+int main() {
+    using namespace mcpplibs::mwrap::pcre2::macros;
+    int err = 0;
+    PCRE2_SIZE eroff = 0;
+    auto* re = pcre2_compile(reinterpret_cast<PCRE2_SPTR>(R"((\w+)=(\d+))"),
+                             PCRE2_ZERO_TERMINATED, 0, &err, &eroff, nullptr);
+    auto* md = pcre2_match_data_create_from_pattern(re, nullptr);
+    int rc = pcre2_match(re, reinterpret_cast<PCRE2_SPTR>("port=8080"),
+                         PCRE2_ZERO_TERMINATED, 0, 0, md, nullptr);
+    std::println("pcre2 matched {} group(s)", rc);
+    pcre2_match_data_free(md);
+    pcre2_code_free(re);
+    return 0;
+}

@@ -2,7 +2,7 @@ name: Set up xlings
 description: Install xlings and the tools xlings.toml declares (mcpp, Python), and optionally one toolchain as mcpp's default.
 inputs:
   toolchain:
-    description: "<name>@<version>, for example gcc@16.2.0; empty for a job that compiles nothing"
+    description: "<name>@<version>, for example gcc@16.2.0; msvc@system for the runner's Visual Studio; empty for a job that compiles nothing"
     required: false
     default: ""
 runs:
@@ -15,6 +15,19 @@ runs:
       uses: mcpp-community/setup-mcpp@v1
       with:
         xlings-version: "2026.12.21.3"
+
+    # A consumer project that depends on xim:python (nanobind, in tools/test_module.py) makes xlings install that release
+    # again, over the directory every project shares. Windows cannot delete the files of a running interpreter: the install
+    # then leaves the directory without include/, and nanobind finds no Python.h. So the repository's scripts run from a copy.
+    - name: Run the scripts from a copy of Python (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        installed=$(python3 -c 'import sys; print(sys.base_prefix)')
+        copy="$(cygpath -u "$RUNNER_TEMP")/host-python"
+        cp -r "$(cygpath -u "$installed")" "$copy"
+        cp "$copy/python.exe" "$copy/python3.exe"
+        cygpath -w "$copy" >> "$GITHUB_PATH"
 
     - name: Check the tools
       shell: bash
@@ -30,5 +43,8 @@ runs:
         XLINGS_NON_INTERACTIVE: 1
         TOOLCHAIN: ${{ inputs.toolchain }}
       run: |
-        mcpp toolchain install "${TOOLCHAIN%@*}" "${TOOLCHAIN#*@}"
+        # msvc@system is the Visual Studio already on the runner: nothing to install.
+        if [ "$TOOLCHAIN" != msvc@system ]; then
+          mcpp toolchain install "${TOOLCHAIN%@*}" "${TOOLCHAIN#*@}"
+        fi
         mcpp toolchain default "$TOOLCHAIN"

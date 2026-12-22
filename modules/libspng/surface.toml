@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check libspng).
+lang     = "c"
+std      = "c11"
+headers  = ["libspng-0.7.4/spng/spng.h"]
+include  = ["libspng-0.7.4/spng"]
+defines  = ["SPNG_STATIC"]
+prefixes = ["spng_", "SPNG_"]

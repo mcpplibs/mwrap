@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check lmdb).
+lang     = "c"
+std      = "c11"
+headers  = ["lmdb-LMDB_1.0.2/libraries/liblmdb/lmdb.h"]
+include  = ["lmdb-LMDB_1.0.2/libraries/liblmdb"]
+prefixes = ["mdb_", "MDB_"]
+
+[skip]
+MDB_FMT_Z   = "internal printf/scanf length modifier string fragment"
+MDB_PRIy    = "token-pasting printf format specifier macro"
+MDB_SCNy    = "token-pasting scanf format specifier macro"
+MDB_VERFOO  = "internal version stringifier helper macro"
+MDB_VERSTR  = "internal version stringifier helper macro"

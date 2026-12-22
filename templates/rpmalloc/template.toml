@@ -1,0 +1,3 @@
+[template]
+name        = "rpmalloc"
+description = "Allocate and free a block through mcpplibs.mwrap.rpmalloc"

@@ -1,0 +1,15 @@
+[package]
+name    = "pcre2-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.pcre2 = "10.44"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

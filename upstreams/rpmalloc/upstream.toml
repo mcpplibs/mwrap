@@ -1,0 +1,17 @@
+# Where modules/rpmalloc comes from. tools/check_repo.py checks the documents below.
+name     = "rpmalloc"
+version  = "2.0.1"
+license  = "MIT"
+source   = "https://github.com/mjansson/rpmalloc/archive/refs/tags/2.0.1.tar.gz"
+sha256   = "7e91cac119f34a4c49f74c9c6eef305601871f470f65c76dd31f0c5c49db7360"
+provider = "compat.rpmalloc@2.0.1"
+
+[[document]]
+path   = "rpmalloc/LICENSE"
+source = "https://github.com/mjansson/rpmalloc/blob/2.0.1/LICENSE"
+sha256 = "0100518799526908a06f4ba93b97a438362b589124c0081ba57dd4bfd7998a84"
+
+[[document]]
+path   = "rpmalloc/README.md"
+source = "https://github.com/mjansson/rpmalloc/blob/2.0.1/README.md"
+sha256 = "9bc429c682958da7c46e349e2ae993eddbf0a237dba0927d3bb70076d76ae7b4"

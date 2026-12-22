@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check uchardet).
+headers  = ["uchardet-v0.0.8/src/uchardet.h"]
+include  = ["uchardet-v0.0.8/src"]
+prefixes = ["UCHARDET_", "uchardet"]
+
+[skip]
+# NAME = "why it is left out"

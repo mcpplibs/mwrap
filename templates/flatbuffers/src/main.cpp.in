@@ -1,0 +1,10 @@
+import std;
+import mcpplibs.mwrap.flatbuffers;
+
+int main() {
+    flatbuffers::FlatBufferBuilder fbb;
+    auto s = fbb.CreateString("hello flatbuffers");
+    fbb.Finish(s);
+    std::println("flatbuffers built {} bytes", fbb.GetSize());
+    return 0;
+}

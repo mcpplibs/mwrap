@@ -1,0 +1,3 @@
+[template]
+name        = "flatbuffers"
+description = "Build and verify a FlatBuffer vector through mcpplibs.mwrap.flatbuffers"

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Select what a change tests: the core package, which libraries, the specification mirror.
+"""Select what a change tests: the core package, which libraries, the specification mirror; and the jobs that test
+them (tools/ci_shards.py).
 
 A change under modules/<lib>/, upstreams/<lib>/, include/mwrap/<lib>/ or templates/<lib>[-<name>]/
 tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
 library, anything else in the manifest tests everything. A change to the core tests or the
 collection's own template (templates/quickstart) tests the core package. A library's entry in the umbrella module is no file
-of the tree: build.mcpp writes it for the features of a build, so adding a library is a change of its feature. A change to the
-pinned tools (xlings.toml) tests the core (its umbrella job builds every library with the new tools) and a few
-libraries, C and C++, small and large (PIN_CANARIES); the manual full run and the weekly run test the rest. A change to the shared
-machinery (src/, build.mcpp, the workflows and actions, the scripts the workflow runs, the index contract mcpp/index/index.toml)
+of the tree: build.mcpp writes it for the features of a build, so adding a library is a change of its feature. A change to what
+CI runs with (the workflows and actions, the scripts they run, xlings.toml) tests the core, whose umbrella job builds every
+library on four legs, and the tests of a few representative libraries (CANARIES); the manual full run and the weekly run test
+the rest. A change to the package itself (src/, build.mcpp, the rest of mcpp.toml, the index contract mcpp/index/index.toml)
 tests everything.
 A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
 directly or through another descriptor, in their features or in their test projects (none, when nobody does; everything,
@@ -36,15 +37,17 @@ import tomllib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ci_shards import ARM_LEGS, CORE_LEGS, LEGS, on_runners, plan  # noqa: E402
 from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
-# A change here can change the result of every library's tests.
-EVERYTHING = ("src/", "build.mcpp", ".github/workflows/", ".github/actions/", "mcpp/index/index.toml", "tools/test_module.py", "tools/test_template.py",
-              "tools/template_tests.toml", "tools/select_modules.py", "tools/mwrap_repo.py")
-# A new pin of mcpp or Python (xlings.toml) tests the core, whose umbrella job builds every library with the new tools on four legs,
-# and these libraries' own tests: C and C++, small and large. A manual run of all libraries, and the weekly run on main, test the rest.
-PIN = "xlings.toml"
-PIN_CANARIES = ("zlib", "cjson", "sqlite3", "abseil")
+# A change to the package itself can change the result of every library's tests.
+EVERYTHING = ("src/", "build.mcpp", "mcpp/index/index.toml")
+# What CI runs with. A change here is tried on the core, on the umbrella (every library built together, on four legs) and on the
+# tests of CANARIES: C and C++, small and large, one with nested test projects and templates, one built for wasm32 too
+# (quickjs_ng) and one standalone, whose feature is resolved (slint). The manual full run and the weekly run test the rest.
+TOOLING = (".github/workflows/", ".github/actions/", "xlings.toml", "tools/test_module.py", "tools/test_template.py",
+           "tools/template_tests.toml", "tools/select_modules.py", "tools/ci_shards.py", "tools/mwrap_repo.py")
+CANARIES = ("zlib", "cjson", "sqlite3", "abseil", "quickjs_ng", "slint")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 AUDIT_TOOL = ("tools/surface.py",)
 # The manifest sections that belong to one library, keyed by feature name.
@@ -127,9 +130,9 @@ def select(changed: list[str], modules: list[str], old_manifest: str | None, new
     for path in changed:
         if path.startswith(SPEC):
             spec = True
-        elif path == PIN:
+        elif path.startswith(TOOLING):
             core = True
-            chosen |= set(PIN_CANARIES) & set(modules)
+            chosen |= set(CANARIES) & set(modules)
         elif path.startswith(EVERYTHING):
             everything = True
         elif path.startswith(COMPAT) and path.endswith(".lua"):
@@ -221,12 +224,17 @@ def main() -> int:
     selection["audit"] = audit(selection, changed_paths, with_audit)
     print(json.dumps(selection))
     output = os.environ.get("GITHUB_OUTPUT")
+    macos = os.environ.get("CI_MACOS") == "true"
     if output:
         with open(output, "a", encoding="utf-8") as stream:
             stream.write(f"core={'true' if selection['core'] else 'false'}\n")
             stream.write(f"spec={'true' if selection['spec'] else 'false'}\n")
             stream.write(f"modules={json.dumps(selection['modules'])}\n")
             stream.write(f"audit={json.dumps(selection['audit'])}\n")
+            legs = [{"os": runner, "toolchain": toolchain} for runner, toolchain in on_runners(CORE_LEGS, macos)]
+            stream.write(f"legs={json.dumps(legs)}\n")
+            stream.write(f"shards={json.dumps(plan(selection['modules'], on_runners(LEGS, macos)))}\n")
+            stream.write(f"arm_shards={json.dumps(plan(selection['modules'], ARM_LEGS))}\n")
     return 0
 
 

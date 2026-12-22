@@ -19,7 +19,7 @@ same), and, for the export audit, Clang from xlings (`xlings install xim:llvm --
 `cc` and `clang++`; CI sets them to `clang` and `clang++`).
 
 A library's pull request does not usually touch `xlings.toml`: it pins the mcpp and Python of every job, so a change to it makes CI
-test every library on four legs. When it has to change (a dependency such as mtest requires a newer mcpp), list it in the pull
+try the core, every library built together and a few representative ones on four legs; the rest is a manual full run. When it has to change (a dependency such as mtest requires a newer mcpp), list it in the pull
 request's section "Outside the library" with the reason (the error, the version that requires it) and what ran with the new pin; a
 pull request of its own is better still. The same holds for `tools/`, `.github/` and `docs/`.
 
@@ -66,7 +66,7 @@ repository.
   commenting `/reviewed`. The bot records the commit and the state of CI, and `ai` becomes `ai-and-human`. A code owner then reviews
   ([review and CI](branch-protection.md)).
 - To set the label by hand, the author (or a maintainer) comments `/human`, `/ai` or `/ai-and-human`; on an issue too. Tests run
-  before the pull request is opened, by the agent or the author; CI repeats them on macOS and Windows.
+  before the pull request is opened, by the agent or the author; CI repeats them on Linux and Windows, and weekly on macOS.
 
 ## A built-in library
 
@@ -114,8 +114,8 @@ repository.
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
 5. `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
-   CI runs the records, the export audit and this library's tests on Linux (GCC, Clang), macOS
-   and Windows, and nothing else.
+   CI runs the records, the export audit and this library's tests on Linux (GCC, Clang)
+   and Windows, and nothing else; macOS is tested in the weekly run.
 
 ### The compat descriptor
 
@@ -194,6 +194,23 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
   a descriptor's header test, `modules/<lib>/tests/compat/`, is the same kind of file over `#include <upstream.h>`.
 - Not yet in mtest's way: the older tests that count their own failures in a `main` and return it. They are rewritten as
   they are touched; a new test is never written that way.
+
+## Windows on ARM64 and cl.exe
+
+On Windows on ARM64 mcpp builds with cl.exe (`msvc@system`); on x86_64 it is one of the toolchains a user may select. A library
+that does not build with it, or whose upstream has no ARM64 build, is listed with its reason in `NOT_ON`
+(`tools/mwrap_repo.py`, key `windows-arm64`): that is the list of the features that do not work there, and the umbrella's CI leg
+turns them off (`tools/umbrella_features.py`). Remove an entry when its reason ends.
+
+What a descriptor or a manifest has to say for cl.exe, which the other compilers do not need:
+
+| Need | Form |
+|---|---|
+| A system library | `runtime = { libraries = { "ws2_32" } }`: link.exe ignores `-l` and `-L` in `ldflags` |
+| A flag only cl.exe takes, or must not get | `target_cfg = { ['cfg(compiler = "msvc")'] = { cflags = { "/std:c17" } } }` and `cfg(not(compiler = "msvc"))`; in `mcpp.toml`, `[target.'cfg(not(compiler = "msvc"))'.build]`. A `-Wno-*` flag is an error for cl.exe (D8021) |
+| A header included first | `/FI<header>`; `-include` is ignored |
+| The C standard | `c_standard` is not passed to cl.exe: give `/std:c17` |
+| `__cplusplus`, variadic macros | `/Zc:__cplusplus` (else it reads 199711), `/Zc:preprocessor` |
 
 ## Submitting a mwrap version to mcpp-index
 
@@ -304,7 +321,10 @@ application issue once there is a record of maintaining it and of writing about 
   there with its reason in `ALL_FEATURES_EXCLUDED`.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `xlings.toml` is one that knows the key (2026.12.6.1 and later).
-- `tools/test_module.py <lib>` on four legs: the test project, the nested ones, the library's templates. Windows on ARM64
-  (`windows-11-arm`, `aarch64-windows-msvc`) is experimental: `core` and the umbrella report it on every run, each library only in a
-  manual run, and none of it fails the check `CI`. It becomes a required leg when a full run is green on it.
+- `tools/test_module.py <lib>` on four legs, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,
+  the library's templates. Windows on ARM64
+  (`windows-11-arm`, `aarch64-windows-msvc`) is built with cl.exe, mcpp's default there: `core` and the umbrella on every run,
+  each library in a manual run. A library that does not build there is listed with its reason in `NOT_ON`
+  (`tools/mwrap_repo.py`, key `windows-arm64`), which also turns it off in the umbrella
+  ([Windows on ARM64](#windows-on-arm64-and-clexe)).
 - A full run of `main` every Monday (`ci.yml`); a failure opens or updates an issue labelled `weekly-run`.

@@ -1,0 +1,134 @@
+--- a/libusb/libusb.h
++++ b/libusb/libusb.h
+@@ -190,7 +190,13 @@
+  * \param x the host-endian value to convert
+  * \returns the value in little-endian byte order
+  */
+-static inline uint16_t libusb_cpu_to_le16(uint16_t x)
++#ifdef __cplusplus
++#define LIBUSB_INLINE inline
++#else
++#define LIBUSB_INLINE static inline
++#endif
++
++LIBUSB_INLINE uint16_t libusb_cpu_to_le16(uint16_t x)
+ {
+ 	union {
+ 		uint8_t  b8[2];
+@@ -1871,7 +1877,7 @@
+  * \param transfer a transfer
+  * \returns pointer to the first byte of the data section
+  */
+-static inline unsigned char *libusb_control_transfer_get_data(
++LIBUSB_INLINE unsigned char *libusb_control_transfer_get_data(
+ 	struct libusb_transfer *transfer)
+ {
+ 	return transfer->buffer + LIBUSB_CONTROL_SETUP_SIZE;
+@@ -1889,7 +1895,7 @@
+  * \param transfer a transfer
+  * \returns a casted pointer to the start of the transfer data buffer
+  */
+-static inline struct libusb_control_setup *libusb_control_transfer_get_setup(
++LIBUSB_INLINE struct libusb_control_setup *libusb_control_transfer_get_setup(
+ 	struct libusb_transfer *transfer)
+ {
+ 	return (struct libusb_control_setup *)(void *)transfer->buffer;
+@@ -1918,7 +1924,7 @@
+  * \ref libusb_control_setup::wLength "wLength" field of
+  * \ref libusb_control_setup
+  */
+-static inline void libusb_fill_control_setup(unsigned char *buffer,
++LIBUSB_INLINE void libusb_fill_control_setup(unsigned char *buffer,
+ 	uint8_t bmRequestType, uint8_t bRequest, uint16_t wValue, uint16_t wIndex,
+ 	uint16_t wLength)
+ {
+@@ -1967,7 +1973,7 @@
+  * \param user_data user data to pass to callback function
+  * \param timeout timeout for the transfer in milliseconds
+  */
+-static inline void libusb_fill_control_transfer(
++LIBUSB_INLINE void libusb_fill_control_transfer(
+ 	struct libusb_transfer *transfer, libusb_device_handle *dev_handle,
+ 	unsigned char *buffer, libusb_transfer_cb_fn callback, void *user_data,
+ 	unsigned int timeout)
+@@ -1998,7 +2004,7 @@
+  * \param user_data user data to pass to callback function
+  * \param timeout timeout for the transfer in milliseconds
+  */
+-static inline void libusb_fill_bulk_transfer(struct libusb_transfer *transfer,
++LIBUSB_INLINE void libusb_fill_bulk_transfer(struct libusb_transfer *transfer,
+ 	libusb_device_handle *dev_handle, unsigned char endpoint,
+ 	unsigned char *buffer, int length, libusb_transfer_cb_fn callback,
+ 	void *user_data, unsigned int timeout)
+@@ -2029,7 +2035,7 @@
+  * \param user_data user data to pass to callback function
+  * \param timeout timeout for the transfer in milliseconds
+  */
+-static inline void libusb_fill_bulk_stream_transfer(
++LIBUSB_INLINE void libusb_fill_bulk_stream_transfer(
+ 	struct libusb_transfer *transfer, libusb_device_handle *dev_handle,
+ 	unsigned char endpoint, uint32_t stream_id,
+ 	unsigned char *buffer, int length, libusb_transfer_cb_fn callback,
+@@ -2054,7 +2060,7 @@
+  * \param user_data user data to pass to callback function
+  * \param timeout timeout for the transfer in milliseconds
+  */
+-static inline void libusb_fill_interrupt_transfer(
++LIBUSB_INLINE void libusb_fill_interrupt_transfer(
+ 	struct libusb_transfer *transfer, libusb_device_handle *dev_handle,
+ 	unsigned char endpoint, unsigned char *buffer, int length,
+ 	libusb_transfer_cb_fn callback, void *user_data, unsigned int timeout)
+@@ -2083,7 +2089,7 @@
+  * \param user_data user data to pass to callback function
+  * \param timeout timeout for the transfer in milliseconds
+  */
+-static inline void libusb_fill_iso_transfer(struct libusb_transfer *transfer,
++LIBUSB_INLINE void libusb_fill_iso_transfer(struct libusb_transfer *transfer,
+ 	libusb_device_handle *dev_handle, unsigned char endpoint,
+ 	unsigned char *buffer, int length, int num_iso_packets,
+ 	libusb_transfer_cb_fn callback, void *user_data, unsigned int timeout)
+@@ -2107,7 +2113,7 @@
+  * \param length the length to set in each isochronous packet descriptor
+  * \see libusb_get_max_packet_size()
+  */
+-static inline void libusb_set_iso_packet_lengths(
++LIBUSB_INLINE void libusb_set_iso_packet_lengths(
+ 	struct libusb_transfer *transfer, unsigned int length)
+ {
+ 	int i;
+@@ -2132,7 +2138,7 @@
+  * or NULL if the packet does not exist.
+  * \see libusb_get_iso_packet_buffer_simple()
+  */
+-static inline unsigned char *libusb_get_iso_packet_buffer(
++LIBUSB_INLINE unsigned char *libusb_get_iso_packet_buffer(
+ 	struct libusb_transfer *transfer, unsigned int packet)
+ {
+ 	int i;
+@@ -2174,7 +2180,7 @@
+  * or NULL if the packet does not exist.
+  * \see libusb_get_iso_packet_buffer()
+  */
+-static inline unsigned char *libusb_get_iso_packet_buffer_simple(
++LIBUSB_INLINE unsigned char *libusb_get_iso_packet_buffer_simple(
+ 	struct libusb_transfer *transfer, unsigned int packet)
+ {
+ 	int _packet;
+@@ -2218,7 +2224,7 @@
+  * \param length size of data buffer
+  * \returns number of bytes returned in data, or LIBUSB_ERROR code on failure
+  */
+-static inline int libusb_get_descriptor(libusb_device_handle *dev_handle,
++LIBUSB_INLINE int libusb_get_descriptor(libusb_device_handle *dev_handle,
+ 	uint8_t desc_type, uint8_t desc_index, unsigned char *data, int length)
+ {
+ 	return libusb_control_transfer(dev_handle, LIBUSB_ENDPOINT_IN,
+@@ -2240,7 +2246,7 @@
+  * \returns number of bytes returned in data, or LIBUSB_ERROR code on failure
+  * \see libusb_get_string_descriptor_ascii()
+  */
+-static inline int libusb_get_string_descriptor(libusb_device_handle *dev_handle,
++LIBUSB_INLINE int libusb_get_string_descriptor(libusb_device_handle *dev_handle,
+ 	uint8_t desc_index, uint16_t langid, unsigned char *data, int length)
+ {
+ 	return libusb_control_transfer(dev_handle, LIBUSB_ENDPOINT_IN,

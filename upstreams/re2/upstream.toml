@@ -1,0 +1,17 @@
+# Where modules/re2 comes from. tools/check_repo.py checks the documents below.
+name     = "RE2"
+version  = "2022-04-01"
+license  = "BSD-3-Clause"
+source   = "https://github.com/google/re2/archive/refs/tags/2022-04-01.tar.gz"
+sha256   = "1ae8ccfdb1066a731bba6ee0881baad5efd2cd661acd9569b689f2586e1a50e9"
+provider = "compat.re2@2022-04-01"
+
+[[document]]
+path   = "re2/LICENSE"
+source = "https://raw.githubusercontent.com/google/re2/2022-04-01/LICENSE"
+sha256 = "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449"
+
+[[document]]
+path   = "re2/README"
+source = "https://raw.githubusercontent.com/google/re2/2022-04-01/README"
+sha256 = "e27549ca5dec85d465e348bffcca6eca84eef88e4866b6a41d9e264096322ed8"

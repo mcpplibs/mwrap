@@ -18,10 +18,49 @@ MTEST_VERSION = "0.11.6"
 # What a test run does not hold a library to, and why (docs/contributing.md, "When a rule does not fit"). Each entry is a deviation
 # with a reason that ends: remove it when the reason does.
 #   NOT_ON:     the test project is not run on that platform (a standalone library with no test project: its feature is not
-#               resolved there). mtest's graph is openkal; on Windows glfw requires kernel-abi windows; the package of grpc has no
-#               Windows build in the index.
-NOT_ON = {"imgui": {"windows": "glfw requires kernel-abi windows, and mtest's graph is openkal"},
-          "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"}}
+#               resolved there). `windows-arm64` is Windows on ARM64, where CI builds with cl.exe (mcpp's default there,
+#               msvc@system: llvm 23.1.3 cannot precompile module std on it); a library left out there is left out of the
+#               umbrella too (tools/umbrella_features.py). A `windows` entry holds on ARM64 as well.
+_NASM = "its x86 assembly is built with NASM, and the package has no ARM64 build"
+_MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
+NOT_ON = {
+    "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
+    "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
+    "basis_universal": {"windows-arm64": "cl.exe: C2129, static functions of basisu.h are undefined in an importer"},
+    "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
+    "ffmpeg": {"windows-arm64": _NASM},
+    "glaze": {"windows-arm64": "cl.exe: C2871, namespaces glaze names in using-directives are not found in an importer"},
+    "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
+    "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
+    "imgui": {"windows": _MTEST_GRAPH,
+              "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
+    "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
+    "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
+    "opencv": {"windows-arm64": _NASM},
+    "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
+    "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},
+    "sheenbidi": {"windows-arm64": "cl.exe: C2872, names of the global module fragment are ambiguous in an importer"},
+    "simdjson": {"windows-arm64": "cl.exe: C2129, static functions of simdjson.h are undefined in an importer"},
+    "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},
+    "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
+    "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
+}
+
+
+def platforms(system: str, arch: str) -> tuple[str, ...]:
+    """The names NOT_ON knows a machine by: its platform, and `windows-arm64` besides `windows` on Windows on ARM64.
+    `system` is a sys.platform or a runner's label, `arch` a processor's name or the runner's label."""
+    system = system.lower()
+    name = "windows" if system.startswith("win") else "macos" if system.startswith(("darwin", "macos")) else "linux"
+    on_arm = any(word in arch.lower() for word in ("arm64", "aarch64", "-arm"))
+    return (name, "windows-arm64") if name == "windows" and on_arm else (name,)
+
+
+def not_on(name: str, machine: tuple[str, ...]) -> str | None:
+    """Why library `name` is not tested on the machine known by `machine` (platforms()), or None."""
+    return next((NOT_ON[name][key] for key in machine if key in NOT_ON.get(name, {})), None)
+
+
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.
 REPOSITORY_MAINTAINERS = ("Sunrisepeak",)
 

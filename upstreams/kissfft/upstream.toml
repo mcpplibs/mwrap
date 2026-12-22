@@ -1,0 +1,22 @@
+# Where modules/kissfft comes from. tools/check_repo.py checks the documents below.
+name     = "kissfft"
+version  = "131.2.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz"
+sha256   = "205a8f6a448ef12b091f8ac6a514b5091bb5f6b0b543431ed75f673116cf5cbf"
+provider = "compat.kissfft@131.2.0"
+
+[[document]]
+path   = "kissfft/COPYING"
+source = "https://github.com/mborgerding/kissfft/blob/131.2.0/COPYING"
+sha256 = "a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6"
+
+[[document]]
+path   = "kissfft/LICENSES/BSD-3-Clause"
+source = "https://github.com/mborgerding/kissfft/blob/131.2.0/LICENSES/BSD-3-Clause"
+sha256 = "4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed"
+
+[[document]]
+path   = "kissfft/README.md"
+source = "https://github.com/mborgerding/kissfft/blob/131.2.0/README.md"
+sha256 = "f8a776aef7288772d4bece14c8c50e799c9bb1619a45aba7ce0765e944eb9c17"

@@ -18,6 +18,7 @@
 每个库是同一个包的一个 feature。开启后，`import mcpplibs.mwrap.zlib;` 替代 `#include <zlib.h>`：封装把库自己的头文件放进 C++23 模块，
 上游的名字全部不变，所以库自己的文档仍然适用。默认一个库都不开，`import mcpplibs.mwrap;` 会引入所有已开启 feature 的库。
 大多数封装内置在本仓库，在 Linux、macOS、Windows 上用 GCC 和 Clang 测试；复杂的库（opencv、ffmpeg 等）保持独立仓库、在那里维护，这里的 feature 只转发依赖。
+Windows ARM64 上 mcpp 使用 cl.exe 构建，[部分库暂时还构建不了](docs/zh/contributing.md#windows-arm64-与-clexe)。
 
 ## 快速开始
 
@@ -138,7 +139,7 @@ flowchart LR
   D["草稿<br/>‹lib›.cppm · macros.cppm"]:::mod
   AI["AI agent<br/>审草稿 · 补缺口 · 测试 · 模板"]:::ai
   K["导出审计：surface.py check<br/>每个公开名字：已导出、已映射、<br/>已保留，或写明原因跳过"]:::tool
-  CI["四个 leg 的 CI<br/>GCC · Clang · macOS · Windows<br/>只测改动涉及的库"]:::ci
+  CI["CI<br/>GCC · Clang · Windows · macOS 每周<br/>只测改动涉及的库"]:::ci
   P["人读完<br/>ai → ai-and-human，code owner，合入"]:::human
   A --> S --> D --> AI --> K --> CI --> P
   K -.->|"缺名字"| AI
@@ -156,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 74 个库，21 个分类：内置 61 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 105 个库，22 个分类：内置 92 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -168,21 +169,25 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 1</summary>
+<summary>3D 图形与 GPU · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| cglm | `cglm` | 面向 C 的 OpenGL 数学库 cglm（通过编译期 glmc_* 调用 ABI 导出） | [`import mcpplibs.mwrap.cglm;`](modules/cglm/src/cglm.cppm) | [0.9.7](https://github.com/recp/cglm) |
+| GLAD | `glad` | 基于 glad 生成的 OpenGL 4.1 Core Profile 运行时函数加载器（libigl-glad） | [`import mcpplibs.mwrap.glad;`](modules/glad/src/glad.cppm) | [2025.4.15](https://github.com/libigl/libigl-glad) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
+| tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 
 </details>
 
 <details>
-<summary>音频与视频 · 5</summary>
+<summary>音频与视频 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | dr_libs | `dr_libs` | WAV、FLAC、MP3 单文件解码器 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
 | FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | 音视频编解码与封装 | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
+| libFLAC | `flac` | libFLAC 无损音频编解码 C 库（不含 Ogg 容器支持） | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libvpx | `libvpx` | VP8 与 VP9 视频编解码 | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | miniaudio | `miniaudio` | 单库实现音频播放、录制与解码 | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | Opus | `opus` | Opus 语音与音频编解码 | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
@@ -190,13 +195,15 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 3</summary>
+<summary>基础库与运行时 · 5</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Abseil | `abseil` | Google 的 C++ 基础库 | [`import mcpplibs.mwrap.abseil;`](modules/abseil/src/abseil.cppm) | [20250512.1](https://github.com/abseil/abseil-cpp) |
 | Boost | [`boost`](modules/boost/README.md) | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
+| HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
+| libusb | `libusb` | 跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖） | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 
 </details>
 
@@ -236,20 +243,23 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据处理与分析 · 1</summary>
+<summary>数据处理与分析 · 2</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| fast_float | `fast_float` | 纯头文件 C++ 高速精确浮点数/整数解析库（fast_float::from_chars） | [`import mcpplibs.mwrap.fast_float;`](modules/fast_float/src/fast_float.cppm) | [9.0.1](https://github.com/fastfloat/fast_float) |
 | rapidcsv | `rapidcsv` | 轻量级单头文件 C++ CSV 解析库，支持按列、行与单元格读写 | [`import mcpplibs.mwrap.rapidcsv;`](modules/rapidcsv/src/rapidcsv.cppm) | [9.07](https://github.com/d99kris/rapidcsv) |
 
 </details>
 
 <details>
-<summary>数据库 · 2</summary>
+<summary>数据库 · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | hiredis | `hiredis` | 极简的 Redis C 客户端，含 RESP2/RESP3 协议解析器与异步核心 | [`import mcpplibs.mwrap.hiredis;`](modules/hiredis/src/hiredis.cppm) | [1.5.1](https://github.com/redis/hiredis) |
+| LevelDB | `leveldb` | 高性能嵌入式有序键值存储引擎（含 C 与 C++ 接口，不含 snappy/crc32c） | [`import mcpplibs.mwrap.leveldb;`](modules/leveldb/src/leveldb.cppm) | [1.23](https://github.com/google/leveldb) |
+| LMDB | `lmdb` | Symas LMDB 轻量级高性能内存映射 B+ 树嵌入式键值数据库 | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 
 </details>
@@ -286,7 +296,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 7</summary>
+<summary>图像 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -294,7 +304,11 @@ flowchart LR
 | GIFLIB | `giflib` | GIF 图像：解码与编码、动画与图形控制块 | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD 加速的 JPEG 编解码 | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | 读写 PNG 图像 | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
+| libspng | `libspng` | 基于 zlib 的简洁现代 PNG 编解码 C 库 | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
+| LodePNG | `lodepng` | 零依赖 PNG 图像编解码库（同时提供 C 与 C++ 接口） | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
+| NanoSVG | `nanosvg` | 轻量级单头文件 C SVG 解析与光栅化库，将路径展开为三次贝塞尔曲线并支持 RGBA 渲染 | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |
+| QOI | `qoi` | QOI 无损图像编解码单头文件 C 库（快速、简洁的 RGB/RGBA 格式） | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
 | stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 | Wuffs | `wuffs` | 内存安全的图像与压缩数据解码器 | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
 
@@ -329,45 +343,56 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 1</summary>
+<summary>数学与数值 · 3</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Eigen | `eigen` | 纯头文件 C++ 稠密线性代数模板库（<Eigen/Dense>） | [`import mcpplibs.mwrap.eigen;`](modules/eigen/src/eigen.cppm) | [5.0.1](https://gitlab.com/libeigen/eigen) |
+| kissfft | `kissfft` | 轻量级 BSD 协议快速傅里叶变换（FFT）库，支持复数、实数与多维变换 | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
 | pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 
 </details>
 
 <details>
-<summary>内存与并发 · 2</summary>
+<summary>内存与并发 · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | mimalloc | `mimalloc` | 紧凑高效的通用内存分配器 | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | 快速的无锁多生产者多消费者队列 | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
+| readerwriterqueue | `readerwriterqueue` | 高性能纯头文件 C++ 单生产者单消费者无锁队列 | [`import mcpplibs.mwrap.readerwriterqueue;`](modules/readerwriterqueue/src/readerwriterqueue.cppm) | [1.0.7](https://github.com/cameron314/readerwriterqueue) |
+| rpmalloc | `rpmalloc` | 跨平台无锁线程缓存 16 字节对齐内存分配器 | [`import mcpplibs.mwrap.rpmalloc;`](modules/rpmalloc/src/rpmalloc.cppm) | [2.0.1](https://github.com/mjansson/rpmalloc) |
 
 </details>
 
 <details>
-<summary>网络 · 3</summary>
+<summary>网络 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
+| libssh2 | `libssh2` | 基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts） | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
+| libuv | `libuv` | 跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池 | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
 | llhttp | `llhttp` | Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出 | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |
+| nghttp2 | `nghttp2` | 纯 C HTTP/2 帧协议、会话状态机与 HPACK 头部压缩库 | [`import mcpplibs.mwrap.nghttp2;`](modules/nghttp2/src/nghttp2.cppm) | [1.71.0](https://github.com/nghttp2/nghttp2) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>
 
 <details>
-<summary>解析与数据格式 · 6</summary>
+<summary>解析与数据格式 · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | cJSON | `cjson` | 超轻量的 JSON 解析与输出 | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
+| Expat | `expat` | 高性能流式 XML 1.0 解析 C 库 | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
+| gumbo-parser | `gumbo` | 纯 C99 HTML5 解析库（Google gumbo-parser，上游归档于 0.10.1） | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
 | JsonCpp | `jsoncpp` | 经典的 C++ JSON 解析、DOM 值模型与写出库 | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
+| libyaml | `libyaml` | 纯 C YAML 1.1 解析与生成库（支持事件流与文档树 API） | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | pugixml | `pugixml` | XML：DOM 的解析与写出，带 XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
 | simdjson | `simdjson` | SIMD 加速的高性能 C++ JSON 解析库，提供 DOM 与 On-Demand API | [`import mcpplibs.mwrap.simdjson;`](modules/simdjson/src/simdjson.cppm) | [5.3.0](https://github.com/simdjson/simdjson) |
+| yaml-cpp | `yaml_cpp` | C++ YAML 1.2 解析、生成与事件流 API 库 | [`import mcpplibs.mwrap.yaml_cpp;`](modules/yaml_cpp/src/yaml_cpp.cppm) | [0.9.0](https://github.com/jbeder/yaml-cpp) |
 | yyjson | `yyjson` | 高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch | [`import mcpplibs.mwrap.yyjson;`](modules/yyjson/src/yyjson.cppm) | [0.13.0](https://github.com/ibireme/yyjson) |
 
 </details>
@@ -385,10 +410,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>序列化与 RPC · 3</summary>
+<summary>序列化与 RPC · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| FlatBuffers | `flatbuffers` | Google FlatBuffers 零拷贝序列化纯头文件 C++ 运行时（不含 flatc 编译器） | [`import mcpplibs.mwrap.flatbuffers;`](modules/flatbuffers/src/flatbuffers.cppm) | [26.12.11](https://github.com/google/flatbuffers) |
 | Glaze | `glaze` | 高性能 C++23 序列化、反射与 RPC 库（JSON、BEVE、CBOR、MessagePack、TOML、YAML） | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
 | gRPC | [`grpc`](modules/grpc/README.md) | 基于 HTTP/2 与 Protocol Buffers 的 RPC | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers 序列化 | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
@@ -396,16 +422,30 @@ flowchart LR
 </details>
 
 <details>
-<summary>文本、字体与编码 · 6</summary>
+<summary>文本、字体与编码 · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | FreeType | `freetype` | 字体加载与字形光栅化 | [`import mcpplibs.mwrap.freetype;`](modules/freetype/src/freetype.cppm) | [2.13.3](https://gitlab.freedesktop.org/freetype/freetype) |
 | GNU FriBidi | `fribidi` | Unicode 双向文本算法 | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | HarfBuzz | `harfbuzz` | 适用于各种文字的文本整形 | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
+| Oniguruma | `oniguruma` | 支持 UTF-8/UTF-16/UTF-32 与多种传统编码的纯 C 正则表达式库 | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
+| PCRE2 | `pcre2` | 8 位 Perl 兼容正则表达式库（支持 Unicode 属性，不含 JIT） | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
+| RE2 | `re2` | 高速、线程安全、保证线性时间的 C++ 正则表达式库（2022-04-01，无 Abseil 依赖） | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |
 | SheenBidi | `sheenbidi` | 快速的 Unicode 双向文本算法 | [`import mcpplibs.mwrap.sheenbidi;`](modules/sheenbidi/src/sheenbidi.cppm) | [3.0.0](https://github.com/Tehreer/SheenBidi) |
+| uchardet | `uchardet` | 通用字符集编码检测库（源自 Mozilla，提供 C API） | [`import mcpplibs.mwrap.uchardet;`](modules/uchardet/src/uchardet.cppm) | [0.0.8](https://gitlab.freedesktop.org/uchardet/uchardet) |
 | UTF8-CPP | `utfcpp` | 纯头文件 C++ 库，提供跨平台 UTF-8/UTF-16/UTF-32 校验、遍历与转换 | [`import mcpplibs.mwrap.utfcpp;`](modules/utfcpp/src/utfcpp.cppm) | [5.0.0](https://github.com/nemtrif/utfcpp) |
 | utf8proc | `utf8proc` | UTF-8 的 Unicode 规范化、大小写折叠与字素 | [`import mcpplibs.mwrap.utf8proc;`](modules/utf8proc/src/utf8proc.cppm) | [2.10.0](https://github.com/JuliaStrings/utf8proc) |
+
+</details>
+
+<details>
+<summary>向量检索与嵌入 · 2</summary>
+
+| 库 | feature | 简介 | mwrap | 上游 |
+|---|---|---|---|---|
+| hnswlib | `hnswlib` | 纯头文件 C++ HNSW 近似最近邻向量检索库（支持 L2 与内积距离、索引持久化与过滤） | [`import mcpplibs.mwrap.hnswlib;`](modules/hnswlib/src/hnswlib.cppm) | [0.9.0](https://github.com/nmslib/hnswlib) |
+| USearch | `usearch` | 纯头文件 C++ HNSW 近似最近邻向量检索库（支持 L2 / 余弦等度量） | [`import mcpplibs.mwrap.usearch;`](modules/usearch/src/usearch.cppm) | [2.26.6](https://github.com/unum-cloud/USearch) |
 
 </details>
 

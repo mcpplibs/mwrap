@@ -1,0 +1,2 @@
+[template]
+description = "Compile and match an 8-bit regular expression with PCRE2."

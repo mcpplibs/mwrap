@@ -1,0 +1,3 @@
+[template]
+name        = "readerwriterqueue"
+description = "Enqueue and dequeue an item through moodycamel::ReaderWriterQueue"

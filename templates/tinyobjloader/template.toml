@@ -1,0 +1,3 @@
+[template]
+name        = "tinyobjloader"
+description = "Parse a Wavefront OBJ triangle through mcpplibs.mwrap.tinyobjloader"

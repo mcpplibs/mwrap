@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check tinyobjloader).
+lang       = "c++"
+std        = "c++23"
+headers    = ["tinyobjloader-2.0.1/tiny_obj_loader.h"]
+include    = ["tinyobjloader-2.0.1"]
+prefixes   = ["TINYOBJLOADER_", "TINY_OBJ_LOADER_"]
+namespaces = ["tinyobj"]

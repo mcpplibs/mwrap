@@ -1,0 +1,17 @@
+# Where modules/flatbuffers comes from. tools/check_repo.py checks the documents below.
+name     = "FlatBuffers"
+version  = "26.12.11"
+license  = "Apache-2.0"
+source   = "https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz"
+sha256   = "e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301"
+provider = "compat.flatbuffers@26.12.11"
+
+[[document]]
+path   = "flatbuffers/LICENSE"
+source = "https://github.com/google/flatbuffers/blob/v26.12.11/LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "flatbuffers/README.md"
+source = "https://github.com/google/flatbuffers/blob/v26.12.11/README.md"
+sha256 = "17dced9b5a2837987d9d99bc4eb82c2ff937fc5a3f5a5d3f7337f83bf06b2f8b"

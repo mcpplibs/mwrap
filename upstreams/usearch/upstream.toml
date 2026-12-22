@@ -1,0 +1,17 @@
+# Where modules/usearch comes from. tools/check_repo.py checks the documents below.
+name     = "USearch"
+version  = "2.26.6"
+license  = "Apache-2.0"
+source   = "https://github.com/unum-cloud/USearch/archive/refs/tags/v2.26.6.tar.gz"
+sha256   = "a92f5894c98564c04c9028fa9b2f29822e9ee5e94c3f16ad60937e92c77b2f62"
+provider = "compat.usearch@2.26.6"
+
+[[document]]
+path   = "usearch/LICENSE"
+source = "https://github.com/unum-cloud/USearch/blob/v2.26.6/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "usearch/README.md"
+source = "https://github.com/unum-cloud/USearch/blob/v2.26.6/README.md"
+sha256 = "6979314581176d18016cd93ae80feb5c4e5298ee16886012de0b678148a9931c"

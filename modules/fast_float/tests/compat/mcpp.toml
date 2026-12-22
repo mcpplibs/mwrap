@@ -1,0 +1,16 @@
+# compat.fast_float by itself, through its headers.
+[package]
+name    = "fast_float-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.fast_float = { version = "9.0.1", patches = ["../../patches/0001-inline-constants-for-modules.patch"], patch_root = "fast_float-9.0.1" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

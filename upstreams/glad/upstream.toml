@@ -1,0 +1,17 @@
+# Where modules/glad comes from. tools/check_repo.py checks the documents below.
+name     = "GLAD"
+version  = "2025.4.15"
+license  = "(WTFPL OR CC0-1.0) AND Apache-2.0 AND MIT"
+source   = "https://github.com/libigl/libigl-glad/archive/651a425101365aa6e8504988ef9bb363d066c5ee.tar.gz"
+sha256   = "e144575e32f0b4bad311e5912ee4c7bed4f926d63359ae290bf34067c3dfb003"
+provider = "compat.glad@2025.4.15"
+
+[[document]]
+path   = "glad/README.md"
+source = "https://raw.githubusercontent.com/libigl/libigl-glad/651a425101365aa6e8504988ef9bb363d066c5ee/README.md"
+sha256 = "230bc1069905b808c65a7b54cb6c3bfb53711d99a5c4cfcba56041426218b964"
+
+[[document]]
+path   = "glad/khrplatform.h"
+source = "https://raw.githubusercontent.com/libigl/libigl-glad/651a425101365aa6e8504988ef9bb363d066c5ee/include/KHR/khrplatform.h"
+sha256 = "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83"

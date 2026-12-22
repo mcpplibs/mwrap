@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from select_modules import PIN_CANARIES, audit, manifest_changes, select  # noqa: E402
+from select_modules import CANARIES, audit, manifest_changes, select  # noqa: E402
 
 MODULES = ["cjson", "lz4", "quickjs_ng"]
 BASE = """
@@ -57,16 +57,17 @@ class Select(unittest.TestCase):
         self.assertEqual(chosen(["templates/cjson/mcpp.toml.in", "templates/lz4-frame/src/main.cpp.in"]),
                          {"core": False, "modules": ["cjson", "lz4"], "spec": False})
 
-    def test_shared_machinery_selects_everything(self):
-        for path in ("src/mwrap.cppm", ".github/workflows/ci.yml", ".github/actions/setup-xlings/action.yml",
-                     "tools/test_module.py"):
+    def test_the_package_itself_selects_everything(self):
+        for path in ("src/mwrap.cppm", "build.mcpp", "mcpp/index/index.toml"):
             self.assertEqual(chosen([path]), {"core": True, "modules": MODULES, "spec": False}, path)
 
-    def test_a_new_pin_selects_the_core_and_the_canaries(self):
-        got = chosen(["xlings.toml"])
-        self.assertEqual(got["core"], True)
-        self.assertEqual(got["modules"], sorted(set(PIN_CANARIES) & set(MODULES)))
-        self.assertLess(len(got["modules"]), len(MODULES))
+    def test_what_ci_runs_with_selects_the_core_and_the_canaries(self):
+        for path in ("xlings.toml", ".github/workflows/ci.yml", ".github/workflows/openkal.yml",
+                     ".github/actions/setup-xlings/action.yml", "tools/test_module.py", "tools/ci_shards.py"):
+            got = chosen([path])
+            self.assertEqual(got["core"], True, path)
+            self.assertEqual(got["modules"], sorted(set(CANARIES) & set(MODULES)), path)
+            self.assertLess(len(got["modules"]), len(MODULES), path)
 
     def test_what_reviews_and_templates_select_nothing(self):
         for path in (".github/ISSUE_TEMPLATE/add-library.md", ".github/ISSUE_TEMPLATE/maintainer-application.yml",

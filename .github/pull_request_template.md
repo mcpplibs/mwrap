@@ -31,7 +31,7 @@ Ran on: <OS, mcpp version, toolchains>
 <!-- Optional sections. Delete the ones that do not apply. -->
 
 ## Outside the library (optional)
-Only when the pull request has to change something that is not this library's: `xlings.toml` (it tests every library), `tools/`, `.github/`, `docs/`.
+Only when the pull request has to change something that is not this library's: `xlings.toml` (the tools of every job), `tools/`, `.github/`, `docs/`.
 
 | File | Why it cannot wait | What ran with it |
 |---|---|---|

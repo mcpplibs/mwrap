@@ -1,0 +1,30 @@
+# The export audit (tools/surface.py check fast_float).
+lang               = "c++"
+std                = "c++23"
+headers            = ["fast_float-9.0.1/include/fast_float/fast_float.h"]
+include            = ["fast_float-9.0.1/include"]
+prefixes           = ["FASTFLOAT_"]
+namespaces         = ["fast_float"]
+exclude-namespaces = ["fast_float::detail"]
+
+[skip]
+FASTFLOAT_64BIT                                  = "internal platform width feature macro"
+FASTFLOAT_64BIT_LIMB                             = "internal bigint limb width macro"
+FASTFLOAT_ASSERT                                 = "internal assertion macro"
+FASTFLOAT_CONSTEXPR14                            = "internal C++14 constexpr qualifier macro"
+FASTFLOAT_CONSTEXPR20                            = "internal C++20 constexpr qualifier macro"
+FASTFLOAT_DEBUG_ASSERT                           = "internal debug assertion macro"
+FASTFLOAT_DETAIL_MUST_DEFINE_CONSTEXPR_VARIABLE  = "internal pre-C++17 compatibility macro"
+FASTFLOAT_ENABLE_IF                              = "internal SFINAE helper macro"
+FASTFLOAT_HAS_BIT_CAST                           = "internal feature-detection macro"
+FASTFLOAT_HAS_IS_CONSTANT_EVALUATED              = "internal feature-detection macro"
+FASTFLOAT_HAS_SIMD                               = "internal SIMD availability macro"
+FASTFLOAT_IF_CONSTEXPR17                         = "internal C++17 if constexpr helper macro"
+FASTFLOAT_INDETERMINATE                          = "internal attribute macro"
+FASTFLOAT_IS_BIG_ENDIAN                          = "internal endianness macro"
+FASTFLOAT_IS_CONSTEXPR                           = "internal constexpr-context helper macro"
+FASTFLOAT_SIMD_DISABLE_WARNINGS                  = "internal pragma helper macro"
+FASTFLOAT_SIMD_RESTORE_WARNINGS                  = "internal pragma helper macro"
+FASTFLOAT_STRINGIZE                              = "internal token stringizing macro"
+FASTFLOAT_STRINGIZE_IMPL                         = "internal token stringizing macro"
+FASTFLOAT_TRY                                    = "internal early-return control-flow macro"

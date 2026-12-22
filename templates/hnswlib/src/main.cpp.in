@@ -1,0 +1,14 @@
+import std;
+import mcpplibs.mwrap.hnswlib;
+
+int main() {
+    hnswlib::L2Space space(3);
+    hnswlib::HierarchicalNSW<float> index(&space, 16, 8, 50);
+    float v0[3] = {0.0f, 0.0f, 0.0f};
+    float v1[3] = {1.0f, 2.0f, 2.0f};
+    index.addPoint(v0, 42);
+    index.addPoint(v1, 99);
+    auto top = index.searchKnn(v1, 1).top();
+    std::println("hnswlib nearest label={} dist={:.3f}", top.second, top.first);
+    return 0;
+}

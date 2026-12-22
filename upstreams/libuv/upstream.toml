@@ -1,0 +1,22 @@
+# Where modules/libuv comes from. tools/check_repo.py checks the documents below.
+name     = "libuv"
+version  = "1.53.0"
+license  = "MIT"
+source   = "https://github.com/libuv/libuv/archive/refs/tags/v1.53.0.tar.gz"
+sha256   = "279f3f67a24bb9921fe999ca6cd5e332fade8d515873ef9ba054b70e70a31d9e"
+provider = "compat.libuv@1.53.0"
+
+[[document]]
+path   = "libuv/LICENSE"
+source = "https://raw.githubusercontent.com/libuv/libuv/v1.53.0/LICENSE"
+sha256 = "16de0c32b265cb7d46a6d3bd614f259dd4d693a5e26b3407b04aae8d73041f0c"
+
+[[document]]
+path   = "libuv/README.md"
+source = "https://raw.githubusercontent.com/libuv/libuv/v1.53.0/README.md"
+sha256 = "c21a178b9518fea8cc467f2cb4dd18855f924726a77de6642dbbed158a3463bc"
+
+[[document]]
+path   = "libuv/LICENSE-extra"
+source = "https://raw.githubusercontent.com/libuv/libuv/v1.53.0/LICENSE-extra"
+sha256 = "262c44bd2cdba037e6d2a82fba15f5800d292bc993a6f5d6b6ea487744d02836"

@@ -15,6 +15,8 @@ Modules:
 
 The macros that have to stay macros: [`<mwrap/godot_cpp/macros.hpp>`](../../include/mwrap/godot_cpp/macros.hpp) (include before the imports).
 
+With `cl.exe`, a program that includes godot-cpp's headers this way sets `/Zc:__cplusplus`, as godot-cpp's own build does.
+
 Templates: [`godot_cpp`](../../templates/godot_cpp) (`mcpp new app --template mcpplibs.mwrap@<version>:godot_cpp`).
 
 Tests: [tests/](tests) (`python3 tools/test_module.py godot_cpp`).

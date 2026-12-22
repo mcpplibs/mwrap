@@ -118,7 +118,9 @@ and the upstream ships headers only, with no module support today. An upstream t
 mcpp-index directly, as `fmtlib.fmt` and `nlohmann.json` are, and does not go through mwrap. It is infrastructure (compression,
 hashing and cryptography, parsing and serialization, databases, networking, text and encodings, image and audio codecs, memory and
 concurrency, mathematics and geometry, scripting, system, machine learning and LLM infrastructure, tokenizers and vector search, agent protocols), not an application; it is maintained, under a license compatible with
-the Apache-2.0 wrapper.
+the Apache-2.0 wrapper. A widely used library whose upstream is archived
+may still be admitted (gumbo, oniguruma): the collection then maintains the module wrapper only, on the last release, and
+takes on no upstream development.
 
 How it is added: an issue first (the add-a-library form), then a pull request that closes it, one library each. The author reviews
 the whole content by hand at least once, whoever wrote it, runs the tests locally and leaves a comment saying so; the pull request

@@ -11,6 +11,13 @@ using manifold::MeshGL;
 using manifold::vec2;
 using manifold::vec3;
 
+namespace {
+
+// Component by component: cl.exe does not find linalg's operator== through the module (C2676).
+bool same(const vec3& a, const vec3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
+
+}  // namespace
+
 UTest a_cube_is_six_faces{"a cube is six faces of two triangles", tag{"api"}, [] {
     const Manifold cube = Manifold::Cube(vec3(2.0), true);
     expect(eq(cube.Status(), Manifold::Error::NoError));
@@ -20,8 +27,8 @@ UTest a_cube_is_six_faces{"a cube is six faces of two triangles", tag{"api"}, []
     expect(near(cube.Volume(), 8.0, 1e-9));
     expect(near(cube.SurfaceArea(), 24.0, 1e-9));
     const manifold::Box box = cube.BoundingBox();
-    expect(eq(box.min, vec3(-1.0)));
-    expect(eq(box.max, vec3(1.0)));
+    expect(same(box.min, vec3(-1.0)));
+    expect(same(box.max, vec3(1.0)));
 }};
 
 UTest booleans_keep_volumes{"booleans keep the volumes they should", tag{"api"}, [] {
@@ -106,9 +113,9 @@ UTest linalg_vectors{"linalg's vectors and their operators come with the module"
     const vec3 along(1.0, 2.0, 2.0);
     expect(near(linalg::length(along), 3.0, 1e-12));
     expect(near(linalg::dot(along, vec3(1.0, 0.0, 0.0)), 1.0, 1e-12));
-    expect(eq(linalg::cross(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0)), vec3(0.0, 0.0, 1.0)));
-    expect(eq(along * 2.0 - along, along));
-    expect(eq(manifold::la::normalize(vec3(0.0, 0.0, 5.0)), vec3(0.0, 0.0, 1.0)));
+    expect(same(linalg::cross(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0)), vec3(0.0, 0.0, 1.0)));
+    expect(same(along * 2.0 - along, along));
+    expect(same(manifold::la::normalize(vec3(0.0, 0.0, 5.0)), vec3(0.0, 0.0, 1.0)));
     const manifold::mat3 turn = manifold::mat3(linalg::rotation_matrix(linalg::rotation_quat(vec3(0.0, 0.0, 1.0), mcpplibs::mwrap::manifold::kHalfPi)));
     const vec3 turned = turn * vec3(1.0, 0.0, 0.0);
     expect(near(turned.y, 1.0, 1e-12));

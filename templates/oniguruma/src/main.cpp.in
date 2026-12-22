@@ -1,0 +1,13 @@
+import std;
+import mcpplibs.mwrap.oniguruma;
+
+int main() {
+    using namespace mcpplibs::mwrap::oniguruma::macros;
+    OnigEncoding encs[] = {ONIG_ENCODING_UTF8};
+    if (onig_initialize(encs, 1) != ONIG_NORMAL) {
+        return 1;
+    }
+    std::println("Oniguruma {}", onig_version());
+    onig_end();
+    return 0;
+}

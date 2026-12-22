@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check gumbo).
+headers  = ["gumbo-parser-0.10.1/src/gumbo.h"]
+include  = ["gumbo-parser-0.10.1/src"]
+prefixes = ["GUMBO_", "Gumbo", "gumbo_", "kGumbo"]
+
+[skip]
+# NAME = "why it is left out"

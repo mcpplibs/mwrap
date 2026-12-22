@@ -1,0 +1,16 @@
+# compat.readerwriterqueue by itself, through its headers.
+[package]
+name    = "readerwriterqueue-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.readerwriterqueue = "1.0.7"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

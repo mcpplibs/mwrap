@@ -1,0 +1,3 @@
+[template]
+name        = "lmdb"
+description = "Print LMDB version and run a quick version check through mcpplibs.mwrap.lmdb"

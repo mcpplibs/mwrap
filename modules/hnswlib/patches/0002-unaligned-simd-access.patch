@@ -1,0 +1,343 @@
+diff -ruN a/hnswlib/hnswlib.h b/hnswlib/hnswlib.h
+--- a/hnswlib/hnswlib.h	2026-12-22 22:36:43.498393842 +0900
++++ b/hnswlib/hnswlib.h	2026-12-22 22:36:43.514394296 +0900
+@@ -56,6 +56,21 @@
+ #define PORTABLE_ALIGN64 __declspec(align(64))
+ #endif
+ 
++// SIMD loads and stores go through memcpy, which is the unaligned instruction on every compiler. The intrinsics take their
++// alignment from a type attribute that GCC 16 drops when these inline functions are compiled in a module's importer: an
++// unaligned load becomes an aligned one there, and faults.
++#include <string.h>
++inline __m128 hnswlib_loadu_ps(const float *p) { __m128 v; memcpy(&v, p, sizeof v); return v; }
++inline void hnswlib_storeu_ps(float *p, __m128 v) { memcpy(p, &v, sizeof v); }
++#if defined(USE_AVX)
++inline __m256 hnswlib_loadu256_ps(const float *p) { __m256 v; memcpy(&v, p, sizeof v); return v; }
++inline void hnswlib_storeu256_ps(float *p, __m256 v) { memcpy(p, &v, sizeof v); }
++#endif
++#if defined(USE_AVX512)
++inline __m512 hnswlib_loadu512_ps(const float *p) { __m512 v; memcpy(&v, p, sizeof v); return v; }
++inline void hnswlib_storeu512_ps(float *p, __m512 v) { memcpy(p, &v, sizeof v); }
++#endif
++
+ // Adapted from https://github.com/Mysticial/FeatureDetector
+ #define _XCR_XFEATURE_ENABLED_MASK  0
+ 
+diff -ruN a/hnswlib/space_ip.h b/hnswlib/space_ip.h
+--- a/hnswlib/space_ip.h	2026-12-22 22:36:43.498393842 +0900
++++ b/hnswlib/space_ip.h	2026-12-22 22:36:43.515394325 +0900
+@@ -39,15 +39,15 @@
+     while (pVect1 < pEnd1) {
+         //_mm_prefetch((char*)(pVect2 + 16), _MM_HINT_T0);
+ 
+-        __m256 v1 = _mm256_loadu_ps(pVect1);
++        __m256 v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        __m256 v2 = _mm256_loadu_ps(pVect2);
++        __m256 v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         sum256 = _mm256_add_ps(sum256, _mm256_mul_ps(v1, v2));
+ 
+-        v1 = _mm256_loadu_ps(pVect1);
++        v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        v2 = _mm256_loadu_ps(pVect2);
++        v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         sum256 = _mm256_add_ps(sum256, _mm256_mul_ps(v1, v2));
+     }
+@@ -56,14 +56,14 @@
+     __m128 sum_prod = _mm_add_ps(_mm256_extractf128_ps(sum256, 0), _mm256_extractf128_ps(sum256, 1));
+ 
+     while (pVect1 < pEnd2) {
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+     }
+ 
+-    _mm_store_ps(TmpRes, sum_prod);
++    hnswlib_storeu_ps(TmpRes, sum_prod);
+     float sum = TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3];
+     return sum;
+ }
+@@ -94,40 +94,40 @@
+     __m128 sum_prod = _mm_set1_ps(0);
+ 
+     while (pVect1 < pEnd1) {
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+     }
+ 
+     while (pVect1 < pEnd2) {
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+     }
+ 
+-    _mm_store_ps(TmpRes, sum_prod);
++    hnswlib_storeu_ps(TmpRes, sum_prod);
+     float sum = TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3];
+ 
+     return sum;
+@@ -160,23 +160,23 @@
+     size_t loop = qty16 / 4;
+     
+     while (loop--) {
+-        __m512 v1 = _mm512_loadu_ps(pVect1);
+-        __m512 v2 = _mm512_loadu_ps(pVect2);
++        __m512 v1 = hnswlib_loadu512_ps(pVect1);
++        __m512 v2 = hnswlib_loadu512_ps(pVect2);
+         pVect1 += 16;
+         pVect2 += 16;
+ 
+-        __m512 v3 = _mm512_loadu_ps(pVect1);
+-        __m512 v4 = _mm512_loadu_ps(pVect2);
++        __m512 v3 = hnswlib_loadu512_ps(pVect1);
++        __m512 v4 = hnswlib_loadu512_ps(pVect2);
+         pVect1 += 16;
+         pVect2 += 16;
+ 
+-        __m512 v5 = _mm512_loadu_ps(pVect1);
+-        __m512 v6 = _mm512_loadu_ps(pVect2);
++        __m512 v5 = hnswlib_loadu512_ps(pVect1);
++        __m512 v6 = hnswlib_loadu512_ps(pVect2);
+         pVect1 += 16;
+         pVect2 += 16;
+ 
+-        __m512 v7 = _mm512_loadu_ps(pVect1);
+-        __m512 v8 = _mm512_loadu_ps(pVect2);
++        __m512 v7 = hnswlib_loadu512_ps(pVect1);
++        __m512 v8 = hnswlib_loadu512_ps(pVect2);
+         pVect1 += 16;
+         pVect2 += 16;
+ 
+@@ -187,8 +187,8 @@
+     }
+ 
+     while (pVect1 < pEnd1) {
+-        __m512 v1 = _mm512_loadu_ps(pVect1);
+-        __m512 v2 = _mm512_loadu_ps(pVect2);
++        __m512 v1 = hnswlib_loadu512_ps(pVect1);
++        __m512 v2 = hnswlib_loadu512_ps(pVect2);
+         pVect1 += 16;
+         pVect2 += 16;
+         sum512 = _mm512_fmadd_ps(v1, v2, sum512);
+@@ -224,20 +224,20 @@
+     while (pVect1 < pEnd1) {
+         //_mm_prefetch((char*)(pVect2 + 16), _MM_HINT_T0);
+ 
+-        __m256 v1 = _mm256_loadu_ps(pVect1);
++        __m256 v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        __m256 v2 = _mm256_loadu_ps(pVect2);
++        __m256 v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         sum256 = _mm256_add_ps(sum256, _mm256_mul_ps(v1, v2));
+ 
+-        v1 = _mm256_loadu_ps(pVect1);
++        v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        v2 = _mm256_loadu_ps(pVect2);
++        v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         sum256 = _mm256_add_ps(sum256, _mm256_mul_ps(v1, v2));
+     }
+ 
+-    _mm256_store_ps(TmpRes, sum256);
++    hnswlib_storeu256_ps(TmpRes, sum256);
+     float sum = TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3] + TmpRes[4] + TmpRes[5] + TmpRes[6] + TmpRes[7];
+ 
+     return sum;
+@@ -267,31 +267,31 @@
+     __m128 sum_prod = _mm_set1_ps(0);
+ 
+     while (pVect1 < pEnd1) {
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         sum_prod = _mm_add_ps(sum_prod, _mm_mul_ps(v1, v2));
+     }
+-    _mm_store_ps(TmpRes, sum_prod);
++    hnswlib_storeu_ps(TmpRes, sum_prod);
+     float sum = TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3];
+ 
+     return sum;
+diff -ruN a/hnswlib/space_l2.h b/hnswlib/space_l2.h
+--- a/hnswlib/space_l2.h	2026-12-22 22:36:43.498393842 +0900
++++ b/hnswlib/space_l2.h	2026-12-22 22:36:43.515394325 +0900
+@@ -36,16 +36,16 @@
+     __m512 sum = _mm512_set1_ps(0);
+ 
+     while (pVect1 < pEnd1) {
+-        v1 = _mm512_loadu_ps(pVect1);
++        v1 = hnswlib_loadu512_ps(pVect1);
+         pVect1 += 16;
+-        v2 = _mm512_loadu_ps(pVect2);
++        v2 = hnswlib_loadu512_ps(pVect2);
+         pVect2 += 16;
+         diff = _mm512_sub_ps(v1, v2);
+         // sum = _mm512_fmadd_ps(diff, diff, sum);
+         sum = _mm512_add_ps(sum, _mm512_mul_ps(diff, diff));
+     }
+ 
+-    _mm512_store_ps(TmpRes, sum);
++    hnswlib_storeu512_ps(TmpRes, sum);
+     float res = TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3] + TmpRes[4] + TmpRes[5] + TmpRes[6] +
+             TmpRes[7] + TmpRes[8] + TmpRes[9] + TmpRes[10] + TmpRes[11] + TmpRes[12] +
+             TmpRes[13] + TmpRes[14] + TmpRes[15];
+@@ -71,22 +71,22 @@
+     __m256 sum = _mm256_set1_ps(0);
+ 
+     while (pVect1 < pEnd1) {
+-        v1 = _mm256_loadu_ps(pVect1);
++        v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        v2 = _mm256_loadu_ps(pVect2);
++        v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         diff = _mm256_sub_ps(v1, v2);
+         sum = _mm256_add_ps(sum, _mm256_mul_ps(diff, diff));
+ 
+-        v1 = _mm256_loadu_ps(pVect1);
++        v1 = hnswlib_loadu256_ps(pVect1);
+         pVect1 += 8;
+-        v2 = _mm256_loadu_ps(pVect2);
++        v2 = hnswlib_loadu256_ps(pVect2);
+         pVect2 += 8;
+         diff = _mm256_sub_ps(v1, v2);
+         sum = _mm256_add_ps(sum, _mm256_mul_ps(diff, diff));
+     }
+ 
+-    _mm256_store_ps(TmpRes, sum);
++    hnswlib_storeu256_ps(TmpRes, sum);
+     return TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3] + TmpRes[4] + TmpRes[5] + TmpRes[6] + TmpRes[7];
+ }
+ 
+@@ -109,36 +109,36 @@
+ 
+     while (pVect1 < pEnd1) {
+         //_mm_prefetch((char*)(pVect2 + 16), _MM_HINT_T0);
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         diff = _mm_sub_ps(v1, v2);
+         sum = _mm_add_ps(sum, _mm_mul_ps(diff, diff));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         diff = _mm_sub_ps(v1, v2);
+         sum = _mm_add_ps(sum, _mm_mul_ps(diff, diff));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         diff = _mm_sub_ps(v1, v2);
+         sum = _mm_add_ps(sum, _mm_mul_ps(diff, diff));
+ 
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         diff = _mm_sub_ps(v1, v2);
+         sum = _mm_add_ps(sum, _mm_mul_ps(diff, diff));
+     }
+ 
+-    _mm_store_ps(TmpRes, sum);
++    hnswlib_storeu_ps(TmpRes, sum);
+     return TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3];
+ }
+ #endif
+@@ -178,14 +178,14 @@
+     __m128 sum = _mm_set1_ps(0);
+ 
+     while (pVect1 < pEnd1) {
+-        v1 = _mm_loadu_ps(pVect1);
++        v1 = hnswlib_loadu_ps(pVect1);
+         pVect1 += 4;
+-        v2 = _mm_loadu_ps(pVect2);
++        v2 = hnswlib_loadu_ps(pVect2);
+         pVect2 += 4;
+         diff = _mm_sub_ps(v1, v2);
+         sum = _mm_add_ps(sum, _mm_mul_ps(diff, diff));
+     }
+-    _mm_store_ps(TmpRes, sum);
++    hnswlib_storeu_ps(TmpRes, sum);
+     return TmpRes[0] + TmpRes[1] + TmpRes[2] + TmpRes[3];
+ }
+ 

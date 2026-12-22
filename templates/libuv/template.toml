@@ -1,0 +1,3 @@
+[template]
+description  = "Async I/O with import mcpplibs.mwrap.libuv: initialize an event loop and inspect runtime info"
+post_message = "Run `mcpp run` to initialize a libuv event loop and print the library version and parallelism."

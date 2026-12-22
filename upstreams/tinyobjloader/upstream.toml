@@ -1,0 +1,17 @@
+# Where modules/tinyobjloader comes from. tools/check_repo.py checks the documents below.
+name     = "tinyobjloader"
+version  = "2.0.1"
+license  = "MIT"
+source   = "https://github.com/tinyobjloader/tinyobjloader/archive/refs/tags/v2.0.1.tar.gz"
+sha256   = "ef3b16bf969698337a1107e2f1d16c7cf7c50d87b881ccf2721e02f1244fb116"
+provider = "compat.tinyobjloader@2.0.1"
+
+[[document]]
+path   = "tinyobjloader/LICENSE"
+source = "https://github.com/tinyobjloader/tinyobjloader/blob/v2.0.1/LICENSE"
+sha256 = "5f3c2815aaf45819e7963f488365c957a159af4e4fcb2d5da926b7aee48d596c"
+
+[[document]]
+path   = "tinyobjloader/README.md"
+source = "https://github.com/tinyobjloader/tinyobjloader/blob/v2.0.1/README.md"
+sha256 = "d50d68c3438469d512bc957c3c6924285dd85ddde86d3b790b3b27250c47e791"

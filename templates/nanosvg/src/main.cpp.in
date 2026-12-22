@@ -1,0 +1,20 @@
+import std;
+import mcpplibs.mwrap.nanosvg;
+
+int main() {
+    std::string svg = R"(<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">)"
+                      R"(<rect x="2" y="2" width="12" height="12" fill="#ff0000"/></svg>)";
+    NSVGimage* image = nsvgParse(svg.data(), "px", 96.0f);
+    if (!image) {
+        return 1;
+    }
+    NSVGrasterizer* rast = nsvgCreateRasterizer();
+    std::vector<unsigned char> rgba(16 * 16 * 4, 0);
+    nsvgRasterize(rast, image, 0.0f, 0.0f, 1.0f, rgba.data(), 16, 16, 16 * 4);
+    const std::size_t c = (8 * 16 + 8) * 4;
+    std::println("size={}x{} center=({}, {}, {}, {})", image->width, image->height,
+                 rgba[c], rgba[c + 1], rgba[c + 2], rgba[c + 3]);
+    nsvgDeleteRasterizer(rast);
+    nsvgDelete(image);
+    return 0;
+}

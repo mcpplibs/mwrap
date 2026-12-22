@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check glad).
+headers  = ["libigl-glad-651a425101365aa6e8504988ef9bb363d066c5ee/include/glad/glad.h"]
+include  = ["libigl-glad-651a425101365aa6e8504988ef9bb363d066c5ee/include"]
+prefixes = ["GL_", "GLAD_", "glad_", "gladLoad", "GLVersion", "gl", "GL", "PFNGL"]
+
+[skip]
+GLAPI      = "symbol visibility attribute macro"
+GLAPIENTRY = "calling-convention attribute macro"

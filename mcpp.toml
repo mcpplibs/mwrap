@@ -18,6 +18,18 @@ platforms   = ["linux", "macos", "windows"]
 [targets.mwrap]
 kind = "lib"
 
+# cl.exe reads __cplusplus as 199711 without /Zc:__cplusplus, and godot-cpp's headers require C++17 by it; the module has
+# more sections than an object file holds without /bigobj (C1128).
+[target.'cfg(compiler = "msvc")'.build]
+flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["/Zc:__cplusplus", "/bigobj"] }]
+
+# GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
+[target.'cfg(not(compiler = "msvc"))'.build]
+flags = [
+    { glob = "modules/godot_cpp/src/**", cxxflags = ["-Wno-expose-global-module-tu-local"] },
+    { glob = "modules/acl/src/**", cxxflags = ["-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"] },
+]
+
 [dev-dependencies]
 # The core package's own test (tests/version_test.cpp), and every test of the collection, are mtest's.
 mcpplibs.mtest = "0.11.6"
@@ -117,7 +129,7 @@ imgui-docking = { implies = ["imgui"] }
 imgui-viewports = { implies = ["imgui"] }
 imgui-docking-full = { implies = ["imgui-docking", "imgui-viewports", "imgui"] }
 accesskit = { sources = ["modules/accesskit/src/*.cppm"] }
-godot_cpp = { sources = ["modules/godot_cpp/src/**/*.cppm"], flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["-Wno-expose-global-module-tu-local"] }] }
+godot_cpp = { sources = ["modules/godot_cpp/src/**/*.cppm"] }
 libc = { sources = ["modules/libc/src/*.cppm"] }
 abseil = { sources = ["modules/abseil/src/*.cppm"] }
 sqlite3 = { sources = ["modules/sqlite3/src/*.cppm"] }
@@ -132,7 +144,7 @@ cgltf       = { sources = ["modules/cgltf/src/*.cppm"] }
 meshoptimizer = { sources = ["modules/meshoptimizer/src/*.cppm"], flags = [{ glob = "modules/meshoptimizer/src/**", cxxflags = ["-ffp-contract=off", "-fno-fast-math"] }] }
 manifold = { sources = ["modules/manifold/src/*.cppm"], flags = [{ glob = "modules/manifold/src/**", cxxflags = ["-DMANIFOLD_PAR=-1", "-ffp-contract=off"] }] }
 basis_universal = { sources = ["modules/basis_universal/src/*.cppm"], flags = [{ glob = "modules/basis_universal/src/**", cxxflags = ["-ffp-contract=off", "-DBASISD_SUPPORT_ASTC_HIGHER_OPAQUE_QUALITY=1"] }] }
-acl = { sources = ["modules/acl/src/*.cppm"], flags = [{ glob = "modules/acl/src/**", cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math", "-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"] }] }
+acl = { sources = ["modules/acl/src/*.cppm"], flags = [{ glob = "modules/acl/src/**", cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math"] }] }
 recastnavigation = { sources = ["modules/recastnavigation/src/*.cppm"] }
 recastnavigation-crowd = { sources = ["modules/recastnavigation/src/crowd/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/crowd"] }
 recastnavigation-tilecache = { sources = ["modules/recastnavigation/src/tilecache/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/tilecache"] }
@@ -155,6 +167,37 @@ hiredis     = { sources = ["modules/hiredis/src/*.cppm", "modules/hiredis/src/*.
 jsoncpp     = { sources = ["modules/jsoncpp/src/*.cppm"] }
 simdjson    = { sources = ["modules/simdjson/src/*.cppm"] }
 utfcpp      = { sources = ["modules/utfcpp/src/*.cppm"] }
+nanosvg     = { sources = ["modules/nanosvg/src/*.cppm"] }
+yaml_cpp    = { sources = ["modules/yaml_cpp/src/*.cppm"] }
+nghttp2     = { sources = ["modules/nghttp2/src/*.cppm"] }
+libuv       = { sources = ["modules/libuv/src/*.cppm"] }
+oniguruma   = { sources = ["modules/oniguruma/src/*.cppm"] }
+libssh2     = { sources = ["modules/libssh2/src/*.cppm"] }
+re2         = { sources = ["modules/re2/src/*.cppm"] }
+glad        = { sources = ["modules/glad/src/*.cppm"] }
+hnswlib     = { sources = ["modules/hnswlib/src/*.cppm"] }
+libyaml     = { sources = ["modules/libyaml/src/*.cppm"] }
+fast_float  = { sources = ["modules/fast_float/src/*.cppm"] }
+tinyobjloader = { sources = ["modules/tinyobjloader/src/*.cppm"] }
+lmdb    = { sources = ["modules/lmdb/src/*.cppm"] }
+cglm    = { sources = ["modules/cglm/src/*.{cppm,cpp}"] }
+kissfft = { sources = ["modules/kissfft/src/*.cppm"] }
+libspng = { sources = ["modules/libspng/src/*.cppm"] }
+readerwriterqueue = { sources = ["modules/readerwriterqueue/src/*.cppm"] }
+qoi    = { sources = ["modules/qoi/src/*.cppm"] }
+lodepng = { sources = ["modules/lodepng/src/*.cppm"] }
+rpmalloc = { sources = ["modules/rpmalloc/src/*.cppm"] }
+expat  = { sources = ["modules/expat/src/*.cppm"] }
+usearch = { sources = ["modules/usearch/src/*.cppm"] }
+flatbuffers = { sources = ["modules/flatbuffers/src/*.cppm"] }
+pcre2       = { sources = ["modules/pcre2/src/*.cppm"] }
+eigen       = { sources = ["modules/eigen/src/*.cppm"] }
+hidapi      = { sources = ["modules/hidapi/src/*.cppm"] }
+leveldb     = { sources = ["modules/leveldb/src/*.cppm"] }
+libusb      = { sources = ["modules/libusb/src/*.cppm"] }
+gumbo       = { sources = ["modules/gumbo/src/*.cppm"] }
+uchardet    = { sources = ["modules/uchardet/src/*.cppm"] }
+flac        = { sources = ["modules/flac/src/*.cppm"] }
 libgit2     = { sources = ["modules/libgit2/src/*.cppm"] }
 
 [feature-deps.cjson]
@@ -333,7 +376,7 @@ compat.manifold = "3.5.5"
 compat.basis_universal = "2.50"
 
 [feature-deps.acl]
-compat.acl = { version = "2.1.0", patches = ["modules/acl/patches/0001-move-deprecated-attribute.patch"], patch_root = "acl-2.1.0" }
+compat.acl = { version = "2.1.0", patches = ["modules/acl/patches/0001-move-deprecated-attribute.patch", "modules/acl/patches/0002-inline-constants-for-modules.patch"], patch_root = "acl-2.1.0" }
 
 [feature-deps.recastnavigation]
 compat.recastnavigation = "1.6.0"
@@ -388,6 +431,99 @@ compat.simdjson = { version = "5.3.0", patches = ["modules/simdjson/patches/0001
 
 [feature-deps.utfcpp]
 compat.utfcpp = { version = "5.0.0", patches = ["modules/utfcpp/patches/0001-inline-constants-for-modules.patch", "modules/utfcpp/patches/0002-order-iterators-by-difference.patch"], patch_root = "utfcpp-5.0.0" }
+
+[feature-deps.nanosvg]
+compat.nanosvg = "2026.07.09"
+
+[feature-deps.yaml_cpp]
+compat.yaml-cpp = { version = "0.9.0", patches = ["modules/yaml_cpp/patches/0001-inline-constants-for-modules.patch"], patch_root = "yaml-cpp-yaml-cpp-0.9.0" }
+
+[feature-deps.nghttp2]
+compat.nghttp2 = "1.71.0"
+
+[feature-deps.libuv]
+compat.libuv = { version = "1.53.0", patches = ["modules/libuv/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libuv-1.53.0" }
+
+[feature-deps.oniguruma]
+compat.oniguruma = "6.9.10"
+
+[feature-deps.libssh2]
+compat.libssh2 = "1.11.1"
+
+[feature-deps.re2]
+compat.re2 = "2022-04-01"
+
+[feature-deps.glad]
+compat.glad = "2025.4.15"
+
+[feature-deps.hnswlib]
+compat.hnswlib = { version = "0.9.0", patches = ["modules/hnswlib/patches/0001-inline-helpers-for-modules.patch", "modules/hnswlib/patches/0002-unaligned-simd-access.patch"], patch_root = "hnswlib-0.9.0" }
+
+[feature-deps.libyaml]
+compat.libyaml = { version = "0.2.7", patches = ["modules/libyaml/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "yaml-0.2.7" }
+
+[feature-deps.fast_float]
+compat.fast_float = { version = "9.0.1", patches = ["modules/fast_float/patches/0001-inline-constants-for-modules.patch"], patch_root = "fast_float-9.0.1" }
+
+[feature-deps.tinyobjloader]
+compat.tinyobjloader = "2.0.1"
+
+[feature-deps.lmdb]
+compat.lmdb = "1.0.2"
+
+[feature-deps.cglm]
+compat.cglm = "0.9.7"
+
+[feature-deps.kissfft]
+compat.kissfft = "131.2.0"
+
+[feature-deps.libspng]
+compat.libspng = { version = "0.7.4", patches = ["modules/libspng/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libspng-0.7.4" }
+
+[feature-deps.readerwriterqueue]
+compat.readerwriterqueue = "1.0.7"
+
+[feature-deps.qoi]
+compat.qoi = "2026.9.27"
+
+[feature-deps.lodepng]
+compat.lodepng = "2026.12.9"
+
+[feature-deps.rpmalloc]
+compat.rpmalloc = "2.0.1"
+
+[feature-deps.expat]
+compat.expat = "2.7.1"
+
+[feature-deps.usearch]
+compat.usearch = { version = "2.26.6", patches = ["modules/usearch/patches/0001-inline-helpers-for-modules.patch"], patch_root = "USearch-2.26.6" }
+
+[feature-deps.flatbuffers]
+compat.flatbuffers = { version = "26.12.11", patches = ["modules/flatbuffers/patches/0001-inline-helpers-for-modules.patch"], patch_root = "flatbuffers-26.12.11" }
+
+[feature-deps.pcre2]
+compat.pcre2 = "10.44"
+
+[feature-deps.eigen]
+compat.eigen = { version = "5.0.1", patches = ["modules/eigen/patches/0001-inline-constants-and-helpers-for-modules.patch", "modules/eigen/patches/0002-external-linkage-for-namespace-scope-functions.patch", "modules/eigen/patches/0003-enum-initializers-for-modules.patch", "modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch", "modules/eigen/patches/0005-intrinsics-with-cxx-linkage.patch", "modules/eigen/patches/0006-name-the-block-householder-call.patch"], patch_root = "eigen-5.0.1" }
+
+[feature-deps.hidapi]
+compat.hidapi = "0.16.0"
+
+[feature-deps.leveldb]
+compat.leveldb = { version = "1.23", patches = ["modules/leveldb/patches/0001-module-fixes.patch"], patch_root = "leveldb-1.23" }
+
+[feature-deps.libusb]
+compat.libusb = { version = "1.0.30", patches = ["modules/libusb/patches/0001-inline-helpers-for-modules.patch"], patch_root = "libusb-1.0.30" }
+
+[feature-deps.gumbo]
+compat.gumbo = "0.10.1"
+
+[feature-deps.uchardet]
+compat.uchardet = { version = "0.0.8", patches = ["modules/uchardet/patches/0001-std-header-outside-extern-c.patch"], patch_root = "uchardet-v0.0.8" }
+
+[feature-deps.flac]
+compat.flac = "1.5.0"
 
 [feature-deps.libgit2]
 compat.libgit2 = "1.9.7"

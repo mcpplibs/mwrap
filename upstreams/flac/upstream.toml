@@ -1,0 +1,17 @@
+# Where modules/flac comes from. tools/check_repo.py checks the documents below.
+name     = "libFLAC"
+version  = "1.5.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/xiph/flac/archive/refs/tags/1.5.0.tar.gz"
+sha256   = "aea54ed186ad07a34750399cb27fc216a2b62d0ffcd6dc2e3064a3518c3146f8"
+provider = "compat.flac@1.5.0"
+
+[[document]]
+path   = "flac/COPYING.Xiph"
+source = "https://raw.githubusercontent.com/xiph/flac/1.5.0/COPYING.Xiph"
+sha256 = "7866ee98760fc1f0156b4fe6bf530257e02be487ab3fd94e2b63799dd32d6b2c"
+
+[[document]]
+path   = "flac/README.md"
+source = "https://raw.githubusercontent.com/xiph/flac/1.5.0/README.md"
+sha256 = "60f6958863c656e55017928edfda20ec26f60b06d673a68cc0030fd24f27f544"

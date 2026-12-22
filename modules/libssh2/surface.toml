@@ -1,0 +1,29 @@
+# The export audit (tools/surface.py check libssh2).
+headers  = ["libssh2-1.11.1/include/libssh2.h", "libssh2-1.11.1/include/libssh2_sftp.h", "libssh2-1.11.1/include/libssh2_publickey.h"]
+include  = ["libssh2-1.11.1/include"]
+prefixes = ["libssh2_", "LIBSSH2_"]
+
+[skip]
+LIBSSH2_H                            = "header include guard"
+LIBSSH2_SFTP_H                       = "header include guard"
+LIBSSH2_PUBLICKEY_H                  = "header include guard"
+LIBSSH2_DEPRECATED                   = "compiler deprecation attribute macro"
+libssh2_publickey_attribute_fast     = "brace-initializer list macro with trailing comma"
+LIBSSH2_ADD_IDENTITIES_FUNC          = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_ALLOC_FUNC                   = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_AUTHAGENT_FUNC               = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_AUTHAGENT_SIGN_FUNC          = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_CHANNEL_CLOSE_FUNC           = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_DEBUG_FUNC                   = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_DISCONNECT_FUNC              = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_FREE_FUNC                    = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_IGNORE_FUNC                  = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_MACERROR_FUNC                = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_PASSWD_CHANGEREQ_FUNC        = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_REALLOC_FUNC                 = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_RECV_FUNC                    = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_SEND_FUNC                    = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_USERAUTH_SK_SIGN_FUNC        = "C function-declaration macro, not a C++ value or callable"
+LIBSSH2_X11_OPEN_FUNC                = "C function-declaration macro, not a C++ value or callable"
