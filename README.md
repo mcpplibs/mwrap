@@ -26,7 +26,7 @@ a repository of its own, where it is maintained, and its feature here only forwa
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.21.2", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.22.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -55,9 +55,9 @@ I want to know or do before you change anything.
 Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.21.2            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.21.2:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.21.2
+mcpp new app --template mcpplibs.mwrap@2026.12.22.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.22.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.22.1
 ```
 
 </details>
