@@ -27,6 +27,15 @@ package = {
         generated_files = {
             ["mcpp_generated/include/nghttp2/nghttp2.h"] = [==[
 #pragma once
+#if defined(__cplusplus)
+// nghttp2.h includes C standard headers inside extern "C"; pre-include them
+// here so GCC 16 libstdc++ declarations keep C++ language linkage with import std.
+#  include <stdlib.h>
+#  include <inttypes.h>
+#  include <sys/types.h>
+#  include <stdarg.h>
+#  include <stddef.h>
+#endif
 #if defined(_MSC_VER)
 // Match the pointer-sized ssize_t used by Windows consumers such as curl.
 #  include <BaseTsd.h>
