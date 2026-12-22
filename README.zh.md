@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 73 个库，21 个分类：内置 60 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 74 个库，21 个分类：内置 61 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -347,12 +347,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 3</summary>
+<summary>网络 · 4</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
 | llhttp | `llhttp` | Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出 | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |
+| nghttp2 | `nghttp2` | 纯 C HTTP/2 帧协议、会话状态机与 HPACK 头部压缩库 | [`import mcpplibs.mwrap.nghttp2;`](modules/nghttp2/src/nghttp2.cppm) | [1.71.0](https://github.com/nghttp2/nghttp2) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>

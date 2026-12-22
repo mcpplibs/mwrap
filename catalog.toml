@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "nghttp2"
+title                 = "nghttp2"
+summary               = "HTTP/2 framing, session state machine and HPACK header compression library in C"
+summary_zh            = "纯 C HTTP/2 帧协议、会话状态机与 HPACK 头部压缩库"
+homepage              = "https://github.com/nghttp2/nghttp2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.71.0"
+associate-maintainers = ["simewei"]

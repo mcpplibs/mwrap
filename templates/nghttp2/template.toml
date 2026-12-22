@@ -1,0 +1,3 @@
+[template]
+description  = "HTTP/2 framing and HPACK with import mcpplibs.mwrap.nghttp2"
+post_message = "Run `mcpp run` to query the nghttp2 version and protocol identifier."

@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check nghttp2).
+headers  = ["nghttp2-1.71.0/lib/includes/nghttp2/nghttp2.h"]
+include  = ["nghttp2-1.71.0/lib/includes"]
+defines  = ["NGHTTP2_STATICLIB"]
+prefixes = ["nghttp2_", "NGHTTP2_"]
+
+[skip]
+# NAME = "why it is left out"
