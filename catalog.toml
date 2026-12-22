@@ -1028,3 +1028,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "5.0.0"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "uchardet"
+title                 = "uchardet"
+summary               = "Universal charset detection library with C API (MPL-1.1 / GPL-2.0-or-later / LGPL-2.1-or-later)"
+summary_zh            = "通用字符集编码检测库（源自 Mozilla，提供 C API）"
+homepage              = "https://gitlab.freedesktop.org/uchardet/uchardet"
+category              = "text"
+kind                  = "builtin"
+upstream              = "0.0.8"
+associate-maintainers = ["simewei"]

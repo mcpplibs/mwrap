@@ -1,0 +1,17 @@
+--- a/src/uchardet.h
++++ b/src/uchardet.h
+@@ -38,12 +38,12 @@
+ #ifndef UCHARDET_H___
+ #define UCHARDET_H___
+ 
++#include <stddef.h>
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+ 
+-#include <stddef.h>
+-
+ #if defined(UCHARDET_SHARED) && (defined(_WIN32) || defined(__CYGWIN__))
+ #ifdef BUILDING_UCHARDET
+ #define UCHARDET_INTERFACE __declspec(dllexport)
