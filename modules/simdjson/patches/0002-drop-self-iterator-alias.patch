@@ -1,0 +1,79 @@
+simdjson 5.3.0: drop the redundant `using iterator = document_stream::iterator;` inside
+`ondemand::document_stream` (9 backends). GCC 16 reports "conflicting imported declaration" when a
+translation unit both `#include`s `<simdjson.h>` and imports `mcpplibs.mwrap.simdjson`. Removing the
+self-alias keeps `document_stream::iterator` identical while letting header-mix TUs compile cleanly.
+
+--- a/singleheader/simdjson.h
++++ b/singleheader/simdjson.h
+@@ -81925,7 +81925,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -100797,7 +100796,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -120162,7 +120160,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -139508,7 +139505,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -158975,7 +158971,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -178779,7 +178774,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -198041,7 +198035,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -217334,7 +217327,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
+@@ -236640,7 +236632,6 @@
+     friend class document_stream;
+     friend class json_iterator;
+   };
+-  using iterator = document_stream::iterator;
+ 
+   /**
+    * Start iterating the documents in the stream.
