@@ -37,6 +37,7 @@ NOT_ON = {
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
     "opencv": {"windows-arm64": _NASM},
+    "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
     "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},
     "sheenbidi": {"windows-arm64": "cl.exe: C2872, names of the global module fragment are ambiguous in an importer"},
     "simdjson": {"windows-arm64": "cl.exe: C2129, static functions of simdjson.h are undefined in an importer"},
