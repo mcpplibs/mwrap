@@ -156,7 +156,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 73 个库，21 个分类：内置 60 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 74 个库，21 个分类：内置 61 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -168,10 +168,11 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.3.2](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 1</summary>
+<summary>3D 图形与 GPU · 2</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| GLAD | `glad` | 基于 glad 生成的 OpenGL 4.1 Core Profile 运行时函数加载器（libigl-glad） | [`import mcpplibs.mwrap.glad;`](modules/glad/src/glad.cppm) | [0.0.0-651a425](https://github.com/libigl/libigl-glad) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 
 </details>

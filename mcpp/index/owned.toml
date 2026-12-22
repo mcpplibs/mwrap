@@ -11,6 +11,7 @@ adopted = [
     "dr_libs",
     "freetype",
     "fribidi",
+    "glad",
     "glfw",
     "glx-runtime",
     "godot-cpp",

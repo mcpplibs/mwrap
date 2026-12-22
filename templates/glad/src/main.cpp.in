@@ -1,0 +1,9 @@
+import std;
+import mcpplibs.mwrap.glad;
+
+int main() {
+    using namespace mcpplibs::mwrap::glad::macros;
+    std::println("GLAD ready (GL_COLOR_BUFFER_BIT={:#x}, GL_VERSION={:#x})",
+                 GL_COLOR_BUFFER_BIT, GL_VERSION);
+    return 0;
+}
