@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 136 个库，23 个分类：内置 123 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 137 个库，23 个分类：内置 124 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -198,7 +198,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 5</summary>
+<summary>基础库与运行时 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -207,6 +207,7 @@ flowchart LR
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libusb | `libusb` | 跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖） | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
+| libuuid | `libuuid` | UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS） | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
 
 </details>
 

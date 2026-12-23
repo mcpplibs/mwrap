@@ -38,6 +38,7 @@ LINUX_ONLY = {
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
 # them there.
 NO_WINDOWS: dict[str, str] = {
+    "libuuid": "libuuid of util-linux is written against POSIX: compat.libuuid has no Windows release",
     "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
 }
 NOT_ON = {

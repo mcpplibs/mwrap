@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-136 libraries in 23 categories: 123 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+137 libraries in 23 categories: 124 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -210,7 +210,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 5</summary>
+<summary>Base libraries and runtime · 6</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -219,6 +219,7 @@ flowchart LR
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | Cross-platform C library for communicating with USB and Bluetooth HID devices | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libusb | `libusb` | Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later) | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
+| libuuid | `libuuid` | UUIDs: generation of all RFC 9562 versions that libuuid makes, parsing and formatting (Linux and macOS) | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
 
 </details>
 

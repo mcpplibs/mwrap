@@ -1721,3 +1721,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "2.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libuuid"
+title                 = "libuuid"
+summary               = "UUIDs: generation of all RFC 9562 versions that libuuid makes, parsing and formatting (Linux and macOS)"
+summary_zh            = "UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS）"
+homepage              = "https://github.com/util-linux/util-linux"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.42.4"
+associate-maintainers = ["Sunrisepeak"]
