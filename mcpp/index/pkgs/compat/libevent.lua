@@ -28,9 +28,8 @@ package = {
             },
         },
         macosx = { ref = "linux" },
-        -- A table of its own, not a reference: a referring platform was installed with the CMake dependency of the
-        -- platform it refers to (Windows on ARM64, where xim:cmake has no build). Windows takes upstream's nmake
-        -- headers and installs without CMake. The alias keeps the two tables from reading as one stated twice.
+        -- A table of its own, so that Windows states no CMake dependency (xim:cmake has no ARM64 Windows build):
+        -- Windows takes upstream's nmake headers. The alias keeps the two tables from reading as one stated twice.
         windows = {
             ["2.1.13"] = {
                 url    = {
