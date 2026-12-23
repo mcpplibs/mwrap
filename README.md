@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-248 libraries in 23 categories: 235 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+249 libraries in 23 categories: 236 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ flowchart LR
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D graphics and GPU · 10</summary>
+<summary>3D graphics and GPU · 11</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -195,6 +195,7 @@ flowchart LR
 | tinyobjloader | `tinyobjloader` | Tiny single-header C++ Wavefront .obj and .mtl loader | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 | ufbx | `ufbx` | FBX and OBJ scene loader: meshes, materials, animation, skinning | [`import mcpplibs.mwrap.ufbx;`](modules/ufbx/src/ufbx.cppm) | [0.25.0](https://github.com/ufbx/ufbx) |
 | volk | `volk` | A meta-loader for Vulkan: the functions loaded at run time, without linking the loader | [`import mcpplibs.mwrap.volk;`](modules/volk/src/volk.cppm) | [1.4.357.0](https://github.com/zeux/volk) |
+| Vulkan Memory Allocator | `vma` | Vulkan Memory Allocator: sub-allocation of Vulkan device memory, and a virtual allocator | [`import mcpplibs.mwrap.vma;`](modules/vma/src/vma.cppm) | [3.4.0](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) |
 
 </details>
 
