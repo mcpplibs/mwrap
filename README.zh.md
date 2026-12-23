@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 169 个库，23 个分类：内置 156 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 170 个库，23 个分类：内置 157 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -399,7 +399,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 20</summary>
+<summary>网络 · 21</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -409,6 +409,7 @@ flowchart LR
 | KCP | `kcp` | KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟 | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcurl | `curl` | HTTP、HTTPS、FTP 等 URL 协议的数据传输 | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
 | libevent | `libevent` | 事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
+| libidn2 | `libidn2` | 国际化域名：IDNA2008 与 UTS #46 映射、Punycode | [`import mcpplibs.mwrap.libidn2;`](modules/libidn2/src/libidn2.cppm) | [2.3.8](https://gitlab.com/libidn/libidn2) |
 | libmodbus | `libmodbus` | Modbus 协议库：TCP 与 RTU 串口，客户端与服务端 | [`import mcpplibs.mwrap.libmodbus;`](modules/libmodbus/src/libmodbus.cppm) | [3.2.0](https://libmodbus.org) |
 | libnl | `libnl` | Linux netlink：套接字与消息、网络接口、地址、路由、流量控制、generic netlink、netfilter、套接字诊断与 XFRM（仅 Linux，LGPL-2.1） | [`import mcpplibs.mwrap.libnl;`](modules/libnl/src/libnl.cppm) | [3.12.0](https://github.com/thom311/libnl) |
 | libpcap | `libpcap` | 抓包库：实时抓包、BPF 过滤器编译、捕获文件读写，tcpdump 的基础 | [`import mcpplibs.mwrap.libpcap;`](modules/libpcap/src/libpcap.cppm) | [1.11.1](https://www.tcpdump.org) |

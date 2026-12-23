@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-169 libraries in 23 categories: 156 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+170 libraries in 23 categories: 157 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -411,7 +411,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 20</summary>
+<summary>Networking · 21</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -421,6 +421,7 @@ flowchart LR
 | KCP | `kcp` | KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcurl | `curl` | Transfers over HTTP, HTTPS, FTP and other URL protocols | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
 | libevent | `libevent` | Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
+| libidn2 | `libidn2` | Internationalized domain names: IDNA2008 and UTS #46 mapping, Punycode | [`import mcpplibs.mwrap.libidn2;`](modules/libidn2/src/libidn2.cppm) | [2.3.8](https://gitlab.com/libidn/libidn2) |
 | libmodbus | `libmodbus` | Modbus protocol over TCP and RTU serial lines, as client and server | [`import mcpplibs.mwrap.libmodbus;`](modules/libmodbus/src/libmodbus.cppm) | [3.2.0](https://libmodbus.org) |
 | libnl | `libnl` | Netlink on Linux: sockets and messages, links, addresses, routes, traffic control, generic netlink, netfilter, socket diagnosis and XFRM (Linux, LGPL-2.1) | [`import mcpplibs.mwrap.libnl;`](modules/libnl/src/libnl.cppm) | [3.12.0](https://github.com/thom311/libnl) |
 | libpcap | `libpcap` | Packet capture, BPF filter compilation and capture files, the base of tcpdump | [`import mcpplibs.mwrap.libpcap;`](modules/libpcap/src/libpcap.cppm) | [1.11.1](https://www.tcpdump.org) |

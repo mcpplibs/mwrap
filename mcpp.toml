@@ -285,6 +285,7 @@ libexif     = { sources = ["modules/libexif/src/*.cppm"] }
 flecs       = { sources = ["modules/flecs/src/*.cppm"] }
 hwloc       = { sources = ["modules/hwloc/src/*.cppm", "modules/hwloc/src/*.cpp"] }
 libiconv    = { sources = ["modules/libiconv/src/*.cppm"] }
+libidn2     = { sources = ["modules/libidn2/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -819,6 +820,9 @@ compat.hwloc = "2.16.0"
 
 [feature-deps.libiconv]
 compat.libiconv = "1.19.1"
+
+[feature-deps.libidn2]
+compat.libidn2 = "2.3.8"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

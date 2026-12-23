@@ -2084,3 +2084,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "1.19.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libidn2"
+title                 = "libidn2"
+summary               = "Internationalized domain names: IDNA2008 and UTS #46 mapping, Punycode"
+summary_zh            = "国际化域名：IDNA2008 与 UTS #46 映射、Punycode"
+homepage              = "https://gitlab.com/libidn/libidn2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.3.8"
+associate-maintainers = ["Sunrisepeak"]
