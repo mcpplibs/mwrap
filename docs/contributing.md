@@ -222,6 +222,13 @@ the explicit error a platform without the library has to give. List it with its 
 (`tools/mwrap_repo.py`): its tests and templates are then not run on macOS or Windows, and the umbrella's CI legs there turn
 it off (`tools/umbrella_features.py`). It stays in `tests/all-features`, and its README says which platforms it has.
 
+## A library without Windows
+
+A library whose `compat.<lib>` package has releases for Linux and macOS but none for Windows (its sources are written
+against POSIX) is handled the same way: list it with its reason in `NO_WINDOWS` (`tools/mwrap_repo.py`). Its tests and
+templates are then not run on Windows, and the umbrella's CI legs there turn it off. Its README says which platforms it
+has.
+
 ## Submitting a mwrap version to mcpp-index
 
 The compat descriptors go with it, in the same pull request, and a person opens it:

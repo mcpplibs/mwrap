@@ -34,6 +34,10 @@ LINUX_ONLY = {
     "libffi": "compat.libffi builds libffi for Linux only (x86_64 and aarch64)",
     "wamr": "compat.wamr builds WAMR for Linux only (x86_64 and aarch64)",
 }
+# The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
+# on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
+# them there.
+NO_WINDOWS: dict[str, str] = {}
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
@@ -60,6 +64,7 @@ NOT_ON = {
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
+NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turn off, in tests/all-features/mcpp.toml, the features this machine does not build: outside Linux, the libraries that
-exist for Linux only (tools/mwrap_repo.py, LINUX_ONLY), and on Windows on ARM64 also those of its NOT_ON entries. The file
-is rewritten in place: CI runs this before the umbrella's build on a runner that is not Linux."""
+exist for Linux only (tools/mwrap_repo.py, LINUX_ONLY), on Windows those without a Windows release (NO_WINDOWS), and
+on Windows on ARM64 also those of its NOT_ON entries. The file is rewritten in place: CI runs this before the umbrella's
+build on a runner that is not Linux."""
 
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import (LINUX_ONLY, NOT_ON, ROOT, feature_module, load_toml, module_names,  # noqa: E402
+from mwrap_repo import (LINUX_ONLY, NO_WINDOWS, NOT_ON, ROOT, feature_module, load_toml, module_names,  # noqa: E402
                         platforms)
 
 PROJECT = ROOT / "tests" / "all-features" / "mcpp.toml"
@@ -22,6 +23,8 @@ def why_off(library: str, machine: tuple[str, ...]) -> str | None:
     or `macos` alone is about a library's tests, not its build, and leaves it on."""
     if "linux" not in machine and library in LINUX_ONLY:
         return LINUX_ONLY[library]
+    if "windows" in machine and library in NO_WINDOWS:
+        return NO_WINDOWS[library]
     return NOT_ON.get(library, {}).get("windows-arm64") if "windows-arm64" in machine else None
 
 

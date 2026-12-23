@@ -4,11 +4,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
-from umbrella_features import left_out  # noqa: E402
+from umbrella_features import NO_WINDOWS, left_out  # noqa: E402
 
 
 class Modules(unittest.TestCase):
@@ -39,6 +40,14 @@ class Umbrella(unittest.TestCase):
         self.assertEqual(left_out(features, features, ("macos",)), ["pixman"])
         self.assertEqual(left_out(features, features, ("windows",)), ["pixman"])
         self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["pixman", "simdjson", "imgui"])
+
+    def test_a_library_without_windows_is_off_there_only(self):
+        features = ["posix_only", "zlib"]
+        with mock.patch.dict(NO_WINDOWS, {"posix_only": "no Windows release"}):
+            self.assertEqual(left_out(features, features, ("linux",)), [])
+            self.assertEqual(left_out(features, features, ("macos",)), [])
+            self.assertEqual(left_out(features, features, ("windows",)), ["posix_only"])
+            self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["posix_only"])
 
 
 class TestProjects(unittest.TestCase):
