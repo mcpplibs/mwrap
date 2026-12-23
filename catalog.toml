@@ -1413,3 +1413,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "1.8.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmaxminddb"
+title                 = "libmaxminddb"
+summary               = "Reader for MaxMind DB files, the format of the GeoIP2 and GeoLite2 IP databases"
+summary_zh            = "MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式"
+homepage              = "https://github.com/maxmind/libmaxminddb"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.14.1"
+associate-maintainers = ["Sunrisepeak"]
