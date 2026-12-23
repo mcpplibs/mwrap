@@ -255,6 +255,11 @@ jobs:
         if: runner.os != 'Linux'
         run: python3 tools/umbrella_features.py
 
+      # compat is redirected to this repository and the collection is used by path, so nothing else fetches the default index
+      # before a descriptor asks it for another namespace (compat.libinput on freedesktop.libevdev).
+      - name: Fetch the default package index
+        run: mcpp index update
+
       - name: Build and run the program that imports the umbrella module
         working-directory: tests/all-features
         # A download that sends nothing for 45 s fails the build, and xorg.freedesktop.org does that to GitHub's runners now and
