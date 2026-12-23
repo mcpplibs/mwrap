@@ -98,6 +98,8 @@ package = {
     xpm = {
         linux = {
             ["6.3.0"] = {
+                -- 1: GLOBAL is mirrors.kernel.org's copy of the GNU archive (was ftp.gnu.org); sha256 unchanged.
+                revision = 1,
                 url    = {
                     GLOBAL = "https://mirrors.kernel.org/gnu/gmp/gmp-6.3.0.tar.gz",
                     CN     = "https://gitcode.com/mcpp-res/gmp/releases/download/6.3.0/gmp-6.3.0.tar.gz",
