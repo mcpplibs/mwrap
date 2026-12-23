@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-165 libraries in 23 categories: 152 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+166 libraries in 23 categories: 153 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -330,12 +330,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 15</summary>
+<summary>Images · 16</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Basis Universal | `basis_universal` | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
 | GIFLIB | `giflib` | GIF images: decoding and encoding, animations, graphics control blocks | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
+| libexif | `libexif` | Read, edit and save the EXIF data of JPEG images, camera maker notes included | [`import mcpplibs.mwrap.libexif;`](modules/libexif/src/libexif.cppm) | [0.6.26](https://libexif.github.io) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libqrencode | `libqrencode` | QR Code and Micro QR Code encoder: text or bytes to a matrix of modules (LGPL) | [`import mcpplibs.mwrap.libqrencode;`](modules/libqrencode/src/libqrencode.cppm) | [4.1.1](https://fukuchi.org/works/qrencode/) |

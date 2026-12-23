@@ -281,6 +281,7 @@ libelf      = { sources = ["modules/libelf/src/*.cppm"] }
 libserialport = { sources = ["modules/libserialport/src/*.cppm"] }
 libmodbus   = { sources = ["modules/libmodbus/src/*.cppm"] }
 libpcap     = { sources = ["modules/libpcap/src/*.cppm"] }
+libexif     = { sources = ["modules/libexif/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -803,6 +804,9 @@ compat.libmodbus = "3.2.0"
 
 [feature-deps.libpcap]
 compat.libpcap = "1.11.1"
+
+[feature-deps.libexif]
+compat.libexif = "0.6.26"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

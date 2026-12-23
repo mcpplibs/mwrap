@@ -2040,3 +2040,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.11.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libexif"
+title                 = "libexif"
+summary               = "Read, edit and save the EXIF data of JPEG images, camera maker notes included"
+summary_zh            = "读取、编辑和保存 JPEG 图片的 EXIF 数据，含相机厂商注释"
+homepage              = "https://libexif.github.io"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.6.26"
+associate-maintainers = ["Sunrisepeak"]
