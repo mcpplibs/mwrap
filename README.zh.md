@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 256 个库，23 个分类：内置 243 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 257 个库，23 个分类：内置 244 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -240,7 +240,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>压缩 · 10</summary>
+<summary>压缩 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -251,6 +251,7 @@ flowchart LR
 | libdeflate | `libdeflate` | 整块缓冲区的 DEFLATE、zlib、gzip 压缩与解压，以及 CRC-32、Adler-32 | [`import mcpplibs.mwrap.libdeflate;`](modules/libdeflate/src/libdeflate.cppm) | [1.27](https://github.com/ebiggers/libdeflate) |
 | libzip | `libzip` | 读取、创建和修改 ZIP 压缩包 | [`import mcpplibs.mwrap.libzip;`](modules/libzip/src/libzip.cppm) | [1.12.1](https://libzip.org) |
 | LZ4 | `lz4` | 极快的压缩，块格式与帧格式 | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
+| Snappy | `snappy` | 快速压缩与解压（Snappy 格式） | [`import mcpplibs.mwrap.snappy;`](modules/snappy/src/snappy.cppm) | [1.3.1](https://github.com/google/snappy) |
 | XZ Utils (liblzma) | `xz` | LZMA2 压缩（.xz、.lzma） | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 | Zstandard | `zstd` | 高压缩比的快速压缩 | [`import mcpplibs.mwrap.zstd;`](modules/zstd/src/zstd.cppm) | [1.5.7](https://github.com/facebook/zstd) |
