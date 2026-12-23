@@ -58,6 +58,8 @@ NO_WINDOWS: dict[str, str] = {
     "cyrus_sasl": "cyrus-sasl builds for Windows from a separate NMake tree: compat.cyrus-sasl has no Windows release",
     "open62541": "upstream's release amalgamation of open62541 was written with the POSIX architecture and has no "
                  "Windows sources: compat.open62541 has no Windows release",
+    "jemalloc": "jemalloc builds with MSVC from its own Visual Studio projects, which compat.jemalloc does not "
+                "follow: compat.jemalloc has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

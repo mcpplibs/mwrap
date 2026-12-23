@@ -2381,3 +2381,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "1.4.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jemalloc"
+title                 = "jemalloc"
+summary               = "General-purpose memory allocator that stays beside malloc (je_ prefix)"
+summary_zh            = "与 malloc 并存的通用内存分配器（je_ 前缀）"
+homepage              = "https://jemalloc.net"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "5.4.0"
+associate-maintainers = ["Sunrisepeak"]
