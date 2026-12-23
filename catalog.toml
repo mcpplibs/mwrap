@@ -1820,3 +1820,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.16"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "rabbitmq_c"
+title                 = "rabbitmq-c"
+summary               = "AMQP 0-9-1 client for RabbitMQ: connections, channels, publishing and consuming; TLS as a sub-feature"
+summary_zh            = "RabbitMQ 的 AMQP 0-9-1 客户端：连接、信道、发布与消费；TLS 作为子特性"
+homepage              = "https://github.com/alanxz/rabbitmq-c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.18.2"
+associate-maintainers = ["Sunrisepeak"]
