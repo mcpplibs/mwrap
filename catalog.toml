@@ -1787,3 +1787,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "5.0.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tree_sitter"
+title                 = "tree-sitter"
+summary               = "Incremental parsing library: syntax trees that are updated as the text is edited, and queries over them"
+summary_zh            = "增量语法解析库：随文本编辑更新语法树，并支持在树上做模式查询"
+homepage              = "https://tree-sitter.github.io"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "0.27.3"
+associate-maintainers = ["Sunrisepeak"]
