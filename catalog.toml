@@ -2073,3 +2073,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "2.16.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libiconv"
+title                 = "GNU libiconv"
+summary               = "Conversion between character encodings: the iconv of GNU, on every platform"
+summary_zh            = "字符集编码转换：GNU 的 iconv 实现，各平台一致"
+homepage              = "https://www.gnu.org/software/libiconv/"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.19.1"
+associate-maintainers = ["Sunrisepeak"]
