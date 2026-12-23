@@ -414,7 +414,9 @@ typedef int mwrap_pq_no_win32gettimeofday;
                 "mcpp_generated/mwrap_pq_win32gettimeofday.c",
             },
             cflags = { "-DWIN32", "-D_WINDOWS", "-D_WIN32_WINNT=0x0A00", "-D_CRT_SECURE_NO_WARNINGS",
-                       "-D_CRT_NONSTDC_NO_DEPRECATE", "-D_WINSOCK_DEPRECATED_NO_WARNINGS" },
+                       "-D_CRT_NONSTDC_NO_DEPRECATE", "-D_WINSOCK_DEPRECATED_NO_WARNINGS",
+                       -- libwebsockets declares and defines a gettimeofday of its own on Windows.
+                       "-Dgettimeofday=mwrap_pq_gettimeofday" },
             -- By name: cl.exe's link.exe does not read `-l`.
             runtime = { libraries = { "ws2_32", "secur32", "advapi32", "shell32" } },
         },
