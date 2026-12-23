@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-243 libraries in 23 categories: 230 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+244 libraries in 23 categories: 231 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -199,7 +199,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 15</summary>
+<summary>Audio and video · 16</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -207,6 +207,7 @@ flowchart LR
 | dav1d | `dav1d` | AV1 video decoder | [`import mcpplibs.mwrap.dav1d;`](modules/dav1d/src/dav1d.cppm) | [1.5.5](https://code.videolan.org/videolan/dav1d) |
 | dr_libs | `dr_libs` | Single-file decoders for WAV, FLAC and MP3 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
 | FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | Decoding, encoding and muxing audio and video | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
+| LAME | `lame` | The LAME MP3 encoder (libmp3lame) | [`import mcpplibs.mwrap.lame;`](modules/lame/src/lame.cppm) | [4.1](https://lame.sourceforge.io/) |
 | libass | `libass` | Render ASS and SSA subtitles: scripts, events and styles to positioned alpha bitmaps | [`import mcpplibs.mwrap.libass;`](modules/libass/src/libass.cppm) | [0.17.5](https://github.com/libass/libass) |
 | libFLAC | `flac` | Free Lossless Audio Codec C library (without Ogg container support) | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libogg | `ogg` | The Ogg container: framing packets into pages and back, and the codecs' bit packer | [`import mcpplibs.mwrap.ogg;`](modules/ogg/src/ogg.cppm) | [1.3.6](https://xiph.org/ogg/) |
