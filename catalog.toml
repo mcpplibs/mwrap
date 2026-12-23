@@ -1853,3 +1853,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "19.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsamplerate"
+title                 = "libsamplerate"
+summary               = "Sample rate conversion of audio: band limited sinc, linear and zero order hold converters"
+summary_zh            = "音频采样率转换：带限 sinc、线性和零阶保持三类转换器"
+homepage              = "https://libsndfile.github.io/libsamplerate/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.2.2"
+associate-maintainers = ["Sunrisepeak"]
