@@ -348,8 +348,10 @@ compat.fribidi = "1.0.16"
 [feature-deps.sheenbidi]
 compat.sheenbidi = "3.0.0"
 
+# "=": the module names the release (png_libpng_version_1_6_43). Without it mcpp reads the pin as ^1.6.43 once a second
+# dependency asks for ^1.6.43 (freetype and libharu), and takes the newest libpng.
 [feature-deps.libpng]
-compat.libpng = "1.6.43"
+compat.libpng = "=1.6.43"
 
 [feature-deps.libwebp]
 compat.libwebp = "1.5.0"
