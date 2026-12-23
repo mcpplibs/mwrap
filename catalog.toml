@@ -2216,3 +2216,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "4.3.5b"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "liboqs"
+title                 = "liboqs"
+summary               = "Quantum-safe key encapsulation and signature algorithms (ML-KEM, ML-DSA, SLH-DSA and more)"
+summary_zh            = "抗量子密钥封装与签名算法库（ML-KEM、ML-DSA、SLH-DSA 等）"
+homepage              = "https://openquantumsafe.org"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.17.0"
+associate-maintainers = ["Sunrisepeak"]

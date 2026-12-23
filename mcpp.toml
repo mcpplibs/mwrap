@@ -311,6 +311,7 @@ mariadb_connector_c = { sources = ["modules/mariadb_connector_c/src/*.cppm"] }
 c_blosc2    = { sources = ["modules/c_blosc2/src/*.cppm", "modules/c_blosc2/src/*.cpp"] }
 libcoap     = { sources = ["modules/libcoap/src/*.cppm", "modules/libcoap/src/*.cpp"] }
 libcoap-mbedtls = { implies = ["libcoap"], forward = ["compat.libcoap/mbedtls"] }
+liboqs      = { sources = ["modules/liboqs/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -882,6 +883,9 @@ compat.c-blosc2 = "3.10.1"
 
 [feature-deps.libcoap]
 compat.libcoap = "4.3.5.2"
+
+[feature-deps.liboqs]
+compat.liboqs = "0.17.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
