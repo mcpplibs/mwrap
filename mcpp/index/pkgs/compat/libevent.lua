@@ -15,9 +15,8 @@ package = {
     type        = "package",
 
     xpm = {
-        -- The versions stand under Windows, which needs nothing to install them (upstream ships its nmake
-        -- headers); Linux and macOS configure with CMake, which has no build for Windows on ARM64.
-        windows = {
+        linux = {
+            deps = { "xim:cmake@latest" },
             ["2.1.13"] = {
                 url    = {
                     GLOBAL = "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.13-stable.tar.gz",
@@ -28,8 +27,22 @@ package = {
                 revision = 1,
             },
         },
-        linux  = { ref = "windows", deps = { "xim:cmake@latest" } },
-        macosx = { ref = "windows", deps = { "xim:cmake@latest" } },
+        macosx = { ref = "linux" },
+        -- A table of its own, not a reference: a referring platform was installed with the CMake dependency of the
+        -- platform it refers to (Windows on ARM64, where xim:cmake has no build). Windows takes upstream's nmake
+        -- headers and installs without CMake. The alias keeps the two tables from reading as one stated twice.
+        windows = {
+            ["2.1.13"] = {
+                url    = {
+                    GLOBAL = "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.13-stable.tar.gz",
+                    CN = "https://gitcode.com/mcpp-res/libevent/releases/download/2.1.13/libevent-2.1.13.tar.gz",
+                },
+                sha256 = "1a0885e17dc78afbaeddf13cf849f9238bbc24acdc178464a0d1934d7c5ffbd5",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
+            },
+            ["latest"] = { ref = "2.1.13" },
+        },
     },
 
     mcpp = {
