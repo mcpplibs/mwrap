@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 141 个库，23 个分类：内置 128 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 142 个库，23 个分类：内置 129 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -340,10 +340,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>日志、测试与开发工具 · 2</summary>
+<summary>日志、测试与开发工具 · 3</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Capstone | `capstone` | 反汇编框架，支持 x86、ARM、ARM64、RISC-V、MIPS、PowerPC 等多种架构 | [`import mcpplibs.mwrap.capstone;`](modules/capstone/src/capstone.cppm) | [5.0.9](https://www.capstone-engine.org) |
 | libgit2 | `libgit2` | 作为库的 Git：克隆、获取、检出、读写仓库，机器上不需要 git | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
 | spdlog | `spdlog` | 快速、支持异步与可移植 sink 的 C++ 日志库 | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 

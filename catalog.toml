@@ -1776,3 +1776,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "0.23.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "capstone"
+title                 = "Capstone"
+summary               = "Disassembly framework for x86, ARM, ARM64, RISC-V, MIPS, PowerPC and other architectures"
+summary_zh            = "反汇编框架，支持 x86、ARM、ARM64、RISC-V、MIPS、PowerPC 等多种架构"
+homepage              = "https://www.capstone-engine.org"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "5.0.9"
+associate-maintainers = ["Sunrisepeak"]
