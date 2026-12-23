@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-167 libraries in 23 categories: 154 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+168 libraries in 23 categories: 155 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -490,11 +490,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>System and devices · 3</summary>
+<summary>System and devices · 4</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | cpu_features | `cpu_features` | Google's CPU feature detection at run time: the instruction sets of x86, ARM and others, and cache sizes | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
+| hwloc | `hwloc` | Hardware topology of a machine: packages, cores, caches, NUMA nodes and devices, and binding to them | [`import mcpplibs.mwrap.hwloc;`](modules/hwloc/src/hwloc.cppm) | [2.16.0](https://www.open-mpi.org/projects/hwloc/) |
 | libserialport | `libserialport` | Serial ports: enumeration with USB details, configuration, blocking and event-driven I/O | [`import mcpplibs.mwrap.libserialport;`](modules/libserialport/src/libserialport.cppm) | [0.1.2](https://sigrok.org/wiki/Libserialport) |
 | littlefs | `littlefs` | A small filesystem for flash that survives a loss of power, over a block device the program supplies | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
 

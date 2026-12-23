@@ -2062,3 +2062,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "4.2.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hwloc"
+title                 = "hwloc"
+summary               = "Hardware topology of a machine: packages, cores, caches, NUMA nodes and devices, and binding to them"
+summary_zh            = "机器硬件拓扑：处理器封装、核心、缓存、NUMA 节点与设备，以及绑定"
+homepage              = "https://www.open-mpi.org/projects/hwloc/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2.16.0"
+associate-maintainers = ["Sunrisepeak"]
