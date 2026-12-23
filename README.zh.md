@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 186 个库，23 个分类：内置 173 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 187 个库，23 个分类：内置 174 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -494,7 +494,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>系统与设备 · 5</summary>
+<summary>系统与设备 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -502,6 +502,7 @@ flowchart LR
 | hwloc | `hwloc` | 机器硬件拓扑：处理器封装、核心、缓存、NUMA 节点与设备，以及绑定 | [`import mcpplibs.mwrap.hwloc;`](modules/hwloc/src/hwloc.cppm) | [2.16.0](https://www.open-mpi.org/projects/hwloc/) |
 | libmagic | `libmagic` | 按内容识别文件类型，附带 file(1) 的 magic 数据库 | [`import mcpplibs.mwrap.libmagic;`](modules/libmagic/src/libmagic.cppm) | [5.48](https://www.darwinsys.com/file/) |
 | libserialport | `libserialport` | 串口库：枚举端口（含 USB 信息）、配置、阻塞与事件驱动读写 | [`import mcpplibs.mwrap.libserialport;`](modules/libserialport/src/libserialport.cppm) | [0.1.2](https://sigrok.org/wiki/Libserialport) |
+| libunwind | `libunwind` | 调用栈回溯库：本进程、其他进程（ptrace）或 core 文件，可取函数名 | [`import mcpplibs.mwrap.libunwind;`](modules/libunwind/src/libunwind.cppm) | [1.8.3](https://www.nongnu.org/libunwind/) |
 | littlefs | `littlefs` | 面向 flash 的掉电安全小型文件系统，运行在程序提供的块设备之上 | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
 
 </details>

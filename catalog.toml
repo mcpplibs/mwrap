@@ -2271,3 +2271,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "18.1.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libunwind"
+title                 = "libunwind"
+summary               = "Call stack unwinding of this process, another process (ptrace) or a core file, with procedure names"
+summary_zh            = "调用栈回溯库：本进程、其他进程（ptrace）或 core 文件，可取函数名"
+homepage              = "https://www.nongnu.org/libunwind/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "1.8.3"
+associate-maintainers = ["Sunrisepeak"]
