@@ -1010,7 +1010,7 @@ compat.libsystemd = "262.2"
 compat.libdeflate = "1.27"
 
 [feature-deps.sqlite_vec]
-compat.sqlite_vec = { version = "0.1.9", patches = ["modules/sqlite_vec/patches/0001-popcount-takes-64-bits-on-msvc-arm64.patch"], patch_root = "sqlite-vec-0.1.9" }
+compat.sqlite-vec = { version = "0.1.9", patches = ["modules/sqlite_vec/patches/0001-popcount-takes-64-bits-on-msvc-arm64.patch"], patch_root = "sqlite-vec-0.1.9" }
 compat.sqlite3 = "3.45.3"
 
 [feature-deps.h3]

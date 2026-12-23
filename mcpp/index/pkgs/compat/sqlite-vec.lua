@@ -11,7 +11,7 @@
 package = {
     spec        = "1",
     namespace   = "compat",
-    name        = "sqlite_vec",
+    name        = "sqlite-vec",
     description = "sqlite-vec 0.1.9, vector search for SQLite (static, over compat.sqlite3)",
     licenses    = { "MIT", "Apache-2.0" },
     repo        = "https://github.com/asg017/sqlite-vec",
@@ -81,7 +81,7 @@ package = {
 #ifndef SQLITE_VEC_H
 #define SQLITE_VEC_H
 
-/* mwrap: compat.sqlite_vec is a static library built with SQLITE_CORE, over compat.sqlite3. */
+/* mwrap: compat.sqlite-vec is a static library built with SQLITE_CORE, over compat.sqlite3. */
 #include "sqlite3.h"
 
 #define SQLITE_VEC_API

@@ -1,7 +1,7 @@
 #ifndef SQLITE_VEC_H
 #define SQLITE_VEC_H
 
-/* mwrap: compat.sqlite_vec is a static library built with SQLITE_CORE, over compat.sqlite3. */
+/* mwrap: compat.sqlite-vec is a static library built with SQLITE_CORE, over compat.sqlite3. */
 #include "sqlite3.h"
 
 #define SQLITE_VEC_API

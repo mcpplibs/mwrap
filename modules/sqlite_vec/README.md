@@ -1,6 +1,6 @@
 # sqlite_vec
 
-[sqlite-vec](https://github.com/asg017/sqlite-vec) 0.1.9, built in: `compat.sqlite_vec` builds the extension
+[sqlite-vec](https://github.com/asg017/sqlite-vec) 0.1.9, built in: `compat.sqlite-vec` builds the extension
 (MIT or Apache-2.0) as a static library over `compat.sqlite3`, and these units make it a module. Upstream record:
 [upstreams/sqlite_vec](../../upstreams/sqlite_vec/upstream.toml).
 

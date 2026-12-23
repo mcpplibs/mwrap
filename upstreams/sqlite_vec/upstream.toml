@@ -4,7 +4,7 @@ version  = "0.1.9"
 license  = "MIT OR Apache-2.0"
 source   = "https://github.com/asg017/sqlite-vec/archive/refs/tags/v0.1.9.tar.gz"
 sha256   = "9823e737d9934dcbe85dff75d3fca81018a9beee803d70fa77b16faab5d61dc9"
-provider = "compat.sqlite_vec@0.1.9"
+provider = "compat.sqlite-vec@0.1.9"
 
 [[document]]
 path   = "sqlite_vec/LICENSE-MIT"

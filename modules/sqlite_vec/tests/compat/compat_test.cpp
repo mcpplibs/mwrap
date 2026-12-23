@@ -1,4 +1,4 @@
-// compat.sqlite_vec through <sqlite-vec.h>, over compat.sqlite3.
+// compat.sqlite-vec through <sqlite-vec.h>, over compat.sqlite3.
 #include <string>
 
 #include <sqlite-vec.h>
