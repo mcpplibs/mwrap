@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-139 libraries in 23 categories: 126 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+140 libraries in 23 categories: 127 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -322,7 +322,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 12</summary>
+<summary>Images · 13</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -330,6 +330,7 @@ flowchart LR
 | GIFLIB | `giflib` | GIF images: decoding and encoding, animations, graphics control blocks | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
+| libqrencode | `libqrencode` | QR Code and Micro QR Code encoder: text or bytes to a matrix of modules (LGPL) | [`import mcpplibs.mwrap.libqrencode;`](modules/libqrencode/src/libqrencode.cppm) | [4.1.1](https://fukuchi.org/works/qrencode/) |
 | libspng | `libspng` | Simple, modern C library for decoding and encoding PNG images using zlib | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | libwebp | `libwebp` | Encoding and decoding WebP images | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
 | LodePNG | `lodepng` | Zero-dependency PNG image encoder and decoder with C and C++ APIs | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |

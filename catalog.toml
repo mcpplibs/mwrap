@@ -1754,3 +1754,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "3.2.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libqrencode"
+title                 = "libqrencode"
+summary               = "QR Code and Micro QR Code encoder: text or bytes to a matrix of modules (LGPL)"
+summary_zh            = "二维码（QR Code 与 Micro QR Code）编码库：把文本或字节编成模块矩阵（LGPL）"
+homepage              = "https://fukuchi.org/works/qrencode/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "4.1.1"
+associate-maintainers = ["Sunrisepeak"]

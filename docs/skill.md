@@ -79,7 +79,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `lmdb`, `sqlite3`, `unixodbc`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `sdl3`, `slint`
-- Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libspng`, `libwebp`, `lodepng`, `nanosvg`, `pixman`, `qoi`, `stb`, `wuffs`
+- Images: `basis_universal`, `giflib`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libspng`, `libwebp`, `lodepng`, `nanosvg`, `pixman`, `qoi`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `libgit2`, `spdlog`
 - Machine learning runtimes: `onnxruntime`
