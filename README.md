@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-125 libraries in 22 categories: 112 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+126 libraries in 22 categories: 113 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -410,13 +410,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 10</summary>
+<summary>Parsing and data formats · 11</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | cJSON | `cjson` | An ultralightweight JSON parser and printer | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | Expat | `expat` | Fast stream-oriented XML 1.0 parser written in C | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
 | gumbo-parser | `gumbo` | Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1) | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
+| inih | `inih` | inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
 | JsonCpp | `jsoncpp` | Classic C++ JSON parser, DOM value model and writer | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
 | libyaml | `libyaml` | C library for parsing and emitting YAML 1.1 event streams and document trees | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |

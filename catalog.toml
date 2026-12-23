@@ -1600,3 +1600,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "2026.05.29"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "inih"
+title                 = "inih"
+summary               = "inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string"
+summary_zh            = "inih 小型 INI 解析器：对文件、FILE 或字符串里的每个键值调用一次回调"
+homepage              = "https://github.com/benhoyt/inih"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "63"
+associate-maintainers = ["Sunrisepeak"]
