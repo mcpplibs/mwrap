@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 198 个库，23 个分类：内置 185 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 199 个库，23 个分类：内置 186 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -185,10 +185,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>音频与视频 · 13</summary>
+<summary>音频与视频 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| alsa-lib | `alsa` | Linux 声音库（PCM、混音器、控制、MIDI 与音序器） | [`import mcpplibs.mwrap.alsa;`](modules/alsa/src/alsa.cppm) | [1.2.16.1](https://www.alsa-project.org) |
 | dav1d | `dav1d` | AV1 视频解码器 | [`import mcpplibs.mwrap.dav1d;`](modules/dav1d/src/dav1d.cppm) | [1.5.5](https://code.videolan.org/videolan/dav1d) |
 | dr_libs | `dr_libs` | WAV、FLAC、MP3 单文件解码器 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
 | FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | 音视频编解码与封装 | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |

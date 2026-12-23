@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-198 libraries in 23 categories: 185 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+199 libraries in 23 categories: 186 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -197,10 +197,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 13</summary>
+<summary>Audio and video · 14</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| alsa-lib | `alsa` | the Linux sound library: PCM, mixer, controls, MIDI and the sequencer | [`import mcpplibs.mwrap.alsa;`](modules/alsa/src/alsa.cppm) | [1.2.16.1](https://www.alsa-project.org) |
 | dav1d | `dav1d` | AV1 video decoder | [`import mcpplibs.mwrap.dav1d;`](modules/dav1d/src/dav1d.cppm) | [1.5.5](https://code.videolan.org/videolan/dav1d) |
 | dr_libs | `dr_libs` | Single-file decoders for WAV, FLAC and MP3 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
 | FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | Decoding, encoding and muxing audio and video | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |

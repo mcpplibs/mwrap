@@ -2403,3 +2403,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "6.6"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "alsa"
+title                 = "alsa-lib"
+summary               = "the Linux sound library: PCM, mixer, controls, MIDI and the sequencer"
+summary_zh            = "Linux 声音库（PCM、混音器、控制、MIDI 与音序器）"
+homepage              = "https://www.alsa-project.org"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.16.1"
+associate-maintainers = ["Sunrisepeak"]
