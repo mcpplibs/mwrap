@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-193 libraries in 23 categories: 180 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+194 libraries in 23 categories: 181 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -424,7 +424,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 25</summary>
+<summary>Networking · 26</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -450,6 +450,7 @@ flowchart LR
 | nghttp3 | `nghttp3` | HTTP/3 and QPACK (RFC 9114, RFC 9204) over any QUIC transport | [`import mcpplibs.mwrap.nghttp3;`](modules/nghttp3/src/nghttp3.cppm) | [1.19.0](https://nghttp2.org/nghttp3/) |
 | ngtcp2 | `ngtcp2` | The QUIC transport protocol (RFC 9000), with a TLS helper over OpenSSL | [`import mcpplibs.mwrap.ngtcp2;`](modules/ngtcp2/src/ngtcp2.cppm) | [1.26.0](https://github.com/ngtcp2/ngtcp2) |
 | NNG | `nng` | NNG: publish/subscribe, request/reply and the other scalability protocols, HTTP and WebSocket | [`import mcpplibs.mwrap.nng;`](modules/nng/src/nng.cppm) | [2.1.0](https://nng.nanomsg.org) |
+| open62541 | `open62541` | OPC UA client and server for industrial communication | [`import mcpplibs.mwrap.open62541;`](modules/open62541/src/open62541.cppm) | [1.5.11](https://www.open62541.org) |
 | rabbitmq-c | `rabbitmq_c` | AMQP 0-9-1 client for RabbitMQ: connections, channels, publishing and consuming; TLS as a sub-feature | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
 | Trantor | `trantor` | Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon) | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
 | wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |

@@ -1,5 +1,7 @@
 """python3 -m unittest discover -s tools/tests"""
 
+import hashlib
+import io
 import sys
 import tempfile
 import unittest
@@ -7,9 +9,19 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import surface  # noqa: E402
 from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
 from umbrella_features import NO_WINDOWS, left_out, outside_group, without  # noqa: E402
+
+
+class Sources(unittest.TestCase):
+    def test_a_source_that_is_a_header_is_kept_as_the_file_it_is(self):
+        data = b"int one(void);\n"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(surface, "ROOT", Path(tmp)), \
+                mock.patch("urllib.request.urlopen", return_value=io.BytesIO(data)):
+            directory = surface.fetch("https://example.invalid/v1/one.h", hashlib.sha256(data).hexdigest())
+            self.assertEqual((directory / "one.h").read_bytes(), data)
 
 
 class Modules(unittest.TestCase):

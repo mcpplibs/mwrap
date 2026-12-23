@@ -2348,3 +2348,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "9.6.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "open62541"
+title                 = "open62541"
+summary               = "OPC UA client and server for industrial communication"
+summary_zh            = "用于工业通信的 OPC UA 客户端与服务器"
+homepage              = "https://www.open62541.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.5.11"
+associate-maintainers = ["Sunrisepeak"]
