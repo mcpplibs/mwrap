@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-225 libraries in 23 categories: 212 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+226 libraries in 23 categories: 213 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -243,7 +243,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Compression · 9</summary>
+<summary>Compression · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -252,6 +252,7 @@ flowchart LR
 | c-blosc2 | `c_blosc2` | Compressor of binary data in chunks, with shuffle filters, frames and N-dimensional arrays | [`import mcpplibs.mwrap.c_blosc2;`](modules/c_blosc2/src/c_blosc2.cppm) | [3.10.1](https://www.blosc.org) |
 | libarchive | `libarchive` | Reading and writing tar, zip, 7z and other archives | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
 | libdeflate | `libdeflate` | Whole-buffer DEFLATE, zlib and gzip compression and decompression, with CRC-32 and Adler-32 | [`import mcpplibs.mwrap.libdeflate;`](modules/libdeflate/src/libdeflate.cppm) | [1.27](https://github.com/ebiggers/libdeflate) |
+| libzip | `libzip` | Reading, creating and changing ZIP archives | [`import mcpplibs.mwrap.libzip;`](modules/libzip/src/libzip.cppm) | [1.12.1](https://libzip.org) |
 | LZ4 | `lz4` | Extremely fast compression, block and frame formats | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
 | XZ Utils (liblzma) | `xz` | LZMA2 compression (.xz, .lzma) | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
