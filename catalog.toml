@@ -1545,3 +1545,14 @@ category              = "scripting"
 kind                  = "builtin"
 upstream              = "3.4.8"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nghttp3"
+title                 = "nghttp3"
+summary               = "HTTP/3 and QPACK (RFC 9114, RFC 9204) over any QUIC transport"
+summary_zh            = "HTTP/3 与 QPACK（RFC 9114、RFC 9204），可搭配任意 QUIC 传输层"
+homepage              = "https://nghttp2.org/nghttp3/"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.19.0"
+associate-maintainers = ["Sunrisepeak"]
