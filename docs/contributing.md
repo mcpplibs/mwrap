@@ -336,6 +336,9 @@ application issue once there is a record of maintaining it and of writing about 
   that module for a build's features, the feature's module found by its name); a new
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out
   there with its reason in `ALL_FEATURES_EXCLUDED`.
+- One program gets each global symbol once: a bundled copy of a library the collection has is replaced by its
+  `compat.<dep>`, and a copy that cannot be is renamed. `tools/check_symbols.py` reads the objects of the umbrella's
+  build (its Linux CI legs) and fails on a symbol two compat packages define.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `xlings.toml` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,

@@ -275,11 +275,16 @@ jobs:
             [ "$groups" = 1 ] || python3 ../../tools/umbrella_features.py --group "$group/$groups"
             for attempt in 1 2 3; do
               mcpp build --strict 2>&1 | tee "$RUNNER_TEMP/build.log" && break
-              [ "$attempt" != 3 ] && grep -q 'made no byte progress' "$RUNNER_TEMP/build.log" || exit 1
+              [ "$attempt" != 3 ] && grep -qE 'made no byte progress|install_packages failed \(exit 124\)' "$RUNNER_TEMP/build.log" || exit 1
               echo "::warning::a download stalled; building again"
             done
             mcpp run
           done
+
+      # The linker refuses a symbol of two packages only where both objects go into one program.
+      - name: Check that no two compat packages define one symbol
+        if: runner.os == 'Linux'
+        run: python3 tools/check_symbols.py tests/all-features/target
 
   spec:
     name: specification mirror

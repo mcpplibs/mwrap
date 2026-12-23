@@ -275,6 +275,8 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
 - `check_repo.py`：`src/mwrap.cppm` 无条件地重导出 `mcpplibs.mwrap.enabled`（`build.mcpp` 按本次构建的 feature 写出该模块，按名字找到 feature 的模块）；新的内置库加入
   `tests/all-features`（把所有库一次全开，CI 四个平台），或在 `ALL_FEATURES_EXCLUDED` 里写明原因后排除。
+- 一个程序里每个全局符号只能有一份：集合里已有的库，不用别人自带的副本，改用对应的 `compat.<dep>`；换不掉的副本改符号名。
+  `tools/check_symbols.py` 读取伞模块构建出的目标文件（CI 的 Linux 作业），两个 compat 包定义了同一个符号就失败。
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `xlings.toml` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台，多个库合用一个作业（`tools/ci_shards.py`）：测试工程、嵌套测试工程、该库的模板。Windows ARM64（`windows-11-arm`，
