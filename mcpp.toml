@@ -275,6 +275,7 @@ paho_mqtt_c-openssl = { implies = ["paho_mqtt_c"], forward = ["compat.paho-mqtt-
 liburing    = { sources = ["modules/liburing/src/*.cppm"] }
 libcap      = { sources = ["modules/libcap/src/*.cppm"] }
 libseccomp  = { sources = ["modules/libseccomp/src/*.cppm"] }
+libnl       = { sources = ["modules/libnl/src/*.cppm", "modules/libnl/src/*.cpp"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -779,6 +780,9 @@ compat.libcap = "2.78"
 
 [feature-deps.libseccomp]
 compat.libseccomp = "2.6.2"
+
+[feature-deps.libnl]
+compat.libnl = "3.12.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
