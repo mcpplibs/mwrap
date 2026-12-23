@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 257 个库，23 个分类：内置 244 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 258 个库，23 个分类：内置 245 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -498,10 +498,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 22</summary>
+<summary>解析与数据格式 · 23</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Ada | `ada` | 符合 WHATWG 标准的 URL 解析器，含查询参数与 URLPattern | [`import mcpplibs.mwrap.ada;`](modules/ada/src/ada.cppm) | [4.1.1](https://www.ada-url.com) |
 | cereal | `cereal` | 序列化库：二进制、可移植二进制、JSON、XML 归档，支持标准库类型与多态指针 | [`import mcpplibs.mwrap.cereal;`](modules/cereal/src/cereal.cppm) | [2026.03.11](https://uscilab.github.io/cereal/) |
 | cJSON | `cjson` | 超轻量的 JSON 解析与输出 | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | Expat | `expat` | 高性能流式 XML 1.0 解析 C 库 | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
