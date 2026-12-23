@@ -21,10 +21,12 @@ package = {
     repo        = "https://github.com/file/file",
     type        = "package",
 
+    -- The MacPorts mirror of upstream's release: the same bytes as
+    -- astron.com/pub/file/file-5.48.tar.gz, which is often unreachable.
     xpm = {
         linux = {
             ["5.48"] = {
-                url = "https://astron.com/pub/file/file-5.48.tar.gz",
+                url = "https://distfiles.macports.org/file/file-5.48.tar.gz",
                 sha256 = "ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283",
             },
         },
