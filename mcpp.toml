@@ -231,6 +231,7 @@ inih        = { sources = ["modules/inih/src/*.cppm"] }
 kcp         = { sources = ["modules/kcp/src/*.cppm"] }
 uriparser   = { sources = ["modules/uriparser/src/*.cppm"] }
 libcbor     = { sources = ["modules/libcbor/src/*.cppm", "modules/libcbor/src/*.cpp"] }
+nanopb      = { sources = ["modules/nanopb/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -636,6 +637,9 @@ compat.uriparser = { version = "1.0.3", patches = ["modules/uriparser/patches/00
 
 [feature-deps.libcbor]
 compat.libcbor = "0.15.2"
+
+[feature-deps.nanopb]
+compat.nanopb = "0.4.9.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -1644,3 +1644,14 @@ category              = "rpc"
 kind                  = "builtin"
 upstream              = "0.15.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nanopb"
+title                 = "nanopb"
+summary               = "nanopb, Protocol Buffers for C with static memory: the runtime that encodes and decodes messages"
+summary_zh            = "nanopb：静态内存的 C 语言 Protocol Buffers 运行时，负责消息的编码与解码"
+homepage              = "https://jpa.kapsi.fi/nanopb/"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "0.4.9.3"
+associate-maintainers = ["Sunrisepeak"]
