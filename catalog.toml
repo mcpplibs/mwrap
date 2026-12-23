@@ -1512,3 +1512,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "0.3.33"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "bzip2"
+title                 = "bzip2"
+summary               = "The bzip2 block-sorting compressor: buffers, streams and .bz2 files"
+summary_zh            = "bzip2 块排序压缩：缓冲区、流与 .bz2 文件"
+homepage              = "https://sourceware.org/bzip2/"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.0.8"
+associate-maintainers = ["Sunrisepeak"]
