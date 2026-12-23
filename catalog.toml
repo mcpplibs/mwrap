@@ -1765,3 +1765,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "4.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpsl"
+title                 = "libpsl"
+summary               = "The Public Suffix List as a library, the list built in: cookie domains and registrable domains"
+summary_zh            = "公共后缀表库，内置后缀列表：判断公共后缀、可注册域名和 Cookie 域名"
+homepage              = "https://github.com/rockdaboot/libpsl"
+category              = "text"
+kind                  = "builtin"
+upstream              = "0.23.3"
+associate-maintainers = ["Sunrisepeak"]
