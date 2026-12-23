@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-171 libraries in 23 categories: 158 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+172 libraries in 23 categories: 159 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -270,12 +270,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Data processing and analytics · 3</summary>
+<summary>Data processing and analytics · 4</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | fast_float | `fast_float` | Header-only C++ fast and exact implementation of std::from_chars for float, double and integers | [`import mcpplibs.mwrap.fast_float;`](modules/fast_float/src/fast_float.cppm) | [9.0.1](https://github.com/fastfloat/fast_float) |
 | Flecs | `flecs` | Entity component system for games and simulations: entities, queries, systems and relationships | [`import mcpplibs.mwrap.flecs;`](modules/flecs/src/flecs.cppm) | [4.2.0](https://www.flecs.dev) |
+| libxlsxwriter | `libxlsxwriter` | Writing Excel .xlsx files: cells, formats, charts, images, tables | [`import mcpplibs.mwrap.libxlsxwriter;`](modules/libxlsxwriter/src/libxlsxwriter.cppm) | [1.2.5](https://libxlsxwriter.github.io) |
 | rapidcsv | `rapidcsv` | Lightweight header-only C++ CSV parser with column, row and cell access | [`import mcpplibs.mwrap.rapidcsv;`](modules/rapidcsv/src/rapidcsv.cppm) | [9.07](https://github.com/d99kris/rapidcsv) |
 
 </details>

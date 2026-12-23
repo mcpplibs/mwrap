@@ -2106,3 +2106,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "4.2.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libxlsxwriter"
+title                 = "libxlsxwriter"
+summary               = "Writing Excel .xlsx files: cells, formats, charts, images, tables"
+summary_zh            = "写 Excel .xlsx 文件：单元格、格式、图表、图片、表格"
+homepage              = "https://libxlsxwriter.github.io"
+category              = "data"
+kind                  = "builtin"
+upstream              = "1.2.5"
+associate-maintainers = ["Sunrisepeak"]
