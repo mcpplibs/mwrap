@@ -2128,3 +2128,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "1.2.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmagic"
+title                 = "libmagic"
+summary               = "Naming a file's type from its content, with the magic database of file(1)"
+summary_zh            = "按内容识别文件类型，附带 file(1) 的 magic 数据库"
+homepage              = "https://www.darwinsys.com/file/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "5.48"
+associate-maintainers = ["Sunrisepeak"]
