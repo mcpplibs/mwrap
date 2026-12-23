@@ -9,7 +9,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
-from umbrella_features import NO_WINDOWS, left_out  # noqa: E402
+from umbrella_features import NO_WINDOWS, left_out, outside_group, without  # noqa: E402
 
 
 class Modules(unittest.TestCase):
@@ -56,6 +56,25 @@ class TestProjects(unittest.TestCase):
         self.assertIsNotNone(project_not_on("ngtcp2/tests/openssl-feature", arm))
         self.assertIsNone(project_not_on("ngtcp2/tests/openssl-feature", ("windows",)))
         self.assertIsNone(project_not_on("ngtcp2/tests", arm))
+
+
+class UmbrellaParts(unittest.TestCase):
+    def test_a_feature_is_removed_wherever_its_line_holds_it(self):
+        text = 'features = [\n    "a", "b",\n    "c", "d"\n] }\n'
+        for name in ("a", "b", "c", "d"):
+            text = without(text, name)
+        self.assertNotIn('"', text)
+
+    def test_the_parts_share_out_every_library_once_with_its_sub_features(self):
+        features = ["a", "a-extra", "b", "c", "d", "e"]
+        known = ["a", "b", "c", "d", "e"]
+        kept = [[f for f in features if f not in outside_group(features, known, i, 3)] for i in (1, 2, 3)]
+        self.assertEqual(kept, [["a", "a-extra", "b"], ["c", "d"], ["e"]])
+
+    def test_what_the_program_calls_is_in_every_part(self):
+        features = ["a", "b", "zlib"]
+        for i in (1, 2, 3):
+            self.assertNotIn("zlib", outside_group(features, features, i, 3))
 
 
 class Scaffold(unittest.TestCase):
