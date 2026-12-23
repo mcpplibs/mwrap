@@ -27,3 +27,16 @@ UTest header_api{"compat.libsndfile writes a WAV file and reads it back", tag{"c
     sf_close(file);
     ::remove(path);
 }};
+
+// CVE-2024-50612: 1.2.2 crashes here, so this passes only with the patches of this project's dependency edge.
+UTest patched{"the security patches reach the build", tag{"compat"}, [] {
+    const char* path = "mwrap-compat-refused.ogg";
+    SF_INFO info{};
+    info.samplerate = 1'000'000;
+    info.channels = 1;
+    info.format = SF_FORMAT_OGG | SF_FORMAT_VORBIS;
+    SNDFILE* file = sf_open(path, SFM_WRITE, &info);
+    expect(fatal(file != nullptr));
+    sf_close(file);
+    ::remove(path);
+}};

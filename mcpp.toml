@@ -877,7 +877,16 @@ compat.mpfr = "4.2.2"
 compat.libxlsxwriter = "1.2.5"
 
 [feature-deps.libsndfile]
-compat.libsndfile = "1.2.2"
+# 1.2.2 is upstream's latest release; these are the fixes published for it since (modules/libsndfile/README.md).
+compat.libsndfile = { version = "1.2.2", patch_root = "libsndfile-1.2.2", patches = [
+    "modules/libsndfile/patches/0001-CVE-2022-33065-signed-integer-overflows.patch",
+    "modules/libsndfile/patches/0002-CVE-2024-50612-vorbis-write-errors.patch",
+    "modules/libsndfile/patches/0003-CVE-2025-52194-ircam-sample-rate.patch",
+    "modules/libsndfile/patches/0004-CVE-2026-37555-ima-adpcm-frame-count.patch",
+    "modules/libsndfile/patches/0005-CVE-2026-88372-mat4-channel-count.patch",
+    "modules/libsndfile/patches/0006-CVE-2026-88386-unaligned-header-stores.patch",
+    "modules/libsndfile/patches/0007-CVE-2026-109828-label-copy.patch",
+] }
 
 [feature-deps.libmagic]
 compat.libmagic = "5.48"
