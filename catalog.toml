@@ -2370,3 +2370,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "1.5.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libavif"
+title                 = "libavif"
+summary               = "reading and writing of AVIF images; decoding with dav1d"
+summary_zh            = "AVIF 图像读写库(经 dav1d 解码)"
+homepage              = "https://github.com/AOMediaCodec/libavif"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.4.2"
+associate-maintainers = ["Sunrisepeak"]
