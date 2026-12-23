@@ -1963,3 +1963,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.78"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libseccomp"
+title                 = "libseccomp"
+summary               = "System call filtering with seccomp: build filters by system call and argument, load them, export BPF, answer notifications (Linux, LGPL-2.1)"
+summary_zh            = "seccomp 系统调用过滤：按系统调用与参数构造过滤器、加载、导出 BPF、处理通知（仅 Linux，LGPL-2.1）"
+homepage              = "https://github.com/seccomp/libseccomp"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.6.2"
+associate-maintainers = ["Sunrisepeak"]
