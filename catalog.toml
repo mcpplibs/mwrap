@@ -1655,3 +1655,14 @@ category              = "rpc"
 kind                  = "builtin"
 upstream              = "0.4.9.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsecp256k1"
+title                 = "libsecp256k1"
+summary               = "libsecp256k1, ECDSA and Schnorr signatures, ECDH, MuSig2 and key operations on the curve secp256k1"
+summary_zh            = "libsecp256k1：secp256k1 曲线上的 ECDSA 与 Schnorr 签名、ECDH、MuSig2 和密钥运算"
+homepage              = "https://github.com/bitcoin-core/secp256k1"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.8.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 130 个库，22 个分类：内置 117 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 131 个库，22 个分类：内置 118 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -235,11 +235,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>加密与哈希 · 6</summary>
+<summary>加密与哈希 · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | BLAKE3 | `blake3` | BLAKE3 哈希：普通哈希、带密钥哈希、密钥派生与可扩展输出 | [`import mcpplibs.mwrap.blake3;`](modules/blake3/src/blake3.cppm) | [1.8.9](https://github.com/BLAKE3-team/BLAKE3) |
+| libsecp256k1 | `libsecp256k1` | libsecp256k1：secp256k1 曲线上的 ECDSA 与 Schnorr 签名、ECDH、MuSig2 和密钥运算 | [`import mcpplibs.mwrap.libsecp256k1;`](modules/libsecp256k1/src/libsecp256k1.cppm) | [0.8.0](https://github.com/bitcoin-core/secp256k1) |
 | libsodium | `libsodium` | 现代、易用的密码学库：Ed25519、X25519、ChaCha20-Poly1305 与 AEGIS、BLAKE2b、Argon2、ML-KEM-768 | [`import mcpplibs.mwrap.libsodium;`](modules/libsodium/src/libsodium.cppm) | [1.0.22](https://libsodium.org) |
 | Mbed TLS | `mbedtls` | 面向嵌入式的轻量 TLS 与密码学 | [`import mcpplibs.mwrap.mbedtls;`](modules/mbedtls/src/mbedtls.cppm) | [3.6.8](https://github.com/Mbed-TLS/mbedtls) |
 | Noise-C | `noise_c` | Noise 协议框架的 C 实现：握手（XX、IK 等）与加密通道，基于 libsodium | [`import mcpplibs.mwrap.noise_c;`](modules/noise_c/src/noise_c.cppm) | [2023.12.06](https://github.com/rweather/noise-c) |
