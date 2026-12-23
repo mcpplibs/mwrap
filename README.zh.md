@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 147 个库，23 个分类：内置 134 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 148 个库，23 个分类：内置 135 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -261,7 +261,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据库 · 7</summary>
+<summary>数据库 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -269,6 +269,7 @@ flowchart LR
 | hiredis | `hiredis` | 极简的 Redis C 客户端，含 RESP2/RESP3 协议解析器与异步核心 | [`import mcpplibs.mwrap.hiredis;`](modules/hiredis/src/hiredis.cppm) | [1.5.1](https://github.com/redis/hiredis) |
 | LevelDB | `leveldb` | 高性能嵌入式有序键值存储引擎（含 C 与 C++ 接口，不含 snappy/crc32c） | [`import mcpplibs.mwrap.leveldb;`](modules/leveldb/src/leveldb.cppm) | [1.23](https://github.com/google/leveldb) |
 | libmaxminddb | `libmaxminddb` | MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式 | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
+| libpq | `libpq` | PostgreSQL 的 C 客户端库：连接、查询、流水线、COPY 与通知 | [`import mcpplibs.mwrap.libpq;`](modules/libpq/src/libpq.cppm) | [19.0](https://www.postgresql.org/docs/current/libpq.html) |
 | LMDB | `lmdb` | Symas LMDB 轻量级高性能内存映射 B+ 树嵌入式键值数据库 | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | unixODBC | `unixodbc` | Linux 上的 ODBC 驱动管理器：ODBC 3 接口、数据源与驱动配置 | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |

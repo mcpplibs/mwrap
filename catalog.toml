@@ -1842,3 +1842,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.1.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpq"
+title                 = "libpq"
+summary               = "The C client library of PostgreSQL: connections, queries, pipelines, COPY and notifications"
+summary_zh            = "PostgreSQL 的 C 客户端库：连接、查询、流水线、COPY 与通知"
+homepage              = "https://www.postgresql.org/docs/current/libpq.html"
+category              = "database"
+kind                  = "builtin"
+upstream              = "19.0"
+associate-maintainers = ["Sunrisepeak"]
