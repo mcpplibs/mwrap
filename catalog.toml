@@ -1457,3 +1457,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "0.46.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "unixodbc"
+title                 = "unixODBC"
+summary               = "ODBC driver manager for Linux: the ODBC 3 API, data sources and driver configuration"
+summary_zh            = "Linux 上的 ODBC 驱动管理器：ODBC 3 接口、数据源与驱动配置"
+homepage              = "https://www.unixodbc.org"
+category              = "database"
+kind                  = "builtin"
+upstream              = "2.3.14"
+associate-maintainers = ["Sunrisepeak"]

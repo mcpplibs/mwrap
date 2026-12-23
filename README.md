@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-112 libraries in 22 categories: 99 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+113 libraries in 22 categories: 100 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -267,7 +267,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Databases · 5</summary>
+<summary>Databases · 6</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -276,6 +276,7 @@ flowchart LR
 | libmaxminddb | `libmaxminddb` | Reader for MaxMind DB files, the format of the GeoIP2 and GeoLite2 IP databases | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
 | LMDB | `lmdb` | Symas Lightning Memory-Mapped Database embedded transactional key-value store | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | SQLite | `sqlite3` | The embedded SQL database engine | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
+| unixODBC | `unixodbc` | ODBC driver manager for Linux: the ODBC 3 API, data sources and driver configuration | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |
 
 </details>
 

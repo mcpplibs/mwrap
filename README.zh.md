@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 112 个库，22 个分类：内置 99 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 113 个库，22 个分类：内置 100 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据库 · 5</summary>
+<summary>数据库 · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -264,6 +264,7 @@ flowchart LR
 | libmaxminddb | `libmaxminddb` | MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式 | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
 | LMDB | `lmdb` | Symas LMDB 轻量级高性能内存映射 B+ 树嵌入式键值数据库 | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
+| unixODBC | `unixodbc` | Linux 上的 ODBC 驱动管理器：ODBC 3 接口、数据源与驱动配置 | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |
 
 </details>
 

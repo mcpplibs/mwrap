@@ -28,6 +28,7 @@ _MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
 # umbrella is built without them there (tools/umbrella_features.py).
 LINUX_ONLY = {
     "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
+    "unixodbc": "compat.unixodbc is a Linux package (its index entry has no macosx or windows)",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
