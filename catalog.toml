@@ -1677,3 +1677,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "5.7.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cpu_features"
+title                 = "cpu_features"
+summary               = "Google's CPU feature detection at run time: the instruction sets of x86, ARM and others, and cache sizes"
+summary_zh            = "Google 的运行时 CPU 特性检测：x86、ARM 等架构的指令集与缓存信息"
+homepage              = "https://github.com/google/cpu_features"
+category              = "system"
+kind                  = "builtin"
+upstream              = "0.11.0"
+associate-maintainers = ["Sunrisepeak"]

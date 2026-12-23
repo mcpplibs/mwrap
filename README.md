@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-132 libraries in 22 categories: 119 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+133 libraries in 23 categories: 120 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -457,6 +457,15 @@ flowchart LR
 | libcbor | `libcbor` | libcbor, CBOR (RFC 8949) items built, serialized, decoded and streamed | [`import mcpplibs.mwrap.libcbor;`](modules/libcbor/src/libcbor.cppm) | [0.15.2](https://github.com/PJK/libcbor) |
 | nanopb | `nanopb` | nanopb, Protocol Buffers for C with static memory: the runtime that encodes and decodes messages | [`import mcpplibs.mwrap.nanopb;`](modules/nanopb/src/nanopb.cppm) | [0.4.9.3](https://jpa.kapsi.fi/nanopb/) |
 | Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers serialization | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
+
+</details>
+
+<details>
+<summary>System and devices · 1</summary>
+
+| Library | Feature | Description | mwrap | Upstream |
+|---|---|---|---|---|
+| cpu_features | `cpu_features` | Google's CPU feature detection at run time: the instruction sets of x86, ARM and others, and cache sizes | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
 
 </details>
 
