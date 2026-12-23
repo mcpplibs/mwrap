@@ -330,6 +330,7 @@ open62541   = { sources = ["modules/open62541/src/*.cppm"] }
 dav1d       = { sources = ["modules/dav1d/src/*.cppm"] }
 libavif     = { sources = ["modules/libavif/src/*.cppm"] }
 jemalloc    = { sources = ["modules/jemalloc/src/*.cppm"] }
+ncurses     = { sources = ["modules/ncurses/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -949,6 +950,9 @@ compat.libavif = "1.4.2"
 
 [feature-deps.jemalloc]
 compat.jemalloc = "5.4.0"
+
+[feature-deps.ncurses]
+compat.ncurses = "6.6"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

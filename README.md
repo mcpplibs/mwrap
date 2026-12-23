@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-197 libraries in 23 categories: 184 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+198 libraries in 23 categories: 185 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -328,7 +328,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>GUI and platform · 8</summary>
+<summary>GUI and platform · 9</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -338,6 +338,7 @@ flowchart LR
 | godot-cpp | `godot_cpp` | C++ bindings for Godot GDExtension | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
 | libinput | `libinput` | Input handling for Wayland compositors: pointers, keyboards, touchpads, touchscreens and tablets from Linux evdev devices | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |
 | linenoise | `linenoise` | A small line editor for terminal programs, with history, completion and hints (Linux and macOS) | [`import mcpplibs.mwrap.linenoise;`](modules/linenoise/src/linenoise.cppm) | [2.0](https://github.com/antirez/linenoise) |
+| ncurses | `ncurses` | terminal screens: windows, colours, keys, panels, menus and forms | [`import mcpplibs.mwrap.ncurses;`](modules/ncurses/src/ncurses.cppm) | [6.6](https://invisible-island.net/ncurses/) |
 | SDL 3 | [`sdl3`](modules/sdl3/README.md) | Windows, input, audio and graphics across platforms | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
 | Slint | [`slint`](modules/slint/README.md) | Declarative native GUI toolkit | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 

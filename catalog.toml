@@ -2392,3 +2392,14 @@ category              = "memory"
 kind                  = "builtin"
 upstream              = "5.4.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ncurses"
+title                 = "ncurses"
+summary               = "terminal screens: windows, colours, keys, panels, menus and forms"
+summary_zh            = "终端界面库（窗口、颜色、按键、面板、菜单、表单）"
+homepage              = "https://invisible-island.net/ncurses/"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "6.6"
+associate-maintainers = ["Sunrisepeak"]
