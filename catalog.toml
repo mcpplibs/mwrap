@@ -2337,3 +2337,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "6.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lvgl"
+title                 = "LVGL"
+summary               = "A graphics library for embedded and small displays: widgets, styles, layouts and animations"
+summary_zh            = "嵌入式与小屏幕图形界面库：控件、样式、布局与动画（MIT 许可）"
+homepage              = "https://lvgl.io"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "9.6.1"
+associate-maintainers = ["Sunrisepeak"]
