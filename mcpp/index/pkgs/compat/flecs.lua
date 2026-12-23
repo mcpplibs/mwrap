@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["4.2.0"] = {
-                url    = "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.2.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.2.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/flecs/releases/download/4.2.0/flecs-4.2.0.tar.gz",
+                },
                 sha256 = "4107b0a36aa25f80ddcd6f939451ccfe1bacafcccdd2695840a4a8c413d05b40",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

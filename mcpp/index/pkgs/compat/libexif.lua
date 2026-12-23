@@ -17,8 +17,13 @@ package = {
     xpm = {
         linux = {
             ["0.6.26"] = {
-                url    = "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.26.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.26.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libexif/releases/download/0.6.26/libexif-0.6.26.tar.gz",
+                },
                 sha256 = "985d04b8d361fe85acc9a95b949e0bfc4b8b979adace559a6fbdc528be7ec9e5",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

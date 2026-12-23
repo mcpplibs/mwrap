@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["1.19.1"] = {
-                url = "https://mirrors.kernel.org/gnu/libiconv/libiconv-1.19.1.tar.gz",
+                url = {
+                    GLOBAL = "https://mirrors.kernel.org/gnu/libiconv/libiconv-1.19.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libiconv/releases/download/1.19.1/libiconv-1.19.1.tar.gz",
+                },
                 sha256 = "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

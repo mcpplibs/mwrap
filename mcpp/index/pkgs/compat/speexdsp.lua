@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.1"] = {
-                url    = "https://downloads.xiph.org/releases/speex/speexdsp-1.2.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://downloads.xiph.org/releases/speex/speexdsp-1.2.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/speexdsp/releases/download/1.2.1/speexdsp-1.2.1.tar.gz",
+                },
                 sha256 = "8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["5.7.1"] = {
-                url = "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.7.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.7.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/croaring/releases/download/5.7.1/croaring-5.7.1.tar.gz",
+                },
                 sha256 = "3444171b1e924703074c86b2ff7de7f49ef9b860aca1b87b849d80bcf19d9468",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

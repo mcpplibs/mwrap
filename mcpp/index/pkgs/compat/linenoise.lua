@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["2.0"] = {
-                url = "https://github.com/antirez/linenoise/archive/refs/tags/2.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/antirez/linenoise/archive/refs/tags/2.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/linenoise/releases/download/2.0/linenoise-2.0.tar.gz",
+                },
                 sha256 = "97ad7d4041e11d7fa395819fd773c1892dea89e5292342378a8345692ce89c29",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

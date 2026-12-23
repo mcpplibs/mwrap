@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["2.3.8"] = {
-                url = "https://mirrors.kernel.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+                url = {
+                    GLOBAL = "https://mirrors.kernel.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libidn2/releases/download/2.3.8/libidn2-2.3.8.tar.gz",
+                },
                 sha256 = "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

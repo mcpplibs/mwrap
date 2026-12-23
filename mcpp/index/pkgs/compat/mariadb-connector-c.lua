@@ -21,8 +21,13 @@ package = {
     xpm = {
         linux = {
             ["3.4.11"] = {
-                url = "https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.11.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.11.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/mariadb-connector-c/releases/download/3.4.11/mariadb-connector-c-3.4.11.tar.gz",
+                },
                 sha256 = "7cdb35c571dd0c187f806f569285829d31b4aba4feb93957a034b0b1e887e276",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

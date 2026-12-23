@@ -26,8 +26,13 @@ package = {
     xpm = {
         linux = {
             ["5.48"] = {
-                url = "https://distfiles.macports.org/file/file-5.48.tar.gz",
+                url = {
+                    GLOBAL = "https://distfiles.macports.org/file/file-5.48.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libmagic/releases/download/5.48/libmagic-5.48.tar.gz",
+                },
                 sha256 = "ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -20,8 +20,13 @@ package = {
     xpm = {
         linux = {
             ["4.3.5.2"] = {
-                url    = "https://github.com/obgm/libcoap/archive/refs/tags/v4.3.5b.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/obgm/libcoap/archive/refs/tags/v4.3.5b.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libcoap/releases/download/4.3.5.2/libcoap-4.3.5.2.tar.gz",
+                },
                 sha256 = "383a17d8466cee7c1cb1d4dfbffad2651004850b29eb590e9591c7bedd46741d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

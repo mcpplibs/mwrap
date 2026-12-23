@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["2.1.0"] = {
-                url = "https://github.com/nanomsg/nng/archive/refs/tags/v2.1.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/nanomsg/nng/archive/refs/tags/v2.1.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/nng/releases/download/2.1.0/nng-2.1.0.tar.gz",
+                },
                 sha256 = "e2fdcdf126b530e331b4727812b710629cdb5d90d230ce8f080e2eb520299d8d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

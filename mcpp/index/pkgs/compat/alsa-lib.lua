@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.16.1"] = {
-                url    = "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+                url    = {
+                    GLOBAL = "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+                    CN     = "https://gitcode.com/mcpp-res/alsa-lib/releases/download/1.2.16.1/alsa-lib-1.2.16.1.tar.bz2",
+                },
                 sha256 = "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

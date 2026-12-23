@@ -18,8 +18,11 @@ package = {
             ["4.1.1"] = {
                 url = {
                     GLOBAL = "https://github.com/fukuchi/libqrencode/archive/refs/tags/v4.1.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libqrencode/releases/download/4.1.1/libqrencode-4.1.1.tar.gz",
                 },
                 sha256 = "5385bc1b8c2f20f3b91d258bf8ccc8cf62023935df2d2676b5b67049f31a049c",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

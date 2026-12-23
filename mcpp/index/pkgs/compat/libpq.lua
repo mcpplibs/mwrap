@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["19.0"] = {
-                url = "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz",
+                url = {
+                    GLOBAL = "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libpq/releases/download/19.0/libpq-19.0.tar.gz",
+                },
                 sha256 = "763a0da85d78278db309b7fdc63dc7f980b256507a97384f074a6c78dd6d926a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

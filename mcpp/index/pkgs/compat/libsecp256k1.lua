@@ -17,8 +17,13 @@ package = {
     xpm = {
         linux = {
             ["0.8.0"] = {
-                url    = "https://github.com/bitcoin-core/secp256k1/archive/refs/tags/v0.8.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/bitcoin-core/secp256k1/archive/refs/tags/v0.8.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libsecp256k1/releases/download/0.8.0/libsecp256k1-0.8.0.tar.gz",
+                },
                 sha256 = "eb52b0e9239dff7dc26be5f9623567141b8720ec47da29eb3c1e0a660d17c8bb",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

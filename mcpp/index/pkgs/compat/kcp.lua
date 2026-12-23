@@ -15,8 +15,13 @@ package = {
     xpm = {
         linux = {
             ["2.1.1"] = {
-                url    = "https://github.com/skywind3000/kcp/archive/refs/tags/2.1.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/skywind3000/kcp/archive/refs/tags/2.1.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/kcp/releases/download/2.1.1/kcp-2.1.1.tar.gz",
+                },
                 sha256 = "54d3c80928d206529f67cba6f96f2c98007182b46e3112819b200d914f96e425",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

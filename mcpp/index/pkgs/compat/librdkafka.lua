@@ -28,8 +28,13 @@ package = {
     xpm = {
         linux = {
             ["2.16.0"] = {
-                url = "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/librdkafka/releases/download/2.16.0/librdkafka-2.16.0.tar.gz",
+                },
                 sha256 = "e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

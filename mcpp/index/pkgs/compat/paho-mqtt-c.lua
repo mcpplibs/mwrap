@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["1.3.17"] = {
-                url = "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.17.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.17.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/paho-mqtt-c/releases/download/1.3.17/paho-mqtt-c-1.3.17.tar.gz",
+                },
                 sha256 = "514d7a689ff22b2c026d404af10d49dfad27886a00c77b024eab2c0b7f89a65d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

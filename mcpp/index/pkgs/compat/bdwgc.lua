@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["8.2.12"] = {
-                url = "https://github.com/bdwgc/bdwgc/releases/download/v8.2.12/gc-8.2.12.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/bdwgc/bdwgc/releases/download/v8.2.12/gc-8.2.12.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/bdwgc/releases/download/8.2.12/bdwgc-8.2.12.tar.gz",
+                },
                 sha256 = "42e5194ad06ab6ffb806c83eb99c03462b495d979cda782f3c72c08af833cd4e",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

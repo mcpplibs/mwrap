@@ -21,8 +21,13 @@ package = {
     xpm = {
         linux = {
             ["0.1.2"] = {
-                url    = "https://github.com/sigrokproject/libserialport/releases/download/libserialport-0.1.2/libserialport-0.1.2.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/sigrokproject/libserialport/releases/download/libserialport-0.1.2/libserialport-0.1.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libserialport/releases/download/0.1.2/libserialport-0.1.2.tar.gz",
+                },
                 sha256 = "5deb92b5ca72c0347b07b786848350deca2dcfd975ce613b8e0e1d947a4b4ca9",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

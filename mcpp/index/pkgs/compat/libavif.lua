@@ -19,8 +19,13 @@ package = {
     xpm = {
         linux = {
             ["1.4.2"] = {
-                url    = "https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libavif/releases/download/1.4.2/libavif-1.4.2.tar.gz",
+                },
                 sha256 = "2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

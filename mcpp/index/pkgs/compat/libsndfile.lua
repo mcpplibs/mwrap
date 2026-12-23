@@ -20,8 +20,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.2"] = {
-                url = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz",
+                url = {
+                    GLOBAL = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz",
+                },
                 sha256 = "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

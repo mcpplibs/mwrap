@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["0.17.5"] = {
-                url = "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libass/releases/download/0.17.5/libass-0.17.5.tar.gz",
+                },
                 sha256 = "caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

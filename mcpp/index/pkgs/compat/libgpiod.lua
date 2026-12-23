@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["2.3.2"] = {
-                url = "https://www.kernel.org/pub/software/libs/libgpiod/libgpiod-2.3.2.tar.xz",
+                url = {
+                    GLOBAL = "https://www.kernel.org/pub/software/libs/libgpiod/libgpiod-2.3.2.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libgpiod/releases/download/2.3.2/libgpiod-2.3.2.tar.xz",
+                },
                 sha256 = "dc48fb87cd72019745acb201599caf559556b5d913844df0ed011067d19e9a6b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

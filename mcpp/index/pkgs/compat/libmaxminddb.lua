@@ -12,8 +12,13 @@ package = {
     xpm = {
         linux = {
             ["1.14.1"] = {
-                url = "https://github.com/maxmind/libmaxminddb/releases/download/1.14.1/libmaxminddb-1.14.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/maxmind/libmaxminddb/releases/download/1.14.1/libmaxminddb-1.14.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libmaxminddb/releases/download/1.14.1/libmaxminddb-1.14.1.tar.gz",
+                },
                 sha256 = "ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

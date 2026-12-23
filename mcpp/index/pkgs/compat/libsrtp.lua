@@ -24,8 +24,13 @@ package = {
     xpm = {
         linux = {
             ["2.8.3"] = {
-                url = "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libsrtp/releases/download/2.8.3/libsrtp-2.8.3.tar.gz",
+                },
                 sha256 = "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

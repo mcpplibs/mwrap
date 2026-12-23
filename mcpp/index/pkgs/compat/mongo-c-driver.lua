@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["2.6.1"] = {
-                url = "https://github.com/mongodb/mongo-c-driver/releases/download/2.6.1/mongo-c-driver-2.6.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/mongodb/mongo-c-driver/releases/download/2.6.1/mongo-c-driver-2.6.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/mongo-c-driver/releases/download/2.6.1/mongo-c-driver-2.6.1.tar.gz",
+                },
                 sha256 = "3bf874a0c3070c5fb2790182cf556404244f51f77290f936618ac18cd99383b0",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

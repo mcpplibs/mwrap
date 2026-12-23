@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["3.18.3"] = {
-                url = "https://github.com/libfuse/libfuse/releases/download/fuse-3.18.3/fuse-3.18.3.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libfuse/libfuse/releases/download/fuse-3.18.3/fuse-3.18.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libfuse/releases/download/3.18.3/libfuse-3.18.3.tar.gz",
+                },
                 sha256 = "bcd19582c5e30f7fe45dd86a5540e998590aa01903afc7ebcbeea6c8ac5421ee",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

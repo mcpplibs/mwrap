@@ -22,8 +22,13 @@ package = {
     xpm = {
         linux = {
             ["1.5.5"] = {
-                url    = "https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz",
+                url    = {
+                    GLOBAL = "https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/dav1d/releases/download/1.5.5/dav1d-1.5.5.tar.xz",
+                },
                 sha256 = "ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

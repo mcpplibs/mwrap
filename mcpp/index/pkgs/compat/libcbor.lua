@@ -15,8 +15,13 @@ package = {
     xpm = {
         linux = {
             ["0.15.2"] = {
-                url    = "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libcbor/releases/download/0.15.2/libcbor-0.15.2.tar.gz",
+                },
                 sha256 = "e11834e757f856d28a4a576611cf6fc3c8cdbcc8be0398900bebe700dbf17008",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

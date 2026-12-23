@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["63"] = {
-                url    = "https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/inih/releases/download/63/inih-63.tar.gz",
+                },
                 sha256 = "5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -19,8 +19,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.5"] = {
-                url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libxlsxwriter/releases/download/1.2.5/libxlsxwriter-1.2.5.tar.gz",
+                },
                 sha256 = "41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

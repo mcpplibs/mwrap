@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["1.8.9"] = {
-                url    = "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/blake3/releases/download/1.8.9/blake3-1.8.9.tar.gz",
+                },
                 sha256 = "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

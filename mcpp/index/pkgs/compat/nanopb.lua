@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["0.4.9.3"] = {
-                url    = "https://github.com/nanopb/nanopb/archive/refs/tags/nanopb-0.4.9.3.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/nanopb/nanopb/archive/refs/tags/nanopb-0.4.9.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/nanopb/releases/download/0.4.9.3/nanopb-0.4.9.3.tar.gz",
+                },
                 sha256 = "968f7cb9690b7a22fd89ce7694628a6863d48b31c75aa93163f4818670bec19a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

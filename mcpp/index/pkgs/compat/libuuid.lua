@@ -19,8 +19,13 @@ package = {
     xpm = {
         linux = {
             ["2.42.4"] = {
-                url = "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.gz",
+                url = {
+                    GLOBAL = "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libuuid/releases/download/2.42.4/libuuid-2.42.4.tar.gz",
+                },
                 sha256 = "af3241e7776964dcb6bb9a811ca7b0d93000b563e2ae2a8df8f80a7cd6e04d56",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

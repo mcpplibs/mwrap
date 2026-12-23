@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["2.6.16"] = {
-                url    = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz",
+                url    = {
+                    GLOBAL = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz",
+                    CN     = "https://gitcode.com/mcpp-res/openldap/releases/download/2.6.16/openldap-2.6.16.tgz",
+                },
                 sha256 = "8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

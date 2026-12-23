@@ -32,8 +32,13 @@ package = {
     xpm = {
         linux = {
             ["3.12.0"] = {
-                url = "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libnl/releases/download/3.12.0/libnl-3.12.0.tar.gz",
+                },
                 sha256 = "fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

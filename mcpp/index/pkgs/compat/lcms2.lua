@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["2.20"] = {
-                url    = "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/lcms2/releases/download/2.20/lcms2-2.20.tar.gz",
+                },
                 sha256 = "18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

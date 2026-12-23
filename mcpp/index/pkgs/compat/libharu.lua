@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["2.4.6"] = {
-                url    = "https://github.com/libharu/libharu/archive/refs/tags/v2.4.6.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/libharu/libharu/archive/refs/tags/v2.4.6.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libharu/releases/download/2.4.6/libharu-2.4.6.tar.gz",
+                },
                 sha256 = "ec8f327520d1d354ce58b5d2af75b64f380cddc522437c169463b39760921348",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

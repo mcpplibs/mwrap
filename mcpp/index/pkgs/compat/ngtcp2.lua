@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["1.26.0"] = {
-                url    = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/ngtcp2/releases/download/1.26.0/ngtcp2-1.26.0.tar.gz",
+                },
                 sha256 = "85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

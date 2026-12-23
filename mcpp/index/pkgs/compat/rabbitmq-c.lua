@@ -21,8 +21,13 @@ package = {
     xpm = {
         linux = {
             ["0.18.2"] = {
-                url = "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.18.2.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.18.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/rabbitmq-c/releases/download/0.18.2/rabbitmq-c-0.18.2.tar.gz",
+                },
                 sha256 = "eacc03355e911d7b03fbc7ba34a33ea8c7d7f416511cb25d580d6a0a7dcd058b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

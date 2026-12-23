@@ -17,8 +17,13 @@ package = {
     xpm = {
         linux = {
             ["2.3.0"] = {
-                url    = "https://github.com/HDFGroup/hdf5/releases/download/2.3.0/hdf5-2.3.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/HDFGroup/hdf5/releases/download/2.3.0/hdf5-2.3.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hdf5/releases/download/2.3.0/hdf5-2.3.0.tar.gz",
+                },
                 sha256 = "cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -18,8 +18,11 @@ package = {
             ["3.2.1"] = {
                 url = {
                     GLOBAL = "https://snowballstem.org/dist/libstemmer_c-3.2.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libstemmer/releases/download/3.2.1/libstemmer-3.2.1.tar.gz",
                 },
                 sha256 = "15f082325f4a9aa5402eaa4af4a97edcac2b5afe96267dde42797de3fc2949e3",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

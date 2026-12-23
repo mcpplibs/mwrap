@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["1.0"] = {
-                url = "https://mirrors.kernel.org/gnu/gettext/gettext-1.0.tar.gz",
+                url = {
+                    GLOBAL = "https://mirrors.kernel.org/gnu/gettext/gettext-1.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libintl/releases/download/1.0/libintl-1.0.tar.gz",
+                },
                 sha256 = "85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

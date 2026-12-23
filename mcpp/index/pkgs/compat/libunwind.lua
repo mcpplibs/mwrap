@@ -31,8 +31,13 @@ package = {
     xpm = {
         linux = {
             ["1.8.3"] = {
-                url = "https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libunwind/releases/download/1.8.3/libunwind-1.8.3.tar.gz",
+                },
                 sha256 = "be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

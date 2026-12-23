@@ -25,8 +25,13 @@ package = {
     xpm = {
         linux = {
             ["1.19.0"] = {
-                url    = "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/nghttp3/releases/download/1.19.0/nghttp3-1.19.0.tar.gz",
+                },
                 sha256 = "0dc9a55d38ca04c282524bfecdc5e31d393a4bb430200263dd06a87801a150af",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

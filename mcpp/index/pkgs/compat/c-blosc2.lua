@@ -21,8 +21,13 @@ package = {
     xpm = {
         linux = {
             ["3.10.1"] = {
-                url    = "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.10.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.10.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/c-blosc2/releases/download/3.10.1/c-blosc2-3.10.1.tar.gz",
+                },
                 sha256 = "55af78db91041c73c464d9c21ff9691532bbdce2f6b67f81f224aef06806c27b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

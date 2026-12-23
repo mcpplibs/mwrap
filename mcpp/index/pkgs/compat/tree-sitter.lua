@@ -19,8 +19,11 @@ package = {
             ["0.27.3"] = {
                 url = {
                     GLOBAL = "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/tree-sitter/releases/download/0.27.3/tree-sitter-0.27.3.tar.gz",
                 },
                 sha256 = "4aa0c32f52ea3088a26e96caded6c663ff8f10069a0e11011f15f320c0e0e0d7",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

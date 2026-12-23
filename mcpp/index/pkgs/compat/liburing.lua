@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["2.15"] = {
-                url = "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/liburing/releases/download/2.15/liburing-2.15.tar.gz",
+                },
                 sha256 = "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

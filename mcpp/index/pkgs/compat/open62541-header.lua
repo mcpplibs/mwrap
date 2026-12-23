@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["1.5.11"] = {
-                url    = "https://github.com/open62541/open62541/releases/download/v1.5.11/open62541.h",
+                url    = {
+                    GLOBAL = "https://github.com/open62541/open62541/releases/download/v1.5.11/open62541.h",
+                    CN     = "https://gitcode.com/mcpp-res/open62541-header/releases/download/1.5.11/open62541-header-1.5.11.h",
+                },
                 sha256 = "30f16cfe0930bfea830c2dcb70310957a2d68550f3ef7ac6e65b2607bae353db",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

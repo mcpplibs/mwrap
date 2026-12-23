@@ -17,8 +17,11 @@ package = {
             ["8.0.1"] = {
                 url = {
                     GLOBAL = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0_1/libunibreak-8.0.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libunibreak/releases/download/8.0.1/libunibreak-8.0.1.tar.gz",
                 },
                 sha256 = "ac0dcc96c395bc86ff7f86f6b91d8b45bc8c39db775f3f1e73f947a11520737b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

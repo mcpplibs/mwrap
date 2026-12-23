@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["1.4"] = {
-                url = "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/minizip/releases/download/1.4/minizip-1.4.tar.gz",
+                },
                 sha256 = "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

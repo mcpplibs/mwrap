@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["1.3.7"] = {
-                url    = "https://github.com/xiph/vorbis/releases/download/v1.3.7/libvorbis-1.3.7.tar.xz",
+                url    = {
+                    GLOBAL = "https://github.com/xiph/vorbis/releases/download/v1.3.7/libvorbis-1.3.7.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/vorbis/releases/download/1.3.7/vorbis-1.3.7.tar.xz",
+                },
                 sha256 = "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

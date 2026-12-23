@@ -26,8 +26,13 @@ package = {
     xpm = {
         linux = {
             ["9.6.1"] = {
-                url = "https://github.com/lvgl/lvgl/archive/refs/tags/v9.6.1.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/lvgl/lvgl/archive/refs/tags/v9.6.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/lvgl/releases/download/9.6.1/lvgl-9.6.1.tar.gz",
+                },
                 sha256 = "5ceff62b9d773b9c7b6e4f5ff062433c38283a5cc902ebff31dcc8ff19d9d7b8",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -19,8 +19,11 @@ package = {
             ["0.23.3"] = {
                 url = {
                     GLOBAL = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz",
                 },
                 sha256 = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

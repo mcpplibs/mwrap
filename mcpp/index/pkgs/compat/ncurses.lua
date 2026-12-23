@@ -29,8 +29,13 @@ package = {
     xpm = {
         linux = {
             ["6.6"] = {
-                url    = "https://mirrors.kernel.org/gnu/ncurses/ncurses-6.6.tar.gz",
+                url    = {
+                    GLOBAL = "https://mirrors.kernel.org/gnu/ncurses/ncurses-6.6.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/ncurses/releases/download/6.6/ncurses-6.6.tar.gz",
+                },
                 sha256 = "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

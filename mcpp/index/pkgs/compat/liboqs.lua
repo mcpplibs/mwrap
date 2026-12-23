@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["0.17.0"] = {
-                url    = "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.17.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.17.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/liboqs/releases/download/0.17.0/liboqs-0.17.0.tar.gz",
+                },
                 sha256 = "1f80061524a1db057e18197492cb5dc7aeea6210d24050fb314e2c94c22e11e7",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

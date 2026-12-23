@@ -19,8 +19,13 @@ package = {
     xpm = {
         linux = {
             ["2.15.4"] = {
-                url    = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz",
+                url    = {
+                    GLOBAL = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libxml2/releases/download/2.15.4/libxml2-2.15.4.tar.xz",
+                },
                 sha256 = "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

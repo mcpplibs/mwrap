@@ -28,8 +28,13 @@ package = {
     xpm = {
         linux = {
             ["1.11.1"] = {
-                url    = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz",
+                url    = {
+                    GLOBAL = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libpcap/releases/download/1.11.1/libpcap-1.11.1.tar.gz",
+                },
                 sha256 = "7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

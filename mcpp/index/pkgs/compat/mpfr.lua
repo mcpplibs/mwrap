@@ -22,8 +22,13 @@ package = {
     xpm = {
         linux = {
             ["4.2.2"] = {
-                url = "https://mirrors.kernel.org/gnu/mpfr/mpfr-4.2.2.tar.gz",
+                url = {
+                    GLOBAL = "https://mirrors.kernel.org/gnu/mpfr/mpfr-4.2.2.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/mpfr/releases/download/4.2.2/mpfr-4.2.2.tar.gz",
+                },
                 sha256 = "826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

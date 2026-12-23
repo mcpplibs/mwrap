@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["0.2.2"] = {
-                url    = "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz",
+                url    = {
+                    GLOBAL = "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz",
+                },
                 sha256 = "3258da280511d24b49d6b08615bbe824d0cacc9842b0e4caf11c52cf2b043893",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

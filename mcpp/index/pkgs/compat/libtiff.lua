@@ -20,8 +20,13 @@ package = {
     xpm = {
         linux = {
             ["4.7.2"] = {
-                url    = "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.xz",
+                url    = {
+                    GLOBAL = "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libtiff/releases/download/4.7.2/libtiff-4.7.2.tar.xz",
+                },
                 sha256 = "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

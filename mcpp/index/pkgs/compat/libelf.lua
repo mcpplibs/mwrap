@@ -29,8 +29,13 @@ package = {
     xpm = {
         linux = {
             ["0.197"] = {
-                url = "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2",
+                url = {
+                    GLOBAL = "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2",
+                    CN     = "https://gitcode.com/mcpp-res/libelf/releases/download/0.197/libelf-0.197.tar.bz2",
+                },
                 sha256 = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

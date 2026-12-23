@@ -17,8 +17,13 @@ package = {
     xpm = {
         linux = {
             ["0.11.0"] = {
-                url = "https://github.com/google/cpu_features/archive/refs/tags/v0.11.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/google/cpu_features/archive/refs/tags/v0.11.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/cpu_features/releases/download/0.11.0/cpu_features-0.11.0.tar.gz",
+                },
                 sha256 = "ab2463f2d38fcaff1ce806be8e4c91333449931f5e02009d543b2569a3fa471a",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

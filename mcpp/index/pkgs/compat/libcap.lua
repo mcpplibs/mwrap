@@ -28,8 +28,13 @@ package = {
     xpm = {
         linux = {
             ["2.78"] = {
-                url = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz",
+                url = {
+                    GLOBAL = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/libcap/releases/download/2.78/libcap-2.78.tar.xz",
+                },
                 sha256 = "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

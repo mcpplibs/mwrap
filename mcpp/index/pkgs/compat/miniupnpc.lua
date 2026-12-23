@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["2.3.5"] = {
-                url = "https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_2_3_5/miniupnpc-2.3.5.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_2_3_5/miniupnpc-2.3.5.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/miniupnpc/releases/download/2.3.5/miniupnpc-2.3.5.tar.gz",
+                },
                 sha256 = "b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

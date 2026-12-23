@@ -36,8 +36,11 @@ package = {
             ["2026.12.18"] = {
                 url = {
                     GLOBAL = "https://github.com/TinyCC/tinycc/archive/3d75aa81765c1231b00a54249e3febb3619f0fb0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/tinycc/releases/download/2026.12.18/tinycc-2026.12.18.tar.gz",
                 },
                 sha256 = "06acd940a72fae3a1e36becdda72b150e0796fe8c1f80396f0807168376ff5e2",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

@@ -18,8 +18,11 @@ package = {
             ["5.0.9"] = {
                 url = {
                     GLOBAL = "https://github.com/capstone-engine/capstone/releases/download/5.0.9/capstone-5.0.9.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/capstone/releases/download/5.0.9/capstone-5.0.9.tar.xz",
                 },
                 sha256 = "1b70351879f6998998ebcbe09bd5f3c5e27127e985af14722cbe52c11c35178e",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

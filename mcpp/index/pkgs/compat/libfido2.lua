@@ -27,8 +27,13 @@ package = {
     xpm = {
         linux = {
             ["1.17.0"] = {
-                url    = "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libfido2/releases/download/1.17.0/libfido2-1.17.0.tar.gz",
+                },
                 sha256 = "ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

@@ -24,8 +24,13 @@ package = {
     xpm = {
         linux = {
             ["18.1.0"] = {
-                url    = "https://github.com/pganalyze/libpg_query/archive/refs/tags/18.1.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/pganalyze/libpg_query/archive/refs/tags/18.1.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libpg_query/releases/download/18.1.0/libpg_query-18.1.0.tar.gz",
+                },
                 sha256 = "2d3486cf6a9d3955b53e66235db39d62b54216c820cd392ab66dc842c5b1316d",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

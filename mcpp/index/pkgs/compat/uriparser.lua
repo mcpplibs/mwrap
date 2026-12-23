@@ -16,8 +16,13 @@ package = {
     xpm = {
         linux = {
             ["1.0.3"] = {
-                url    = "https://github.com/uriparser/uriparser/releases/download/uriparser-1.0.3/uriparser-1.0.3.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/uriparser/uriparser/releases/download/uriparser-1.0.3/uriparser-1.0.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/uriparser/releases/download/1.0.3/uriparser-1.0.3.tar.gz",
+                },
                 sha256 = "b5014a630e61e085787f760c83675a35ef8e719972b05e8f61ff2f48692b15dc",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

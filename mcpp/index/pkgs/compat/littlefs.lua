@@ -18,8 +18,13 @@ package = {
     xpm = {
         linux = {
             ["2.11.3"] = {
-                url = "https://github.com/littlefs-project/littlefs/archive/refs/tags/v2.11.3.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/littlefs-project/littlefs/archive/refs/tags/v2.11.3.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/littlefs/releases/download/2.11.3/littlefs-2.11.3.tar.gz",
+                },
                 sha256 = "15521be8aaed133c453e7337714e029a9f62480ab41f59c4ba5d18297a076207",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

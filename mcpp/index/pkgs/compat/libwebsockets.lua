@@ -24,8 +24,13 @@ package = {
     xpm = {
         linux = {
             ["5.1.0"] = {
-                url = "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.1.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.1.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libwebsockets/releases/download/5.1.0/libwebsockets-5.1.0.tar.gz",
+                },
                 sha256 = "9acbba00aaa9e6178ae09c6f920d95449b527c1417e81d2cdd4103bc6d64d13f",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },

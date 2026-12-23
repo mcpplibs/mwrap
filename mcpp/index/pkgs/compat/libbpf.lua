@@ -23,8 +23,13 @@ package = {
     xpm = {
         linux = {
             ["1.8.0"] = {
-                url = "https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz",
+                url = {
+                    GLOBAL = "https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/libbpf/releases/download/1.8.0/libbpf-1.8.0.tar.gz",
+                },
                 sha256 = "b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
     },

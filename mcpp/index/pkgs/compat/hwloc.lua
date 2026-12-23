@@ -20,8 +20,13 @@ package = {
     xpm = {
         linux = {
             ["2.16.0"] = {
-                url    = "https://github.com/open-mpi/hwloc/releases/download/hwloc-2.16.0/hwloc-2.16.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/open-mpi/hwloc/releases/download/hwloc-2.16.0/hwloc-2.16.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/hwloc/releases/download/2.16.0/hwloc-2.16.0.tar.gz",
+                },
                 sha256 = "8afabbec61f25ec0e36a4905803b94aa8e893337bf01195878bdc661729bc928",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

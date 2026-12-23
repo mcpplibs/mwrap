@@ -24,8 +24,13 @@ package = {
     xpm = {
         linux = {
             ["4.6.0"] = {
-                url    = "https://github.com/VirusTotal/yara/archive/refs/tags/v4.6.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/VirusTotal/yara/archive/refs/tags/v4.6.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/yara/releases/download/4.6.0/yara-4.6.0.tar.gz",
+                },
                 sha256 = "61ab80084e3f83e1b73a95057058e2ae1db5f87f291e32654e191d410297f0e5",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
         },
         macosx  = { ref = "linux" },

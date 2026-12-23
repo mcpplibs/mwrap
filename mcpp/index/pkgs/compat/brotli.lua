@@ -17,8 +17,13 @@ package = {
     xpm = {
         linux = {
             ["1.2.0"] = {
-                url    = "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/brotli/releases/download/1.2.0/brotli-1.2.0.tar.gz",
+                },
                 sha256 = "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
             ["1.2.1"] = {
                 url = {
