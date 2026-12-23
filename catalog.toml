@@ -1424,3 +1424,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "1.14.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libevent"
+title                 = "libevent"
+summary               = "Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS"
+summary_zh            = "事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS"
+homepage              = "https://libevent.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.13"
+associate-maintainers = ["Sunrisepeak"]

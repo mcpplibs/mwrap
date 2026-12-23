@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 109 个库，22 个分类：内置 96 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 110 个库，22 个分类：内置 97 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -369,11 +369,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 7</summary>
+<summary>网络 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
+| libevent | `libevent` | 事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libssh2 | `libssh2` | 基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts） | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
 | libuv | `libuv` | 跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池 | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
 | llhttp | `llhttp` | Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出 | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |

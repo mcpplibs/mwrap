@@ -22,6 +22,7 @@ adopted = [
     "jsoncpp",
     "khrplatform",
     "libarchive",
+    "libevent",
     "libmaxminddb",
     "libpng",
     "libvpx",
