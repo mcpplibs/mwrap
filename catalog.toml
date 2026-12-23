@@ -1919,3 +1919,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "4.7.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libharu"
+title                 = "libHaru"
+summary               = "Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption"
+summary_zh            = "生成 PDF 文件：文字、矢量图形、图像、字体、批注、大纲与加密"
+homepage              = "http://libharu.org/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2.4.6"
+associate-maintainers = ["Sunrisepeak"]

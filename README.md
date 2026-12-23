@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-154 libraries in 23 categories: 141 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+155 libraries in 23 categories: 142 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -429,7 +429,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 13</summary>
+<summary>Parsing and data formats · 14</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -438,6 +438,7 @@ flowchart LR
 | gumbo-parser | `gumbo` | Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1) | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
 | inih | `inih` | inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
 | JsonCpp | `jsoncpp` | Classic C++ JSON parser, DOM value model and writer | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
+| libHaru | `libharu` | Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |
 | libxml2 | `libxml2` | XML and HTML parsing, the tree, SAX and reader APIs, XPath, XInclude, C14N and schema validation | [`import mcpplibs.mwrap.libxml2;`](modules/libxml2/src/libxml2.cppm) | [2.15.4](https://gitlab.gnome.org/GNOME/libxml2) |
 | libyaml | `libyaml` | C library for parsing and emitting YAML 1.1 event streams and document trees | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
