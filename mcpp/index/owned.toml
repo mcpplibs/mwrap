@@ -25,6 +25,7 @@ adopted = [
     "libarchive",
     "libdrm",
     "libevent",
+    "libffi",
     "libinput",
     "libmaxminddb",
     "libpng",

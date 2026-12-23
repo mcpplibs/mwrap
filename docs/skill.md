@@ -87,7 +87,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Memory and concurrency: `concurrentqueue`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
 - Networking: `c_ares`, `libevent`, `libssh2`, `libuv`, `llhttp`, `nghttp2`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `jsoncpp`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `yaml_cpp`, `yyjson`
-- Scripting and language bindings: `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
+- Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `protobuf`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `oniguruma`, `pcre2`, `re2`, `sheenbidi`, `uchardet`, `utf8proc`, `utfcpp`
 - Vector search and embeddings: `hnswlib`, `usearch`
