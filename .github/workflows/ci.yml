@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       modules:
-        description: "'all', or library names separated by spaces"
+        description: "'all', or library names separated by spaces; 'core' is the core package and the umbrella"
         required: true
         default: all
       macos:
