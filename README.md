@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-262 libraries in 23 categories: 249 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+263 libraries in 23 categories: 250 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -415,13 +415,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Logging, testing and tooling · 7</summary>
+<summary>Logging, testing and tooling · 8</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | backward-cpp | `backward` | Stack traces with function names for C++, printed on demand or on a crash | [`import mcpplibs.mwrap.backward;`](modules/backward/src/backward.cppm) | [1.6](https://github.com/bombela/backward-cpp) |
 | Capstone | `capstone` | Disassembly framework for x86, ARM, ARM64, RISC-V, MIPS, PowerPC and other architectures | [`import mcpplibs.mwrap.capstone;`](modules/capstone/src/capstone.cppm) | [5.0.9](https://www.capstone-engine.org) |
 | cxxopts | `cxxopts` | command-line option parsing with typed values, defaults and generated help, header only | [`import mcpplibs.mwrap.cxxopts;`](modules/cxxopts/src/cxxopts.cppm) | [3.3.1](https://github.com/jarro2783/cxxopts) |
+| Google Benchmark | `benchmark` | Microbenchmarks: registration macros, fixtures, counters, complexity fitting and reporters | [`import mcpplibs.mwrap.benchmark;`](modules/benchmark/src/benchmark.cppm) | [1.10.0](https://github.com/google/benchmark) |
 | libgit2 | `libgit2` | Git as a library: clone, fetch, check out, read and write a repository with no git on the machine | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
 | spdlog | `spdlog` | A fast C++ logging library with async loggers and portable sinks | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 | TinyCC (libtcc) | `tinycc` | The Tiny C Compiler as a library: C from a string to machine code in memory (Linux) | [`import mcpplibs.mwrap.tinycc;`](modules/tinycc/src/tinycc.cppm) | [2026.12.18](https://bellard.org/tcc/) |
