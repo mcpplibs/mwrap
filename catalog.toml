@@ -1886,3 +1886,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "2.20"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vorbis"
+title                 = "libvorbis"
+summary               = "The Vorbis audio codec: encoding, decoding, and reading and seeking Ogg Vorbis files"
+summary_zh            = "Vorbis 音频编解码器：编码、解码，以及读取和定位 Ogg Vorbis 文件"
+homepage              = "https://xiph.org/vorbis/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.3.7"
+associate-maintainers = ["Sunrisepeak"]

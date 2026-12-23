@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-151 libraries in 23 categories: 138 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+152 libraries in 23 categories: 139 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -195,7 +195,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 9</summary>
+<summary>Audio and video · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -204,6 +204,7 @@ flowchart LR
 | libFLAC | `flac` | Free Lossless Audio Codec C library (without Ogg container support) | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libogg | `ogg` | The Ogg container: framing packets into pages and back, and the codecs' bit packer | [`import mcpplibs.mwrap.ogg;`](modules/ogg/src/ogg.cppm) | [1.3.6](https://xiph.org/ogg/) |
 | libsamplerate | `libsamplerate` | Sample rate conversion of audio: band limited sinc, linear and zero order hold converters | [`import mcpplibs.mwrap.libsamplerate;`](modules/libsamplerate/src/libsamplerate.cppm) | [0.2.2](https://libsndfile.github.io/libsamplerate/) |
+| libvorbis | `vorbis` | The Vorbis audio codec: encoding, decoding, and reading and seeking Ogg Vorbis files | [`import mcpplibs.mwrap.vorbis;`](modules/vorbis/src/vorbis.cppm) | [1.3.7](https://xiph.org/vorbis/) |
 | libvpx | `libvpx` | VP8 and VP9 video coding | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | miniaudio | `miniaudio` | Audio playback, capture and decoding in one library | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | Opus | `opus` | The Opus speech and audio codec | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
