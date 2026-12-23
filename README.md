@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-126 libraries in 22 categories: 113 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+127 libraries in 22 categories: 114 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -391,11 +391,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 11</summary>
+<summary>Networking · 12</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | c-ares | `c_ares` | Asynchronous DNS resolver: queries, DNS message parsing and building, getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
+| KCP | `kcp` | KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcurl | `curl` | Transfers over HTTP, HTTPS, FTP and other URL protocols | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
 | libevent | `libevent` | Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libssh2 | `libssh2` | Client-side C library implementing the SSH2 protocol, SFTP and SCP with mbedTLS and zlib | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |

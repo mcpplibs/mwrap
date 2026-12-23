@@ -1611,3 +1611,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "63"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "kcp"
+title                 = "KCP"
+summary               = "KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency"
+summary_zh            = "KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟"
+homepage              = "https://github.com/skywind3000/kcp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.1"
+associate-maintainers = ["Sunrisepeak"]

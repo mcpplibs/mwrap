@@ -85,7 +85,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `openblas`, `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
-- Networking: `c_ares`, `curl`, `libevent`, `libssh2`, `libuv`, `llhttp`, `nghttp2`, `nghttp3`, `ngtcp2`, `trantor`, `wslay`
+- Networking: `c_ares`, `curl`, `kcp`, `libevent`, `libssh2`, `libuv`, `llhttp`, `nghttp2`, `nghttp3`, `ngtcp2`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `wamr`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `protobuf`
