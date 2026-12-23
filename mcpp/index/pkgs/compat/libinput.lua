@@ -256,6 +256,16 @@ package = {
             -- gnu99 anyway.
             "-Dtypeof=__typeof__",
 
+            -- The list functions of util-list.c are libinput's own. libserialport and MariaDB Connector/C define
+            -- functions of the same names: a static program with both does not link unless these get a prefix.
+            "-Dlist_init=libinput_list_init",
+            "-Dlist_insert=libinput_list_insert",
+            "-Dlist_append=libinput_list_append",
+            "-Dlist_chain=libinput_list_chain",
+            "-Dlist_length=libinput_list_length",
+            "-Dlist_remove=libinput_list_remove",
+            "-Dlist_empty=libinput_list_empty",
+
             "-fPIC",
         },
 
