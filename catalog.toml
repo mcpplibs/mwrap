@@ -1589,3 +1589,14 @@ category              = "scripting"
 kind                  = "builtin"
 upstream              = "2.4.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "opencl"
+title                 = "OpenCL"
+summary               = "OpenCL: compute on GPUs and CPUs, through the Khronos ICD loader"
+summary_zh            = "OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算"
+homepage              = "https://www.khronos.org/opencl/"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2026.05.29"
+associate-maintainers = ["Sunrisepeak"]

@@ -226,6 +226,7 @@ wamr-libc-wasi = { implies = ["wamr"], forward = ["compat.wamr/libc-wasi"] }
 wamr-instruction-metering = { implies = ["wamr"], forward = ["compat.wamr/instruction-metering"] }
 wamr-thread-mgr = { implies = ["wamr"], forward = ["compat.wamr/thread-mgr"] }
 wamr-no-hw-bound-check = { implies = ["wamr"], forward = ["compat.wamr/no-hw-bound-check"] }
+opencl      = { sources = ["modules/opencl/src/*.cppm", "modules/opencl/src/*.cpp"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -616,6 +617,9 @@ compat.curl = "8.21.0"
 
 [feature-deps.wamr]
 compat.wamr = "2.4.5"
+
+[feature-deps.opencl]
+compat.opencl = "2026.09.11"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 124 个库，22 个分类：内置 111 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 125 个库，22 个分类：内置 112 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,13 +169,14 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 5</summary>
+<summary>3D 图形与 GPU · 6</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | cglm | `cglm` | 面向 C 的 OpenGL 数学库 cglm（通过编译期 glmc_* 调用 ABI 导出） | [`import mcpplibs.mwrap.cglm;`](modules/cglm/src/cglm.cppm) | [0.9.7](https://github.com/recp/cglm) |
 | GLAD | `glad` | 基于 glad 生成的 OpenGL 4.1 Core Profile 运行时函数加载器（libigl-glad） | [`import mcpplibs.mwrap.glad;`](modules/glad/src/glad.cppm) | [2025.4.15](https://github.com/libigl/libigl-glad) |
 | libdrm | `libdrm` | Linux DRM/KMS 接口的用户态部分：显示模式设置、缓冲区、sync file 与各驱动的 ioctl 结构 | [`import mcpplibs.mwrap.libdrm;`](modules/libdrm/src/libdrm.cppm) | [2.4.134](https://gitlab.freedesktop.org/mesa/drm) |
+| OpenCL | `opencl` | OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算 | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 
