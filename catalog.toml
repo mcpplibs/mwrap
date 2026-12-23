@@ -2139,3 +2139,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "5.48"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsrtp"
+title                 = "libSRTP"
+summary               = "SRTP and SRTCP, the encryption of RTP media; OpenSSL or mbedTLS crypto as a sub-feature"
+summary_zh            = "SRTP 与 SRTCP，RTP 媒体加密；OpenSSL 或 mbedTLS 作为子特性"
+homepage              = "https://github.com/cisco/libsrtp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.8.3"
+associate-maintainers = ["Sunrisepeak"]
