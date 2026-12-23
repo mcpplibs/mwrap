@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 135 个库，23 个分类：内置 122 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 136 个库，23 个分类：内置 123 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -293,7 +293,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图形界面与平台 · 7</summary>
+<summary>图形界面与平台 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -302,6 +302,7 @@ flowchart LR
 | GLFW | `glfw` | 桌面程序的窗口、输入、显示器以及 OpenGL / Vulkan 上下文管理 | [`import mcpplibs.mwrap.glfw;`](modules/glfw/src/glfw.cppm) | [3.4](https://www.glfw.org) |
 | godot-cpp | `godot_cpp` | Godot GDExtension 的 C++ 绑定 | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
 | libinput | `libinput` | Wayland 合成器使用的输入处理库：从 Linux evdev 设备得到指针、键盘、触摸板、触摸屏与数位板事件 | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |
+| linenoise | `linenoise` | 终端程序的小型行编辑器，含历史、补全和提示（Linux 与 macOS） | [`import mcpplibs.mwrap.linenoise;`](modules/linenoise/src/linenoise.cppm) | [2.0](https://github.com/antirez/linenoise) |
 | SDL 3 | [`sdl3`](modules/sdl3/README.md) | 跨平台的窗口、输入、音频与图形 | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
 | Slint | [`slint`](modules/slint/README.md) | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 

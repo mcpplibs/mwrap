@@ -37,7 +37,9 @@ LINUX_ONLY = {
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
 # them there.
-NO_WINDOWS: dict[str, str] = {}
+NO_WINDOWS: dict[str, str] = {
+    "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
+}
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},

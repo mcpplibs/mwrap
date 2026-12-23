@@ -1710,3 +1710,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "2.11.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "linenoise"
+title                 = "linenoise"
+summary               = "A small line editor for terminal programs, with history, completion and hints (Linux and macOS)"
+summary_zh            = "终端程序的小型行编辑器，含历史、补全和提示（Linux 与 macOS）"
+homepage              = "https://github.com/antirez/linenoise"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "2.0"
+associate-maintainers = ["Sunrisepeak"]
