@@ -32,6 +32,7 @@ LINUX_ONLY = {
     "libdrm": "compat.libdrm is a Linux package (its index entry has no macosx or windows)",
     "libinput": "compat.libinput is a Linux package (its index entry has no macosx or windows)",
     "libffi": "compat.libffi builds libffi for Linux only (x86_64 and aarch64)",
+    "wamr": "compat.wamr builds WAMR for Linux only (x86_64 and aarch64)",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

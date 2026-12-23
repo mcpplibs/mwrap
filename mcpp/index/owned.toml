@@ -65,6 +65,7 @@ adopted = [
     "utf8proc",
     "utfcpp",
     "vulkan-headers",
+    "wamr",
     "wuffs",
     "x11",
     "xau",

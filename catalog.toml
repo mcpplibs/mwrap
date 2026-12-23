@@ -1578,3 +1578,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "8.21.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "wamr"
+title                 = "WebAssembly Micro Runtime"
+summary               = "A small WebAssembly runtime: interpreter, WASI, the wasm C API (Linux)"
+summary_zh            = "小型 WebAssembly 运行时：解释器、WASI、wasm C API（仅 Linux）"
+homepage              = "https://github.com/bytecodealliance/wasm-micro-runtime"
+category              = "scripting"
+kind                  = "builtin"
+upstream              = "2.4.5"
+associate-maintainers = ["Sunrisepeak"]
