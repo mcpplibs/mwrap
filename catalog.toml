@@ -1699,3 +1699,14 @@ category              = "memory"
 kind                  = "builtin"
 upstream              = "8.2.12"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "littlefs"
+title                 = "littlefs"
+summary               = "A small filesystem for flash that survives a loss of power, over a block device the program supplies"
+summary_zh            = "面向 flash 的掉电安全小型文件系统，运行在程序提供的块设备之上"
+homepage              = "https://github.com/littlefs-project/littlefs"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2.11.3"
+associate-maintainers = ["Sunrisepeak"]

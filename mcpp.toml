@@ -236,6 +236,7 @@ libsecp256k1 = { sources = ["modules/libsecp256k1/src/*.cppm"] }
 croaring    = { sources = ["modules/croaring/src/*.cppm", "modules/croaring/src/*.cpp"] }
 cpu_features = { sources = ["modules/cpu_features/src/*.cppm"] }
 bdwgc       = { sources = ["modules/bdwgc/src/*.cppm"] }
+littlefs    = { sources = ["modules/littlefs/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -656,6 +657,9 @@ compat.cpu_features = "0.11.0"
 
 [feature-deps.bdwgc]
 compat.bdwgc = "8.2.12"
+
+[feature-deps.littlefs]
+compat.littlefs = "2.11.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

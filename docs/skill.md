@@ -89,7 +89,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `uriparser`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `wamr`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `nanopb`, `protobuf`
-- System and devices: `cpu_features`
+- System and devices: `cpu_features`, `littlefs`
 - Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `oniguruma`, `pcre2`, `re2`, `sheenbidi`, `uchardet`, `utf8proc`, `utfcpp`
 - Vector search and embeddings: `hnswlib`, `usearch`
 - Sub-features: `cjson-utils`, `clipper2-usingz`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `curl-http2`, `glfw-vulkan`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libwebp-demux`, `libwebp-mux`, `ngtcp2-openssl`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`, `wamr-instruction-metering`, `wamr-libc-builtin`, `wamr-libc-wasi`, `wamr-no-hw-bound-check`, `wamr-thread-mgr`
