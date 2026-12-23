@@ -1666,3 +1666,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "0.8.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "croaring"
+title                 = "CRoaring"
+summary               = "Roaring bitmaps, the compressed bitsets of databases and search engines, with their C++ classes"
+summary_zh            = "Roaring 压缩位图（数据库与搜索引擎使用的位图结构），含 C++ 类接口"
+homepage              = "https://github.com/RoaringBitmap/CRoaring"
+category              = "database"
+kind                  = "builtin"
+upstream              = "5.7.1"
+associate-maintainers = ["Sunrisepeak"]

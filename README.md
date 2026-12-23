@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-131 libraries in 22 categories: 118 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+132 libraries in 22 categories: 119 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -272,10 +272,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Databases · 6</summary>
+<summary>Databases · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| CRoaring | `croaring` | Roaring bitmaps, the compressed bitsets of databases and search engines, with their C++ classes | [`import mcpplibs.mwrap.croaring;`](modules/croaring/src/croaring.cppm) | [5.7.1](https://github.com/RoaringBitmap/CRoaring) |
 | hiredis | `hiredis` | Minimalistic C client for Redis with RESP2/RESP3 reply parser and async core | [`import mcpplibs.mwrap.hiredis;`](modules/hiredis/src/hiredis.cppm) | [1.5.1](https://github.com/redis/hiredis) |
 | LevelDB | `leveldb` | Fast key-value storage library providing an ordered mapping from string keys to string values | [`import mcpplibs.mwrap.leveldb;`](modules/leveldb/src/leveldb.cppm) | [1.23](https://github.com/google/leveldb) |
 | libmaxminddb | `libmaxminddb` | Reader for MaxMind DB files, the format of the GeoIP2 and GeoLite2 IP databases | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |

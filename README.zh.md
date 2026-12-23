@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 131 个库，22 个分类：内置 118 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 132 个库，22 个分类：内置 119 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -260,10 +260,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据库 · 6</summary>
+<summary>数据库 · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| CRoaring | `croaring` | Roaring 压缩位图（数据库与搜索引擎使用的位图结构），含 C++ 类接口 | [`import mcpplibs.mwrap.croaring;`](modules/croaring/src/croaring.cppm) | [5.7.1](https://github.com/RoaringBitmap/CRoaring) |
 | hiredis | `hiredis` | 极简的 Redis C 客户端，含 RESP2/RESP3 协议解析器与异步核心 | [`import mcpplibs.mwrap.hiredis;`](modules/hiredis/src/hiredis.cppm) | [1.5.1](https://github.com/redis/hiredis) |
 | LevelDB | `leveldb` | 高性能嵌入式有序键值存储引擎（含 C 与 C++ 接口，不含 snappy/crc32c） | [`import mcpplibs.mwrap.leveldb;`](modules/leveldb/src/leveldb.cppm) | [1.23](https://github.com/google/leveldb) |
 | libmaxminddb | `libmaxminddb` | MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式 | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
