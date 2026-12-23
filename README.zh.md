@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 259 个库，23 个分类：内置 246 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 260 个库，23 个分类：内置 247 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 12</summary>
+<summary>3D 图形与 GPU · 13</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -183,6 +183,7 @@ flowchart LR
 | ThorVG | `thorvg` | ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画 | [`import mcpplibs.mwrap.thorvg;`](modules/thorvg/src/thorvg.cppm) | [1.1.3](https://github.com/thorvg/thorvg) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 | ufbx | `ufbx` | FBX 与 OBJ 场景装载：网格、材质、动画、蒙皮 | [`import mcpplibs.mwrap.ufbx;`](modules/ufbx/src/ufbx.cppm) | [0.25.0](https://github.com/ufbx/ufbx) |
+| vk-bootstrap | `vk_bootstrap` | 省去样板代码的 Vulkan 实例、设备、队列与交换链初始化 | [`import mcpplibs.mwrap.vk_bootstrap;`](modules/vk_bootstrap/src/vk_bootstrap.cppm) | [1.4.357](https://github.com/charles-lunarg/vk-bootstrap) |
 | volk | `volk` | Vulkan 元加载器：运行时加载函数指针，不链接 Vulkan loader | [`import mcpplibs.mwrap.volk;`](modules/volk/src/volk.cppm) | [1.4.357.0](https://github.com/zeux/volk) |
 | Vulkan Memory Allocator | `vma` | Vulkan Memory Allocator（VMA）：Vulkan 显存子分配，附带虚拟分配器 | [`import mcpplibs.mwrap.vma;`](modules/vma/src/vma.cppm) | [3.4.0](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) |
 
