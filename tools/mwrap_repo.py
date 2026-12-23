@@ -43,6 +43,8 @@ LINUX_ONLY = {
     "libunwind": "compat.libunwind builds libunwind for Linux's ELF and ptrace (x86_64 and aarch64): a Linux package",
     "libfuse": "libfuse is the userspace side of Linux's FUSE: compat.libfuse is a Linux package",
     "alsa": "alsa-lib is the interface of the Linux sound drivers: compat.alsa-lib is a Linux package",
+    "tinycc": "compat.tinycc hands tcc its runtime files through linker scripts, which the Mach-O backend of tcc "
+              "does not read, and tcc's Windows runtime takes win32 headers and import definitions: a Linux package",
 }
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without

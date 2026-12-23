@@ -2436,3 +2436,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.6.16"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinycc"
+title                 = "TinyCC (libtcc)"
+summary               = "The Tiny C Compiler as a library: C from a string to machine code in memory (Linux)"
+summary_zh            = "Tiny C Compiler 库：运行时把 C 源码编译为内存中的机器码（仅 Linux）"
+homepage              = "https://bellard.org/tcc/"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "2026.12.18"
+associate-maintainers = ["Sunrisepeak"]
