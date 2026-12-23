@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 133 个库，23 个分类：内置 120 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 134 个库，23 个分类：内置 121 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -369,10 +369,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>内存与并发 · 4</summary>
+<summary>内存与并发 · 5</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| Boehm GC | `bdwgc` | Boehm-Demers-Weiser 保守式垃圾回收器，含终结器、类型化分配和 cord 字符串 | [`import mcpplibs.mwrap.bdwgc;`](modules/bdwgc/src/bdwgc.cppm) | [8.2.12](https://github.com/bdwgc/bdwgc) |
 | mimalloc | `mimalloc` | 紧凑高效的通用内存分配器 | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | 快速的无锁多生产者多消费者队列 | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |
 | readerwriterqueue | `readerwriterqueue` | 高性能纯头文件 C++ 单生产者单消费者无锁队列 | [`import mcpplibs.mwrap.readerwriterqueue;`](modules/readerwriterqueue/src/readerwriterqueue.cppm) | [1.0.7](https://github.com/cameron314/readerwriterqueue) |

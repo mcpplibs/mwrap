@@ -235,6 +235,7 @@ nanopb      = { sources = ["modules/nanopb/src/*.cppm"] }
 libsecp256k1 = { sources = ["modules/libsecp256k1/src/*.cppm"] }
 croaring    = { sources = ["modules/croaring/src/*.cppm", "modules/croaring/src/*.cpp"] }
 cpu_features = { sources = ["modules/cpu_features/src/*.cppm"] }
+bdwgc       = { sources = ["modules/bdwgc/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -652,6 +653,9 @@ compat.croaring = "5.7.1"
 
 [feature-deps.cpu_features]
 compat.cpu_features = "0.11.0"
+
+[feature-deps.bdwgc]
+compat.bdwgc = "8.2.12"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
