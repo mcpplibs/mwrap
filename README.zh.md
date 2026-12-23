@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 188 个库，23 个分类：内置 175 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 189 个库，23 个分类：内置 176 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -494,12 +494,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>系统与设备 · 7</summary>
+<summary>系统与设备 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | cpu_features | `cpu_features` | Google 的运行时 CPU 特性检测：x86、ARM 等架构的指令集与缓存信息 | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
 | hwloc | `hwloc` | 机器硬件拓扑：处理器封装、核心、缓存、NUMA 节点与设备，以及绑定 | [`import mcpplibs.mwrap.hwloc;`](modules/hwloc/src/hwloc.cppm) | [2.16.0](https://www.open-mpi.org/projects/hwloc/) |
+| libbpf | `libbpf` | 加载与管理 eBPF 程序：bpf 系统调用、ELF 对象、BTF 与环形缓冲区（LGPL-2.1 或 BSD-2） | [`import mcpplibs.mwrap.libbpf;`](modules/libbpf/src/libbpf.cppm) | [1.8.0](https://github.com/libbpf/libbpf) |
 | libfuse | `libfuse` | 用户态文件系统（FUSE）：高层、底层与 CUSE 接口（LGPL-2.1） | [`import mcpplibs.mwrap.libfuse;`](modules/libfuse/src/libfuse.cppm) | [3.18.3](https://github.com/libfuse/libfuse) |
 | libmagic | `libmagic` | 按内容识别文件类型，附带 file(1) 的 magic 数据库 | [`import mcpplibs.mwrap.libmagic;`](modules/libmagic/src/libmagic.cppm) | [5.48](https://www.darwinsys.com/file/) |
 | libserialport | `libserialport` | 串口库：枚举端口（含 USB 信息）、配置、阻塞与事件驱动读写 | [`import mcpplibs.mwrap.libserialport;`](modules/libserialport/src/libserialport.cppm) | [0.1.2](https://sigrok.org/wiki/Libserialport) |

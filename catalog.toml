@@ -2293,3 +2293,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "3.18.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libbpf"
+title                 = "libbpf"
+summary               = "Loading and managing eBPF programs: the bpf system call, ELF objects, BTF and ring buffers"
+summary_zh            = "加载与管理 eBPF 程序：bpf 系统调用、ELF 对象、BTF 与环形缓冲区（LGPL-2.1 或 BSD-2）"
+homepage              = "https://github.com/libbpf/libbpf"
+category              = "system"
+kind                  = "builtin"
+upstream              = "1.8.0"
+associate-maintainers = ["Sunrisepeak"]
