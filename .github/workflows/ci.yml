@@ -251,8 +251,8 @@ jobs:
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
-      - name: Turn off the libraries Windows on ARM64 does not build
-        if: matrix.leg.os == 'windows-11-arm'
+      - name: Turn off the libraries this platform does not build
+        if: runner.os != 'Linux'
         run: python3 tools/umbrella_features.py
 
       - name: Build and run the program that imports the umbrella module

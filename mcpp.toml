@@ -205,6 +205,7 @@ blake3      = { sources = ["modules/blake3/src/*.cppm"] }
 libmaxminddb = { sources = ["modules/libmaxminddb/src/*.cppm"] }
 libevent    = { sources = ["modules/libevent/src/*.cppm"] }
 gmp         = { sources = ["modules/gmp/src/*.cppm"] }
+pixman      = { sources = ["modules/pixman/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -551,6 +552,11 @@ compat.libevent = "2.1.13"
 
 [feature-deps.gmp]
 compat.gmp = "6.3.0"
+
+# A library that exists for Linux only (tools/mwrap_repo.py, LINUX_ONLY) declares its compat package as the others do:
+# the package has no release for another platform, so turning the feature on there is refused at resolution.
+[feature-deps.pixman]
+compat.pixman = "0.46.4"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

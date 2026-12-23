@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 111 个库，22 个分类：内置 98 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 112 个库，22 个分类：内置 99 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -299,7 +299,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 11</summary>
+<summary>图像 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -311,6 +311,7 @@ flowchart LR
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
 | LodePNG | `lodepng` | 零依赖 PNG 图像编解码库（同时提供 C 与 C++ 接口） | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
 | NanoSVG | `nanosvg` | 轻量级单头文件 C SVG 解析与光栅化库，将路径展开为三次贝塞尔曲线并支持 RGBA 渲染 | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |
+| pixman | `pixman` | 底层像素处理库：合成、像素格式、区域运算、几何变换、梯形与字形 | [`import mcpplibs.mwrap.pixman;`](modules/pixman/src/pixman.cppm) | [0.46.4](https://www.pixman.org) |
 | QOI | `qoi` | QOI 无损图像编解码单头文件 C 库（快速、简洁的 RGB/RGBA 格式） | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
 | stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 | Wuffs | `wuffs` | 内存安全的图像与压缩数据解码器 | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |

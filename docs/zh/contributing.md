@@ -174,6 +174,13 @@ mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上�
 | C 标准 | `c_standard` 不会传给 cl.exe：给 `/std:c17` |
 | `__cplusplus`、可变参数宏 | `/Zc:__cplusplus`（否则是 199711）、`/Zc:preprocessor` |
 
+## 只支持 Linux 的库
+
+`compat.<lib>` 包只有 Linux 版本的库，和其他库一样内置：feature 和 `[feature-deps.<lib>]` 不加平台条件，所以在别的平台打开它，
+会在解析依赖时被拒绝——这就是没有该库的平台应给出的明确错误。在 `LINUX_ONLY`（`tools/mwrap_repo.py`）里写明原因：它的测试和
+模板就不在 macOS、Windows 上运行，那里的伞模块 CI 作业会关掉它（`tools/umbrella_features.py`）。它仍在 `tests/all-features`
+里，README 写明支持的平台。
+
 ## 把 mwrap 新版本提交到 mcpp-index
 
 compat 描述符随它一起，在同一个 PR 里，由人来开：

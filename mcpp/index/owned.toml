@@ -41,6 +41,7 @@ adopted = [
     "opus",
     "opusfile",
     "pcre2",
+    "pixman",
     "pocketpy",
     "pugixml",
     "quickjs-ng",

@@ -1,31 +1,43 @@
 #!/usr/bin/env python3
-"""Turn off, in tests/all-features/mcpp.toml, the features of the libraries Windows on ARM64 does not build
-(tools/mwrap_repo.py, NOT_ON). The file is rewritten in place: CI runs this before the umbrella's build on that runner."""
+"""Turn off, in tests/all-features/mcpp.toml, the features this machine does not build: outside Linux, the libraries that
+exist for Linux only (tools/mwrap_repo.py, LINUX_ONLY), and on Windows on ARM64 also those of its NOT_ON entries. The file
+is rewritten in place: CI runs this before the umbrella's build on a runner that is not Linux."""
 
 from __future__ import annotations
 
+import os
+import platform
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import NOT_ON, ROOT, feature_module, load_toml, module_names  # noqa: E402
+from mwrap_repo import (LINUX_ONLY, NOT_ON, ROOT, feature_module, load_toml, module_names,  # noqa: E402
+                        platforms)
 
 PROJECT = ROOT / "tests" / "all-features" / "mcpp.toml"
 
 
-def left_out(features: list[str], known: list[str]) -> list[str]:
-    """The features of `features` whose library is not built on Windows on ARM64."""
-    return [f for f in features if "windows-arm64" in NOT_ON.get(feature_module(f, known) or "", {})]
+def why_off(library: str, machine: tuple[str, ...]) -> str | None:
+    """Why `library` is not built on the machine known by `machine` (platforms()), or None. A NOT_ON entry for `windows`
+    or `macos` alone is about a library's tests, not its build, and leaves it on."""
+    if "linux" not in machine and library in LINUX_ONLY:
+        return LINUX_ONLY[library]
+    return NOT_ON.get(library, {}).get("windows-arm64") if "windows-arm64" in machine else None
+
+
+def left_out(features: list[str], known: list[str], machine: tuple[str, ...] = ("windows", "windows-arm64")) -> list[str]:
+    """The features of `features` that are not built on `machine`, Windows on ARM64 when it is not said."""
+    return [f for f in features if why_off(feature_module(f, known) or "", machine)]
 
 
 def main() -> int:
     text = PROJECT.read_text(encoding="utf-8")
     features = load_toml(PROJECT)["dependencies"]["mcpplibs"]["mwrap"]["features"]
+    machine = platforms(sys.platform, os.environ.get("RUNNER_ARCH") or platform.machine())
     known = module_names()
-    for feature in left_out(features, known):
+    for feature in left_out(features, known, machine):
         text = text.replace(f'"{feature}", ', "", 1) if f'"{feature}", ' in text else text.replace(f', "{feature}"', "", 1)
-        library = feature_module(feature, known)
-        print(f"off: {feature}: {NOT_ON[library]['windows-arm64']}")
+        print(f"off: {feature}: {why_off(feature_module(feature, known), machine)}")
     PROJECT.write_text(text, encoding="utf-8")
     return 0
 

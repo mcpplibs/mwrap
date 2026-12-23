@@ -23,6 +23,12 @@ MTEST_VERSION = "0.11.6"
 #               umbrella too (tools/umbrella_features.py). A `windows` entry holds on ARM64 as well.
 _NASM = "its x86 assembly is built with NASM, and the package has no ARM64 build"
 _MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
+# The libraries that exist for Linux only: their compat package has no macOS or Windows release, so turning the feature on
+# there is refused when the dependency is resolved. NOT_ON holds them for those two platforms (below the table), and the
+# umbrella is built without them there (tools/umbrella_features.py).
+LINUX_ONLY = {
+    "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
+}
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
@@ -45,6 +51,7 @@ NOT_ON = {
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
 }
+NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 
 
 def platforms(system: str, arch: str) -> tuple[str, ...]:

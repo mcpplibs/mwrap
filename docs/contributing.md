@@ -212,6 +212,14 @@ What a descriptor or a manifest has to say for cl.exe, which the other compilers
 | The C standard | `c_standard` is not passed to cl.exe: give `/std:c17` |
 | `__cplusplus`, variadic macros | `/Zc:__cplusplus` (else it reads 199711), `/Zc:preprocessor` |
 
+## A library for Linux only
+
+A library whose `compat.<lib>` package has releases for Linux alone is built in as any other: the feature and
+`[feature-deps.<lib>]` are not conditional, so turning it on elsewhere is refused when the dependency is resolved, which is
+the explicit error a platform without the library has to give. List it with its reason in `LINUX_ONLY`
+(`tools/mwrap_repo.py`): its tests and templates are then not run on macOS or Windows, and the umbrella's CI legs there turn
+it off (`tools/umbrella_features.py`). It stays in `tests/all-features`, and its README says which platforms it has.
+
 ## Submitting a mwrap version to mcpp-index
 
 The compat descriptors go with it, in the same pull request, and a person opens it:

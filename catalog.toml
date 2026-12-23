@@ -1446,3 +1446,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "6.3.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pixman"
+title                 = "pixman"
+summary               = "Low-level pixel manipulation: compositing, image formats, regions, transforms, trapezoids and glyphs"
+summary_zh            = "底层像素处理库：合成、像素格式、区域运算、几何变换、梯形与字形"
+homepage              = "https://www.pixman.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.46.4"
+associate-maintainers = ["Sunrisepeak"]
