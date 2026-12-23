@@ -31,7 +31,13 @@ package = {
                 "compat:lz4@1.10.0",
             },
             ["262.2"] = {
-                url = "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz",
+                -- 1: the install hook takes its tools from xlings and leaves no run path in the library; CN mirror added
+                -- (gitcode mcpp-res), payload byte-identical, sha256 unchanged.
+                revision = 1,
+                url = {
+                    GLOBAL = "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz",
+                    CN = "https://gitcode.com/mcpp-res/libsystemd/releases/download/262.2/libsystemd-262.2.tar.gz",
+                },
                 sha256 = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f",
             },
         },
