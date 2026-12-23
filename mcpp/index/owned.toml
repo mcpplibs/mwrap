@@ -72,6 +72,7 @@ adopted = [
     "sqlite3",
     "spdlog",
     "sqlitecpp",
+    "thorvg",
     "tinygltf",
     "unixodbc",
     "utf8proc",
