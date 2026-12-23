@@ -230,6 +230,7 @@ opencl      = { sources = ["modules/opencl/src/*.cppm", "modules/opencl/src/*.cp
 inih        = { sources = ["modules/inih/src/*.cppm"] }
 kcp         = { sources = ["modules/kcp/src/*.cppm"] }
 uriparser   = { sources = ["modules/uriparser/src/*.cppm"] }
+libcbor     = { sources = ["modules/libcbor/src/*.cppm", "modules/libcbor/src/*.cpp"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -632,6 +633,9 @@ compat.kcp = "2.1.1"
 
 [feature-deps.uriparser]
 compat.uriparser = { version = "1.0.3", patches = ["modules/uriparser/patches/0001-std-headers-with-cpp-linkage.patch"], patch_root = "uriparser-1.0.3" }
+
+[feature-deps.libcbor]
+compat.libcbor = "0.15.2"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

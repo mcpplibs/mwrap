@@ -1633,3 +1633,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "1.0.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcbor"
+title                 = "libcbor"
+summary               = "libcbor, CBOR (RFC 8949) items built, serialized, decoded and streamed"
+summary_zh            = "libcbor：CBOR（RFC 8949）数据项的构造、序列化、解码与流式解析"
+homepage              = "https://github.com/PJK/libcbor"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "0.15.2"
+associate-maintainers = ["Sunrisepeak"]
