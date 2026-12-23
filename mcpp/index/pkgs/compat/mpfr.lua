@@ -22,7 +22,7 @@ package = {
     xpm = {
         linux = {
             ["4.2.2"] = {
-                url = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz",
+                url = "https://mirrors.kernel.org/gnu/mpfr/mpfr-4.2.2.tar.gz",
                 sha256 = "826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42",
             },
         },

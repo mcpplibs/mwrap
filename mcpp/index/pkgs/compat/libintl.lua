@@ -27,7 +27,7 @@ package = {
     xpm = {
         linux = {
             ["1.0"] = {
-                url = "https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz",
+                url = "https://mirrors.kernel.org/gnu/gettext/gettext-1.0.tar.gz",
                 sha256 = "85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a",
             },
         },
