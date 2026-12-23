@@ -32,8 +32,13 @@ package = {
     xpm = {
         linux = {
             ["1.48.0"] = {
-                url    = "https://github.com/libuv/libuv/archive/refs/tags/v1.48.0.tar.gz",
+                url    = {
+                    GLOBAL = "https://github.com/libuv/libuv/archive/refs/tags/v1.48.0.tar.gz",
+                    CN = "https://gitcode.com/mcpp-res/libuv/releases/download/1.48.0/libuv-1.48.0.tar.gz",
+                },
                 sha256 = "8c253adb0f800926a6cbd1c6576abae0bc8eb86a4f891049b72f9e5b7dc58f33",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
             },
             ["1.53.0"] = {
                 url = {
