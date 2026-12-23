@@ -1952,3 +1952,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.15"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcap"
+title                 = "libcap"
+summary               = "Linux capabilities (POSIX.1e): read, change and print the capability sets of a process or a file (Linux)"
+summary_zh            = "Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux）"
+homepage              = "https://sites.google.com/site/fullycapable/"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.78"
+associate-maintainers = ["Sunrisepeak"]

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 157 个库，23 个分类：内置 144 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 158 个库，23 个分类：内置 145 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 7</summary>
+<summary>基础库与运行时 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -209,6 +209,7 @@ flowchart LR
 | Boost | [`boost`](modules/boost/README.md) | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
+| libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | liburing | `liburing` | Linux io_uring 异步 I/O：提交与完成队列、请求构造函数、注册缓冲区与文件（仅 Linux） | [`import mcpplibs.mwrap.liburing;`](modules/liburing/src/liburing.cppm) | [2.15](https://github.com/axboe/liburing) |
 | libusb | `libusb` | 跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖） | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 | libuuid | `libuuid` | UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS） | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
