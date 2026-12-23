@@ -1123,8 +1123,10 @@ export using ::ecs_world_to_json_buf;
 export using ::flecs_add_ids;
 export using ::flecs_asprintf;
 export using ::flecs_astresc;
+#ifdef FLECS_EXCLUSIVE_ACCESS  // macros that do nothing otherwise (NDEBUG)
 export using ::flecs_check_exclusive_world_access_read;
 export using ::flecs_check_exclusive_world_access_write;
+#endif
 export using ::flecs_chresc;
 export using ::flecs_chrparse;
 export using ::flecs_commands_end;
