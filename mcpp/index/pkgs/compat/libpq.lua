@@ -376,7 +376,8 @@ typedef int mwrap_pq_no_win32gettimeofday;
             "mcpp_generated/mwrap_pq_explicit_bzero.c",
             "mcpp_generated/mwrap_pq_getpeereid.c",
         },
-        cflags  = { "-DFRONTEND", "-DSO_MAJOR_VERSION=5" },
+        -- unicode_normalize: src/common's, internal to libpq, renamed because quickjs-ng has a function of that name.
+        cflags  = { "-DFRONTEND", "-DSO_MAJOR_VERSION=5", "-Dunicode_normalize=mwrap_pq_unicode_normalize" },
         features = {
             ["openssl"] = {
                 sources = {
