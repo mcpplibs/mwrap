@@ -2260,3 +2260,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "2.1.28"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpg_query"
+title                 = "libpg_query"
+summary               = "The PostgreSQL parser: parse trees, normalization, fingerprints, splitting and deparsing of SQL"
+summary_zh            = "PostgreSQL 解析器：SQL 语法树、归一化、指纹、语句切分与反解析"
+homepage              = "https://github.com/pganalyze/libpg_query"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "18.1.0"
+associate-maintainers = ["Sunrisepeak"]

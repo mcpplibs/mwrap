@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 185 个库，23 个分类：内置 172 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 186 个库，23 个分类：内置 173 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -442,7 +442,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 15</summary>
+<summary>解析与数据格式 · 16</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -453,6 +453,7 @@ flowchart LR
 | JsonCpp | `jsoncpp` | 经典的 C++ JSON 解析、DOM 值模型与写出库 | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
 | libelf | `libelf` | ELF 文件：读取、生成与修改目标文件、可执行文件、静态库及其节与符号（elfutils 的 libelf，仅 Linux） | [`import mcpplibs.mwrap.libelf;`](modules/libelf/src/libelf.cppm) | [0.197](https://sourceware.org/elfutils/) |
 | libHaru | `libharu` | 生成 PDF 文件：文字、矢量图形、图像、字体、批注、大纲与加密 | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |
+| libpg_query | `libpg_query` | PostgreSQL 解析器：SQL 语法树、归一化、指纹、语句切分与反解析 | [`import mcpplibs.mwrap.libpg_query;`](modules/libpg_query/src/libpg_query.cppm) | [18.1.0](https://github.com/pganalyze/libpg_query) |
 | libxml2 | `libxml2` | XML 与 HTML 解析，树、SAX 和 reader 接口，XPath、XInclude、C14N 和模式校验 | [`import mcpplibs.mwrap.libxml2;`](modules/libxml2/src/libxml2.cppm) | [2.15.4](https://gitlab.gnome.org/GNOME/libxml2) |
 | libyaml | `libyaml` | 纯 C YAML 1.1 解析与生成库（支持事件流与文档树 API） | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |

@@ -318,6 +318,7 @@ cyrus_sasl  = { sources = ["modules/cyrus_sasl/src/*.cppm"] }
 # SCRAM and OTP (compat.openssl), and the sasldb user database (compat.lmdb): compat.cyrus-sasl builds them.
 cyrus_sasl-openssl = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/openssl"] }
 cyrus_sasl-sasldb  = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/sasldb"] }
+libpg_query = { sources = ["modules/libpg_query/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -901,6 +902,9 @@ compat.yara = "4.6.0"
 
 [feature-deps.cyrus_sasl]
 compat.cyrus-sasl = "2.1.28"
+
+[feature-deps.libpg_query]
+compat.libpg_query = "18.1.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

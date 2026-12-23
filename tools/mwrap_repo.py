@@ -46,6 +46,7 @@ LINUX_ONLY = {
 NO_WINDOWS: dict[str, str] = {
     "libuuid": "libuuid of util-linux is written against POSIX: compat.libuuid has no Windows release",
     "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
+    "libpg_query": "libpg_query is built from the parser of PostgreSQL with its POSIX configuration: compat.libpg_query has no Windows release",
     "libpcap": "libpcap captures on Windows through Npcap, which is not redistributable: compat.libpcap has no Windows release",
     "libmagic": "libmagic needs POSIX <regex.h>, and upstream builds Windows with MinGW and libgnurx only: "
                 "compat.libmagic has no Windows release",
