@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-178 libraries in 23 categories: 165 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+179 libraries in 23 categories: 166 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -283,7 +283,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Databases · 9</summary>
+<summary>Databases · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -293,6 +293,7 @@ flowchart LR
 | libmaxminddb | `libmaxminddb` | Reader for MaxMind DB files, the format of the GeoIP2 and GeoLite2 IP databases | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
 | libpq | `libpq` | The C client library of PostgreSQL: connections, queries, pipelines, COPY and notifications | [`import mcpplibs.mwrap.libpq;`](modules/libpq/src/libpq.cppm) | [19.0](https://www.postgresql.org/docs/current/libpq.html) |
 | LMDB | `lmdb` | Symas Lightning Memory-Mapped Database embedded transactional key-value store | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
+| MariaDB Connector/C | `mariadb_connector_c` | The C client library of MariaDB and MySQL servers: queries, prepared statements, TLS, compression | [`import mcpplibs.mwrap.mariadb_connector_c;`](modules/mariadb_connector_c/src/mariadb_connector_c.cppm) | [3.4.11](https://mariadb.com/kb/en/mariadb-connector-c/) |
 | mongo-c-driver | `mongo_c_driver` | The MongoDB C driver with libbson: documents, clients, pools and change streams; TLS as a sub-feature | [`import mcpplibs.mwrap.mongo_c_driver;`](modules/mongo_c_driver/src/mongo_c_driver.cppm) | [2.6.1](https://www.mongodb.com/docs/languages/c/c-driver/current/) |
 | SQLite | `sqlite3` | The embedded SQL database engine | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | unixODBC | `unixodbc` | ODBC driver manager for Linux: the ODBC 3 API, data sources and driver configuration | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |

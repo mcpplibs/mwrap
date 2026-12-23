@@ -2183,3 +2183,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "2.6.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mariadb_connector_c"
+title                 = "MariaDB Connector/C"
+summary               = "The C client library of MariaDB and MySQL servers: queries, prepared statements, TLS, compression"
+summary_zh            = "MariaDB 与 MySQL 服务器的 C 客户端库：查询、预处理语句、TLS、压缩"
+homepage              = "https://mariadb.com/kb/en/mariadb-connector-c/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "3.4.11"
+associate-maintainers = ["Sunrisepeak"]

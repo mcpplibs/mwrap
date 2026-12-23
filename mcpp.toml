@@ -307,6 +307,7 @@ mongo_c_driver = { sources = ["modules/mongo_c_driver/src/*.cppm", "modules/mong
 # TLS, SCRAM, X.509 and MONGODB-AWS: compat.mongo-c-driver builds them with compat.openssl; the module exports the
 # TLS declarations with them.
 mongo_c_driver-openssl = { implies = ["mongo_c_driver"], forward = ["compat.mongo-c-driver/openssl"] }
+mariadb_connector_c = { sources = ["modules/mariadb_connector_c/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -869,6 +870,9 @@ compat.libwebsockets = "5.1.0"
 
 [feature-deps.mongo_c_driver]
 compat.mongo-c-driver = "2.6.1"
+
+[feature-deps.mariadb_connector_c]
+compat.mariadb-connector-c = "3.4.11"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
