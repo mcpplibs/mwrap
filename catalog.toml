@@ -2150,3 +2150,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.8.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "librdkafka"
+title                 = "librdkafka"
+summary               = "Apache Kafka client: producer, consumer, admin and an in-process mock cluster; TLS as a sub-feature"
+summary_zh            = "Apache Kafka 客户端：生产者、消费者、管理接口与进程内模拟集群；TLS 作为子特性"
+homepage              = "https://github.com/confluentinc/librdkafka"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.16.0"
+associate-maintainers = ["Sunrisepeak"]

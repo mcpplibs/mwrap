@@ -295,6 +295,10 @@ libsrtp     = { sources = ["modules/libsrtp/src/*.cppm"] }
 # module's names are the same. With both on, OpenSSL is used.
 libsrtp-openssl = { implies = ["libsrtp"], forward = ["compat.libsrtp/openssl"] }
 libsrtp-mbedtls = { implies = ["libsrtp"], forward = ["compat.libsrtp/mbedtls"] }
+librdkafka  = { sources = ["modules/librdkafka/src/*.cppm"] }
+# TLS and SASL SCRAM and OAUTHBEARER: compat.librdkafka builds them with compat.openssl; the module's names
+# are the same.
+librdkafka-openssl = { implies = ["librdkafka"], forward = ["compat.librdkafka/openssl"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -847,6 +851,10 @@ compat.libmagic = "5.48"
 
 [feature-deps.libsrtp]
 compat.libsrtp = "2.8.3"
+
+[feature-deps.librdkafka]
+# rdkafka_ssl.c names libcrypto.lib and libssl.lib to the Windows linker; compat.openssl makes neither.
+compat.librdkafka = { version = "2.16.0", patches = ["modules/librdkafka/patches/0001-link-openssl-by-the-package.patch"], patch_root = "librdkafka-2.16.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
