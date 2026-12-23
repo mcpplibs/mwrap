@@ -462,3 +462,4 @@ MySQL 客户端补充说明：索引里已有 `wellwei.libmysqlclient`（Oracle 
 | 7 | 接管 `compat.openssl` 等 20 个描述符 |
 | 8 | 用一个跟踪清单代替逐库 issue |
 | 9 | 全部在 fork 仓库实现，不直接向主仓库开 PR |
+| 10 | `paho_mqtt_c` 做成一个库，客户端接口由 feature 选择：上游的两个库（`MQTTAsync`、`MQTTClient`）有同名全局符号，故 `paho_mqtt_c-async`（默认）与 `paho_mqtt_c-client` 放进一个互斥组（mcpp 2026.12.18.1 起支持），经典接口写作 `["paho_mqtt_c", "paho_mqtt_c-client"]` |

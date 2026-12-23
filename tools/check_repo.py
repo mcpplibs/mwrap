@@ -17,7 +17,7 @@
   the mcpp that xlings.toml declares knows the key (2026.12.6.1 and later);
 - src/mwrap.cppm (the umbrella module) re-exports mcpplibs.mwrap.enabled, the module build.mcpp writes for a
   build's features, and tests/all-features turns every built-in library on at once except those listed, each
-  with its reason;
+  with its reason, and the non-default members of the mutex groups, which no build has beside the default;
 - each README stays within 150 lines outside its `<details>` blocks;
 - the test projects use mtest (`mcpplibs.mtest`, at one version) and no GoogleTest;
 - mcpp/index holds the compat descriptors the collection needs, closed under their dependencies and well formed, and every
@@ -116,6 +116,21 @@ ALL_FEATURES_EXCLUDED: dict[str, str] = {
 }
 
 
+def mutex_alternatives(manifest: dict) -> set[str]:
+    """The members of the mutex groups that are not their group's default ([feature-mutex-groups.<group>] or
+    .<gate>.<group>): no build has one beside the default, so tests/all-features cannot list it. A group without a
+    default takes none out."""
+    found: set[str] = set()
+    tables = [manifest.get("feature-mutex-groups", {})]
+    while tables:
+        table = tables.pop()
+        if "members" not in table:
+            tables += [v for v in table.values() if isinstance(v, dict)]
+        elif "default" in table:
+            found |= set(table["members"]) - {table["default"]}
+    return found
+
+
 def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
     current = (ROOT / "src" / "mwrap.cppm").read_text(encoding="utf-8")
     if "\nexport import mcpplibs.mwrap.enabled;\n" not in current or "#if" in current:
@@ -131,7 +146,8 @@ def check_umbrella(manifest: dict, libraries: dict[str, dict]) -> None:
     modules = module_names()
     standalone = {f for f in manifest.get("features", {})
                   if libraries.get(feature_module(f, modules) or "", {}).get("kind") == "standalone"}
-    wanted = {f for f in manifest.get("features", {}) if f != "default" and f not in standalone} - set(ALL_FEATURES_EXCLUDED)
+    wanted = ({f for f in manifest.get("features", {}) if f != "default" and f not in standalone}
+              - set(ALL_FEATURES_EXCLUDED) - mutex_alternatives(manifest))
     if on != wanted:
         error("tests/all-features: features differ from mcpp.toml's built-in ones "
               f"(missing {sorted(wanted - on)}, unknown or excluded {sorted(on - wanted)}); "

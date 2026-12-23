@@ -1930,3 +1930,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "2.4.6"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "paho_mqtt_c"
+title                 = "Eclipse Paho MQTT C"
+summary               = "MQTT 3.1, 3.1.1 and 5 client, asynchronous or classic, with TLS and WebSockets"
+summary_zh            = "MQTT 3.1、3.1.1 与 5 客户端（异步或经典接口），支持 TLS 与 WebSocket"
+homepage              = "https://github.com/eclipse-paho/paho.mqtt.c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.3.17"
+associate-maintainers = ["Sunrisepeak"]
