@@ -28,17 +28,8 @@ package = {
             },
         },
         macosx = { ref = "linux" },
-        -- Its own table: no CMake build dependency on Windows.
-        windows = {
-            ["2.1.13"] = {
-                url    = {
-                    GLOBAL = "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.13-stable.tar.gz",
-                    CN = "https://gitcode.com/mcpp-res/libevent/releases/download/2.1.13/libevent-2.1.13.tar.gz",
-                },
-                sha256 = "1a0885e17dc78afbaeddf13cf849f9238bbc24acdc178464a0d1934d7c5ffbd5",
-                revision = 1,
-            },
-        },
+        -- No CMake build dependency on Windows.
+        windows = { ref = "linux", deps = {} },
     },
 
     mcpp = {
