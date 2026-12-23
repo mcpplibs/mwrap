@@ -2414,3 +2414,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "1.2.16.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hdf5"
+title                 = "HDF5"
+summary               = "Store large arrays of typed data and their metadata in one hierarchical, portable file"
+summary_zh            = "层次化、可移植的科学数据文件格式与读写库"
+homepage              = "https://www.hdfgroup.org/solutions/hdf5/"
+category              = "data"
+kind                  = "builtin"
+upstream              = "2.3.0"
+associate-maintainers = ["Sunrisepeak"]
