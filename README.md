@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-269 libraries in 23 categories: 256 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+270 libraries in 23 categories: 257 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 19</summary>
+<summary>Base libraries and runtime · 20</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -251,6 +251,7 @@ flowchart LR
 | libusb | `libusb` | Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later) | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 | libuuid | `libuuid` | UUIDs: generation of all RFC 9562 versions that libuuid makes, parsing and formatting (Linux and macOS) | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
 | Microsoft GSL | `ms_gsl` | the C++ Core Guidelines Support Library: not_null, span, narrow, finally, owner and contracts | [`import mcpplibs.mwrap.ms_gsl;`](modules/ms_gsl/src/ms_gsl.cppm) | [5.0.1](https://github.com/microsoft/GSL) |
+| minicoro | `minicoro` | Stackful asymmetric coroutines in C: resume, yield, values passed between them, own stacks | [`import mcpplibs.mwrap.minicoro;`](modules/minicoro/src/minicoro.cppm) | [0.1.3](https://github.com/edubart/minicoro) |
 | parallel-hashmap | `parallel_hashmap` | hash maps and sets (flat, node, parallel) and B-tree containers, drop-in for std::unordered_map and std::map | [`import mcpplibs.mwrap.parallel_hashmap;`](modules/parallel_hashmap/src/parallel_hashmap.cppm) | [2.1.0](https://github.com/greg7mdp/parallel-hashmap) |
 
 </details>
