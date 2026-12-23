@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-179 libraries in 23 categories: 166 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+180 libraries in 23 categories: 167 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -232,12 +232,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Compression · 7</summary>
+<summary>Compression · 8</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Brotli | `brotli` | Brotli compression and decompression, the br content encoding | [`import mcpplibs.mwrap.brotli;`](modules/brotli/src/brotli.cppm) | [1.2.1](https://github.com/google/brotli) |
 | bzip2 | `bzip2` | The bzip2 block-sorting compressor: buffers, streams and .bz2 files | [`import mcpplibs.mwrap.bzip2;`](modules/bzip2/src/bzip2.cppm) | [1.0.8](https://sourceware.org/bzip2/) |
+| c-blosc2 | `c_blosc2` | Compressor of binary data in chunks, with shuffle filters, frames and N-dimensional arrays | [`import mcpplibs.mwrap.c_blosc2;`](modules/c_blosc2/src/c_blosc2.cppm) | [3.10.1](https://www.blosc.org) |
 | libarchive | `libarchive` | Reading and writing tar, zip, 7z and other archives | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
 | LZ4 | `lz4` | Extremely fast compression, block and frame formats | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
 | XZ Utils (liblzma) | `xz` | LZMA2 compression (.xz, .lzma) | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |

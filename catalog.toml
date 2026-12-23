@@ -2194,3 +2194,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "3.4.11"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "c_blosc2"
+title                 = "c-blosc2"
+summary               = "Compressor of binary data in chunks, with shuffle filters, frames and N-dimensional arrays"
+summary_zh            = "面向二进制数值数据的分块压缩库：shuffle 过滤器、帧格式与 N 维数组"
+homepage              = "https://www.blosc.org"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "3.10.1"
+associate-maintainers = ["Sunrisepeak"]
