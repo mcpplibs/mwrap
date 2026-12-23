@@ -1732,3 +1732,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.42.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libunibreak"
+title                 = "libunibreak"
+summary               = "Line breaking (UAX #14) and word and grapheme cluster breaking (UAX #29) over UTF-8, 16 and 32"
+summary_zh            = "按 UAX #14 / #29 判断换行、分词和字素簇边界，支持 UTF-8/16/32"
+homepage              = "https://github.com/adah1972/libunibreak"
+category              = "text"
+kind                  = "builtin"
+upstream              = "8.0.1"
+associate-maintainers = ["Sunrisepeak"]
