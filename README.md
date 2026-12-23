@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-222 libraries in 23 categories: 209 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+223 libraries in 23 categories: 210 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 13</summary>
+<summary>Base libraries and runtime · 14</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -229,6 +229,7 @@ flowchart LR
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | Embedded Template Library | `etl` | Fixed-capacity containers, state machines and utilities that never allocate (ETL) | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
 | HIDAPI | `hidapi` | Cross-platform C library for communicating with USB and Bluetooth HID devices | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
+| libacl | `libacl` | POSIX.1e access control lists for Linux files: read, edit, check and write the ACL of a file | [`import mcpplibs.mwrap.libacl;`](modules/libacl/src/libacl.cppm) | [2.4.0](https://savannah.nongnu.org/projects/acl) |
 | libbsd | `libbsd` | The functions of the BSD C libraries for Linux: strlcpy, arc4random, getprogname, vis, humanize_number, queue and tree macros | [`import mcpplibs.mwrap.libbsd;`](modules/libbsd/src/libbsd.cppm) | [0.12.2](https://libbsd.freedesktop.org) |
 | libcap | `libcap` | Linux capabilities (POSIX.1e): read, change and print the capability sets of a process or a file (Linux) | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | libcoro | `libcoro` | libcoro, C++20 coroutine tasks, generators, a thread pool and awaitable synchronisation | [`import mcpplibs.mwrap.libcoro;`](modules/libcoro/src/libcoro.cppm) | [0.16.0](https://github.com/jbaldwin/libcoro) |
