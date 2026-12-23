@@ -15,8 +15,9 @@ package = {
     type        = "package",
 
     xpm = {
-        linux = {
-            deps = { "xim:cmake@latest" },
+        -- The versions stand under Windows, which needs nothing to install them (upstream ships its nmake
+        -- headers); Linux and macOS configure with CMake, which has no build for Windows on ARM64.
+        windows = {
             ["2.1.13"] = {
                 url    = {
                     GLOBAL = "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.13-stable.tar.gz",
@@ -27,9 +28,8 @@ package = {
                 revision = 1,
             },
         },
-        macosx = { ref = "linux" },
-        -- No CMake build dependency on Windows.
-        windows = { ref = "linux", deps = {} },
+        linux  = { ref = "windows", deps = { "xim:cmake@latest" } },
+        macosx = { ref = "windows", deps = { "xim:cmake@latest" } },
     },
 
     mcpp = {
