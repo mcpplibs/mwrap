@@ -2161,3 +2161,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.16.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libwebsockets"
+title                 = "libwebsockets"
+summary               = "HTTP/1.1, HTTP/2 and WebSocket clients and servers; TLS as a sub-feature"
+summary_zh            = "HTTP/1.1、HTTP/2 与 WebSocket 的客户端和服务端；TLS 作为子特性"
+homepage              = "https://libwebsockets.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "5.1.0"
+associate-maintainers = ["Sunrisepeak"]

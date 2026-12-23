@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 176 个库，23 个分类：内置 163 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 177 个库，23 个分类：内置 164 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -402,7 +402,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 23</summary>
+<summary>网络 · 24</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -420,6 +420,7 @@ flowchart LR
 | libSRTP | `libsrtp` | SRTP 与 SRTCP，RTP 媒体加密；OpenSSL 或 mbedTLS 作为子特性 | [`import mcpplibs.mwrap.libsrtp;`](modules/libsrtp/src/libsrtp.cppm) | [2.8.3](https://github.com/cisco/libsrtp) |
 | libssh2 | `libssh2` | 基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts） | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
 | libuv | `libuv` | 跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池 | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
+| libwebsockets | `libwebsockets` | HTTP/1.1、HTTP/2 与 WebSocket 的客户端和服务端；TLS 作为子特性 | [`import mcpplibs.mwrap.libwebsockets;`](modules/libwebsockets/src/libwebsockets.cppm) | [5.1.0](https://libwebsockets.org) |
 | llhttp | `llhttp` | Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出 | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |
 | MiniUPnPc | `miniupnpc` | 家用路由器的 UPnP 客户端：发现网关、读取外网地址、添加端口映射 | [`import mcpplibs.mwrap.miniupnpc;`](modules/miniupnpc/src/miniupnpc.cppm) | [2.3.5](https://miniupnp.tuxfamily.org) |
 | nghttp2 | `nghttp2` | 纯 C HTTP/2 帧协议、会话状态机与 HPACK 头部压缩库 | [`import mcpplibs.mwrap.nghttp2;`](modules/nghttp2/src/nghttp2.cppm) | [1.71.0](https://github.com/nghttp2/nghttp2) |
