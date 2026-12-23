@@ -33,6 +33,7 @@ LINUX_ONLY = {
     "libinput": "compat.libinput is a Linux package (its index entry has no macosx or windows)",
     "libffi": "compat.libffi builds libffi for Linux only (x86_64 and aarch64)",
     "wamr": "compat.wamr builds WAMR for Linux only (x86_64 and aarch64)",
+    "liburing": "liburing is the interface of Linux's io_uring: compat.liburing is a Linux package",
 }
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
