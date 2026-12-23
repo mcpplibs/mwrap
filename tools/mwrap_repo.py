@@ -49,6 +49,7 @@ NO_WINDOWS: dict[str, str] = {
     "libpcap": "libpcap captures on Windows through Npcap, which is not redistributable: compat.libpcap has no Windows release",
     "libmagic": "libmagic needs POSIX <regex.h>, and upstream builds Windows with MinGW and libgnurx only: "
                 "compat.libmagic has no Windows release",
+    "cyrus_sasl": "cyrus-sasl builds for Windows from a separate NMake tree: compat.cyrus-sasl has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

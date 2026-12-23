@@ -2249,3 +2249,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "4.6.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cyrus_sasl"
+title                 = "Cyrus SASL"
+summary               = "The SASL authentication library of CMU: client and server mechanisms, built in"
+summary_zh            = "CMU 的 SASL 认证库：内置客户端与服务端认证机制"
+homepage              = "https://www.cyrusimap.org/sasl/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "2.1.28"
+associate-maintainers = ["Sunrisepeak"]
