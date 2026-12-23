@@ -47,6 +47,8 @@ LINUX_ONLY = {
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
 # them there.
 NO_WINDOWS: dict[str, str] = {
+    "libintl": "GNU libintl on Windows compiles the replacement headers gnulib's configure writes for the compiler: "
+               "compat.libintl has no Windows release yet",
     "libuuid": "libuuid of util-linux is written against POSIX: compat.libuuid has no Windows release",
     "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
     "libpg_query": "libpg_query is built from the parser of PostgreSQL with its POSIX configuration: compat.libpg_query has no Windows release",

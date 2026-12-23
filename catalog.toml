@@ -2304,3 +2304,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "1.8.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libintl"
+title                 = "libintl (GNU gettext)"
+summary               = "Translated program messages from .mo catalogs: gettext, plural forms and text domains"
+summary_zh            = "按 .mo 语言目录翻译程序消息：gettext、复数形式与文本域（LGPL-2.1）"
+homepage              = "https://www.gnu.org/software/gettext/"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.0"
+associate-maintainers = ["Sunrisepeak"]
