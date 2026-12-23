@@ -87,6 +87,9 @@ NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()}
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {
+    # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
+    "raylib/tests": {"windows": _MTEST_GRAPH},
+    "raylib/tests/compat": {"windows": _MTEST_GRAPH},
     "ngtcp2/tests/openssl-feature": {
         "windows-arm64": "it turns the openssl feature on, and mcpplibs.mwrap.openssl 3.5.10 does not build with cl.exe "
                          "(C2457, __FUNCTION__ outside a function in its macros module)"},

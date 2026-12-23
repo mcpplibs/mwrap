@@ -2326,3 +2326,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "0.17.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "raylib"
+title                 = "raylib"
+summary               = "A simple library to learn videogame programming: windows, 2D and 3D drawing, audio and input"
+summary_zh            = "学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可）"
+homepage              = "https://www.raylib.com"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "6.2"
+associate-maintainers = ["Sunrisepeak"]
