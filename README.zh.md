@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 164 个库，23 个分类：内置 151 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 165 个库，23 个分类：内置 152 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -397,7 +397,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 19</summary>
+<summary>网络 · 20</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -409,6 +409,7 @@ flowchart LR
 | libevent | `libevent` | 事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libmodbus | `libmodbus` | Modbus 协议库：TCP 与 RTU 串口，客户端与服务端 | [`import mcpplibs.mwrap.libmodbus;`](modules/libmodbus/src/libmodbus.cppm) | [3.2.0](https://libmodbus.org) |
 | libnl | `libnl` | Linux netlink：套接字与消息、网络接口、地址、路由、流量控制、generic netlink、netfilter、套接字诊断与 XFRM（仅 Linux，LGPL-2.1） | [`import mcpplibs.mwrap.libnl;`](modules/libnl/src/libnl.cppm) | [3.12.0](https://github.com/thom311/libnl) |
+| libpcap | `libpcap` | 抓包库：实时抓包、BPF 过滤器编译、捕获文件读写，tcpdump 的基础 | [`import mcpplibs.mwrap.libpcap;`](modules/libpcap/src/libpcap.cppm) | [1.11.1](https://www.tcpdump.org) |
 | libssh2 | `libssh2` | 基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts） | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
 | libuv | `libuv` | 跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池 | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
 | llhttp | `llhttp` | Node.js 的 HTTP/1.1 解析器：请求、响应、分块正文与协议升级，经回调给出 | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |

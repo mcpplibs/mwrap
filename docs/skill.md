@@ -85,7 +85,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `openblas`, `pocketfft`
 - Memory and concurrency: `bdwgc`, `concurrentqueue`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
-- Networking: `c_ares`, `civetweb`, `curl`, `kcp`, `libevent`, `libmodbus`, `libnl`, `libssh2`, `libuv`, `llhttp`, `miniupnpc`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `wslay`
+- Networking: `c_ares`, `civetweb`, `curl`, `kcp`, `libevent`, `libmodbus`, `libnl`, `libpcap`, `libssh2`, `libuv`, `llhttp`, `miniupnpc`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libelf`, `libharu`, `libxml2`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `uriparser`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `wamr`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `nanopb`, `protobuf`

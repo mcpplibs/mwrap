@@ -46,6 +46,7 @@ LINUX_ONLY = {
 NO_WINDOWS: dict[str, str] = {
     "libuuid": "libuuid of util-linux is written against POSIX: compat.libuuid has no Windows release",
     "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
+    "libpcap": "libpcap captures on Windows through Npcap, which is not redistributable: compat.libpcap has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

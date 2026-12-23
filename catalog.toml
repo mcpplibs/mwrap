@@ -2029,3 +2029,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "3.2.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpcap"
+title                 = "libpcap"
+summary               = "Packet capture, BPF filter compilation and capture files, the base of tcpdump"
+summary_zh            = "抓包库：实时抓包、BPF 过滤器编译、捕获文件读写，tcpdump 的基础"
+homepage              = "https://www.tcpdump.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.11.1"
+associate-maintainers = ["Sunrisepeak"]
