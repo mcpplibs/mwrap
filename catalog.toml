@@ -1490,3 +1490,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "1.31.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "glfw"
+title                 = "GLFW"
+summary               = "Windows, input, monitors and OpenGL or Vulkan contexts for desktop programs"
+summary_zh            = "桌面程序的窗口、输入、显示器以及 OpenGL / Vulkan 上下文管理"
+homepage              = "https://www.glfw.org"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.4"
+associate-maintainers = ["Sunrisepeak"]

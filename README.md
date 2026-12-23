@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-115 libraries in 22 categories: 102 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+116 libraries in 22 categories: 103 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -300,12 +300,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>GUI and platform · 6</summary>
+<summary>GUI and platform · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | AccessKit | `accesskit` | Cross-platform UI accessibility | [`import mcpplibs.mwrap.accesskit;`](modules/accesskit/src/accesskit.cppm) | [0.23.1](https://github.com/AccessKit/accesskit-c) |
 | Dear ImGui | `imgui` | Immediate-mode GUI | [`import mcpplibs.mwrap.imgui;`](modules/imgui/src/imgui.cppm) | [1.92.8](https://github.com/ocornut/imgui) |
+| GLFW | `glfw` | Windows, input, monitors and OpenGL or Vulkan contexts for desktop programs | [`import mcpplibs.mwrap.glfw;`](modules/glfw/src/glfw.cppm) | [3.4](https://www.glfw.org) |
 | godot-cpp | `godot_cpp` | C++ bindings for Godot GDExtension | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
 | libinput | `libinput` | Input handling for Wayland compositors: pointers, keyboards, touchpads, touchscreens and tablets from Linux evdev devices | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |
 | SDL 3 | [`sdl3`](modules/sdl3/README.md) | Windows, input, audio and graphics across platforms | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |

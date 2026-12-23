@@ -39,6 +39,7 @@ NOT_ON = {
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},
     "glaze": {"windows-arm64": "cl.exe: C2871, namespaces glaze names in using-directives are not found in an importer"},
+    "glfw": {"windows": _MTEST_GRAPH},
     "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
     "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
     "imgui": {"windows": _MTEST_GRAPH,

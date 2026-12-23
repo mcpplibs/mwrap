@@ -59,6 +59,7 @@ adopted = [
     "unixodbc",
     "utf8proc",
     "utfcpp",
+    "vulkan-headers",
     "wuffs",
     "x11",
     "xau",
