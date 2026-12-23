@@ -75,7 +75,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Compression: `brotli`, `bzip2`, `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `blake3`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`
-- Data processing and analytics: `fast_float`, `rapidcsv`
+- Data processing and analytics: `fast_float`, `flecs`, `rapidcsv`
 - Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `lmdb`, `sqlite3`, `unixodbc`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `sdl3`, `slint`

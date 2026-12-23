@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 166 个库，23 个分类：内置 153 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 167 个库，23 个分类：内置 154 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -258,11 +258,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据处理与分析 · 2</summary>
+<summary>数据处理与分析 · 3</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | fast_float | `fast_float` | 纯头文件 C++ 高速精确浮点数/整数解析库（fast_float::from_chars） | [`import mcpplibs.mwrap.fast_float;`](modules/fast_float/src/fast_float.cppm) | [9.0.1](https://github.com/fastfloat/fast_float) |
+| Flecs | `flecs` | 游戏与仿真用的实体组件系统：实体、查询、系统与关系 | [`import mcpplibs.mwrap.flecs;`](modules/flecs/src/flecs.cppm) | [4.2.0](https://www.flecs.dev) |
 | rapidcsv | `rapidcsv` | 轻量级单头文件 C++ CSV 解析库，支持按列、行与单元格读写 | [`import mcpplibs.mwrap.rapidcsv;`](modules/rapidcsv/src/rapidcsv.cppm) | [9.07](https://github.com/d99kris/rapidcsv) |
 
 </details>

@@ -2051,3 +2051,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "0.6.26"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "flecs"
+title                 = "Flecs"
+summary               = "Entity component system for games and simulations: entities, queries, systems and relationships"
+summary_zh            = "游戏与仿真用的实体组件系统：实体、查询、系统与关系"
+homepage              = "https://www.flecs.dev"
+category              = "data"
+kind                  = "builtin"
+upstream              = "4.2.0"
+associate-maintainers = ["Sunrisepeak"]
