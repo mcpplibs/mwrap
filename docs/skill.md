@@ -72,7 +72,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - 3D graphics and GPU: `cglm`, `glad`, `spirv_reflect`, `tinyobjloader`
 - Audio and video: `dr_libs`, `ffmpeg`, `flac`, `libvpx`, `miniaudio`, `opus`
 - Base libraries and runtime: `abseil`, `boost`, `hidapi`, `libc`, `libusb`
-- Compression: `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
+- Compression: `brotli`, `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`
 - Data processing and analytics: `fast_float`, `rapidcsv`

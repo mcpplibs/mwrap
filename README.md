@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-106 libraries in 22 categories: 93 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+107 libraries in 22 categories: 94 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -220,10 +220,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Compression · 5</summary>
+<summary>Compression · 6</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| Brotli | `brotli` | Brotli compression and decompression, the br content encoding | [`import mcpplibs.mwrap.brotli;`](modules/brotli/src/brotli.cppm) | [1.2.1](https://github.com/google/brotli) |
 | libarchive | `libarchive` | Reading and writing tar, zip, 7z and other archives | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
 | LZ4 | `lz4` | Extremely fast compression, block and frame formats | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
 | XZ Utils (liblzma) | `xz` | LZMA2 compression (.xz, .lzma) | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |

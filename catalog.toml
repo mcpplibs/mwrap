@@ -1391,3 +1391,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.5.29"
 maintainers           = ["Sunrisepeak"]
+
+[[library]]
+name                  = "brotli"
+title                 = "Brotli"
+summary               = "Brotli compression and decompression, the br content encoding"
+summary_zh            = "Brotli 压缩与解压，即 br 内容编码"
+homepage              = "https://github.com/google/brotli"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.2.1"
+associate-maintainers = ["Sunrisepeak"]

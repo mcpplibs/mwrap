@@ -4,6 +4,7 @@ adopted = [
     "abseil",
     "accesskit",
     "box2d",
+    "brotli",
     "bzip2",
     "c-ares",
     "cjson",
