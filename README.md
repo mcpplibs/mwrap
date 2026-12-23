@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-237 libraries in 23 categories: 224 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+238 libraries in 23 categories: 225 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -493,10 +493,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 20</summary>
+<summary>Parsing and data formats · 21</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| cereal | `cereal` | serialization: binary, portable binary, JSON and XML archives for your types and the standard library's | [`import mcpplibs.mwrap.cereal;`](modules/cereal/src/cereal.cppm) | [2026.03.11](https://uscilab.github.io/cereal/) |
 | cJSON | `cjson` | An ultralightweight JSON parser and printer | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | Expat | `expat` | Fast stream-oriented XML 1.0 parser written in C | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
 | gumbo-parser | `gumbo` | Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1) | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
