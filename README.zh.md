@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 234 个库，23 个分类：内置 221 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 235 个库，23 个分类：内置 222 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 16</summary>
+<summary>基础库与运行时 · 17</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -219,6 +219,7 @@ flowchart LR
 | Embedded Template Library | `etl` | 定容容器、状态机等工具，全程不做堆分配（ETL） | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
 | Frozen | `frozen` | 编译期构造的不可变容器（完美哈希）与字符串搜索 | [`import mcpplibs.mwrap.frozen;`](modules/frozen/src/frozen.cppm) | [1.2.0](https://github.com/serge-sans-paille/frozen) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
+| immer | `immer` | 持久化不可变数据结构（vector、map、set、box、atom），结构共享 | [`import mcpplibs.mwrap.immer;`](modules/immer/src/immer.cppm) | [0.9.1](https://github.com/arximboldi/immer) |
 | libacl | `libacl` | Linux 文件的 POSIX.1e 访问控制列表：读取、编辑、检查与写入文件的 ACL | [`import mcpplibs.mwrap.libacl;`](modules/libacl/src/libacl.cppm) | [2.4.0](https://savannah.nongnu.org/projects/acl) |
 | libbsd | `libbsd` | 面向 Linux 的 BSD C 库函数：strlcpy、arc4random、getprogname、vis、humanize_number、队列与树宏 | [`import mcpplibs.mwrap.libbsd;`](modules/libbsd/src/libbsd.cppm) | [0.12.2](https://libbsd.freedesktop.org) |
 | libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
