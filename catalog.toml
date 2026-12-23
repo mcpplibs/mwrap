@@ -2095,3 +2095,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.3.8"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mpfr"
+title                 = "MPFR"
+summary               = "Floating-point numbers of any precision with correct rounding, on GMP"
+summary_zh            = "任意精度、正确舍入的浮点运算（基于 GMP）"
+homepage              = "https://www.mpfr.org"
+category              = "math"
+kind                  = "builtin"
+upstream              = "4.2.2"
+associate-maintainers = ["Sunrisepeak"]
