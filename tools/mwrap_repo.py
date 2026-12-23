@@ -63,6 +63,7 @@ NO_WINDOWS: dict[str, str] = {
                 "follow: compat.jemalloc has no Windows release",
     "ncurses": "ncurses is configured here for terminfo and termios; its Windows console driver is a different "
                "configuration: compat.ncurses has no Windows release",
+    "openldap": "OpenLDAP builds for Windows with its configure under MinGW only: compat.openldap has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

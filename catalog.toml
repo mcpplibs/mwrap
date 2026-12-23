@@ -2425,3 +2425,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "2.3.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "openldap"
+title                 = "OpenLDAP"
+summary               = "x"
+summary_zh            = "x"
+homepage              = "https://www.openldap.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.6.16"
+associate-maintainers = ["Sunrisepeak"]
