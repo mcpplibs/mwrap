@@ -1402,3 +1402,14 @@ category              = "compression"
 kind                  = "builtin"
 upstream              = "1.2.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "blake3"
+title                 = "BLAKE3"
+summary               = "BLAKE3 hashing: hash, keyed hash, key derivation and extendable output"
+summary_zh            = "BLAKE3 哈希：普通哈希、带密钥哈希、密钥派生与可扩展输出"
+homepage              = "https://github.com/BLAKE3-team/BLAKE3"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.8.9"
+associate-maintainers = ["Sunrisepeak"]

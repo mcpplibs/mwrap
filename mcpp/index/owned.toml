@@ -3,6 +3,7 @@
 adopted = [
     "abseil",
     "accesskit",
+    "blake3",
     "box2d",
     "brotli",
     "bzip2",

@@ -201,6 +201,7 @@ flac        = { sources = ["modules/flac/src/*.cppm"] }
 libgit2     = { sources = ["modules/libgit2/src/*.cppm"] }
 trantor     = { sources = ["modules/trantor/src/*.cppm"] }
 brotli      = { sources = ["modules/brotli/src/*.cppm"] }
+blake3      = { sources = ["modules/blake3/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -535,6 +536,9 @@ compat.trantor = "1.5.29"
 
 [feature-deps.brotli]
 compat.brotli = "1.2.1"
+
+[feature-deps.blake3]
+compat.blake3 = "1.8.9"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
