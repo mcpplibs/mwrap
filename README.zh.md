@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 146 个库，23 个分类：内置 133 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 147 个库，23 个分类：内置 134 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -387,7 +387,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 15</summary>
+<summary>网络 · 16</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -403,6 +403,7 @@ flowchart LR
 | nghttp2 | `nghttp2` | 纯 C HTTP/2 帧协议、会话状态机与 HPACK 头部压缩库 | [`import mcpplibs.mwrap.nghttp2;`](modules/nghttp2/src/nghttp2.cppm) | [1.71.0](https://github.com/nghttp2/nghttp2) |
 | nghttp3 | `nghttp3` | HTTP/3 与 QPACK（RFC 9114、RFC 9204），可搭配任意 QUIC 传输层 | [`import mcpplibs.mwrap.nghttp3;`](modules/nghttp3/src/nghttp3.cppm) | [1.19.0](https://nghttp2.org/nghttp3/) |
 | ngtcp2 | `ngtcp2` | QUIC 传输协议（RFC 9000），附 OpenSSL 的 TLS 辅助库 | [`import mcpplibs.mwrap.ngtcp2;`](modules/ngtcp2/src/ngtcp2.cppm) | [1.26.0](https://github.com/ngtcp2/ngtcp2) |
+| NNG | `nng` | NNG：发布订阅、请求应答等可扩展性协议，以及 HTTP 与 WebSocket | [`import mcpplibs.mwrap.nng;`](modules/nng/src/nng.cppm) | [2.1.0](https://nng.nanomsg.org) |
 | rabbitmq-c | `rabbitmq_c` | RabbitMQ 的 AMQP 0-9-1 客户端：连接、信道、发布与消费；TLS 作为子特性 | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
 | Trantor | `trantor` | 基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库） | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |

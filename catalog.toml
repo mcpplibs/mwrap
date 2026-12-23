@@ -1831,3 +1831,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "0.18.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nng"
+title                 = "NNG"
+summary               = "NNG: publish/subscribe, request/reply and the other scalability protocols, HTTP and WebSocket"
+summary_zh            = "NNG：发布订阅、请求应答等可扩展性协议，以及 HTTP 与 WebSocket"
+homepage              = "https://nng.nanomsg.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.0"
+associate-maintainers = ["Sunrisepeak"]

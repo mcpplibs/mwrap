@@ -252,6 +252,9 @@ civetweb-openssl = { implies = ["civetweb"], forward = ["compat.civetweb/openssl
 rabbitmq_c  = { sources = ["modules/rabbitmq_c/src/*.cppm"] }
 # TLS: compat.rabbitmq-c builds its OpenSSL socket with compat.openssl.
 rabbitmq_c-openssl = { sources = ["modules/rabbitmq_c/src/openssl/*.cppm"], implies = ["rabbitmq_c"], forward = ["compat.rabbitmq-c/openssl"] }
+nng         = { sources = ["modules/nng/src/*.cppm"] }
+# TLS: compat.nng builds its OpenSSL engine with compat.openssl, which also has the certificate functions.
+nng-openssl = { sources = ["modules/nng/src/openssl/*.cppm"], implies = ["nng"], forward = ["compat.nng/openssl"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -708,6 +711,9 @@ compat.civetweb = "1.16"
 
 [feature-deps.rabbitmq_c]
 compat.rabbitmq-c = "0.18.2"
+
+[feature-deps.nng]
+compat.nng = "2.1.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
