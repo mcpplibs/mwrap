@@ -396,6 +396,8 @@ def check_upstream(name: str) -> None:
         error(f"upstreams/{name}/upstream.toml: no [[document]] (the upstream license is retained here)")
     deployed = deployed_files(load_toml(ROOT / "mcpp.toml"))
     for document in documents:
+        if str(document.get("source", "")).startswith("TODO"):
+            error(f"upstreams/{name}/{document.get('path')}: no source address (the scaffold's TODO is left)")
         path = directory / document.get("path", "")
         if not path.is_file():
             error(f"upstreams/{name}/{document.get('path')}: recorded but not present")
