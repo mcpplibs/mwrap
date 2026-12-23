@@ -2172,3 +2172,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "5.1.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mongo_c_driver"
+title                 = "mongo-c-driver"
+summary               = "The MongoDB C driver with libbson: documents, clients, pools and change streams; TLS as a sub-feature"
+summary_zh            = "MongoDB C 驱动与 libbson：文档、客户端、连接池与变更流；TLS 作为子特性"
+homepage              = "https://www.mongodb.com/docs/languages/c/c-driver/current/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "2.6.1"
+associate-maintainers = ["Sunrisepeak"]
