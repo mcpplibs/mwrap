@@ -211,6 +211,7 @@ libdrm      = { sources = ["modules/libdrm/src/*.cppm", "modules/libdrm/src/*.cp
 libinput    = { sources = ["modules/libinput/src/*.cppm"] }
 glfw        = { sources = ["modules/glfw/src/*.cppm"] }
 glfw-vulkan = { sources = ["modules/glfw/src/vulkan/*.cppm"], implies = ["glfw"] }
+openblas    = { sources = ["modules/openblas/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -577,6 +578,9 @@ compat.glfw = "3.4"
 
 [feature-deps.glfw-vulkan]
 compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.openblas]
+compat.openblas = "0.3.33"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -46,6 +46,7 @@ NOT_ON = {
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
+    "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},
     "opencv": {"windows-arm64": _NASM},
     "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
     "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},

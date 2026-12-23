@@ -83,7 +83,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `libgit2`, `spdlog`
 - Machine learning runtimes: `onnxruntime`
-- Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `pocketfft`
+- Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `openblas`, `pocketfft`
 - Memory and concurrency: `concurrentqueue`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
 - Networking: `c_ares`, `libevent`, `libssh2`, `libuv`, `llhttp`, `nghttp2`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `jsoncpp`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `yaml_cpp`, `yyjson`

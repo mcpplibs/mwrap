@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-116 libraries in 22 categories: 103 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+117 libraries in 22 categories: 104 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -363,13 +363,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Mathematics and numerics · 4</summary>
+<summary>Mathematics and numerics · 5</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Eigen | `eigen` | Header-only C++ template library for dense linear algebra (<Eigen/Dense>) | [`import mcpplibs.mwrap.eigen;`](modules/eigen/src/eigen.cppm) | [5.0.1](https://gitlab.com/libeigen/eigen) |
 | GMP | `gmp` | Arbitrary-precision arithmetic on integers, rationals and floating-point numbers | [`import mcpplibs.mwrap.gmp;`](modules/gmp/src/gmp.cppm) | [6.3.0](https://gmplib.org) |
 | kissfft | `kissfft` | Small BSD-licensed Fast Fourier Transform library for complex, real and N-D transforms | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
+| OpenBLAS | `openblas` | Basic linear algebra subprograms: vector, matrix-vector and matrix-matrix products through CBLAS or the Fortran interface | [`import mcpplibs.mwrap.openblas;`](modules/openblas/src/openblas.cppm) | [0.3.33](http://www.openmathlib.org/OpenBLAS/) |
 | pocketfft | `pocketfft` | FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 
 </details>

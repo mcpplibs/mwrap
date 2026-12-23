@@ -1501,3 +1501,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "3.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "openblas"
+title                 = "OpenBLAS"
+summary               = "Basic linear algebra subprograms: vector, matrix-vector and matrix-matrix products through CBLAS or the Fortran interface"
+summary_zh            = "BLAS 线性代数库：向量、矩阵向量与矩阵乘法，提供 CBLAS 与 Fortran 两套接口"
+homepage              = "http://www.openmathlib.org/OpenBLAS/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "0.3.33"
+associate-maintainers = ["Sunrisepeak"]
