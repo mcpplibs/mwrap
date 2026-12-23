@@ -31,6 +31,7 @@ LINUX_ONLY = {
     "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
     "unixodbc": "compat.unixodbc is a Linux package (its index entry has no macosx or windows)",
     "libdrm": "compat.libdrm is a Linux package (its index entry has no macosx or windows)",
+    "libsystemd": "libsystemd is Linux's: compat.libsystemd has no macosx or windows",
     "libinput": "compat.libinput is a Linux package (its index entry has no macosx or windows)",
     "libffi": "compat.libffi builds libffi for Linux only (x86_64 and aarch64)",
     "wamr": "compat.wamr builds WAMR for Linux only (x86_64 and aarch64)",

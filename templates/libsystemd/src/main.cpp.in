@@ -1,0 +1,26 @@
+// {{project.name}}: libsystemd through import mcpplibs.mwrap.libsystemd.
+#include <time.h>
+
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.libsystemd;
+
+int main() {
+    sd_event* loop = nullptr;
+    if (sd_event_new(&loop) < 0) return 1;
+
+    // Under systemd (Type=notify) this tells it the service has started; elsewhere it does nothing.
+    sd_notify(0, "READY=1");
+
+    int ticks = 0;
+    sd_event_add_time_relative(loop, nullptr, CLOCK_MONOTONIC, 100000, 0,
+        [](sd_event_source* source, std::uint64_t, void* count) {
+            ++*static_cast<int*>(count);
+            return sd_event_exit(sd_event_source_get_event(source), 0);
+        },
+        &ticks);
+    const int status = sd_event_loop(loop);
+    std::printf("the timer fired %d time(s)\n", ticks);
+    sd_event_unref(loop);
+    return status;
+}

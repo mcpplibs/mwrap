@@ -2447,3 +2447,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "2026.12.18"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsystemd"
+title                 = "libsystemd"
+summary               = "systemd's client library: service notification, the journal, sd-bus, sd-event, devices and IDs"
+summary_zh            = "systemd 客户端库：服务就绪通知、journal、sd-bus、sd-event、设备与 ID"
+homepage              = "https://systemd.io"
+category              = "system"
+kind                  = "builtin"
+upstream              = "262.2"
+associate-maintainers = ["Sunrisepeak"]

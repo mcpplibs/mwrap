@@ -1,0 +1,17 @@
+# Where modules/libsystemd comes from. tools/check_repo.py checks the documents below.
+name     = "libsystemd"
+version  = "262.2"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz"
+sha256   = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f"
+provider = "compat.libsystemd@262.2"
+
+[[document]]
+path   = "libsystemd/LICENSE.LGPL2.1"
+source = "https://github.com/systemd/systemd/blob/v262.2/LICENSE.LGPL2.1"
+sha256 = "6d9bb3b7fc818a8facc4cc296060a0883fef8710d6498f86165335846e82ee9d"
+
+[[document]]
+path   = "libsystemd/README"
+source = "https://github.com/systemd/systemd/blob/v262.2/README"
+sha256 = "9bed1e8dbfabe39849974b156d3823d9b1280e4e61718ead99a13cb66393094c"

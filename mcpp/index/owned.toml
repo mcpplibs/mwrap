@@ -30,6 +30,7 @@ adopted = [
     "libinput",
     "libmaxminddb",
     "libpng",
+    "libsystemd",
     "libvpx",
     "libwebm",
     "libwebp",

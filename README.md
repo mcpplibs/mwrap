@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-202 libraries in 23 categories: 189 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+203 libraries in 23 categories: 190 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -518,7 +518,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>System and devices · 8</summary>
+<summary>System and devices · 9</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -528,6 +528,7 @@ flowchart LR
 | libfuse | `libfuse` | Filesystems in userspace (FUSE): the high-level, low-level and CUSE interfaces of Linux | [`import mcpplibs.mwrap.libfuse;`](modules/libfuse/src/libfuse.cppm) | [3.18.3](https://github.com/libfuse/libfuse) |
 | libmagic | `libmagic` | Naming a file's type from its content, with the magic database of file(1) | [`import mcpplibs.mwrap.libmagic;`](modules/libmagic/src/libmagic.cppm) | [5.48](https://www.darwinsys.com/file/) |
 | libserialport | `libserialport` | Serial ports: enumeration with USB details, configuration, blocking and event-driven I/O | [`import mcpplibs.mwrap.libserialport;`](modules/libserialport/src/libserialport.cppm) | [0.1.2](https://sigrok.org/wiki/Libserialport) |
+| libsystemd | `libsystemd` | systemd's client library: service notification, the journal, sd-bus, sd-event, devices and IDs | [`import mcpplibs.mwrap.libsystemd;`](modules/libsystemd/src/libsystemd.cppm) | [262.2](https://systemd.io) |
 | libunwind | `libunwind` | Call stack unwinding of this process, another process (ptrace) or a core file, with procedure names | [`import mcpplibs.mwrap.libunwind;`](modules/libunwind/src/libunwind.cppm) | [1.8.3](https://www.nongnu.org/libunwind/) |
 | littlefs | `littlefs` | A small filesystem for flash that survives a loss of power, over a block device the program supplies | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
 
