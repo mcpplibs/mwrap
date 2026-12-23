@@ -2018,3 +2018,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "0.1.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmodbus"
+title                 = "libmodbus"
+summary               = "Modbus protocol over TCP and RTU serial lines, as client and server"
+summary_zh            = "Modbus 协议库：TCP 与 RTU 串口，客户端与服务端"
+homepage              = "https://libmodbus.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "3.2.0"
+associate-maintainers = ["Sunrisepeak"]
