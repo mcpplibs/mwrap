@@ -1875,3 +1875,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "1.2.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lcms2"
+title                 = "Little CMS"
+summary               = "Little CMS: ICC colour profiles and colour space transforms, with the plug-in interface"
+summary_zh            = "Little CMS：ICC 色彩配置文件与色彩空间转换，含插件接口"
+homepage              = "https://www.littlecms.com/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2.20"
+associate-maintainers = ["Sunrisepeak"]

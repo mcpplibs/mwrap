@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 150 个库，23 个分类：内置 137 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 151 个库，23 个分类：内置 138 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 13</summary>
+<summary>图像 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -324,6 +324,7 @@ flowchart LR
 | libqrencode | `libqrencode` | 二维码（QR Code 与 Micro QR Code）编码库：把文本或字节编成模块矩阵（LGPL） | [`import mcpplibs.mwrap.libqrencode;`](modules/libqrencode/src/libqrencode.cppm) | [4.1.1](https://fukuchi.org/works/qrencode/) |
 | libspng | `libspng` | 基于 zlib 的简洁现代 PNG 编解码 C 库 | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
+| Little CMS | `lcms2` | Little CMS：ICC 色彩配置文件与色彩空间转换，含插件接口 | [`import mcpplibs.mwrap.lcms2;`](modules/lcms2/src/lcms2.cppm) | [2.20](https://www.littlecms.com/) |
 | LodePNG | `lodepng` | 零依赖 PNG 图像编解码库（同时提供 C 与 C++ 接口） | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
 | NanoSVG | `nanosvg` | 轻量级单头文件 C SVG 解析与光栅化库，将路径展开为三次贝塞尔曲线并支持 RGBA 渲染 | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |
 | pixman | `pixman` | 底层像素处理库：合成、像素格式、区域运算、几何变换、梯形与字形 | [`import mcpplibs.mwrap.pixman;`](modules/pixman/src/pixman.cppm) | [0.46.4](https://www.pixman.org) |
