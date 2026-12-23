@@ -75,7 +75,7 @@ package = {
             ["openssl"] = {
                 defines = { "USE_OPENSSL" },
                 sources = {
-                    "*/trantor/net/inner/tlsprovider/OpenSSLProvider.cc",
+                    "mcpp_generated/trantor_openssl_provider.cc",
                     "*/trantor/utils/crypto/openssl.cc",
                 },
                 deps = { ["compat.openssl"] = "~3.5.9" },
@@ -99,7 +99,7 @@ package = {
             },
             include_dirs = { "*/third_party/wepoll" },
             cxxflags = { "-DNOMINMAX", "-DWIN32_LEAN_AND_MEAN", "-D_CRT_SECURE_NO_WARNINGS" },
-            runtime = { libraries = { "ws2_32", "rpcrt4", "advapi32", "crypt32" } },
+            runtime = { libraries = { "ws2_32", "rpcrt4", "advapi32", "crypt32", "secur32" } },
         },
         target_cfg = {
             ['cfg(compiler = "msvc")'] = { cxxflags = { "/Zc:__cplusplus" } },
@@ -111,6 +111,16 @@ package = {
 #include <trantor/utils/crypto/blake2.cc>
 #include <trantor/utils/crypto/sha3.cc>
 #endif
+]==],
+            -- Upstream's OpenSSLProvider.cc takes <wincrypt.h> from <windows.h>, which WIN32_LEAN_AND_MEAN (set below)
+            -- leaves out: this file includes it first.
+            ["mcpp_generated/trantor_openssl_provider.cc"] = [==[
+#ifdef _WIN32
+#include <winsock2.h>
+#include <windows.h>
+#include <wincrypt.h>
+#endif
+#include <trantor/net/inner/tlsprovider/OpenSSLProvider.cc>
 ]==],
             ["mcpp_generated/include/trantor/exports.h"] = [==[
 #pragma once

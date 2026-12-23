@@ -45,7 +45,7 @@ loop.loop();
 - **System resolver.** `trantor::Resolver` uses `getaddrinfo()` on its own threads; upstream's c-ares and spdlog options
   are off.
 - **Not part of the module:** `trantor::detail`, and the headers under `net/inner/`, which upstream does not install.
-- **Link libraries** come with the package: `-pthread` on Linux, `ws2_32`, `rpcrt4`, `advapi32` and `crypt32` on Windows.
+- **Link libraries** come with the package: `-pthread` on Linux, `ws2_32`, `rpcrt4`, `advapi32`, `crypt32` and `secur32` on Windows.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py trantor`); they use the loopback interface only. Export audit:
 [surface.toml](surface.toml). Template: [templates/trantor](../../templates/trantor).
