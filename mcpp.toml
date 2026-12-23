@@ -208,6 +208,7 @@ gmp         = { sources = ["modules/gmp/src/*.cppm"] }
 pixman      = { sources = ["modules/pixman/src/*.cppm"] }
 unixodbc    = { sources = ["modules/unixodbc/src/*.cppm"] }
 libdrm      = { sources = ["modules/libdrm/src/*.cppm", "modules/libdrm/src/*.cpp"] }
+libinput    = { sources = ["modules/libinput/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -565,6 +566,9 @@ compat.unixodbc = "2.3.14"
 
 [feature-deps.libdrm]
 compat.libdrm = "2.4.134"
+
+[feature-deps.libinput]
+compat.libinput = "1.31.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -30,6 +30,7 @@ LINUX_ONLY = {
     "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
     "unixodbc": "compat.unixodbc is a Linux package (its index entry has no macosx or windows)",
     "libdrm": "compat.libdrm is a Linux package (its index entry has no macosx or windows)",
+    "libinput": "compat.libinput is a Linux package (its index entry has no macosx or windows)",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

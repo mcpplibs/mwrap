@@ -1479,3 +1479,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "2.4.134"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libinput"
+title                 = "libinput"
+summary               = "Input handling for Wayland compositors: pointers, keyboards, touchpads, touchscreens and tablets from Linux evdev devices"
+summary_zh            = "Wayland 合成器使用的输入处理库：从 Linux evdev 设备得到指针、键盘、触摸板、触摸屏与数位板事件"
+homepage              = "https://gitlab.freedesktop.org/libinput/libinput"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.31.3"
+associate-maintainers = ["Sunrisepeak"]
