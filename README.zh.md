@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 162 个库，23 个分类：内置 149 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 163 个库，23 个分类：内置 150 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -474,11 +474,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>系统与设备 · 2</summary>
+<summary>系统与设备 · 3</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | cpu_features | `cpu_features` | Google 的运行时 CPU 特性检测：x86、ARM 等架构的指令集与缓存信息 | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
+| libserialport | `libserialport` | 串口库：枚举端口（含 USB 信息）、配置、阻塞与事件驱动读写 | [`import mcpplibs.mwrap.libserialport;`](modules/libserialport/src/libserialport.cppm) | [0.1.2](https://sigrok.org/wiki/Libserialport) |
 | littlefs | `littlefs` | 面向 flash 的掉电安全小型文件系统，运行在程序提供的块设备之上 | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
 
 </details>

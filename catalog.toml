@@ -2007,3 +2007,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "0.197"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libserialport"
+title                 = "libserialport"
+summary               = "Serial ports: enumeration with USB details, configuration, blocking and event-driven I/O"
+summary_zh            = "串口库：枚举端口（含 USB 信息）、配置、阻塞与事件驱动读写"
+homepage              = "https://sigrok.org/wiki/Libserialport"
+category              = "system"
+kind                  = "builtin"
+upstream              = "0.1.2"
+associate-maintainers = ["Sunrisepeak"]
