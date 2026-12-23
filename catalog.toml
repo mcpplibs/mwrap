@@ -2238,3 +2238,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "1.17.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yara"
+title                 = "YARA"
+summary               = "Pattern matching rules to identify and classify files, buffers and processes"
+summary_zh            = "按规则匹配识别与归类文件、缓冲区和进程的模式匹配引擎"
+homepage              = "https://virustotal.github.io/yara/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "4.6.0"
+associate-maintainers = ["Sunrisepeak"]
