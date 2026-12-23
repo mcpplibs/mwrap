@@ -42,6 +42,7 @@ adopted = [
     "lz4",
     "md4c",
     "mio",
+    "msdfgen",
     "mtdev",
     "nanoflann",
     "mbedtls",
