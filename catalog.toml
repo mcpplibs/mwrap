@@ -1996,3 +1996,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.3.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libelf"
+title                 = "libelf"
+summary               = "ELF files: read, build and change objects, executables, archives and their sections and symbols (elfutils' libelf, Linux)"
+summary_zh            = "ELF 文件：读取、生成与修改目标文件、可执行文件、静态库及其节与符号（elfutils 的 libelf，仅 Linux）"
+homepage              = "https://sourceware.org/elfutils/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.197"
+associate-maintainers = ["Sunrisepeak"]

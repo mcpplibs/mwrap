@@ -38,6 +38,7 @@ LINUX_ONLY = {
     "libseccomp": "libseccomp builds Linux seccomp filters: compat.libseccomp is a Linux package",
     "libnl": "libnl speaks Linux netlink: compat.libnl is a Linux package",
     "libgpiod": "libgpiod is the interface of the Linux GPIO character device: compat.libgpiod is a Linux package",
+    "libelf": "compat.libelf is built from elfutils, which is for Linux: a Linux package",
 }
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
