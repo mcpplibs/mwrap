@@ -2,6 +2,11 @@
 // functions, under their original names in mcpplibs::mwrap::croaring::macros (a named module cannot export
 // a macro).
 module;
+// CRoaring's portability.h includes the SIMD intrinsics inside extern "C"; GCC rejects that beside a module that has
+// them with C++ linkage (glaze, simdjson). The units need none of them: the kernels are in the library, which is
+// compiled without these definitions, and a unit that includes the headers itself sees them as before.
+#define ROARING_DISABLE_X64 1
+#define DISABLENEON 1
 #include <roaring/roaring.h>
 #include <roaring/roaring64.h>
 #include <roaring/roaring_types.h>
