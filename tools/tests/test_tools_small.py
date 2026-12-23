@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mwrap_repo import has_sources, module_names  # noqa: E402
+from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
 from umbrella_features import left_out  # noqa: E402
 
@@ -39,6 +39,14 @@ class Umbrella(unittest.TestCase):
         self.assertEqual(left_out(features, features, ("macos",)), ["pixman"])
         self.assertEqual(left_out(features, features, ("windows",)), ["pixman"])
         self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["pixman", "simdjson", "imgui"])
+
+
+class TestProjects(unittest.TestCase):
+    def test_one_project_is_left_out_where_it_is_listed_and_nowhere_else(self):
+        arm = ("windows", "windows-arm64")
+        self.assertIsNotNone(project_not_on("ngtcp2/tests/openssl-feature", arm))
+        self.assertIsNone(project_not_on("ngtcp2/tests/openssl-feature", ("windows",)))
+        self.assertIsNone(project_not_on("ngtcp2/tests", arm))
 
 
 class Scaffold(unittest.TestCase):

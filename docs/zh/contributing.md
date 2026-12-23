@@ -162,7 +162,8 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 
 mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上它是用户可选的工具链之一。用它构建不了、或上游没有 ARM64
 构建的库，在 `NOT_ON`（`tools/mwrap_repo.py`，键 `windows-arm64`）里写明原因：这就是在那里不可用的 feature 清单，CI 的伞模块
-作业会关掉它们（`tools/umbrella_features.py`）。原因消失后删掉条目。
+作业会关掉它们（`tools/umbrella_features.py`）。如果一个库只有某个测试项目跑不了（它打开了别的包里在那里构建不了的 feature），
+只在 `PROJECTS_NOT_ON` 里列这一个项目。原因消失后删掉条目。
 
 描述符或清单里要为 cl.exe 多写的内容（别的编译器不需要）：
 

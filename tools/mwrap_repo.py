@@ -59,6 +59,13 @@ NOT_ON = {
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
+# One test project of a library that a platform does not run, by its directory under modules/: the library is built and
+# tested there by its other test projects.
+PROJECTS_NOT_ON = {
+    "ngtcp2/tests/openssl-feature": {
+        "windows-arm64": "it turns the openssl feature on, and mcpplibs.mwrap.openssl 3.5.10 does not build with cl.exe "
+                         "(C2457, __FUNCTION__ outside a function in its macros module)"},
+}
 
 
 def platforms(system: str, arch: str) -> tuple[str, ...]:
@@ -73,6 +80,11 @@ def platforms(system: str, arch: str) -> tuple[str, ...]:
 def not_on(name: str, machine: tuple[str, ...]) -> str | None:
     """Why library `name` is not tested on the machine known by `machine` (platforms()), or None."""
     return next((NOT_ON[name][key] for key in machine if key in NOT_ON.get(name, {})), None)
+
+
+def project_not_on(directory: str, machine: tuple[str, ...]) -> str | None:
+    """Why the test project in modules/`directory` alone is not run on the machine known by `machine`, or None."""
+    return next((PROJECTS_NOT_ON[directory][key] for key in machine if key in PROJECTS_NOT_ON.get(directory, {})), None)
 
 
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.

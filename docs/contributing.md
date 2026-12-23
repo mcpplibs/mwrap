@@ -200,7 +200,9 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 On Windows on ARM64 mcpp builds with cl.exe (`msvc@system`); on x86_64 it is one of the toolchains a user may select. A library
 that does not build with it, or whose upstream has no ARM64 build, is listed with its reason in `NOT_ON`
 (`tools/mwrap_repo.py`, key `windows-arm64`): that is the list of the features that do not work there, and the umbrella's CI leg
-turns them off (`tools/umbrella_features.py`). Remove an entry when its reason ends.
+turns them off (`tools/umbrella_features.py`). Where only one of a library's test projects cannot run (it turns on another
+package's feature that does not build there), that project alone is listed, in `PROJECTS_NOT_ON`. Remove an entry when its
+reason ends.
 
 What a descriptor or a manifest has to say for cl.exe, which the other compilers do not need:
 

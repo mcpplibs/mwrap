@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import (BUILD_OUTPUT, KINDS, MODULE_NAME, MTEST_VERSION, NOT_ON, REPOSITORY_MAINTAINERS,  # noqa: E402
+from mwrap_repo import (BUILD_OUTPUT, KINDS, MODULE_NAME, MTEST_VERSION, NOT_ON, PROJECTS_NOT_ON, REPOSITORY_MAINTAINERS,  # noqa: E402
                         STATUSES, ROOT, feature_module, has_sources, load_toml, module_names)
 
 errors: list[str] = []
@@ -251,6 +251,9 @@ def check_tests() -> None:
     for name in sorted(set(NOT_ON)):
         if name not in module_names():
             error(f"tools/mwrap_repo.py: NOT_ON names {name!r}, which is not a library under modules/")
+    for directory in sorted(PROJECTS_NOT_ON):
+        if not (ROOT / "modules" / directory / "mcpp.toml").is_file():
+            error(f"tools/mwrap_repo.py: PROJECTS_NOT_ON names {directory!r}, which is not a test project under modules/")
     import compat_index
     for path in compat_index.manifests():
         data = load_toml(path)
