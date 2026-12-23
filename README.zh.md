@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 273 个库，23 个分类：内置 260 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 274 个库，23 个分类：内置 261 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -510,7 +510,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 23</summary>
+<summary>解析与数据格式 · 24</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -531,6 +531,7 @@ flowchart LR
 | libxslt | `libxslt` | 基于 libxml2 的 XSLT 1.0 变换与 EXSLT 扩展函数 | [`import mcpplibs.mwrap.libxslt;`](modules/libxslt/src/libxslt.cppm) | [1.1.45](https://gitlab.gnome.org/GNOME/libxslt) |
 | libyaml | `libyaml` | 纯 C YAML 1.1 解析与生成库（支持事件流与文档树 API） | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
+| PEGTL | `pegtl` | 用 C++ 类型写解析表达式文法（PEG）：规则、动作、控制、错误信息、解析树 | [`import mcpplibs.mwrap.pegtl;`](modules/pegtl/src/pegtl.cppm) | [4.0.2](https://github.com/taocpp/PEGTL) |
 | pugixml | `pugixml` | XML：DOM 的解析与写出，带 XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
 | simdjson | `simdjson` | SIMD 加速的高性能 C++ JSON 解析库，提供 DOM 与 On-Demand API | [`import mcpplibs.mwrap.simdjson;`](modules/simdjson/src/simdjson.cppm) | [5.3.0](https://github.com/simdjson/simdjson) |
 | TinyXML-2 | `tinyxml2` | 小型 DOM 风格的 XML 解析与输出库 | [`import mcpplibs.mwrap.tinyxml2;`](modules/tinyxml2/src/tinyxml2.cppm) | [11.0.0](https://github.com/leethomason/tinyxml2) |
