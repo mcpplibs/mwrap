@@ -79,5 +79,7 @@ package = {
         },
         targets              = { ["uriparser"] = { kind = "lib" } },
         deps                 = {},
+        -- mcpp does not pass c_standard to cl.exe.
+        target_cfg           = { ["cfg(compiler = \"msvc\")"] = { cflags = { "/std:c17" } } },
     },
 }

@@ -111,7 +111,7 @@ int allocations = 0, frees = 0, logged = 0, acked = 0, inits = 0, releases = 0;
 }
 
 UTest kcp_hooks{"an allocator, a log and a congestion control of one's own", tag{"kcp"}, [] {
-    ikcp_allocator([](size_t size) { ++allocations; return std::malloc(size); },
+    ikcp_allocator([](std::size_t size) { ++allocations; return std::malloc(size); },
                    [](void* pointer) { ++frees; std::free(pointer); });
     const IKCPOPS congestion{
         .name = "count",

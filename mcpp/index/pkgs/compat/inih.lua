@@ -33,6 +33,8 @@ package = {
         sources       = { "*/ini.c" },
         targets       = { ["inih"] = { kind = "lib" } },
         deps          = {},
+        -- mcpp does not pass c_standard to cl.exe.
+        target_cfg    = { ["cfg(compiler = \"msvc\")"] = { cflags = { "/std:c17" } } },
 
         windows = {
             cflags = { "-D_CRT_SECURE_NO_WARNINGS" },
