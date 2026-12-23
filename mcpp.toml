@@ -320,6 +320,7 @@ cyrus_sasl-openssl = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/o
 cyrus_sasl-sasldb  = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/sasldb"] }
 libpg_query = { sources = ["modules/libpg_query/src/*.cppm"] }
 libunwind   = { sources = ["modules/libunwind/src/*.cppm"] }
+libfuse     = { sources = ["modules/libfuse/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -909,6 +910,9 @@ compat.libpg_query = "18.1.0"
 
 [feature-deps.libunwind]
 compat.libunwind = "1.8.3"
+
+[feature-deps.libfuse]
+compat.libfuse = "3.18.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

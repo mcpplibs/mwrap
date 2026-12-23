@@ -2282,3 +2282,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "1.8.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libfuse"
+title                 = "libfuse"
+summary               = "Filesystems in userspace (FUSE): the high-level, low-level and CUSE interfaces of Linux"
+summary_zh            = "用户态文件系统（FUSE）：高层、底层与 CUSE 接口（LGPL-2.1）"
+homepage              = "https://github.com/libfuse/libfuse"
+category              = "system"
+kind                  = "builtin"
+upstream              = "3.18.3"
+associate-maintainers = ["Sunrisepeak"]
