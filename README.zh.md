@@ -448,7 +448,7 @@ flowchart LR
 | open62541 | `open62541` | 用于工业通信的 OPC UA 客户端与服务器 | [`import mcpplibs.mwrap.open62541;`](modules/open62541/src/open62541.cppm) | [1.5.11](https://www.open62541.org) |
 | OpenLDAP | `openldap` | x | [`import mcpplibs.mwrap.openldap;`](modules/openldap/src/openldap.cppm) | [2.6.16](https://www.openldap.org) |
 | rabbitmq-c | `rabbitmq_c` | RabbitMQ 的 AMQP 0-9-1 客户端：连接、信道、发布与消费；TLS 作为子特性 | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
-| Trantor | `trantor` | 基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库） | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
+| Trantor | `trantor` | 基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库）；TLS 为子 feature | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>

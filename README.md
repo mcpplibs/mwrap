@@ -460,7 +460,7 @@ flowchart LR
 | open62541 | `open62541` | OPC UA client and server for industrial communication | [`import mcpplibs.mwrap.open62541;`](modules/open62541/src/open62541.cppm) | [1.5.11](https://www.open62541.org) |
 | OpenLDAP | `openldap` | x | [`import mcpplibs.mwrap.openldap;`](modules/openldap/src/openldap.cppm) | [2.6.16](https://www.openldap.org) |
 | rabbitmq-c | `rabbitmq_c` | AMQP 0-9-1 client for RabbitMQ: connections, channels, publishing and consuming; TLS as a sub-feature | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
-| Trantor | `trantor` | Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon) | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
+| Trantor | `trantor` | Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon); TLS as a sub-feature | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
 | wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>

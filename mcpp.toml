@@ -200,6 +200,8 @@ uchardet    = { sources = ["modules/uchardet/src/*.cppm"] }
 flac        = { sources = ["modules/flac/src/*.cppm"] }
 libgit2     = { sources = ["modules/libgit2/src/*.cppm"] }
 trantor     = { sources = ["modules/trantor/src/*.cppm"] }
+# TLS: compat.trantor builds its OpenSSL provider with compat.openssl; the module's names are the same.
+trantor-openssl = { implies = ["trantor"], forward = ["compat.trantor/openssl"] }
 brotli      = { sources = ["modules/brotli/src/*.cppm"] }
 blake3      = { sources = ["modules/blake3/src/*.cppm"] }
 libmaxminddb = { sources = ["modules/libmaxminddb/src/*.cppm"] }
