@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-180 libraries in 23 categories: 167 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+181 libraries in 23 categories: 168 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -417,7 +417,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 24</summary>
+<summary>Networking · 25</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -425,6 +425,7 @@ flowchart LR
 | CivetWeb | `civetweb` | An embeddable HTTP server and client with WebSockets, for a program's own web interface | [`import mcpplibs.mwrap.civetweb;`](modules/civetweb/src/civetweb.cppm) | [1.16](https://github.com/civetweb/civetweb) |
 | Eclipse Paho MQTT C | `paho_mqtt_c` | MQTT 3.1, 3.1.1 and 5 client, asynchronous or classic, with TLS and WebSockets | [`import mcpplibs.mwrap.paho_mqtt_c;`](modules/paho_mqtt_c/src/paho_mqtt_c.cppm) | [1.3.17](https://github.com/eclipse-paho/paho.mqtt.c) |
 | KCP | `kcp` | KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
+| libcoap | `libcoap` | CoAP (RFC 7252) client and server: resources, observe, block transfers, OSCORE, TCP and WebSockets | [`import mcpplibs.mwrap.libcoap;`](modules/libcoap/src/libcoap.cppm) | [4.3.5b](https://libcoap.net) |
 | libcurl | `curl` | Transfers over HTTP, HTTPS, FTP and other URL protocols | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
 | libevent | `libevent` | Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libidn2 | `libidn2` | Internationalized domain names: IDNA2008 and UTS #46 mapping, Punycode | [`import mcpplibs.mwrap.libidn2;`](modules/libidn2/src/libidn2.cppm) | [2.3.8](https://gitlab.com/libidn/libidn2) |

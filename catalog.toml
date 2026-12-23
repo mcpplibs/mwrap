@@ -2205,3 +2205,14 @@ category              = "compression"
 kind                  = "builtin"
 upstream              = "3.10.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcoap"
+title                 = "libcoap"
+summary               = "CoAP (RFC 7252) client and server: resources, observe, block transfers, OSCORE, TCP and WebSockets"
+summary_zh            = "CoAP（RFC 7252）客户端与服务端：资源、观察、分块传输、OSCORE、TCP 与 WebSocket"
+homepage              = "https://libcoap.net"
+category              = "net"
+kind                  = "builtin"
+upstream              = "4.3.5b"
+associate-maintainers = ["Sunrisepeak"]
