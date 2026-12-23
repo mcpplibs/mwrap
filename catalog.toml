@@ -2315,3 +2315,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "1.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libass"
+title                 = "libass"
+summary               = "Render ASS and SSA subtitles: scripts, events and styles to positioned alpha bitmaps"
+summary_zh            = "渲染 ASS/SSA 字幕：把脚本、事件与样式变为带位置的 alpha 位图（ISC）"
+homepage              = "https://github.com/libass/libass"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.17.5"
+associate-maintainers = ["Sunrisepeak"]
