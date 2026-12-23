@@ -216,6 +216,8 @@ bzip2       = { sources = ["modules/bzip2/src/*.cppm"] }
 ogg         = { sources = ["modules/ogg/src/*.cppm"] }
 libffi      = { sources = ["modules/libffi/src/*.cppm"] }
 nghttp3     = { sources = ["modules/nghttp3/src/*.cppm"] }
+ngtcp2      = { sources = ["modules/ngtcp2/src/*.cppm"] }
+ngtcp2-openssl = { sources = ["modules/ngtcp2/src/openssl/*.cppm"], implies = ["ngtcp2"], forward = ["compat.ngtcp2/openssl"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -597,6 +599,9 @@ compat.libffi = "3.4.8"
 
 [feature-deps.nghttp3]
 compat.nghttp3 = "1.19.0"
+
+[feature-deps.ngtcp2]
+compat.ngtcp2 = "1.26.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

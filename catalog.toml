@@ -1556,3 +1556,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.19.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ngtcp2"
+title                 = "ngtcp2"
+summary               = "The QUIC transport protocol (RFC 9000), with a TLS helper over OpenSSL"
+summary_zh            = "QUIC 传输协议（RFC 9000），附 OpenSSL 的 TLS 辅助库"
+homepage              = "https://github.com/ngtcp2/ngtcp2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.26.0"
+associate-maintainers = ["Sunrisepeak"]
