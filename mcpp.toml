@@ -259,6 +259,7 @@ libpq       = { sources = ["modules/libpq/src/*.cppm"] }
 # TLS: compat.libpq builds its OpenSSL files with compat.openssl; the module's names are the same.
 libpq-openssl = { implies = ["libpq"], forward = ["compat.libpq/openssl"] }
 libsamplerate = { sources = ["modules/libsamplerate/src/*.cppm"] }
+speexdsp    = { sources = ["modules/speexdsp/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -726,6 +727,9 @@ compat.libpq = "19.0"
 
 [feature-deps.libsamplerate]
 compat.libsamplerate = "0.2.2"
+
+[feature-deps.speexdsp]
+compat.speexdsp = "1.2.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

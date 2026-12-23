@@ -1864,3 +1864,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "0.2.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "speexdsp"
+title                 = "SpeexDSP"
+summary               = "Speech processing: resampling, echo cancellation, noise suppression and a jitter buffer"
+summary_zh            = "语音信号处理：重采样、回声消除、噪声抑制和抖动缓冲"
+homepage              = "https://www.speex.org/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.1"
+associate-maintainers = ["Sunrisepeak"]
