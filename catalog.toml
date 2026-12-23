@@ -1798,3 +1798,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "0.27.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "miniupnpc"
+title                 = "MiniUPnPc"
+summary               = "UPnP client for a home router: find the gateway, read its external address, add port mappings"
+summary_zh            = "家用路由器的 UPnP 客户端：发现网关、读取外网地址、添加端口映射"
+homepage              = "https://miniupnp.tuxfamily.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.3.5"
+associate-maintainers = ["Sunrisepeak"]

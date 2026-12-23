@@ -245,6 +245,7 @@ libqrencode = { sources = ["modules/libqrencode/src/*.cppm"] }
 libpsl      = { sources = ["modules/libpsl/src/*.cppm"] }
 capstone    = { sources = ["modules/capstone/src/*.cppm"] }
 tree_sitter = { sources = ["modules/tree_sitter/src/*.cppm"] }
+miniupnpc   = { sources = ["modules/miniupnpc/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -692,6 +693,9 @@ compat.capstone = "5.0.9"
 
 [feature-deps.tree_sitter]
 compat.tree-sitter = "0.27.3"
+
+[feature-deps.miniupnpc]
+compat.miniupnpc = "2.3.5"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
