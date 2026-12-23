@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 160 个库，23 个分类：内置 147 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 161 个库，23 个分类：内置 148 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 9</summary>
+<summary>基础库与运行时 · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -210,6 +210,7 @@ flowchart LR
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
+| libgpiod | `libgpiod` | 通过 Linux 字符设备访问 GPIO：申请、读取、驱动与监视引脚（仅 Linux） | [`import mcpplibs.mwrap.libgpiod;`](modules/libgpiod/src/libgpiod.cppm) | [2.3.2](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/) |
 | libseccomp | `libseccomp` | seccomp 系统调用过滤：按系统调用与参数构造过滤器、加载、导出 BPF、处理通知（仅 Linux，LGPL-2.1） | [`import mcpplibs.mwrap.libseccomp;`](modules/libseccomp/src/libseccomp.cppm) | [2.6.2](https://github.com/seccomp/libseccomp) |
 | liburing | `liburing` | Linux io_uring 异步 I/O：提交与完成队列、请求构造函数、注册缓冲区与文件（仅 Linux） | [`import mcpplibs.mwrap.liburing;`](modules/liburing/src/liburing.cppm) | [2.15](https://github.com/axboe/liburing) |
 | libusb | `libusb` | 跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖） | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |

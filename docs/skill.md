@@ -71,7 +71,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 
 - 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `opencl`, `spirv_reflect`, `tinyobjloader`
 - Audio and video: `dr_libs`, `ffmpeg`, `flac`, `libsamplerate`, `libvpx`, `miniaudio`, `ogg`, `opus`, `speexdsp`, `vorbis`
-- Base libraries and runtime: `abseil`, `boost`, `hidapi`, `libc`, `libcap`, `libseccomp`, `liburing`, `libusb`, `libuuid`
+- Base libraries and runtime: `abseil`, `boost`, `hidapi`, `libc`, `libcap`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`
 - Compression: `brotli`, `bzip2`, `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `blake3`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`

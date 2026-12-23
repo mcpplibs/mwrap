@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-160 libraries in 23 categories: 147 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+161 libraries in 23 categories: 148 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -213,7 +213,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 9</summary>
+<summary>Base libraries and runtime · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -222,6 +222,7 @@ flowchart LR
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | Cross-platform C library for communicating with USB and Bluetooth HID devices | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libcap | `libcap` | Linux capabilities (POSIX.1e): read, change and print the capability sets of a process or a file (Linux) | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
+| libgpiod | `libgpiod` | GPIO lines through the Linux character device: request, read, drive and watch them (Linux) | [`import mcpplibs.mwrap.libgpiod;`](modules/libgpiod/src/libgpiod.cppm) | [2.3.2](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/) |
 | libseccomp | `libseccomp` | System call filtering with seccomp: build filters by system call and argument, load them, export BPF, answer notifications (Linux, LGPL-2.1) | [`import mcpplibs.mwrap.libseccomp;`](modules/libseccomp/src/libseccomp.cppm) | [2.6.2](https://github.com/seccomp/libseccomp) |
 | liburing | `liburing` | Asynchronous I/O on Linux with io_uring: rings, the request preparation functions, registered buffers and files (Linux) | [`import mcpplibs.mwrap.liburing;`](modules/liburing/src/liburing.cppm) | [2.15](https://github.com/axboe/liburing) |
 | libusb | `libusb` | Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later) | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
