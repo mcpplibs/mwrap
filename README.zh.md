@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 182 个库，23 个分类：内置 169 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 183 个库，23 个分类：内置 170 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -245,11 +245,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>加密与哈希 · 8</summary>
+<summary>加密与哈希 · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | BLAKE3 | `blake3` | BLAKE3 哈希：普通哈希、带密钥哈希、密钥派生与可扩展输出 | [`import mcpplibs.mwrap.blake3;`](modules/blake3/src/blake3.cppm) | [1.8.9](https://github.com/BLAKE3-team/BLAKE3) |
+| libfido2 | `libfido2` | 与安全密钥通信的 FIDO2 / U2F 库：注册、认证与签名验证 | [`import mcpplibs.mwrap.libfido2;`](modules/libfido2/src/libfido2.cppm) | [1.17.0](https://developers.yubico.com/libfido2/) |
 | liboqs | `liboqs` | 抗量子密钥封装与签名算法库（ML-KEM、ML-DSA、SLH-DSA 等） | [`import mcpplibs.mwrap.liboqs;`](modules/liboqs/src/liboqs.cppm) | [0.17.0](https://openquantumsafe.org) |
 | libsecp256k1 | `libsecp256k1` | libsecp256k1：secp256k1 曲线上的 ECDSA 与 Schnorr 签名、ECDH、MuSig2 和密钥运算 | [`import mcpplibs.mwrap.libsecp256k1;`](modules/libsecp256k1/src/libsecp256k1.cppm) | [0.8.0](https://github.com/bitcoin-core/secp256k1) |
 | libsodium | `libsodium` | 现代、易用的密码学库：Ed25519、X25519、ChaCha20-Poly1305 与 AEGIS、BLAKE2b、Argon2、ML-KEM-768 | [`import mcpplibs.mwrap.libsodium;`](modules/libsodium/src/libsodium.cppm) | [1.0.22](https://libsodium.org) |

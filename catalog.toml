@@ -2227,3 +2227,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "0.17.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libfido2"
+title                 = "libfido2"
+summary               = "FIDO2 and U2F with security keys: registration, authentication and the verification of signatures"
+summary_zh            = "与安全密钥通信的 FIDO2 / U2F 库：注册、认证与签名验证"
+homepage              = "https://developers.yubico.com/libfido2/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.17.0"
+associate-maintainers = ["Sunrisepeak"]

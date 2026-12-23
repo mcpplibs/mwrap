@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-182 libraries in 23 categories: 169 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+183 libraries in 23 categories: 170 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -257,11 +257,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Cryptography and hashing · 8</summary>
+<summary>Cryptography and hashing · 9</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | BLAKE3 | `blake3` | BLAKE3 hashing: hash, keyed hash, key derivation and extendable output | [`import mcpplibs.mwrap.blake3;`](modules/blake3/src/blake3.cppm) | [1.8.9](https://github.com/BLAKE3-team/BLAKE3) |
+| libfido2 | `libfido2` | FIDO2 and U2F with security keys: registration, authentication and the verification of signatures | [`import mcpplibs.mwrap.libfido2;`](modules/libfido2/src/libfido2.cppm) | [1.17.0](https://developers.yubico.com/libfido2/) |
 | liboqs | `liboqs` | Quantum-safe key encapsulation and signature algorithms (ML-KEM, ML-DSA, SLH-DSA and more) | [`import mcpplibs.mwrap.liboqs;`](modules/liboqs/src/liboqs.cppm) | [0.17.0](https://openquantumsafe.org) |
 | libsecp256k1 | `libsecp256k1` | libsecp256k1, ECDSA and Schnorr signatures, ECDH, MuSig2 and key operations on the curve secp256k1 | [`import mcpplibs.mwrap.libsecp256k1;`](modules/libsecp256k1/src/libsecp256k1.cppm) | [0.8.0](https://github.com/bitcoin-core/secp256k1) |
 | libsodium | `libsodium` | Modern, easy-to-use cryptography: Ed25519, X25519, ChaCha20-Poly1305 and AEGIS, BLAKE2b, Argon2, ML-KEM-768 | [`import mcpplibs.mwrap.libsodium;`](modules/libsodium/src/libsodium.cppm) | [1.0.22](https://libsodium.org) |
