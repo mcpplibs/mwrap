@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 255 个库，23 个分类：内置 242 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 256 个库，23 个分类：内置 243 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -342,7 +342,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图形界面与平台 · 13</summary>
+<summary>图形界面与平台 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -359,6 +359,7 @@ flowchart LR
 | Slint | [`slint`](modules/slint/README.md) | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 | tinyfiledialogs | `tinyfiledialogs` | 一个 C 文件实现的原生消息框、输入框、文件与颜色选择对话框 | [`import mcpplibs.mwrap.tinyfiledialogs;`](modules/tinyfiledialogs/src/tinyfiledialogs.cppm) | [3.22.2](https://sourceforge.net/projects/tinyfiledialogs/) |
 | XCB | `xcb` | X11 协议的 C 绑定：异步请求、应答、事件与错误 | [`import mcpplibs.mwrap.xcb;`](modules/xcb/src/xcb.cppm) | [1.17.0](https://xcb.freedesktop.org) |
+| Yoga | `yoga` | Flexbox 布局引擎：为盒子树计算尺寸与位置 | [`import mcpplibs.mwrap.yoga;`](modules/yoga/src/yoga.cppm) | [3.2.1](https://www.yogalayout.dev) |
 
 </details>
 

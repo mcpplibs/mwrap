@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-255 libraries in 23 categories: 242 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+256 libraries in 23 categories: 243 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -354,7 +354,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>GUI and platform · 13</summary>
+<summary>GUI and platform · 14</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -371,6 +371,7 @@ flowchart LR
 | Slint | [`slint`](modules/slint/README.md) | Declarative native GUI toolkit | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 | tinyfiledialogs | `tinyfiledialogs` | Native message, input, file and colour dialogs from one C file | [`import mcpplibs.mwrap.tinyfiledialogs;`](modules/tinyfiledialogs/src/tinyfiledialogs.cppm) | [3.22.2](https://sourceforge.net/projects/tinyfiledialogs/) |
 | XCB | `xcb` | The X C binding: the X11 protocol as asynchronous requests, replies, events and errors | [`import mcpplibs.mwrap.xcb;`](modules/xcb/src/xcb.cppm) | [1.17.0](https://xcb.freedesktop.org) |
+| Yoga | `yoga` | A flexbox layout engine: sizes and positions for a tree of boxes | [`import mcpplibs.mwrap.yoga;`](modules/yoga/src/yoga.cppm) | [3.2.1](https://www.yogalayout.dev) |
 
 </details>
 
