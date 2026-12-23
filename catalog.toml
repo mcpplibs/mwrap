@@ -3008,3 +3008,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "20.79.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinyxml2"
+title                 = "TinyXML-2"
+summary               = "A small DOM XML parser and printer"
+summary_zh            = "小型 DOM 风格的 XML 解析与输出库"
+homepage              = "https://github.com/leethomason/tinyxml2"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "11.0.0"
+associate-maintainers = ["Sunrisepeak"]
