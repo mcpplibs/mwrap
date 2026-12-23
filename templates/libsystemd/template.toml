@@ -1,0 +1,3 @@
+[template]
+description  = "libsystemd with import mcpplibs.mwrap.libsystemd: a service that says it is ready and waits for a timer"
+post_message = "Run `mcpp run`."

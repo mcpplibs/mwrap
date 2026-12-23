@@ -17,7 +17,7 @@ A consumer depends on the collection at one version and turns on the libraries i
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.23.1", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.24.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 `import mcpplibs.mwrap;` is the umbrella: the module re-exports the module of every feature that is on
@@ -34,7 +34,7 @@ The module of a library is `mcpplibs.mwrap.<lib>`, its macro constants are in
 `mcpplibs::mwrap::<lib>::macros`, its remaining macros in `<mwrap/<lib>/macros.hpp>`. Upstream
 names are unchanged. No library is on by default, and a feature is never removed. A library's
 templates are `templates/<lib>` and `templates/<lib>-<name>`:
-`mcpp new app --template mcpplibs.mwrap@2026.12.23.1:zlib`.
+`mcpp new app --template mcpplibs.mwrap@2026.12.24.1:zlib`.
 
 ## Two kinds of library
 
@@ -210,7 +210,7 @@ version overrides the package at its root, and then answers for that combination
 
 ```toml
 [dependencies]
-"mcpplibs.mwrap"       = { version = "2026.12.23.1", features = ["openssl"] }
+"mcpplibs.mwrap"       = { version = "2026.12.24.1", features = ["openssl"] }
 mcpplibs.mwrap.openssl = { version = "4.1.1", override = true }
 ```
 

@@ -1,0 +1,34 @@
+# The export audit (tools/surface.py check libsystemd).
+headers  = ["systemd-262.2/src/systemd/sd-bus.h", "systemd-262.2/src/systemd/sd-bus-protocol.h", "systemd-262.2/src/systemd/sd-bus-vtable.h", "systemd-262.2/src/systemd/sd-daemon.h", "systemd-262.2/src/systemd/sd-device.h", "systemd-262.2/src/systemd/sd-dlopen.h", "systemd-262.2/src/systemd/sd-event.h", "systemd-262.2/src/systemd/sd-gpt.h", "systemd-262.2/src/systemd/sd-hwdb.h", "systemd-262.2/src/systemd/sd-id128.h", "systemd-262.2/src/systemd/sd-journal.h", "systemd-262.2/src/systemd/sd-json.h", "systemd-262.2/src/systemd/sd-login.h", "systemd-262.2/src/systemd/sd-messages.h", "systemd-262.2/src/systemd/sd-path.h", "systemd-262.2/src/systemd/sd-varlink.h", "systemd-262.2/src/systemd/sd-varlink-idl.h"]
+include  = ["systemd-262.2/src"]
+prefixes = ["sd_", "SD_"]
+
+[skip]
+sd_bus_close_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_creds_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_flush_close_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_message_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_slot_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_track_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_bus_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_device_enumerator_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_device_monitor_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_device_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_event_source_disable_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_event_source_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_event_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_hwdb_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_id128_equal = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_id128_in_set_sentinel = "static inline and variadic: use sd_id128_in_set of the macros module"
+sd_id128_in_setv = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_id128_is_allf = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_id128_is_null = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_journal_closep = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_json_format_enabled = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_json_variant_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_login_monitor_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_varlink_close_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_varlink_flush_close_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_varlink_interface_freep = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_varlink_server_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
+sd_varlink_unrefp = "static inline in the header: given as a function of mcpplibs::mwrap::libsystemd that calls it"
