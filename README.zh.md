@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 144 个库，23 个分类：内置 131 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 145 个库，23 个分类：内置 132 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -387,11 +387,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 13</summary>
+<summary>网络 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
+| CivetWeb | `civetweb` | 可嵌入的 HTTP 服务端与客户端（含 WebSocket），给程序内置网页接口 | [`import mcpplibs.mwrap.civetweb;`](modules/civetweb/src/civetweb.cppm) | [1.16](https://github.com/civetweb/civetweb) |
 | KCP | `kcp` | KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟 | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcurl | `curl` | HTTP、HTTPS、FTP 等 URL 协议的数据传输 | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
 | libevent | `libevent` | 事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |

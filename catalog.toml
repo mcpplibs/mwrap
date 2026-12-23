@@ -1809,3 +1809,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.3.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "civetweb"
+title                 = "CivetWeb"
+summary               = "An embeddable HTTP server and client with WebSockets, for a program's own web interface"
+summary_zh            = "可嵌入的 HTTP 服务端与客户端（含 WebSocket），给程序内置网页接口"
+homepage              = "https://github.com/civetweb/civetweb"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.16"
+associate-maintainers = ["Sunrisepeak"]
