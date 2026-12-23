@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 172 个库，23 个分类：内置 159 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 173 个库，23 个分类：内置 160 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -183,7 +183,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>音频与视频 · 10</summary>
+<summary>音频与视频 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -192,6 +192,7 @@ flowchart LR
 | libFLAC | `flac` | libFLAC 无损音频编解码 C 库（不含 Ogg 容器支持） | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libogg | `ogg` | Ogg 容器格式：数据包与页面的封装和解封装，以及编解码器使用的位打包器 | [`import mcpplibs.mwrap.ogg;`](modules/ogg/src/ogg.cppm) | [1.3.6](https://xiph.org/ogg/) |
 | libsamplerate | `libsamplerate` | 音频采样率转换：带限 sinc、线性和零阶保持三类转换器 | [`import mcpplibs.mwrap.libsamplerate;`](modules/libsamplerate/src/libsamplerate.cppm) | [0.2.2](https://libsndfile.github.io/libsamplerate/) |
+| libsndfile | `libsndfile` | 读写声音文件：WAV、AIFF、FLAC、Ogg Vorbis、Opus 等 | [`import mcpplibs.mwrap.libsndfile;`](modules/libsndfile/src/libsndfile.cppm) | [1.2.2](https://libsndfile.github.io/libsndfile/) |
 | libvorbis | `vorbis` | Vorbis 音频编解码器：编码、解码，以及读取和定位 Ogg Vorbis 文件 | [`import mcpplibs.mwrap.vorbis;`](modules/vorbis/src/vorbis.cppm) | [1.3.7](https://xiph.org/vorbis/) |
 | libvpx | `libvpx` | VP8 与 VP9 视频编解码 | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | miniaudio | `miniaudio` | 单库实现音频播放、录制与解码 | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |

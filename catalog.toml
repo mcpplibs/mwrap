@@ -2117,3 +2117,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "1.2.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsndfile"
+title                 = "libsndfile"
+summary               = "Reading and writing sound files: WAV, AIFF, FLAC, Ogg Vorbis, Opus and more"
+summary_zh            = "读写声音文件：WAV、AIFF、FLAC、Ogg Vorbis、Opus 等"
+homepage              = "https://libsndfile.github.io/libsndfile/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.2"
+associate-maintainers = ["Sunrisepeak"]
