@@ -1908,3 +1908,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "2.15.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libtiff"
+title                 = "LibTIFF"
+summary               = "Reading and writing TIFF and BigTIFF images, with Deflate, LZW, LZMA, Zstandard, WebP and fax codecs"
+summary_zh            = "读写 TIFF 与 BigTIFF 图像，支持 Deflate、LZW、LZMA、Zstandard、WebP 和传真编码"
+homepage              = "https://libtiff.gitlab.io/libtiff/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "4.7.2"
+associate-maintainers = ["Sunrisepeak"]
