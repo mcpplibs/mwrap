@@ -99,8 +99,12 @@ package = {
     xpm = {
         linux = {
             ["2.4.134"] = {
+                -- 1: GLOBAL is a copy of the upstream archive on xlings-res (downloads from
+                -- dri.freedesktop.org stall on CI runners); sha256 unchanged. Upstream:
+                -- https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz
+                revision = 1,
                 url = {
-                    GLOBAL = "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz",
+                    GLOBAL = "https://github.com/xlings-res/libdrm/releases/download/2.4.134-src/libdrm-2.4.134.tar.xz",
                     CN     = "https://gitcode.com/mcpp-res/libdrm/releases/download/2.4.134/libdrm-2.4.134.tar.xz",
                 },
                 sha256 = "ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95",
