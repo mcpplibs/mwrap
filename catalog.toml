@@ -1567,3 +1567,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.26.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "curl"
+title                 = "libcurl"
+summary               = "Transfers over HTTP, HTTPS, FTP and other URL protocols"
+summary_zh            = "HTTP、HTTPS、FTP 等 URL 协议的数据传输"
+homepage              = "https://curl.se/libcurl/"
+category              = "net"
+kind                  = "builtin"
+upstream              = "8.21.0"
+associate-maintainers = ["Sunrisepeak"]

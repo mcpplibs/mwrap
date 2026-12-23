@@ -10,6 +10,7 @@ adopted = [
     "c-ares",
     "cjson",
     "concurrentqueue",
+    "curl",
     "dr_libs",
     "freetype",
     "fribidi",

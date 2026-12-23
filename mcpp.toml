@@ -218,6 +218,8 @@ libffi      = { sources = ["modules/libffi/src/*.cppm"] }
 nghttp3     = { sources = ["modules/nghttp3/src/*.cppm"] }
 ngtcp2      = { sources = ["modules/ngtcp2/src/*.cppm"] }
 ngtcp2-openssl = { sources = ["modules/ngtcp2/src/openssl/*.cppm"], implies = ["ngtcp2"], forward = ["compat.ngtcp2/openssl"] }
+curl        = { sources = ["modules/curl/src/*.cppm"] }
+curl-http2  = { implies = ["curl"], forward = ["compat.curl/http2"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -602,6 +604,9 @@ compat.nghttp3 = "1.19.0"
 
 [feature-deps.ngtcp2]
 compat.ngtcp2 = "1.26.0"
+
+[feature-deps.curl]
+compat.curl = "8.21.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
