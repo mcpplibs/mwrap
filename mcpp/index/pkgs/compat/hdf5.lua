@@ -115,13 +115,16 @@ package = {
 #define H5_SIZEOF_UINT_FAST16_T 4
 #define H5_SIZEOF_UINT_FAST32_T 4
 #define H5_SIZEOF__FLOAT16 0
-/* cl.exe has its own complex types (_Fcomplex), which HDF5 knows; clang has C99's. */
+/* The UCRT's <complex.h> takes its own structure types (_Fcomplex), under clang too: HDF5 uses those there,
+ * and C99's only where the C library is not Microsoft's. */
 #define H5_HAVE_COMPLEX_NUMBERS 1
 #define H5_SIZEOF_FLOAT_COMPLEX 8
 #define H5_SIZEOF_DOUBLE_COMPLEX 16
 #define H5_SIZEOF_LONG_DOUBLE_COMPLEX 16
-#if !defined(_MSC_VER) || defined(__clang__)
+#ifndef _MSC_VER
 #define H5_HAVE_C99_COMPLEX_NUMBERS 1
+#endif
+#if !defined(_MSC_VER) || defined(__clang__)
 #define H5_HAVE_ATTRIBUTE 1
 #endif
 

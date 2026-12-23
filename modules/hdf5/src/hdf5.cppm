@@ -1303,7 +1303,9 @@ export using ::H5Pget_filter_by_id1;
 export using ::H5Pget_filter_by_id2;
 export using ::H5Pget_gc_references;
 export using ::H5Pget_hyper_vector_size;
+#ifdef H5_HAVE_THREADS
 export using ::H5Pget_io_threads;
+#endif
 export using ::H5Pget_istore_k;
 export using ::H5Pget_layout;
 export using ::H5Pget_libver_bounds;
@@ -1418,7 +1420,9 @@ export using ::H5Pset_filter_callback;
 export using ::H5Pset_fletcher32;
 export using ::H5Pset_gc_references;
 export using ::H5Pset_hyper_vector_size;
+#ifdef H5_HAVE_THREADS
 export using ::H5Pset_io_threads;
+#endif
 export using ::H5Pset_istore_k;
 export using ::H5Pset_layout;
 export using ::H5Pset_libver_bounds;
