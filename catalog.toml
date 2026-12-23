@@ -2843,3 +2843,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "2026.03.11"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ufbx"
+title                 = "ufbx"
+summary               = "FBX and OBJ scene loader: meshes, materials, animation, skinning"
+summary_zh            = "FBX 与 OBJ 场景装载：网格、材质、动画、蒙皮"
+homepage              = "https://github.com/ufbx/ufbx"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "0.25.0"
+associate-maintainers = ["Sunrisepeak"]

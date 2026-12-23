@@ -378,6 +378,7 @@ immer       = { sources = ["modules/immer/src/*.cppm"] }
 parallel_hashmap = { sources = ["modules/parallel_hashmap/src/*.cppm"] }
 indicators  = { sources = ["modules/indicators/src/*.cppm"] }
 cereal      = { sources = ["modules/cereal/src/*.cppm"] }
+ufbx        = { sources = ["modules/ufbx/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1131,6 +1132,9 @@ compat.indicators = { version = "2.3", patches = ["modules/indicators/patches/00
 
 [feature-deps.cereal]
 compat.cereal = { version = "2026.03.11", patches = ["modules/cereal/patches/0001-external-linkage-for-modules.patch"], patch_root = "cereal-22a1b369f39be918ca79206a83c4facd759f9105" }
+
+[feature-deps.ufbx]
+compat.ufbx = { version = "0.25.0", patches = ["modules/ufbx/patches/0001-external-linkage-for-inline-functions.patch"], patch_root = "ufbx-0.25.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
