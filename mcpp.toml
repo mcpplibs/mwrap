@@ -204,6 +204,7 @@ brotli      = { sources = ["modules/brotli/src/*.cppm"] }
 blake3      = { sources = ["modules/blake3/src/*.cppm"] }
 libmaxminddb = { sources = ["modules/libmaxminddb/src/*.cppm"] }
 libevent    = { sources = ["modules/libevent/src/*.cppm"] }
+gmp         = { sources = ["modules/gmp/src/*.cppm"] }
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -547,6 +548,9 @@ compat.libmaxminddb = "1.14.1"
 
 [feature-deps.libevent]
 compat.libevent = "2.1.13"
+
+[feature-deps.gmp]
+compat.gmp = "6.3.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

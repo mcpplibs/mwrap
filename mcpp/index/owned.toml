@@ -15,6 +15,7 @@ adopted = [
     "fribidi",
     "glfw",
     "glx-runtime",
+    "gmp",
     "godot-cpp",
     "harfbuzz",
     "hiredis",

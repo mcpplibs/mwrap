@@ -1435,3 +1435,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.1.13"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "gmp"
+title                 = "GMP"
+summary               = "Arbitrary-precision arithmetic on integers, rationals and floating-point numbers"
+summary_zh            = "任意精度的整数、有理数与浮点数运算"
+homepage              = "https://gmplib.org"
+category              = "math"
+kind                  = "builtin"
+upstream              = "6.3.0"
+associate-maintainers = ["Sunrisepeak"]
