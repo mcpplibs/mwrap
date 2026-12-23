@@ -47,6 +47,10 @@ LINUX_ONLY = {
     "tinycc": "compat.tinycc hands tcc its runtime files through linker scripts, which the Mach-O backend of tcc "
               "does not read, and tcc's Windows runtime takes win32 headers and import definitions: a Linux package",
 }
+# The libraries that exist for Windows only. As for LINUX_ONLY, the other way round: NOT_ON holds them for Linux and macOS,
+# and the umbrella is built without them there, so CI runs tools/umbrella_features.py on Linux too.
+WINDOWS_ONLY: dict[str, str] = {
+}
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
 # them there.
@@ -95,6 +99,7 @@ NOT_ON = {
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
+NOT_ON.update({name: {"linux": reason, "macos": reason} for name, reason in WINDOWS_ONLY.items()})
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {

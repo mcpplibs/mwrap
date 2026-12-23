@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import surface  # noqa: E402
 from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
-from umbrella_features import NO_WINDOWS, left_out, outside_group, without  # noqa: E402
+from umbrella_features import NO_WINDOWS, WINDOWS_ONLY, left_out, outside_group, without  # noqa: E402
 
 
 class Sources(unittest.TestCase):
@@ -60,6 +60,14 @@ class Umbrella(unittest.TestCase):
             self.assertEqual(left_out(features, features, ("macos",)), [])
             self.assertEqual(left_out(features, features, ("windows",)), ["posix_only"])
             self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["posix_only"])
+
+
+    def test_a_windows_only_library_is_off_everywhere_else(self):
+        features = ["windows_thing", "zlib"]
+        with mock.patch.dict(WINDOWS_ONLY, {"windows_thing": "Windows only"}):
+            self.assertEqual(left_out(features, features, ("linux",)), ["windows_thing"])
+            self.assertEqual(left_out(features, features, ("macos",)), ["windows_thing"])
+            self.assertEqual(left_out(features, features, ("windows",)), [])
 
 
 class TestProjects(unittest.TestCase):
