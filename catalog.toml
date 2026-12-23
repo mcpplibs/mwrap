@@ -1743,3 +1743,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "8.0.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libstemmer"
+title                 = "libstemmer (Snowball)"
+summary               = "Snowball stemmers: reduce the words of some forty languages to their stems, for full-text search"
+summary_zh            = "Snowball 词干提取：把几十种语言的词归约为词干，用于全文检索"
+homepage              = "https://snowballstem.org"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.2.1"
+associate-maintainers = ["Sunrisepeak"]

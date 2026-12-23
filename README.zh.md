@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 138 个库，23 个分类：内置 125 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 139 个库，23 个分类：内置 126 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -462,13 +462,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>文本、字体与编码 · 11</summary>
+<summary>文本、字体与编码 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | FreeType | `freetype` | 字体加载与字形光栅化 | [`import mcpplibs.mwrap.freetype;`](modules/freetype/src/freetype.cppm) | [2.13.3](https://gitlab.freedesktop.org/freetype/freetype) |
 | GNU FriBidi | `fribidi` | Unicode 双向文本算法 | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | HarfBuzz | `harfbuzz` | 适用于各种文字的文本整形 | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
+| libstemmer (Snowball) | `libstemmer` | Snowball 词干提取：把几十种语言的词归约为词干，用于全文检索 | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |
 | libunibreak | `libunibreak` | 按 UAX #14 / #29 判断换行、分词和字素簇边界，支持 UTF-8/16/32 | [`import mcpplibs.mwrap.libunibreak;`](modules/libunibreak/src/libunibreak.cppm) | [8.0.1](https://github.com/adah1972/libunibreak) |
 | Oniguruma | `oniguruma` | 支持 UTF-8/UTF-16/UTF-32 与多种传统编码的纯 C 正则表达式库 | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8 位 Perl 兼容正则表达式库（支持 Unicode 属性，不含 JIT） | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |

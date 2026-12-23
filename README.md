@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-138 libraries in 23 categories: 125 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+139 libraries in 23 categories: 126 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -474,13 +474,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 11</summary>
+<summary>Text, fonts and encodings · 12</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | FreeType | `freetype` | Font loading and glyph rasterization | [`import mcpplibs.mwrap.freetype;`](modules/freetype/src/freetype.cppm) | [2.13.3](https://gitlab.freedesktop.org/freetype/freetype) |
 | GNU FriBidi | `fribidi` | The Unicode bidirectional algorithm | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | HarfBuzz | `harfbuzz` | Text shaping for every script | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
+| libstemmer (Snowball) | `libstemmer` | Snowball stemmers: reduce the words of some forty languages to their stems, for full-text search | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |
 | libunibreak | `libunibreak` | Line breaking (UAX #14) and word and grapheme cluster breaking (UAX #29) over UTF-8, 16 and 32 | [`import mcpplibs.mwrap.libunibreak;`](modules/libunibreak/src/libunibreak.cppm) | [8.0.1](https://github.com/adah1972/libunibreak) |
 | Oniguruma | `oniguruma` | Regular expression C library supporting UTF-8, UTF-16, UTF-32 and many legacy encodings | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8-bit Perl-compatible regular expressions with Unicode properties (libpcre2-8, JIT off) | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
