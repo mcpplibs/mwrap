@@ -1622,3 +1622,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "2.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "uriparser"
+title                 = "uriparser"
+summary               = "uriparser, strict URI parsing, resolution, normalization and query handling after RFC 3986"
+summary_zh            = "uriparser：严格按 RFC 3986 解析、解析相对引用、规范化 URI 与处理查询串"
+homepage              = "https://uriparser.github.io/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.0.3"
+associate-maintainers = ["Sunrisepeak"]
