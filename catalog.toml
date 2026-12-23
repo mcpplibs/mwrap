@@ -2359,3 +2359,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.5.11"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "dav1d"
+title                 = "dav1d"
+summary               = "AV1 video decoder"
+summary_zh            = "AV1 视频解码器"
+homepage              = "https://code.videolan.org/videolan/dav1d"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.5.5"
+associate-maintainers = ["Sunrisepeak"]

@@ -327,6 +327,7 @@ libass      = { sources = ["modules/libass/src/*.cppm"] }
 raylib      = { sources = ["modules/raylib/src/*.cppm"] }
 lvgl        = { sources = ["modules/lvgl/src/*.cppm", "modules/lvgl/src/*.cpp"] }
 open62541   = { sources = ["modules/open62541/src/*.cppm"] }
+dav1d       = { sources = ["modules/dav1d/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -937,6 +938,9 @@ compat.lvgl = "9.6.1"
 
 [feature-deps.open62541]
 compat.open62541 = "1.5.11"
+
+[feature-deps.dav1d]
+compat.dav1d = "1.5.5"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
