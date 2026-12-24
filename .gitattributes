@@ -8,3 +8,5 @@ modules/*/patches/*.patch text eol=lf
 modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch -text -whitespace
 # indicators is CRLF in the upstream archive: its patch keeps its bytes too.
 modules/indicators/patches/0001-inline-linkage-for-modules.patch -text -whitespace
+# sol2 has CRLF headers upstream: this patch keeps their bytes.
+modules/sol2/patches/0001-fixes-for-modules.patch -text -whitespace
