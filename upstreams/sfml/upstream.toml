@@ -1,0 +1,17 @@
+# Where modules/sfml comes from. tools/check_repo.py checks the documents below.
+name     = "SFML"
+version  = "3.0.2"
+license  = "Zlib"
+source   = "https://github.com/SFML/SFML/archive/refs/tags/3.0.2.tar.gz"
+sha256   = "0034e05f95509e5d3fb81b1625713e06da7b068f210288ce3fd67106f8f46995"
+provider = "compat.sfml@3.0.2"
+
+[[document]]
+path   = "sfml/license.md"
+source = "https://github.com/SFML/SFML/blob/3.0.2/license.md"
+sha256 = "6fcb099a677ac6198ddf9ae8f3a368fe1880eb62ecf4bc56d8914969edb1c563"
+
+[[document]]
+path   = "sfml/readme.md"
+source = "https://github.com/SFML/SFML/blob/3.0.2/readme.md"
+sha256 = "523d2ad5bb39768161e04db6c7a0a1c1fb19cf426fb6f085f43845f3543f6ace"
