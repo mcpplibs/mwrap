@@ -24,6 +24,9 @@ The formats are fixed, and no decoder is loaded at run time:
 A program that depends on `compat.sdl3-image` itself turns WebP on with its feature `webp` and the `demux` and `mux`
 features of `compat.libwebp`.
 
+`IMG_SaveWEBP` at quality 100 is not lossless for a still picture in SDL_image 3.4.10: a channel may move by 1
+([register](https://github.com/mcpplibs/mwrap/issues/150)).
+
 Platforms: those of `compat.sdl3` (Linux, macOS, Windows). Built and tested here on Linux.
 
 ```cpp

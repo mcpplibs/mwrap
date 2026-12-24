@@ -17,6 +17,9 @@ The macros that have to stay macros: [`<mwrap/sheenbidi/macros.hpp>`](../../incl
 
 Templates: [`sheenbidi`](../../templates/sheenbidi) (`mcpp new app --template mcpplibs.mwrap@<version>:sheenbidi`).
 
+In SheenBidi 3.0.0, releasing a mirror locator that never loaded a line crashes: load a line before the release
+([register](https://github.com/mcpplibs/mwrap/issues/150)).
+
 Tests: [tests/](tests) (`python3 tools/test_module.py sheenbidi`).
 
 Migrated from [mcpplibs/sheenbidi-m](https://github.com/mcpplibs/sheenbidi-m) at `mwrap-3.0.0.1`, unchanged in module names and API. That repository and its published package stay as they are; this directory is where the wrapper is maintained now.

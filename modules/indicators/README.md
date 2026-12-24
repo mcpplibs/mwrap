@@ -28,7 +28,8 @@ for (int i = 0; i <= 100; ++i) bar.set_progress(i);
 - **A bar writes to `std::cout`** unless given `option::Stream`; `MultiProgress`, `DynamicProgress` and the cursor
   functions always use standard output.
 - **Upstream behaviour:** drawing a bar calls `setlocale(LC_ALL, "")` (in `unicode::display_width` of a `std::string`), so
-  the C locale of the program becomes the environment's. On Windows `move_down` moves up, as upstream has it.
+  the C locale of the program becomes the environment's. On Windows `move_down` moves up, as upstream has it, and the
+  cursor functions need a console: with output redirected they move from uninitialized coordinates.
 - **termcolor** is what the headers colour with; its namespace is not exported.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py indicators`): each bar drawn into a string stream, multi and dynamic

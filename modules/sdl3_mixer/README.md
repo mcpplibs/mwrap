@@ -20,9 +20,10 @@ The decoders are fixed, and none is loaded at run time:
 | MIDI | the bundled TiMidity: instrument patches and a `timidity.cfg` at run time (`TIMIDITY_CFG`) |
 | tracker modules (libxmp), GME, WavPack, FluidSynth | not built |
 
-Upstream behaviour worth knowing, in SDL_mixer 3.2.6: its libFLAC decoder loses the first block of every playback,
-so the dr_flac one is built; a 16-bit block of type 9 in a VOC file is read five bytes early; a sine wave of
-`MIX_CreateSineWaveAudio` ends on a block boundary, a little after its duration.
+Upstream behaviour worth knowing, in SDL_mixer 3.2.6 ([register](https://github.com/mcpplibs/mwrap/issues/150)): its
+libFLAC decoder loses the first block of a playback, so the dr_flac one is built; a 16-bit block of type 9 in a VOC file
+is read five bytes early; a sine wave of `MIX_CreateSineWaveAudio` with a duration ends in up to 255 frames of
+uninitialized samples after it.
 
 Platforms: those of `compat.sdl3` (Linux, macOS, Windows). Built and tested here on Linux.
 
