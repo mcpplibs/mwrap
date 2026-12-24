@@ -1,0 +1,18 @@
+# Where modules/silk_codec comes from. Nothing of SKP_Silk_SDK is vendored: the library is compat.silk-codec
+# 2022.1.23's, from the same pinned archive. tools/check_repo.py checks the documents below.
+name     = "silk-codec"
+version  = "2022.1.23"
+license  = "GPL-3.0-only"
+source   = "https://github.com/foyoux/silk-codec/archive/a14c7b07aa4a313238a6d9fd7cef4e11e74ec206.tar.gz"
+sha256   = "354737b6cca4c8357b3d09a8b8ca6a2294ae6281dbb5f471aa7c72caa0d1c8ce"
+provider = "compat.silk-codec@2022.1.23"
+
+[[document]]
+path   = "silk-codec/LICENSE"
+source = "https://github.com/foyoux/silk-codec/blob/a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/LICENSE"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+[[document]]
+path   = "silk-codec/README.md"
+source = "https://github.com/foyoux/silk-codec/blob/a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/README.md"
+sha256 = "8ab0495b4f52446c6751755004268c1b9efcb77c6f2c42b5da93b9033b5cd5f8"

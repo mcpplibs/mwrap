@@ -119,4 +119,5 @@ adopted = [
     "openblas",
     "libudev",
     "zxing-cpp",
+    "silk-codec",
 ]
