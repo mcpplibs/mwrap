@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-277 libraries in 23 categories: 264 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+278 libraries in 23 categories: 265 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -449,7 +449,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Mathematics and numerics · 11</summary>
+<summary>Mathematics and numerics · 12</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -464,6 +464,7 @@ flowchart LR
 | OSQP | `osqp` | A solver for convex quadratic programs by operator splitting (OSQP) | [`import mcpplibs.mwrap.osqp;`](modules/osqp/src/osqp.cppm) | [1.0.0](https://osqp.org/) |
 | pocketfft | `pocketfft` | FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 | xsimd | `xsimd` | SIMD batches over SSE, AVX, NEON and more: arithmetic, math functions, runtime dispatch | [`import mcpplibs.mwrap.xsimd;`](modules/xsimd/src/xsimd.cppm) | [14.3.0](https://github.com/xtensor-stack/xsimd) |
+| xtensor | `xtensor` | Multidimensional arrays with NumPy-style broadcasting, views, lazy expressions and reducers | [`import mcpplibs.mwrap.xtensor;`](modules/xtensor/src/xtensor.cppm) | [0.28.0](https://github.com/xtensor-stack/xtensor) |
 
 </details>
 

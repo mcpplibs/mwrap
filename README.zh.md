@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 277 个库，23 个分类：内置 264 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 278 个库，23 个分类：内置 265 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -437,7 +437,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 11</summary>
+<summary>数学与数值 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -452,6 +452,7 @@ flowchart LR
 | OSQP | `osqp` | 基于算子分裂的凸二次规划求解器（OSQP） | [`import mcpplibs.mwrap.osqp;`](modules/osqp/src/osqp.cppm) | [1.0.0](https://osqp.org/) |
 | pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 | xsimd | `xsimd` | 跨 SSE、AVX、NEON 等指令集的 SIMD 批量类型：算术、数学函数、运行时分派 | [`import mcpplibs.mwrap.xsimd;`](modules/xsimd/src/xsimd.cppm) | [14.3.0](https://github.com/xtensor-stack/xsimd) |
+| xtensor | `xtensor` | NumPy 风格的多维数组：广播、视图、惰性表达式与归约 | [`import mcpplibs.mwrap.xtensor;`](modules/xtensor/src/xtensor.cppm) | [0.28.0](https://github.com/xtensor-stack/xtensor) |
 
 </details>
 
