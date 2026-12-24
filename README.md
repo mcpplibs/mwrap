@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-275 libraries in 23 categories: 262 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+276 libraries in 23 categories: 263 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 20</summary>
+<summary>Base libraries and runtime · 21</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -238,6 +238,7 @@ flowchart LR
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | date (Howard Hinnant) | `date` | Calendar dates, time zones, leap seconds and date formatting over std::chrono | [`import mcpplibs.mwrap.date;`](modules/date/src/date.cppm) | [3.0.6](https://github.com/HowardHinnant/date) |
 | Embedded Template Library | `etl` | Fixed-capacity containers, state machines and utilities that never allocate (ETL) | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
+| EnTT | `entt` | Entity-component-system with signals, events, runtime reflection, type-safe containers and schedulers | [`import mcpplibs.mwrap.entt;`](modules/entt/src/entt.cppm) | [4.0.0](https://github.com/skypjack/entt) |
 | Frozen | `frozen` | constexpr, immutable containers with perfect hashing, and compile-time string search | [`import mcpplibs.mwrap.frozen;`](modules/frozen/src/frozen.cppm) | [1.2.0](https://github.com/serge-sans-paille/frozen) |
 | HIDAPI | `hidapi` | Cross-platform C library for communicating with USB and Bluetooth HID devices | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | immer | `immer` | persistent and immutable data structures (vector, map, set, box, atom) with structural sharing | [`import mcpplibs.mwrap.immer;`](modules/immer/src/immer.cppm) | [0.9.1](https://github.com/arximboldi/immer) |

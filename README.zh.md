@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 275 个库，23 个分类：内置 262 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 276 个库，23 个分类：内置 263 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -217,7 +217,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 20</summary>
+<summary>基础库与运行时 · 21</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -226,6 +226,7 @@ flowchart LR
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | date (Howard Hinnant) | `date` | 基于 std::chrono 的日历日期、时区、闰秒与日期格式化 | [`import mcpplibs.mwrap.date;`](modules/date/src/date.cppm) | [3.0.6](https://github.com/HowardHinnant/date) |
 | Embedded Template Library | `etl` | 定容容器、状态机等工具，全程不做堆分配（ETL） | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
+| EnTT | `entt` | 实体组件系统（ECS），附信号与事件、运行时反射、类型安全容器与调度器 | [`import mcpplibs.mwrap.entt;`](modules/entt/src/entt.cppm) | [4.0.0](https://github.com/skypjack/entt) |
 | Frozen | `frozen` | 编译期构造的不可变容器（完美哈希）与字符串搜索 | [`import mcpplibs.mwrap.frozen;`](modules/frozen/src/frozen.cppm) | [1.2.0](https://github.com/serge-sans-paille/frozen) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | immer | `immer` | 持久化不可变数据结构（vector、map、set、box、atom），结构共享 | [`import mcpplibs.mwrap.immer;`](modules/immer/src/immer.cppm) | [0.9.1](https://github.com/arximboldi/immer) |
