@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 294 个库，23 个分类：内置 281 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 295 个库，23 个分类：内置 282 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -484,7 +484,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 32</summary>
+<summary>网络 · 33</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -518,6 +518,7 @@ flowchart LR
 | rabbitmq-c | `rabbitmq_c` | RabbitMQ 的 AMQP 0-9-1 客户端：连接、信道、发布与消费；TLS 作为子特性 | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
 | Trantor | `trantor` | 基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库）；TLS 为子 feature | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
 | uSockets | `usockets` | uSockets：基于 libuv 的事件循环、定时器与 TCP/UDP 套接字，uWebSockets 的底层 | [`import mcpplibs.mwrap.usockets;`](modules/usockets/src/usockets.cppm) | [0.8.8](https://github.com/uNetworking/uSockets) |
+| usrsctp | `usrsctp` | 用户态 SCTP 协议栈（UDP 封装或回调传输），WebRTC 数据通道的传输层 | [`import mcpplibs.mwrap.usrsctp;`](modules/usrsctp/src/usrsctp.cppm) | [0.9.5.0](https://github.com/sctplab/usrsctp) |
 | uWebSockets | `uwebsockets` | uWebSockets：带 URL 路由与 permessage-deflate 的 HTTP / WebSocket 服务端，基于 uSockets | [`import mcpplibs.mwrap.uwebsockets;`](modules/uwebsockets/src/uwebsockets.cppm) | [20.79.0](https://github.com/uNetworking/uWebSockets) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
