@@ -240,7 +240,8 @@ jobs:
       matrix:
         leg: ${{ fromJSON(needs.select.outputs.legs) }}
     runs-on: ${{ matrix.leg.os }}
-    timeout-minutes: 90
+    # On Windows every library builds three times over, one part at a time: about half an hour a part.
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash
