@@ -494,6 +494,34 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 全库一起链接才会暴露的重名：`libattr`/`ncurses` 的 `attr_get`、`libbsd`/`libelf` 的 `nlist`、`libbsd`/`libpq` 的
   `getpeereid`。做法是给其中一份换链接名（`#pragma redefine_extname`，内部函数用 `-D`），源码名不变。
 
+### 10.8 第一梯队实现中新发现的（2026-12-24）
+
+**CI 与分支**
+
+- 批次分支的 CI 只跑本批的库（`-f modules="<库…>"`，不带 `core`）；`core` 和全库任务只在汇总分支上跑一次。
+- 同一分支再次触发会取消上一次运行。
+
+**cl.exe 与 Windows**
+
+- 路径上限 260 字符：深目录库的转发头不要写成相对自身目录的 `../../../…`，写成从公开包含目录算起的 `<../../…>`。
+- 不认 `-include`，用 `target_cfg` 里的 `/FI`。上游靠间接包含拿到 `<chrono>` 一类的，Windows 上会缺。
+- 上游的 `inline namespace` 在模块里要写全：`export namespace a::inline b`。
+- 导入方用到的、命名空间作用域的 `static` / `const` 实体要在特性边上补成 `inline`。
+- 导入的内联函数里用到带析构的 `thread_local` 会链接失败（`__tlregdtor`），只能记进 `NOT_ON`。
+
+**模块接口**
+
+- 上游用 `namespace _ {…} using namespace _;` 公开的名字，不能 `using` 进外层命名空间：隐藏友元会撞名，函数模板会被 ADL
+  找到而无限递归。在原辅助命名空间里导出，再导出同样的 `using namespace` 指令（`modules/range_v3`）。
+- AST 的 JSON 转储放不进内存的头文件库，在 `surface.toml` 里写 `dump = "text"`（range-v3：JSON 25 GB，文本 2.9 GB 流式读）。
+- 自带依赖副本又和合集里打过补丁的同名包冲突时，可以私有地用自带副本并改名编译（`compat.taglib` 的 utfcpp）。
+
+**暂不收**
+
+- `luau`：C API 和 `lua` 同名但是 C++ 链接，两者不能同时导入，需要先定接口方案。
+- `wil`：几百个带 `return` 的宏，接口依赖包含顺序，需要在 Windows 上单独设计。
+- `crow`：Windows x64 启动即崩，cl.exe ARM64 编不过 Boost.System，适合做独立 `-m` 仓库。
+
 ### 10.7 发布（本批不做，记在这里）
 
 - mcpp-index 同步前先把重名描述符从 `pkgs/compat` 挪到 `pkgs/mwrap-compat`，`git grep` 旧路径并跑 `tools/ci/tests`。
