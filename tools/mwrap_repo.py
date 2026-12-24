@@ -96,6 +96,7 @@ NOT_ON = {
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
     "inja": {"windows-arm64": "cl.exe: C2375, wcslen is redefined with another linkage in a unit that imports std and inja"},
+    "implot": {"windows-arm64": "it turns on imgui, which cl.exe does not build there (C1117, above)"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "minhook": {"windows-arm64": "MinHook rewrites x86 and x86_64 code only: MinHook.h stops any other processor with #error"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
@@ -126,6 +127,8 @@ PROJECTS_NOT_ON = {
     "soci/tests/spdlog": {
         "windows": "compat.fmt, which compat.soci links, and the fmt spdlog bundles define the same symbols: link.exe and "
                    "lld-link reject that (LNK2005), so one program cannot use both features on Windows"},
+    # implot turns on imgui, which links GLFW: compat.implot's own test and the templates run on Windows.
+    "implot/tests": {"windows": _MTEST_GRAPH},
     # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
     "raylib/tests": {"windows": _MTEST_GRAPH},
     "raylib/tests/compat": {"windows": _MTEST_GRAPH},
