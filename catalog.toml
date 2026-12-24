@@ -2986,3 +2986,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "1.1.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "usockets"
+title                 = "uSockets"
+summary               = "uSockets: event loop, timers and TCP/UDP sockets on libuv, the layer under uWebSockets"
+summary_zh            = "uSockets：基于 libuv 的事件循环、定时器与 TCP/UDP 套接字，uWebSockets 的底层"
+homepage              = "https://github.com/uNetworking/uSockets"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.8.8"
+associate-maintainers = ["Sunrisepeak"]

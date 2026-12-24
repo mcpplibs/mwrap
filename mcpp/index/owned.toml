@@ -75,6 +75,7 @@ adopted = [
     "thorvg",
     "tinygltf",
     "unixodbc",
+    "usockets",
     "utf8proc",
     "utfcpp",
     "vulkan-headers",
