@@ -12,6 +12,8 @@ module.
   loading and no libsharpyuv.
 - Platforms: Linux, Windows, macOS.
 
+**Licence.** A program that enables this feature has to follow the LGPL for libheif and for the libde265 decoder.
+
 ```cpp
 import std;
 import mcpplibs.mwrap.libheif;
