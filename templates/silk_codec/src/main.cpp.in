@@ -1,0 +1,19 @@
+// {{project.name}}: SKP_Silk_SDK through import mcpplibs.mwrap.silk_codec.
+import std;
+import mcpplibs.mwrap.silk_codec;
+
+namespace macros = mcpplibs::mwrap::silk_codec::macros;
+
+int main()
+{
+    macros::SKP_int32 enc_size = 0;
+    macros::SKP_int32 dec_size = 0;
+    if (SKP_Silk_SDK_Get_Encoder_Size(&enc_size) != macros::SKP_SILK_NO_ERROR ||
+        SKP_Silk_SDK_Get_Decoder_Size(&dec_size) != macros::SKP_SILK_NO_ERROR) {
+        return 1;
+    }
+
+    std::println("SKP_Silk_SDK {}", SKP_Silk_SDK_get_version());
+    std::println("encoder state bytes: {}, decoder state bytes: {}", enc_size, dec_size);
+    return 0;
+}

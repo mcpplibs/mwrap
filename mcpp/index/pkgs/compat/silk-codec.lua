@@ -17,9 +17,8 @@ package = {
     xpm = {
         linux = {
             ["2022.1.23"] = {
-                url    = {
-                    GLOBAL = "https://github.com/foyoux/silk-codec/archive/a14c7b07aa4a313238a6d9fd7cef4e11e74ec206.tar.gz",
-                },
+                -- Pinned commit archive; versioned by commit date (a14c7b07aa4a313238a6d9fd7cef4e11e74ec206).
+                url    = "https://github.com/foyoux/silk-codec/archive/a14c7b07aa4a313238a6d9fd7cef4e11e74ec206.tar.gz",
                 sha256 = "354737b6cca4c8357b3d09a8b8ca6a2294ae6281dbb5f471aa7c72caa0d1c8ce",
             },
         },
