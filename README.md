@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-286 libraries in 23 categories: 273 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+287 libraries in 23 categories: 274 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -204,7 +204,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 18</summary>
+<summary>Audio and video · 19</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -226,6 +226,7 @@ flowchart LR
 | PortAudio | `portaudio` | Cross-platform audio input and output: streams with callbacks or blocking reads and writes | [`import mcpplibs.mwrap.portaudio;`](modules/portaudio/src/portaudio.cppm) | [19.7.0](https://www.portaudio.com) |
 | RNNoise | `rnnoise` | Noise suppression for speech with a small recurrent neural network (RNNoise) | [`import mcpplibs.mwrap.rnnoise;`](modules/rnnoise/src/rnnoise.cppm) | [0.2](https://gitlab.xiph.org/xiph/rnnoise) |
 | SpeexDSP | `speexdsp` | Speech processing: resampling, echo cancellation, noise suppression and a jitter buffer | [`import mcpplibs.mwrap.speexdsp;`](modules/speexdsp/src/speexdsp.cppm) | [1.2.1](https://www.speex.org/) |
+| TagLib | `taglib` | Reading and writing the metadata of audio files: ID3, Vorbis comments, MP4 atoms, APE, ASF and more | [`import mcpplibs.mwrap.taglib;`](modules/taglib/src/taglib.cppm) | [2.3.2](https://taglib.org) |
 
 </details>
 

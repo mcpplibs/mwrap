@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 286 个库，23 个分类：内置 273 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 287 个库，23 个分类：内置 274 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>音频与视频 · 18</summary>
+<summary>音频与视频 · 19</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -214,6 +214,7 @@ flowchart LR
 | PortAudio | `portaudio` | 跨平台音频输入输出：回调或阻塞读写的音频流 | [`import mcpplibs.mwrap.portaudio;`](modules/portaudio/src/portaudio.cppm) | [19.7.0](https://www.portaudio.com) |
 | RNNoise | `rnnoise` | 基于小型循环神经网络的语音降噪（RNNoise） | [`import mcpplibs.mwrap.rnnoise;`](modules/rnnoise/src/rnnoise.cppm) | [0.2](https://gitlab.xiph.org/xiph/rnnoise) |
 | SpeexDSP | `speexdsp` | 语音信号处理：重采样、回声消除、噪声抑制和抖动缓冲 | [`import mcpplibs.mwrap.speexdsp;`](modules/speexdsp/src/speexdsp.cppm) | [1.2.1](https://www.speex.org/) |
+| TagLib | `taglib` | 音频文件元数据读写：ID3、Vorbis 注释、MP4、APE、ASF 等 | [`import mcpplibs.mwrap.taglib;`](modules/taglib/src/taglib.cppm) | [2.3.2](https://taglib.org) |
 
 </details>
 
