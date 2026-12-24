@@ -86,7 +86,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Mathematics and numerics: `eigen`, `fastnoiselite`, `gmp`, `kissfft`, `mpdecimal`, `mpfr`, `nlopt`, `openblas`, `osqp`, `pocketfft`, `xsimd`, `xtensor`
 - Memory and concurrency: `bdwgc`, `concurrentqueue`, `enkits`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
 - Networking: `c_ares`, `civetweb`, `curl`, `enet`, `kcp`, `libcoap`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh`, `libssh2`, `libuv`, `libwebsockets`, `llhttp`, `miniupnpc`, `nats_c`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `usockets`, `uwebsockets`, `wslay`
-- Parsing and data formats: `ada`, `cereal`, `cjson`, `expat`, `gumbo`, `inih`, `jq`, `jsoncpp`, `lexbor`, `libconfig`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libxslt`, `libyaml`, `md4c`, `pegtl`, `pugixml`, `simdjson`, `tinyxml2`, `uriparser`, `yaml_cpp`, `yyjson`
+- Parsing and data formats: `ada`, `cereal`, `cjson`, `expat`, `gumbo`, `inih`, `jq`, `jsoncpp`, `lexbor`, `libconfig`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libxslt`, `libyaml`, `md4c`, `pegtl`, `pugixml`, `qpdf`, `simdjson`, `tinyxml2`, `uriparser`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `sol2`, `wamr`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `nanopb`, `protobuf`
 - System and devices: `asmjit`, `cpu_features`, `hwloc`, `libbpf`, `libfuse`, `libmagic`, `libserialport`, `libsystemd`, `libunwind`, `littlefs`, `minhook`, `mio`, `reproc`

@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-279 libraries in 23 categories: 266 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+280 libraries in 23 categories: 267 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -524,7 +524,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 24</summary>
+<summary>Parsing and data formats · 25</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -547,6 +547,7 @@ flowchart LR
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | PEGTL | `pegtl` | Parsing expression grammars as C++ types: rules, actions, controls, error messages, parse trees | [`import mcpplibs.mwrap.pegtl;`](modules/pegtl/src/pegtl.cppm) | [4.0.2](https://github.com/taocpp/PEGTL) |
 | pugixml | `pugixml` | XML: a DOM parser and writer with XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
+| qpdf | `qpdf` | Reading, transforming, encrypting and rewriting PDF files without rendering them | [`import mcpplibs.mwrap.qpdf;`](modules/qpdf/src/qpdf.cppm) | [12.4.4](https://github.com/qpdf/qpdf) |
 | simdjson | `simdjson` | SIMD-accelerated C++ JSON parser with DOM and on-demand APIs | [`import mcpplibs.mwrap.simdjson;`](modules/simdjson/src/simdjson.cppm) | [5.3.0](https://github.com/simdjson/simdjson) |
 | TinyXML-2 | `tinyxml2` | A small DOM XML parser and printer | [`import mcpplibs.mwrap.tinyxml2;`](modules/tinyxml2/src/tinyxml2.cppm) | [11.0.0](https://github.com/leethomason/tinyxml2) |
 | uriparser | `uriparser` | uriparser, strict URI parsing, resolution, normalization and query handling after RFC 3986 | [`import mcpplibs.mwrap.uriparser;`](modules/uriparser/src/uriparser.cppm) | [1.0.3](https://uriparser.github.io/) |
