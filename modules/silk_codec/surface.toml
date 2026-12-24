@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check silk_codec): the public API of SKP_Silk_SDK,
+# <SKP_Silk_SDK_API.h> with the headers it includes (SKP_Silk_control.h, SKP_Silk_errors.h, SKP_Silk_typedef.h),
+# as the archive that upstreams/silk_codec/upstream.toml records ships them.
+headers = [
+    "silk-codec-a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/interface/SKP_Silk_SDK_API.h",
+    "silk-codec-a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/interface/SKP_Silk_control.h",
+    "silk-codec-a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/interface/SKP_Silk_errors.h",
+    "silk-codec-a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/interface/SKP_Silk_typedef.h",
+]
+include  = ["silk-codec-a14c7b07aa4a313238a6d9fd7cef4e11e74ec206/interface"]
+prefixes = ["SKP_", "SILK_"]
