@@ -160,6 +160,7 @@ class Mirror(unittest.TestCase):
             record = (index / ci.RECORDS / "SYNC.toml").read_text(encoding="utf-8")
             self.assertIn(ci.tree_hash(mirror), record)
             self.assertIn('version     = "2026.12.13.1"', record)
+            self.assertIn("[builtin]", (index / ci.RECORDS / "LIBRARIES.toml").read_text(encoding="utf-8"))
             self.assertIn("2026.12.13.1", (index / "pkgs" / "mwrap" / "mwrap.lua").read_text(encoding="utf-8"))
             self.assertEqual(ci.check_checkout(index, {"zlib": "", "lz4": ""}), [])
             # a second sync changes nothing
@@ -170,6 +171,20 @@ class Mirror(unittest.TestCase):
             (packages / "lz4.lua").unlink()
             with self.assertRaises(SystemExit):
                 ci.sync(index, None, None, packages)
+
+    def test_the_library_list_keeps_the_first_day_of_each_library(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            base = Path(scratch)
+            catalog, record = base / "catalog.toml", base / "LIBRARIES.toml"
+            entry = '[[library]]\nname = "{}"\nkind = "{}"\n'
+            catalog.write_text(entry.format("zlib", "builtin") + entry.format("openssl", "standalone"), encoding="utf-8")
+            record.write_text(ci.library_list(catalog, record, "2026-12-01"), encoding="utf-8")
+            catalog.write_text(entry.format("zlib", "standalone") + entry.format("openssl", "standalone") +
+                               entry.format("lz4", "builtin"), encoding="utf-8")
+            data = ci.tomllib.loads(ci.library_list(catalog, record, "2026-12-25"))
+            self.assertEqual(data["builtin"], {"lz4": "2026-12-25"})
+            # a library that left the collection's own tree keeps the day it first came
+            self.assertEqual(data["standalone"], {"openssl": "2026-12-01", "zlib": "2026-12-01"})
 
     def test_a_hotfix_in_mcpp_index_blocks_the_next_sync_until_acknowledged(self):
         with tempfile.TemporaryDirectory() as scratch:
