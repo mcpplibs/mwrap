@@ -77,6 +77,8 @@ NO_WINDOWS: dict[str, str] = {
                "configuration: compat.ncurses has no Windows release",
     "openldap": "OpenLDAP builds for Windows with its configure under MinGW only: compat.openldap has no Windows release",
     "jq": "libjq is written against POSIX (unistd.h, pthread.h, libgen.h) and upstream builds Windows with MinGW alone: compat.jq has no Windows release",
+    "workflow": "Workflow 1.1.1 has no Windows sources (epoll and kqueue pollers; upstream keeps Windows on a "
+                "branch of its own): compat.workflow has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},

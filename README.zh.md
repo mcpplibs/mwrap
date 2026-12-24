@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 300 个库，23 个分类：内置 287 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 301 个库，23 个分类：内置 288 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -486,7 +486,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 36</summary>
+<summary>网络 · 37</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -524,6 +524,7 @@ flowchart LR
 | uSockets | `usockets` | uSockets：基于 libuv 的事件循环、定时器与 TCP/UDP 套接字，uWebSockets 的底层 | [`import mcpplibs.mwrap.usockets;`](modules/usockets/src/usockets.cppm) | [0.8.8](https://github.com/uNetworking/uSockets) |
 | usrsctp | `usrsctp` | 用户态 SCTP 协议栈（UDP 封装或回调传输），WebRTC 数据通道的传输层 | [`import mcpplibs.mwrap.usrsctp;`](modules/usrsctp/src/usrsctp.cppm) | [0.9.5.0](https://github.com/sctplab/usrsctp) |
 | uWebSockets | `uwebsockets` | uWebSockets：带 URL 路由与 permessage-deflate 的 HTTP / WebSocket 服务端，基于 uSockets | [`import mcpplibs.mwrap.uwebsockets;`](modules/uwebsockets/src/uwebsockets.cppm) | [20.79.0](https://github.com/uNetworking/uWebSockets) |
+| Workflow | `workflow` | C++ Workflow：异步 HTTP、Redis、MySQL 服务端与客户端及任务流框架 | [`import mcpplibs.mwrap.workflow;`](modules/workflow/src/workflow.cppm) | [1.1.1](https://github.com/sogou/workflow) |
 | wslay | `wslay` | WebSocket（RFC 6455）的帧与事件，收发交给回调 | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 | ZeroMQ (libzmq) | `libzmq` | ZeroMQ 消息套接字：请求/应答、发布/订阅、管道模式，支持 TCP、IPC 与进程内传输 | [`import mcpplibs.mwrap.libzmq;`](modules/libzmq/src/libzmq.cppm) | [4.3.5](https://zeromq.org) |
 

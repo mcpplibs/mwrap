@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-300 libraries in 23 categories: 287 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+301 libraries in 23 categories: 288 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -498,7 +498,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 36</summary>
+<summary>Networking · 37</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -536,6 +536,7 @@ flowchart LR
 | uSockets | `usockets` | uSockets: event loop, timers and TCP/UDP sockets on libuv, the layer under uWebSockets | [`import mcpplibs.mwrap.usockets;`](modules/usockets/src/usockets.cppm) | [0.8.8](https://github.com/uNetworking/uSockets) |
 | usrsctp | `usrsctp` | SCTP in userland over UDP or a callback: the transport of WebRTC data channels | [`import mcpplibs.mwrap.usrsctp;`](modules/usrsctp/src/usrsctp.cppm) | [0.9.5.0](https://github.com/sctplab/usrsctp) |
 | uWebSockets | `uwebsockets` | uWebSockets: HTTP and WebSocket servers with URL routing and permessage-deflate, on uSockets | [`import mcpplibs.mwrap.uwebsockets;`](modules/uwebsockets/src/uwebsockets.cppm) | [20.79.0](https://github.com/uNetworking/uWebSockets) |
+| Workflow | `workflow` | C++ Workflow: asynchronous HTTP, Redis and MySQL servers and clients with task flows | [`import mcpplibs.mwrap.workflow;`](modules/workflow/src/workflow.cppm) | [1.1.1](https://github.com/sogou/workflow) |
 | wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 | ZeroMQ (libzmq) | `libzmq` | ZeroMQ: message sockets (request/reply, publish/subscribe, pipeline) over TCP, IPC and in-process | [`import mcpplibs.mwrap.libzmq;`](modules/libzmq/src/libzmq.cppm) | [4.3.5](https://zeromq.org) |
 
