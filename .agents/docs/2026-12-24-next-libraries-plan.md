@@ -520,6 +520,19 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 从 mcpp-index 收编描述符，要取它 main 分支的当前版本，不取本机 registry 的快照，否则会丢 CN 镜像和 `revision`。
 - `compat_index.py adopt` 会覆盖合集里更新的同名描述符，执行后查 `git status`。
 - `private_include_dirs` 只对同时写在 `include_dirs` 里的条目生效。
+- 一个依赖第一次进全库编译时（`sdl3_image` 带进 `compat.sdl3`），它公开的目录也第一次进来：SDL 自带的旧 Vulkan 头盖过
+  了 `compat.vulkan-headers`。头文件扫描报出的重名不能当作存量忽略。
+- 依赖方只搜上游会安装的目录。自带的第三方头（SDL 的 Khronos 头）设为私有；只为补一个头而存在的包只公开那个头
+  （`compat.glx-headers` 只给 `GL/glx.h`，GL 头归 `compat.opengl`）。
+- 两个库有同名公开头（TagLib 与 libopusfile 的 `opusfile.h`）：一方只保留带前缀的写法。
+- clang 缓存的独立包 BMI 会记住某个测试目录里的头文件路径，目录删掉后要清掉对应缓存条目。
+- 全库编译、`check_headers.py`、`check_symbols.py` 要在汇总分支上每合几批就本地跑一次，不要留到最后一次 CI。
+- clang 一个编译单元只有 2 GiB 源码位置：汇总模块导入约 300 个库时 llvm 报 `ran out of source locations`。全库测试
+  在 llvm 下分两组构建；一次开启约 250 个以上库的使用者同样会撞上。
+- 本地重跑全库检查前先删 `tests/all-features/target`：`compile_commands.json` 会累积旧构建的条目，头文件检查因此误报。
+- `check_symbols.py` 只扫 compat 包。独立 `-m` 包自带的第三方副本（`libjpeg-turbo-m` 的 spng）和 compat 包重名，要到
+  链接时才发现。
+- `cl.exe` 在导入方内联实例化到头里的 `static inline` 函数时报 C2129，补丁改成 `inline`。
 
 **模块接口**
 
