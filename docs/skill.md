@@ -76,7 +76,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Computer vision: `opencv`
 - Cryptography and hashing: `blake3`, `cyrus_sasl`, `jwt_cpp`, `libfido2`, `liboqs`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`, `yara`
 - Data processing and analytics: `cfitsio`, `fast_float`, `flecs`, `hdf5`, `libxlsxwriter`, `rapidcsv`
-- Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `soci`, `sqlite3`, `sqlite_vec`, `sqlitecpp`, `unixodbc`
+- Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `libpqxx`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `soci`, `sqlite3`, `sqlite_vec`, `sqlitecpp`, `unixodbc`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `draco`, `earcut`, `geographiclib`, `h3`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `qhull`, `recastnavigation`, `tinygltf`
 - GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `imguizmo`, `implot`, `indicators`, `libinput`, `libx11`, `linenoise`, `ncurses`, `nuklear`, `sdl3`, `slint`, `tinyfiledialogs`, `xcb`, `yoga`
 - Images: `basis_universal`, `giflib`, `lcms2`, `leptonica`, `libavif`, `libexif`, `libheif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libraw`, `libspng`, `libtiff`, `libwebp`, `libyuv`, `lodepng`, `nanosvg`, `openjpeg`, `pixman`, `qoi`, `sdl3_image`, `stb`, `wuffs`, `zxing_cpp`
