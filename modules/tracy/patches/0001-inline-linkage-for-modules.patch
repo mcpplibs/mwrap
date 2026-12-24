@@ -18,3 +18,54 @@
  
  struct CallstackSymbolData
  {
+--- a/public/common/TracyAlloc.hpp
++++ b/public/common/TracyAlloc.hpp
+@@ -22,10 +22,10 @@
+ #if defined TRACY_USE_RPMALLOC || defined TRACY_HAS_CUSTOM_ALLOCATOR
+ TRACY_API void InitAllocator();
+ #else
+-static inline void InitAllocator() {}
++inline void InitAllocator() {}
+ #endif
+ 
+-static inline void* tracy_malloc( size_t size )
++inline void* tracy_malloc( size_t size )
+ {
+ #if defined TRACY_HAS_CUSTOM_ALLOCATOR
+     InitAllocator();
+@@ -38,7 +38,7 @@
+ #endif
+ }
+ 
+-static inline void* tracy_malloc_fast( size_t size )
++inline void* tracy_malloc_fast( size_t size )
+ {
+ #if defined TRACY_HAS_CUSTOM_ALLOCATOR
+     return PlatformMalloc( size );
+@@ -49,7 +49,7 @@
+ #endif
+ }
+ 
+-static inline void tracy_free( void* ptr )
++inline void tracy_free( void* ptr )
+ {
+ #if defined TRACY_HAS_CUSTOM_ALLOCATOR
+     InitAllocator();
+@@ -62,7 +62,7 @@
+ #endif
+ }
+ 
+-static inline void tracy_free_fast( void* ptr )
++inline void tracy_free_fast( void* ptr )
+ {
+ #if defined TRACY_HAS_CUSTOM_ALLOCATOR
+     PlatformFree( ptr );
+@@ -73,7 +73,7 @@
+ #endif
+ }
+ 
+-static inline void* tracy_realloc( void* ptr, size_t size )
++inline void* tracy_realloc( void* ptr, size_t size )
+ {
+ #if defined TRACY_HAS_CUSTOM_ALLOCATOR
+     InitAllocator();
