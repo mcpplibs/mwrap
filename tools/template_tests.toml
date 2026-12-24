@@ -19,3 +19,6 @@ run-args = ["--smoke-test"]
 
 [imgui]
 graphics = true
+
+[sfml]
+graphics = true

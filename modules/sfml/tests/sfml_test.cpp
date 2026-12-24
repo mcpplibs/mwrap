@@ -63,3 +63,33 @@ UTest sfml_audio_buffer_and_listener{"SoundBuffer PCM load and Listener volume",
     expect(eq(buf.getSampleCount(), std::uint64_t{100}));
     expect(sf::Listener::getGlobalVolume() >= 0.0f);
 }};
+
+UTest sfml_window_closed{"A default WindowBase has no native window", tag{"window"}, [] {
+    sf::WindowBase window;
+    expect(!window.isOpen());
+    expect(window.getNativeHandle() == sf::WindowHandle{});
+    window.close();
+    expect(!window.pollEvent().has_value());
+}};
+
+UTest sfml_wav_seek{"Read and seek mono PCM in memory", tag{"audio"}, [] {
+    // 8 kHz, 16-bit little-endian PCM, two samples (1 and -2).
+    constexpr unsigned char wav[] = {
+        'R','I','F','F', 40,0,0,0, 'W','A','V','E',
+        'f','m','t',' ', 16,0,0,0, 1,0, 1,0, 0x40,0x1f,0,0, 0x80,0x3e,0,0, 2,0, 16,0,
+        'd','a','t','a', 4,0,0,0, 1,0, 0xfe,0xff
+    };
+    sf::InputSoundFile file;
+    const bool opened = file.openFromMemory(wav, sizeof(wav));
+    expect(opened);
+    if (!opened)
+        return;
+    expect(eq(file.getSampleCount(), std::uint64_t{2}));
+    std::int16_t sample{};
+    file.seek(std::uint64_t{1});
+    expect(eq(file.read(&sample, 1), std::uint64_t{1}));
+    expect(eq(sample, std::int16_t{-2}));
+    file.seek(std::uint64_t{0});
+    expect(eq(file.read(&sample, 1), std::uint64_t{1}));
+    expect(eq(sample, std::int16_t{1}));
+}};

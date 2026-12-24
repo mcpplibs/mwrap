@@ -16,3 +16,7 @@ discover = ["*.cpp"]
 # compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
 [indices]
 compat = { path = "../../../mcpp/index" }
+
+# The local compat index needs the GL runtime in the workspace environment (mcpp#1081).
+[xlings.workspace]
+"xim:graphics" = { linux = "" }

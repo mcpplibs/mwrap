@@ -6,12 +6,9 @@ module;
 #ifndef SFML_STATIC
 #define SFML_STATIC
 #endif
-#include <SFML/System.hpp>
-#include <SFML/Window.hpp>
-#include <SFML/Network.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
-#include <SFML/GpuPreference.hpp>
+#include <SFML/Config.hpp>
+
+export module mcpplibs.mwrap.sfml.macros;
 
 namespace mwrap_sfml_capture {
 inline constexpr auto value_SFML_VERSION_IS_RELEASE = (SFML_VERSION_IS_RELEASE);
@@ -24,8 +21,6 @@ inline constexpr auto value_SFML_VERSION_PATCH = (SFML_VERSION_PATCH);
 #undef SFML_VERSION_MAJOR
 #undef SFML_VERSION_MINOR
 #undef SFML_VERSION_PATCH
-
-export module mcpplibs.mwrap.sfml.macros;
 
 export namespace mcpplibs::mwrap::sfml::macros {
 inline constexpr auto SFML_VERSION_IS_RELEASE = mwrap_sfml_capture::value_SFML_VERSION_IS_RELEASE;

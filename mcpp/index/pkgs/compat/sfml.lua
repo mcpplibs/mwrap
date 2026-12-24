@@ -57,6 +57,8 @@ package = {
         },
         defines              = {
             "SFML_STATIC",
+            -- SFML Audio's callbacks use std::uint64_t, which is unsigned long on LP64 Linux.
+            "MA_USE_STDINT",
             "FLAC__NO_DLL",
             "OV_EXCLUDE_STATIC_CALLBACKS",
             "STBI_FAILURE_USERMSG",
@@ -70,7 +72,6 @@ package = {
             "*/src/SFML/System/MemoryInputStream.cpp",
             "*/src/SFML/System/Sleep.cpp",
             "*/src/SFML/System/String.cpp",
-            "*/src/SFML/System/TimeoutWithPredicate.cpp",
             "*/src/SFML/System/Utils.cpp",
             "*/src/SFML/System/Vector2.cpp",
             "*/src/SFML/System/Vector3.cpp",
@@ -247,7 +248,8 @@ package = {
             },
         },
         windows              = {
-            requires = { "mcpp:kernel-abi=windows" },
+            -- MSVC and MinGW both provide UCRT, including when mtest brings in openkal-windows.
+            requires = { "mcpp:c-abi=ucrt" },
             sources  = {
                 "*/src/SFML/System/Win32/SleepImpl.cpp",
                 "*/src/SFML/Network/Win32/SocketImpl.cpp",

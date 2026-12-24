@@ -13,3 +13,7 @@ discover = ["*.cpp"]
 
 [indices]
 compat = { path = "../../../../mcpp/index" }
+
+# The local compat index needs the GL runtime in the workspace environment (mcpp#1081).
+[xlings.workspace]
+"xim:graphics" = { linux = "" }
