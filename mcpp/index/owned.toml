@@ -103,4 +103,5 @@ adopted = [
     "eigen",
     "openblas",
     "libudev",
+    "silk-codec",
 ]

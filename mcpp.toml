@@ -150,6 +150,7 @@ recastnavigation-crowd = { sources = ["modules/recastnavigation/src/crowd/*.cppm
 recastnavigation-tilecache = { sources = ["modules/recastnavigation/src/tilecache/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/tilecache"] }
 recastnavigation-debug-utils = { sources = ["modules/recastnavigation/src/debug_utils/*.cppm"], implies = ["recastnavigation-tilecache"], forward = ["compat.recastnavigation/debug-utils"] }
 c_ares      = { sources = ["modules/c_ares/src/*.cppm"] }
+silk_codec  = { sources = ["modules/silk_codec/src/*.cppm"] }
 pugixml     = { sources = ["modules/pugixml/src/*.cppm"] }
 llhttp      = { sources = ["modules/llhttp/src/*.cppm"] }
 wslay       = { sources = ["modules/wslay/src/*.cppm"] }
@@ -531,6 +532,9 @@ compat.recastnavigation = "1.6.0"
 
 [feature-deps.c_ares]
 compat.c-ares = "1.34.9"
+
+[feature-deps.silk_codec]
+compat.silk-codec = "2022.1.23"
 
 [feature-deps.pugixml]
 compat.pugixml = "1.16"

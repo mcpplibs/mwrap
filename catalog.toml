@@ -2460,6 +2460,17 @@ upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
 
 [[library]]
+name                  = "silk_codec"
+title                 = "SILK Codec"
+summary               = "Skype SILK speech codec SDK (SKP_Silk_SDK): fixed-point encoding and decoding"
+summary_zh            = "Skype SILK 语音编解码器 SDK（SKP_Silk_SDK）：定点编码与解码"
+homepage              = "https://github.com/foyoux/silk-codec"
+category              = "media"
+kind                  = "builtin"
+upstream              = "2022.1.23"
+associate-maintainers = ["ACG-j"]
+
+[[library]]
 name                  = "sfml"
 title                 = "SFML"
 summary               = "Simple and Fast Multimedia Library: windows, 2D graphics, audio and networking"
