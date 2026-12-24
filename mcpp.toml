@@ -1124,7 +1124,7 @@ compat.cxxopts = { version = "3.3.1", patches = ["modules/cxxopts/patches/0001-i
 compat.immer = { version = "0.9.1", patches = ["modules/immer/patches/0001-box-comparisons-as-hidden-friends.patch"], patch_root = "immer-0.9.1" }
 
 [feature-deps.parallel_hashmap]
-compat.parallel_hashmap = { version = "2.1.0", patches = ["modules/parallel_hashmap/patches/0001-inline-linkage-for-modules.patch"], patch_root = "parallel-hashmap-2.1.0" }
+compat.parallel-hashmap = { version = "2.1.0", patches = ["modules/parallel_hashmap/patches/0001-inline-linkage-for-modules.patch"], patch_root = "parallel-hashmap-2.1.0" }
 
 [feature-deps.indicators]
 compat.indicators = { version = "2.3", patches = ["modules/indicators/patches/0001-inline-linkage-for-modules.patch"], patch_root = "indicators-2.3" }

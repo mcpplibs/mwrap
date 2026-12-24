@@ -4,7 +4,7 @@
 package = {
     spec = "1",
     namespace = "compat",
-    name = "parallel_hashmap",
+    name = "parallel-hashmap",
     description = "Header-only hash maps, hash sets and B-tree containers (phmap)",
     licenses = {"Apache-2.0"},
     repo = "https://github.com/greg7mdp/parallel-hashmap",

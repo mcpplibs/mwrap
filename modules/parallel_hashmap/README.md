@@ -2,7 +2,7 @@
 
 [parallel-hashmap](https://github.com/greg7mdp/parallel-hashmap) 2.1.0, built in: `flat_hash_map`, `node_hash_map` and
 their sets, the `parallel_` versions that split a table into submaps (with a lock each when given a mutex type), and
-`btree_map`/`btree_set`. Header only (Apache-2.0); `compat.parallel_hashmap` provides the headers, and these units make
+`btree_map`/`btree_set`. Header only (Apache-2.0); `compat.parallel-hashmap` provides the headers, and these units make
 them a module. Upstream record: [upstreams/parallel_hashmap](../../upstreams/parallel_hashmap/upstream.toml).
 
 | Feature | Modules |

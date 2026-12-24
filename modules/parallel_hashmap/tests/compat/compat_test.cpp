@@ -1,4 +1,4 @@
-// compat.parallel_hashmap alone, through its headers: a flat map and a B-tree set.
+// compat.parallel-hashmap alone, through its headers: a flat map and a B-tree set.
 #include <parallel_hashmap/btree.h>
 #include <parallel_hashmap/phmap.h>
 
