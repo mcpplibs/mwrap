@@ -173,6 +173,6 @@ package = {
 ]==],
         },
         targets              = { ["qpdf"] = { kind = "lib" } },
-        deps                 = { ["compat.zlib"] = "^1.3.2", ["mcpplibs.mwrap.libjpeg_turbo"] = "3.2.1.1" },
+        deps                 = { ["compat.zlib"] = "^1.3.2", ["mcpplibs.mwrap.libjpeg_turbo"] = "3.2.1.2" },
     },
 }

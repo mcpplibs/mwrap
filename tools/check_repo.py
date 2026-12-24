@@ -121,9 +121,6 @@ ALL_FEATURES_EXCLUDED: dict[str, str] = {
     "tracy-no-broadcast": "implies tracy-enable, excluded above",
     "harfbuzz-no-freetype": "sdl3_ttf needs HarfBuzz's FreeType backend (hb_ft_*), which this switch leaves out. "
                             "harfbuzz's own tests build with it",
-    "libspng": "mcpplibs.mwrap.libjpeg_turbo, which qpdf uses, compiles its own libspng: both define spng_*, and a "
-               "program with both does not link. libspng's own tests and audit run. Remove when libjpeg-turbo-m "
-               "takes compat.libspng",
 }
 
 

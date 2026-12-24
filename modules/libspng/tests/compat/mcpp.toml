@@ -4,7 +4,7 @@ name    = "libspng-compat-tests"
 version = "0.0.0"
 
 [dependencies]
-compat.libspng = { version = "0.7.4", patches = ["../../patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libspng-0.7.4" }
+compat.libspng = "0.7.4"
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"

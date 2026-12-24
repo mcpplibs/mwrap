@@ -348,7 +348,7 @@ homepage   = "https://github.com/libjpeg-turbo/libjpeg-turbo"
 category   = "image"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.libjpeg_turbo"
-version    = "3.2.1.1"
+version    = "3.2.1.2"
 upstream   = "3.2.1"
 repo       = "mcpplibs/libjpeg-turbo-m"
 

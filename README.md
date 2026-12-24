@@ -28,7 +28,7 @@ On Windows on ARM64, where mcpp builds with cl.exe,
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.24.2", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.24.3", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -57,9 +57,9 @@ I want to know or do before you change anything.
 Every library has runnable templates (`templates/<lib>*`); `quickstart` (cJSON and LZ4) is the default.
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.24.2            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.24.2:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.24.2
+mcpp new app --template mcpplibs.mwrap@2026.12.24.3            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.24.3:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.24.3
 ```
 
 </details>

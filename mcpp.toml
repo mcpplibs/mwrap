@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "2026.12.24.2"
+version     = "2026.12.24.3"
 description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -484,7 +484,7 @@ mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git",
 mcpplibs.mwrap.openssl = "3.5.10"
 
 [feature-deps.libjpeg_turbo]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.2"
 
 [feature-deps.opencv]
 mcpplibs.mwrap.opencv = "5.0.0.1"
@@ -738,7 +738,7 @@ compat.cglm = "0.9.7"
 compat.kissfft = "131.2.0"
 
 [feature-deps.libspng]
-compat.libspng = { version = "0.7.4", patches = ["modules/libspng/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libspng-0.7.4" }
+compat.libspng = "0.7.4"
 
 [feature-deps.readerwriterqueue]
 compat.readerwriterqueue = "1.0.7"
