@@ -1,14 +1,16 @@
 --- a/public/client/TracyCallstack.hpp
 +++ b/public/client/TracyCallstack.hpp
-@@ -31,7 +31,7 @@
+@@ -31,8 +31,8 @@
  
  namespace tracy
  {
 -static constexpr bool has_callstack() { return false; }
+-static tracy_force_inline void* Callstack( int32_t /*depth*/ ) { return nullptr; }
 +inline constexpr bool has_callstack() { return false; }
- static tracy_force_inline void* Callstack( int32_t /*depth*/ ) { return nullptr; }
++tracy_force_inline void* Callstack( int32_t /*depth*/ ) { return nullptr; }
  }
  
+ #else
 @@ -61,7 +61,7 @@
  namespace tracy
  {
@@ -18,6 +20,77 @@
  
  struct CallstackSymbolData
  {
+@@ -116,7 +116,7 @@
+     TRACY_API unsigned long ___tracy_RtlWalkFrameChain( void**, unsigned long, unsigned long );
+ }
+ 
+-static tracy_force_inline void* Callstack( int32_t depth )
++tracy_force_inline void* Callstack( int32_t depth )
+ {
+     TRACY_ASSERT( depth >= 1 && depth < 63 );
+     auto trace = (uintptr_t*)tracy_malloc( ( 1 + depth ) * sizeof( uintptr_t ) );
+@@ -133,7 +133,7 @@
+     void** end;
+ };
+ 
+-static _Unwind_Reason_Code tracy_unwind_callback( struct _Unwind_Context* ctx, void* arg )
++inline _Unwind_Reason_Code tracy_unwind_callback( struct _Unwind_Context* ctx, void* arg )
+ {
+     auto state = (BacktraceState*)arg;
+     uintptr_t pc = _Unwind_GetIP( ctx );
+@@ -145,7 +145,7 @@
+     return _URC_NO_REASON;
+ }
+ 
+-static tracy_force_inline void* Callstack( int32_t depth )
++tracy_force_inline void* Callstack( int32_t depth )
+ {
+     TRACY_ASSERT( depth >= 1 && depth < 63 );
+ 
+@@ -160,7 +160,7 @@
+ 
+ #elif TRACY_HAS_CALLSTACK == 3 || TRACY_HAS_CALLSTACK == 4 || TRACY_HAS_CALLSTACK == 6
+ 
+-static tracy_force_inline void* Callstack( int32_t depth )
++tracy_force_inline void* Callstack( int32_t depth )
+ {
+     TRACY_ASSERT( depth >= 1 );
+ 
+--- a/public/client/TracyStringHelpers.hpp
++++ b/public/client/TracyStringHelpers.hpp
+@@ -10,7 +10,7 @@
+ namespace tracy
+ {
+ 
+-static tracy_force_inline char* CopyString( const char* src, size_t sz )
++tracy_force_inline char* CopyString( const char* src, size_t sz )
+ {
+     auto dst = (char*)tracy_malloc( sz + 1 );
+     memcpy( dst, src, sz );
+@@ -18,12 +18,12 @@
+     return dst;
+ }
+ 
+-static tracy_force_inline char* CopyString( const char* src )
++tracy_force_inline char* CopyString( const char* src )
+ {
+     return CopyString( src, strlen( src ) );
+ }
+ 
+-static tracy_force_inline char* CopyStringFast( const char* src, size_t sz )
++tracy_force_inline char* CopyStringFast( const char* src, size_t sz )
+ {
+     auto dst = (char*)tracy_malloc_fast( sz + 1 );
+     memcpy( dst, src, sz );
+@@ -31,7 +31,7 @@
+     return dst;
+ }
+ 
+-static tracy_force_inline char* CopyStringFast( const char* src )
++tracy_force_inline char* CopyStringFast( const char* src )
+ {
+     return CopyStringFast( src, strlen( src ) );
+ }
 --- a/public/common/TracyAlloc.hpp
 +++ b/public/common/TracyAlloc.hpp
 @@ -22,10 +22,10 @@
@@ -69,3 +142,36 @@
  {
  #if defined TRACY_HAS_CUSTOM_ALLOCATOR
      InitAllocator();
+--- a/public/common/TracyString.hpp
++++ b/public/common/TracyString.hpp
+@@ -9,7 +9,7 @@
+ namespace tracy
+ {
+ 
+-static inline size_t strzcpy( char* __restrict dst, const char* __restrict src, size_t dstSize )
++inline size_t strzcpy( char* __restrict dst, const char* __restrict src, size_t dstSize )
+ {
+     TRACY_ASSERT( dstSize > 0 );
+ 
+--- a/public/common/TracyYield.hpp
++++ b/public/common/TracyYield.hpp
+@@ -12,7 +12,7 @@
+ namespace tracy
+ {
+ 
+-static tracy_force_inline void YieldThread()
++tracy_force_inline void YieldThread()
+ {
+ #if defined __SSE2__ || defined _M_AMD64 || (defined _M_IX86_FP && _M_IX86_FP == 2)
+     _mm_pause();
+--- a/public/common/TracySystem.hpp
++++ b/public/common/TracySystem.hpp
+@@ -26,7 +26,7 @@
+ 
+ TRACY_API uint32_t GetThreadHandle();
+ #else
+-static inline uint32_t GetThreadHandle()
++inline uint32_t GetThreadHandle()
+ {
+     return detail::GetThreadHandleImpl();
+ }
