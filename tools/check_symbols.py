@@ -24,8 +24,9 @@ STRONG = frozenset("TDBRGSC")
 def package_of(path: Path) -> str | None:
     """The compat package an object belongs to, by the directory mcpp builds it in."""
     for part in path.parts:
+        # "+p<hash>" marks a build with features or patches: the package is the same one.
         if part.startswith("compat_"):
-            return part.removeprefix("compat_")
+            return part.removeprefix("compat_").split("+")[0]
         if part.startswith("compat.") and "@" in part:
             return part.removeprefix("compat.").split("@")[0]
     return None
