@@ -7,7 +7,7 @@ Upstream record: [upstreams/harfbuzz](../../upstreams/harfbuzz/upstream.toml).
 | Feature | What it adds |
 |---|---|
 | `harfbuzz` | the modules below |
-| `harfbuzz-no-freetype` | HarfBuzz built without its FreeType backend (`compat.harfbuzz/no-freetype`): fonts read by HarfBuzz's own `ot` functions, no FreeType linked; `mcpplibs.mwrap.harfbuzz.ft`'s functions are then not defined |
+| `harfbuzz-no-freetype` | HarfBuzz built without its FreeType backend (`compat.harfbuzz/no-freetype`): fonts read by HarfBuzz's own `ot` functions, no FreeType linked; `mcpplibs.mwrap.harfbuzz.ft`'s functions are then not defined. Not with `sdl3_ttf`, which needs the backend |
 | `harfbuzz-no-unused-api` | without the APIs a program that shapes and draws text need not call (`compat.harfbuzz/no-unused-api`): buffer serialisation, verification and messages, the MATH and meta tables, glyph names, style queries (the functions of the first ones are not defined, the others answer empty) |
 | `harfbuzz-no-aat-vertical` | also without Apple's AAT shaping and vertical layout (`compat.harfbuzz/no-aat-vertical`) |
 | `harfbuzz-math` | the MATH table's API kept in a `no-unused-api` build (`compat.harfbuzz/math`): what sets formulas |

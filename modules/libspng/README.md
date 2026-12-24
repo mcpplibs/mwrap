@@ -22,9 +22,11 @@ int main() {
 
 ## What to know
 
-- **GCC 16 `extern "C"` patch.** [patches/0001-std-headers-outside-extern-c.patch](patches/0001-std-headers-outside-extern-c.patch)
-  moves `<stdlib.h>`, `<stdint.h>`, and `<stdio.h>` above `extern "C" {` in `spng.h` so GCC 16 libstdc++ keeps C++
-  language linkage when mixed with `import std;`.
+- **Standard headers first.** Upstream's `spng.h` includes `<stdlib.h>`, `<stdint.h>` and `<stdio.h>` inside
+  `extern "C"`. The `<spng.h>` of `compat.libspng` includes them before it, so that they keep their own linkage for
+  GCC 16 beside `import std;`.
+- **One copy with `libjpeg_turbo` and `qpdf`.** `mcpplibs.mwrap.libjpeg_turbo`, which `qpdf` uses too, links
+  `compat.libspng` since 3.2.1.2.
 - **Compat header test.** `compat.libspng` is authored in this repository (plain upstream URL, not yet in
   `mcpp-index`) and tested directly in [tests/compat/](tests/compat).
 - **Every `#include` before the first `import`.** Including `<spng.h>` before `import mcpplibs.mwrap.libspng;`

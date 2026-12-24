@@ -8,7 +8,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from select_modules import CANARIES, audit, manifest_changes, select  # noqa: E402
+from select_modules import (CANARIES, audit, manifest_changes, platform_changes, select, template_changes,  # noqa: E402
+                            umbrella_changes)
 
 MODULES = ["cjson", "lz4", "quickjs_ng"]
 BASE = """
@@ -73,7 +74,9 @@ class Select(unittest.TestCase):
 
     def test_what_ci_runs_with_selects_the_core_and_the_canaries(self):
         for path in ("xlings.toml", ".github/workflows/ci.yml", ".github/workflows/openkal.yml",
-                     ".github/actions/setup-xlings/action.yml", "tools/test_module.py", "tools/ci_shards.py"):
+                     ".github/actions/setup-xlings/action.yml", "tools/test_module.py", "tools/ci_shards.py",
+                     ".github/actions/umbrella/action.yml", "tools/umbrella_features.py", "tools/check_headers.py",
+                     ".github/workflows/ci-macos.yml"):
             got = chosen([path])
             self.assertEqual(got["core"], True, path)
             self.assertEqual(got["modules"], sorted(set(CANARIES) & set(MODULES)), path)
@@ -161,6 +164,79 @@ class Manifest(unittest.TestCase):
 
     def test_formatting_alone_is_nothing(self):
         self.assertEqual(manifest_changes(BASE, BASE.replace("\n\n", "\n\n# a comment\n"), MODULES), set())
+
+
+ALL_ON = """
+[package]
+name = "all-features"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../..", features = [
+    "cjson", "lz4",
+] }
+
+[indices]
+compat = { path = "../../mcpp/index" }
+"""
+PLATFORMS = """
+_REASON = "no release"
+LINUX_ONLY = {"cjson": "a Linux package"}
+WINDOWS_ONLY = {}
+NO_WINDOWS = {}
+NOT_ON = {"lz4": {"windows": _REASON}}
+NOT_ON.update({name: {"macos": reason} for name, reason in LINUX_ONLY.items()})
+PROJECTS_NOT_ON = {"lz4/tests": {"windows": _REASON}}
+
+
+def platforms():
+    return ()
+"""
+
+
+class SharedFiles(unittest.TestCase):
+    """The files every library shares and writes one entry of: adding a library stays a change of that library."""
+
+    def one(self, path, old, new):
+        return select([path], MODULES, BASE, BASE, versions=lambda _: (old, new))
+
+    def test_a_library_added_to_the_umbrella_project_selects_that_library(self):
+        new = ALL_ON.replace('"lz4",', '"lz4", "quickjs_ng",')
+        self.assertEqual(umbrella_changes(ALL_ON, new, MODULES), {"quickjs_ng"})
+        self.assertEqual(self.one("tests/all-features/mcpp.toml", ALL_ON, new),
+                         {"core": False, "modules": ["quickjs_ng"], "spec": False})
+
+    def test_any_other_change_of_the_umbrella_project_selects_the_core(self):
+        for new in (ALL_ON.replace("../../mcpp/index", "elsewhere"), ALL_ON.replace('"lz4",', '"lz4", "unowned",'), "[broken"):
+            self.assertEqual(self.one("tests/all-features/mcpp.toml", ALL_ON, new),
+                             {"core": True, "modules": [], "spec": False}, new)
+
+    def test_a_platform_entry_selects_its_library(self):
+        for new in (PLATFORMS.replace('NO_WINDOWS = {}', 'NO_WINDOWS = {"quickjs_ng": "why"}'),
+                    PLATFORMS.replace('LINUX_ONLY = {"cjson": "a Linux package"}', 'LINUX_ONLY = {}'),
+                    PLATFORMS.replace('{"lz4/tests": {"windows": _REASON}}', '{}')):
+            names = platform_changes(PLATFORMS, new, MODULES)
+            self.assertEqual(len(names), 1, new)
+            self.assertEqual(self.one("tools/mwrap_repo.py", PLATFORMS, new),
+                             {"core": False, "modules": sorted(names), "spec": False}, new)
+
+    def test_a_reason_several_libraries_share_selects_them(self):
+        self.assertEqual(platform_changes(PLATFORMS, PLATFORMS.replace("no release", "none"), MODULES), {"lz4"})
+
+    def test_any_other_change_of_the_tools_module_is_what_ci_runs_with(self):
+        for new in (PLATFORMS.replace("return ()", "return (1,)"),
+                    PLATFORMS.replace('NO_WINDOWS = {}', 'NO_WINDOWS = {"unowned": "why"}'), "def broken("):
+            got = self.one("tools/mwrap_repo.py", PLATFORMS, new)
+            self.assertEqual((got["core"], got["modules"]), (True, sorted(set(CANARIES) & set(MODULES))), new)
+
+    def test_the_repository_tools_module_is_read(self):
+        text = (Path(__file__).resolve().parent.parent / "mwrap_repo.py").read_text(encoding="utf-8")
+        self.assertEqual(platform_changes(text, text, MODULES), set())
+
+    def test_a_template_entry_selects_its_library(self):
+        new = "[lz4-frame]\ndisplay = true\n"
+        self.assertEqual(template_changes("", new, MODULES), {"lz4"})
+        self.assertEqual(self.one("tools/template_tests.toml", "", new), {"core": False, "modules": ["lz4"], "spec": False})
+        self.assertTrue(self.one("tools/template_tests.toml", "", "[quickstart]\ndisplay = true\n")["core"])
 
 
 class Audit(unittest.TestCase):

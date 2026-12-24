@@ -3,7 +3,7 @@
 [package]
 namespace   = "mcpplibs"
 name        = "mwrap"
-version     = "2026.12.24.2"
+version     = "2026.12.24.3"
 description = "import mcpplibs.mwrap — from #include to import: C++23 modules for well-known C and C++ libraries (zlib, SQLite, Lua, libpng, Dear ImGui and more)"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -339,6 +339,119 @@ hdf5        = { sources = ["modules/hdf5/src/*.cppm"] }
 openldap    = { sources = ["modules/openldap/src/*.cppm"] }
 tinycc      = { sources = ["modules/tinycc/src/*.cppm"] }
 libsystemd  = { sources = ["modules/libsystemd/src/*.cppm"] }
+libdeflate  = { sources = ["modules/libdeflate/src/*.cppm"] }
+sqlite_vec  = { sources = ["modules/sqlite_vec/src/*.cppm"], implies = ["sqlite3"] }
+h3          = { sources = ["modules/h3/src/*.cppm"] }
+volk        = { sources = ["modules/volk/src/*.cppm"] }
+enet        = { sources = ["modules/enet/src/*.cppm"] }
+openjpeg    = { sources = ["modules/openjpeg/src/*.cppm"] }
+base64      = { sources = ["modules/base64/src/*.cppm"] }
+libconfig   = { sources = ["modules/libconfig/src/*.cppm"] }
+reproc      = { sources = ["modules/reproc/src/*.cppm"] }
+mio         = { sources = ["modules/mio/src/*.cppm"] }
+xsimd       = { sources = ["modules/xsimd/src/*.cppm"] }
+etl         = { sources = ["modules/etl/src/*.cppm"] }
+jwt_cpp     = { sources = ["modules/jwt_cpp/src/*.cppm"] }
+sqlitecpp   = { sources = ["modules/sqlitecpp/src/*.cppm"] }
+soci        = { sources = ["modules/soci/src/*.cppm"] }
+libcoro     = { sources = ["modules/libcoro/src/*.cppm"] }
+libx11      = { sources = ["modules/libx11/src/*.cppm"] }
+xcb         = { sources = ["modules/xcb/src/*.cppm"] }
+libbsd      = { sources = ["modules/libbsd/src/*.cppm"] }
+libacl      = { sources = ["modules/libacl/src/*.cppm"] }
+portaudio   = { sources = ["modules/portaudio/src/*.cppm"] }
+jq          = { sources = ["modules/jq/src/*.cppm", "modules/jq/src/*.cpp"] }
+libzip      = { sources = ["modules/libzip/src/*.cppm"] }
+# WinZip AES entries on Linux: compat.libzip builds its OpenSSL backend with compat.openssl.
+libzip-openssl = { implies = ["libzip"], forward = ["compat.libzip/openssl"] }
+# <libxslt/...> is over libxml2: its module re-exports mcpplibs.mwrap.libxml2.
+libxslt     = { sources = ["modules/libxslt/src/*.cppm"], implies = ["libxml2"] }
+nats_c      = { sources = ["modules/nats_c/src/*.cppm"] }
+# TLS: compat.nats-c builds it with compat.openssl; the module's names are the same.
+nats_c-openssl = { implies = ["nats_c"], forward = ["compat.nats-c/openssl"] }
+libssh      = { sources = ["modules/libssh/src/*.cppm"] }
+leptonica   = { sources = ["modules/leptonica/src/*.cppm"] }
+lexbor      = { sources = ["modules/lexbor/src/*.cppm", "modules/lexbor/src/*.cpp"] }
+frozen      = { sources = ["modules/frozen/src/*.cppm"] }
+ms_gsl      = { sources = ["modules/ms_gsl/src/*.cppm"] }
+cxxopts     = { sources = ["modules/cxxopts/src/*.cppm"] }
+immer       = { sources = ["modules/immer/src/*.cppm"] }
+parallel_hashmap = { sources = ["modules/parallel_hashmap/src/*.cppm"] }
+indicators  = { sources = ["modules/indicators/src/*.cppm"] }
+cereal      = { sources = ["modules/cereal/src/*.cppm"] }
+ufbx        = { sources = ["modules/ufbx/src/*.cppm"] }
+qhull       = { sources = ["modules/qhull/src/*.cppm"] }
+mpdecimal   = { sources = ["modules/mpdecimal/src/*.cppm"] }
+osqp        = { sources = ["modules/osqp/src/*.cppm"] }
+nlopt       = { sources = ["modules/nlopt/src/*.cppm"] }
+lame        = { sources = ["modules/lame/src/*.cppm"] }
+cfitsio     = { sources = ["modules/cfitsio/src/*.cppm"] }
+rnnoise     = { sources = ["modules/rnnoise/src/*.cppm"] }
+tinyfiledialogs = { sources = ["modules/tinyfiledialogs/src/*.cppm"] }
+msdfgen     = { sources = ["modules/msdfgen/src/*.cppm"] }
+vma         = { sources = ["modules/vma/src/*.cppm"] }
+zxing_cpp   = { sources = ["modules/zxing_cpp/src/*.cppm"] }
+thorvg      = { sources = ["modules/thorvg/src/*.cppm"] }
+usockets    = { sources = ["modules/usockets/src/*.cppm"] }
+uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usockets"] }
+tinyxml2    = { sources = ["modules/tinyxml2/src/*.cppm"] }
+enkits      = { sources = ["modules/enkits/src/*.cppm"] }
+yoga        = { sources = ["modules/yoga/src/*.cppm"] }
+snappy      = { sources = ["modules/snappy/src/*.cppm"] }
+ada         = { sources = ["modules/ada/src/*.cppm"] }
+simdutf     = { sources = ["modules/simdutf/src/*.cppm"] }
+vk_bootstrap = { sources = ["modules/vk_bootstrap/src/*.cppm"] }
+backward    = { sources = ["modules/backward/src/*.cppm"] }
+hunspell    = { sources = ["modules/hunspell/src/*.cppm"] }
+benchmark   = { sources = ["modules/benchmark/src/*.cppm"] }
+date        = { sources = ["modules/date/src/*.cppm"] }
+geographiclib = { sources = ["modules/geographiclib/src/*.cppm"] }
+spirv_cross = { sources = ["modules/spirv_cross/src/*.cppm"] }
+ozz_animation = { sources = ["modules/ozz_animation/src/*.cppm"] }
+tracy       = { sources = ["modules/tracy/src/*.cppm"] }
+# Upstream's options of the same names (compat.tracy). Without `tracy-enable` the macros are empty.
+tracy-enable         = { implies = ["tracy"], forward = ["compat.tracy/enable"] }
+tracy-on-demand      = { implies = ["tracy-enable"], forward = ["compat.tracy/on-demand"] }
+tracy-only-localhost = { implies = ["tracy-enable"], forward = ["compat.tracy/only-localhost"] }
+tracy-no-broadcast   = { implies = ["tracy-enable"], forward = ["compat.tracy/no-broadcast"] }
+asmjit      = { sources = ["modules/asmjit/src/*.cppm"] }
+minicoro    = { sources = ["modules/minicoro/src/*.cppm"] }
+earcut      = { sources = ["modules/earcut/src/*.cppm"] }
+fastnoiselite = { sources = ["modules/fastnoiselite/src/*.cppm"] }
+nuklear     = { sources = ["modules/nuklear/src/*.cppm"] }
+pegtl       = { sources = ["modules/pegtl/src/*.cppm"] }
+inja        = { sources = ["modules/inja/src/*.cppm"] }
+entt        = { sources = ["modules/entt/src/*.cppm"] }
+sol2        = { sources = ["modules/sol2/src/*.cppm"], implies = ["lua"] }
+xtensor     = { sources = ["modules/xtensor/src/*.cppm"] }
+minhook     = { sources = ["modules/minhook/src/*.cppm"] }
+qpdf        = { sources = ["modules/qpdf/src/*.cppm"] }
+antlr4_runtime = { sources = ["modules/antlr4_runtime/src/*.cppm"] }
+libraw      = { sources = ["modules/libraw/src/*.cppm"] }
+draco       = { sources = ["modules/draco/src/*.cppm"] }
+libyuv      = { sources = ["modules/libyuv/src/*.cppm"] }
+libheif     = { sources = ["modules/libheif/src/*.cppm"] }
+libopenmpt  = { sources = ["modules/libopenmpt/src/*.cppm"] }
+taglib      = { sources = ["modules/taglib/src/*.cppm"] }
+range_v3    = { sources = ["modules/range_v3/src/*.cppm"] }
+sokol       = { sources = ["modules/sokol/src/*.cppm"] }
+implot      = { sources = ["modules/implot/src/*.cppm"], implies = ["imgui"] }
+imguizmo    = { sources = ["modules/imguizmo/src/*.cppm"], implies = ["imgui"] }
+sdl3_image  = { sources = ["modules/sdl3_image/src/*.cppm"], implies = ["sdl3"], forward = ["compat.sdl3-image/webp", "compat.libwebp/demux", "compat.libwebp/mux"] }
+sdl3_ttf    = { sources = ["modules/sdl3_ttf/src/*.cppm"], implies = ["sdl3"] }
+sdl3_mixer  = { sources = ["modules/sdl3_mixer/src/*.cppm"], implies = ["sdl3"] }
+usrsctp     = { sources = ["modules/usrsctp/src/*.cppm"] }
+libzmq      = { sources = ["modules/libzmq/src/*.cppm"] }
+# CURVE security: compat.libzmq builds it over compat.libsodium; the module's names are the same.
+libzmq-libsodium = { implies = ["libzmq"], forward = ["compat.libzmq/libsodium"] }
+# compat.libsrtp encrypts with compat.openssl, as upstream's default build (ENABLE_OPENSSL): AES-GCM too.
+libdatachannel = { sources = ["modules/libdatachannel/src/*.cppm"], forward = ["compat.libsrtp/openssl"] }
+srt         = { sources = ["modules/srt/src/*.cppm"] }
+libpqxx     = { sources = ["modules/libpqxx/src/*.cppm"] }
+prometheus_cpp = { sources = ["modules/prometheus_cpp/src/*.cppm"] }
+# Gateway: compat.prometheus_cpp builds the Pushgateway client over compat.curl.
+prometheus_cpp-push = { sources = ["modules/prometheus_cpp/src/push/*.cppm"], implies = ["prometheus_cpp"], forward = ["compat.prometheus_cpp/push"] }
+workflow    = { sources = ["modules/workflow/src/*.cppm"] }
 sfml        = { sources = ["modules/sfml/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
@@ -373,7 +486,7 @@ mcpplibs.mwrap.llamacpp = { git = "https://github.com/mcpplibs/llama.cpp-m.git",
 mcpplibs.mwrap.openssl = "3.5.10"
 
 [feature-deps.libjpeg_turbo]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.2"
 
 [feature-deps.opencv]
 mcpplibs.mwrap.opencv = "5.0.0.1"
@@ -400,7 +513,7 @@ mcpplibs.mwrap.boost = "1.92.0"
 mcpplibs.mwrap.jolt = "5.6.0"
 
 [feature-deps.sdl3]
-mcpplibs.mwrap.sdl3 = "3.4.18.1"
+mcpplibs.mwrap.sdl3 = "3.4.18.2"
 
 [feature-deps.onnxruntime]
 mcpplibs.mwrap.onnxruntime = "1.25.1.1"
@@ -594,7 +707,7 @@ compat.yaml-cpp = { version = "0.9.0", patches = ["modules/yaml_cpp/patches/0001
 compat.nghttp2 = "1.71.0"
 
 [feature-deps.libuv]
-compat.libuv = { version = "1.53.0", patches = ["modules/libuv/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libuv-1.53.0" }
+compat.libuv = "1.53.0"
 
 [feature-deps.oniguruma]
 compat.oniguruma = "6.9.10"
@@ -630,7 +743,7 @@ compat.cglm = "0.9.7"
 compat.kissfft = "131.2.0"
 
 [feature-deps.libspng]
-compat.libspng = { version = "0.7.4", patches = ["modules/libspng/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libspng-0.7.4" }
+compat.libspng = "0.7.4"
 
 [feature-deps.readerwriterqueue]
 compat.readerwriterqueue = "1.0.7"
@@ -989,6 +1102,329 @@ compat.tinycc = "2026.12.18"
 
 [feature-deps.libsystemd]
 compat.libsystemd = "262.2"
+
+[feature-deps.libdeflate]
+compat.libdeflate = "1.27"
+
+[feature-deps.sqlite_vec]
+compat.sqlite-vec = { version = "0.1.9", patches = ["modules/sqlite_vec/patches/0001-popcount-takes-64-bits-on-msvc-arm64.patch"], patch_root = "sqlite-vec-0.1.9" }
+compat.sqlite3 = "3.45.3"
+
+[feature-deps.h3]
+compat.h3 = "4.6.0"
+
+[feature-deps.volk]
+compat.volk = "1.4.357.0"
+compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.enet]
+compat.enet = { version = "1.3.18", patches = ["modules/enet/patches/0001-std-header-outside-extern-c.patch"], patch_root = "enet-1.3.18" }
+
+[feature-deps.openjpeg]
+compat.openjpeg = "2.5.4"
+
+[feature-deps.base64]
+compat.base64 = "0.6.0"
+
+[feature-deps.libconfig]
+compat.libconfig = "1.8.3"
+
+[feature-deps.reproc]
+compat.reproc = "14.2.8"
+
+[feature-deps.mio]
+compat.mio = { version = "2023.3.3", patches = ["modules/mio/patches/0001-inline-linkage-for-modules.patch"], patch_root = "mio-8b6b7d878c89e81614d05edca7936de41ccdd2da" }
+
+[feature-deps.xsimd]
+compat.xsimd = "14.3.0"
+
+[feature-deps.etl]
+compat.etl = { version = "20.49.0", patches = ["modules/etl/patches/0001-external-linkage-for-modules.patch", "modules/etl/patches/0002-named-aligned-struct-for-gcc.patch"], patch_root = "etl-20.49.0" }
+
+[feature-deps.jwt_cpp]
+compat.jwt-cpp = "0.7.2"
+
+[feature-deps.sqlitecpp]
+compat.sqlitecpp = "3.3.3"
+
+[feature-deps.soci]
+compat.soci = "4.1.4"
+
+[feature-deps.libcoro]
+compat.libcoro = { version = "0.16.0", patches = ["modules/libcoro/patches/0001-external-linkage-for-modules.patch"], patch_root = "libcoro-0.16.0" }
+
+[feature-deps.libx11]
+compat.x11 = "1.8.13"
+
+[feature-deps.xcb]
+compat.xcb = "1.17.0"
+
+[feature-deps.libbsd]
+compat.libbsd = "0.12.2"
+
+[feature-deps.libacl]
+compat.libacl = "2.4.0"
+
+[feature-deps.portaudio]
+compat.portaudio = "19.7.0"
+
+[feature-deps.jq]
+compat.jq = "1.8.2"
+
+[feature-deps.libzip]
+compat.libzip = "1.12.1"
+
+[feature-deps.libxslt]
+compat.libxslt = "1.1.45"
+
+[feature-deps.nats_c]
+compat.nats-c = "3.15.0"
+
+[feature-deps.libssh]
+compat.libssh = "0.12.2"
+
+[feature-deps.leptonica]
+compat.leptonica = "1.87.0"
+
+[feature-deps.lexbor]
+compat.lexbor = "3.0.1"
+
+[feature-deps.frozen]
+compat.frozen = "1.2.0"
+
+[feature-deps.ms_gsl]
+compat.ms-gsl = "5.0.1"
+
+[feature-deps.cxxopts]
+compat.cxxopts = { version = "3.3.1", patches = ["modules/cxxopts/patches/0001-inline-linkage-for-modules.patch"], patch_root = "cxxopts-3.3.1" }
+
+[feature-deps.immer]
+compat.immer = { version = "0.9.1", patches = ["modules/immer/patches/0001-box-comparisons-as-hidden-friends.patch"], patch_root = "immer-0.9.1" }
+
+[feature-deps.parallel_hashmap]
+compat.parallel-hashmap = { version = "2.1.0", patches = ["modules/parallel_hashmap/patches/0001-inline-linkage-for-modules.patch"], patch_root = "parallel-hashmap-2.1.0" }
+
+[feature-deps.indicators]
+compat.indicators = { version = "2.3", patches = ["modules/indicators/patches/0001-inline-linkage-for-modules.patch"], patch_root = "indicators-2.3" }
+
+[feature-deps.cereal]
+compat.cereal = { version = "2026.03.11", patches = ["modules/cereal/patches/0001-external-linkage-for-modules.patch"], patch_root = "cereal-22a1b369f39be918ca79206a83c4facd759f9105" }
+
+[feature-deps.ufbx]
+compat.ufbx = { version = "0.25.0", patches = ["modules/ufbx/patches/0001-external-linkage-for-inline-functions.patch"], patch_root = "ufbx-0.25.0" }
+
+[feature-deps.qhull]
+compat.qhull = "2020.2"
+
+[feature-deps.mpdecimal]
+compat.mpdecimal = "4.0.1"
+
+[feature-deps.osqp]
+compat.osqp = { version = "1.0.0", patches = ["modules/osqp/patches/0001-c-linkage-for-message-tables.patch"], patch_root = "osqp-1.0.0" }
+
+[feature-deps.nlopt]
+compat.nlopt = "2.11.0"
+
+[feature-deps.lame]
+compat.lame = "4.1"
+
+[feature-deps.cfitsio]
+compat.cfitsio = "4.8.0"
+
+[feature-deps.rnnoise]
+compat.rnnoise = { version = "0.2", patches = ["modules/rnnoise/patches/0001-initialize-file-of-a-buffer-model.patch"], patch_root = "rnnoise-0.2" }
+
+[feature-deps.tinyfiledialogs]
+compat.tinyfiledialogs = "3.22.2"
+
+[feature-deps.msdfgen]
+compat.msdfgen = "1.13"
+compat.freetype = "2.13.3"
+
+[feature-deps.vma]
+compat.vulkan-memory-allocator = "3.4.0"
+compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.zxing_cpp]
+compat.zxing-cpp = { version = "3.1.1", patches = ["modules/zxing_cpp/patches/0001-inline-linkage-for-modules.patch"], patch_root = "zxing-cpp-3.1.1" }
+
+[feature-deps.thorvg]
+compat.thorvg = "1.1.3"
+
+[feature-deps.usockets]
+compat.usockets = "0.8.8"
+compat.libuv = "1.53.0"
+
+[feature-deps.uwebsockets]
+compat.uwebsockets = { version = "20.79.0", patches = ["modules/uwebsockets/patches/0001-inline-linkage-for-modules.patch"], patch_root = "uWebSockets-20.79.0" }
+compat.usockets = "0.8.8"
+compat.libuv = "1.53.0"
+compat.zlib = "1.4"
+
+[feature-deps.tinyxml2]
+compat.tinyxml2 = "11.0.0"
+
+[feature-deps.enkits]
+compat.enkits = "1.12"
+
+[feature-deps.yoga]
+compat.yoga = "3.2.1"
+
+[feature-deps.snappy]
+compat.snappy = "1.3.1"
+
+[feature-deps.ada]
+compat.ada = { version = "4.1.1", patches = ["modules/ada/patches/0001-inline-linkage-for-modules.patch"], patch_root = "ada-4.1.1" }
+
+[feature-deps.simdutf]
+compat.simdutf = { version = "9.6.0", patches = ["modules/simdutf/patches/0001-external-linkage-for-modules.patch"], patch_root = "simdutf-9.6.0" }
+
+[feature-deps.vk_bootstrap]
+compat.vk-bootstrap = "1.4.357"
+compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.backward]
+compat.backward-cpp = { version = "1.6", patches = ["modules/backward/patches/0001-compare-const-iterators.patch"], patch_root = "backward-cpp-1.6" }
+
+[feature-deps.hunspell]
+compat.hunspell = "1.7.6"
+
+[feature-deps.benchmark]
+compat.benchmark = "1.10.0"
+
+[feature-deps.date]
+compat.date = { version = "3.0.6", patches = ["modules/date/patches/0001-inline-linkage-for-modules.patch"], patch_root = "date-3.0.6" }
+
+[feature-deps.geographiclib]
+compat.geographiclib = "2.8"
+
+[feature-deps.spirv_cross]
+compat.spirv-cross = "1.4.370.0"
+
+[feature-deps.ozz_animation]
+compat.ozz-animation = { version = "0.17.0", patches = ["modules/ozz_animation/patches/0001-inline-linkage-for-modules.patch"], patch_root = "ozz-animation-0.17.0" }
+
+[feature-deps.tracy]
+compat.tracy = { version = "0.15.1", patches = ["modules/tracy/patches/0001-inline-linkage-for-modules.patch"], patch_root = "tracy-0.15.1" }
+
+[feature-deps.asmjit]
+compat.asmjit = { version = "2026.11.25", patches = ["modules/asmjit/patches/0001-inline-linkage-for-modules.patch"], patch_root = "asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67" }
+
+[feature-deps.minicoro]
+compat.minicoro = "0.1.3"
+
+[feature-deps.earcut]
+compat.earcut = "3.2.5"
+
+[feature-deps.fastnoiselite]
+compat.fastnoiselite = { version = "1.1.1", patches = ["modules/fastnoiselite/patches/0001-array-bounds-for-modules.patch"], patch_root = "FastNoiseLite-1.1.1" }
+
+[feature-deps.nuklear]
+compat.nuklear = "4.13.4"
+
+[feature-deps.pegtl]
+compat.pegtl = { version = "4.0.2", patches = ["modules/pegtl/patches/0001-compile-fixes.patch"], patch_root = "PEGTL-4.0.2" }
+
+[feature-deps.inja]
+compat.inja = "3.5.0"
+compat.nlohmann-json = "3.12.0"
+
+[feature-deps.entt]
+compat.entt = { version = "4.0.0", patches = ["modules/entt/patches/0001-inline-constants-for-modules.patch"], patch_root = "entt-4.0.0" }
+
+[feature-deps.sol2]
+compat.sol2 = { version = "2025.03.08", patches = ["modules/sol2/patches/0001-fixes-for-modules.patch"], patch_root = "sol2-c1f95a773c6f8f4fde8ca3efe872e7286afe4444" }
+
+[feature-deps.xtensor]
+compat.xtl = "0.8.2"
+compat.xtensor = { version = "0.28.0", patches = ["modules/xtensor/patches/0001-inline-constants-for-modules.patch"], patch_root = "xtensor-062ac7c496afb4a7f5bf976b797b7b9ff6fe23d5" }
+
+[feature-deps.minhook]
+compat.minhook = "1.3.4"
+
+[feature-deps.qpdf]
+compat.qpdf = "12.4.4"
+
+[feature-deps.antlr4_runtime]
+compat.antlr4_runtime = "4.13.2"
+
+[feature-deps.libraw]
+compat.libraw = "0.22.3"
+
+[feature-deps.draco]
+compat.draco = "1.5.9"
+
+[feature-deps.libyuv]
+compat.libyuv = "2026.12.22"
+
+[feature-deps.libheif]
+compat.libheif = "1.23.7"
+
+[feature-deps.libopenmpt]
+compat.libopenmpt = "0.8.11"
+
+[feature-deps.taglib]
+compat.taglib = "2.3.2"
+
+[feature-deps.range_v3]
+compat.range-v3 = { version = "0.12.0", patches = ["modules/range_v3/patches/0001-inline-constants-for-modules.patch"], patch_root = "range-v3-0.12.0" }
+
+[feature-deps.sokol]
+compat.sokol = "2026.12.23"
+
+[feature-deps.implot]
+compat.implot = "1.1"
+
+[feature-deps.imguizmo]
+compat.imguizmo = { version = "1.10", patches = ["modules/imguizmo/patches/0001-draw-call-argument-order-of-imgui-1.92.8.patch"], patch_root = "ImGuizmo-1.10" }
+
+[feature-deps.sdl3_image]
+compat.sdl3-image = "3.4.10"
+# The C library of mcpplibs.mwrap.sdl3, whose exports were checked against it: the descriptor alone takes a newer one.
+compat.sdl3 = "=3.4.18"
+compat.libpng = "=1.6.43"
+compat.libtiff = "4.7.2"
+compat.libwebp = "1.5.0"
+compat.libavif = "1.4.2"
+
+[feature-deps.sdl3_ttf]
+compat.sdl3-ttf = "3.2.2"
+# The C library of mcpplibs.mwrap.sdl3, whose exports were checked against it: the descriptor alone takes a newer one.
+compat.sdl3 = "=3.4.18"
+compat.freetype = "2.13.3"
+compat.harfbuzz = "14.3.0"
+
+[feature-deps.sdl3_mixer]
+compat.sdl3-mixer = "3.2.6"
+# The C library of mcpplibs.mwrap.sdl3, whose exports were checked against it: the descriptor alone takes a newer one.
+compat.sdl3 = "=3.4.18"
+compat.vorbis = "1.3.7"
+compat.ogg = "1.3.6"
+compat.opusfile = "0.12"
+compat.opus = "1.6.1"
+compat.dr_libs = "2026.03.03"
+
+[feature-deps.usrsctp]
+compat.usrsctp = "0.9.5.0"
+
+[feature-deps.libzmq]
+compat.libzmq = "4.3.5"
+
+[feature-deps.libdatachannel]
+compat.libdatachannel = "0.25.0"
+compat.libsrtp = "2.8.3"
+
+[feature-deps.srt]
+compat.srt = "1.5.7"
+
+[feature-deps.libpqxx]
+compat.libpqxx = { version = "8.0.2", patches = ["modules/libpqxx/patches/0001-range-constants-without-the-literal.patch"], patch_root = "libpqxx-8.0.2" }
+
+[feature-deps.prometheus_cpp]
+compat.prometheus_cpp = "1.3.0"
+
+[feature-deps.workflow]
+compat.workflow = { version = "1.1.1", patches = ["modules/workflow/patches/0001-inline-linkage-for-modules.patch", "modules/workflow/patches/0002-comm-message-in-first-for-gcc-modules.patch"], patch_root = "workflow-1.1.1" }
 
 [feature-deps.sfml]
 compat.sfml = "3.0.2"

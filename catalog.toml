@@ -348,7 +348,7 @@ homepage   = "https://github.com/libjpeg-turbo/libjpeg-turbo"
 category   = "image"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.libjpeg_turbo"
-version    = "3.2.1.1"
+version    = "3.2.1.2"
 upstream   = "3.2.1"
 repo       = "mcpplibs/libjpeg-turbo-m"
 
@@ -718,7 +718,7 @@ homepage   = "https://github.com/libsdl-org/SDL"
 category   = "ui"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.sdl3"
-version    = "3.4.18.1"
+version    = "3.4.18.2"
 upstream   = "3.4.18"
 repo       = "mcpplibs/sdl3-m"
 
@@ -2457,6 +2457,1084 @@ homepage              = "https://systemd.io"
 category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libdeflate"
+title                 = "libdeflate"
+summary               = "Whole-buffer DEFLATE, zlib and gzip compression and decompression, with CRC-32 and Adler-32"
+summary_zh            = "整块缓冲区的 DEFLATE、zlib、gzip 压缩与解压，以及 CRC-32、Adler-32"
+homepage              = "https://github.com/ebiggers/libdeflate"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.27"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sqlite_vec"
+title                 = "sqlite-vec"
+summary               = "Vector search inside SQLite: the vec0 virtual table and vector functions"
+summary_zh            = "SQLite 里的向量检索：vec0 虚拟表与向量函数"
+homepage              = "https://alexgarcia.xyz/sqlite-vec/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "0.1.9"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "h3"
+title                 = "H3"
+summary               = "A hexagonal hierarchical geospatial index: cells for points, neighbours, areas and regions"
+summary_zh            = "六边形分层地理空间索引：点到格元、邻域、面积与区域"
+homepage              = "https://h3geo.org"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "4.6.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "volk"
+title                 = "volk"
+summary               = "A meta-loader for Vulkan: the functions loaded at run time, without linking the loader"
+summary_zh            = "Vulkan 元加载器：运行时加载函数指针，不链接 Vulkan loader"
+homepage              = "https://github.com/zeux/volk"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "enet"
+title                 = "ENet"
+summary               = "Reliable, ordered and unordered packets over UDP, for games and other real-time programs"
+summary_zh            = "UDP 之上的可靠与不可靠数据包传输，面向游戏等实时程序"
+homepage              = "http://enet.bespin.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.3.18"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "openjpeg"
+title                 = "OpenJPEG"
+summary               = "JPEG 2000 encoding and decoding: J2K codestreams and JP2 files"
+summary_zh            = "JPEG 2000 编解码：J2K 码流与 JP2 文件"
+homepage              = "https://www.openjpeg.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2.5.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "base64"
+title                 = "base64"
+summary               = "Base64 encoding and decoding with SIMD codecs chosen at run time"
+summary_zh            = "base64 编解码，运行时选择 SIMD 实现"
+homepage              = "https://github.com/aklomp/base64"
+category              = "text"
+kind                  = "builtin"
+upstream              = "0.6.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libconfig"
+title                 = "libconfig"
+summary               = "Reading, editing and writing structured configuration files"
+summary_zh            = "结构化配置文件的读取、修改与写出"
+homepage              = "https://hyperrealm.github.io/libconfig/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.8.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "reproc"
+title                 = "reproc"
+summary               = "Start child processes, feed them input, read their output, wait for them and stop them"
+summary_zh            = "启动子进程、写入输入、读取输出、等待与终止子进程"
+homepage              = "https://github.com/DaanDeMeyer/reproc"
+category              = "system"
+kind                  = "builtin"
+upstream              = "14.2.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mio"
+title                 = "mio"
+summary               = "Memory-mapped file IO: read-only and writable mappings of files"
+summary_zh            = "内存映射文件读写：只读和可写的文件映射"
+homepage              = "https://github.com/vimpunk/mio"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2023.3.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xsimd"
+title                 = "xsimd"
+summary               = "SIMD batches over SSE, AVX, NEON and more: arithmetic, math functions, runtime dispatch"
+summary_zh            = "跨 SSE、AVX、NEON 等指令集的 SIMD 批量类型：算术、数学函数、运行时分派"
+homepage              = "https://github.com/xtensor-stack/xsimd"
+category              = "math"
+kind                  = "builtin"
+upstream              = "14.3.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "etl"
+title                 = "Embedded Template Library"
+summary               = "Fixed-capacity containers, state machines and utilities that never allocate (ETL)"
+summary_zh            = "定容容器、状态机等工具，全程不做堆分配（ETL）"
+homepage              = "https://www.etlcpp.com"
+category              = "base"
+kind                  = "builtin"
+upstream              = "20.49.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jwt_cpp"
+title                 = "jwt-cpp"
+summary               = "JSON Web Tokens: create, sign and verify (HMAC, RSA, ECDSA, EdDSA), JWK sets"
+summary_zh            = "JSON Web Token 的生成、签名与校验（HMAC、RSA、ECDSA、EdDSA）及 JWK 集合"
+homepage              = "https://github.com/Thalhammer/jwt-cpp"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.7.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sqlitecpp"
+title                 = "SQLiteCpp"
+summary               = "SQLiteC++, RAII C++ classes over SQLite: databases, statements, transactions"
+summary_zh            = "SQLiteC++：SQLite 的 RAII 风格 C++ 封装（数据库、语句、事务）"
+homepage              = "https://github.com/SRombauts/SQLiteCpp"
+category              = "database"
+kind                  = "builtin"
+upstream              = "3.3.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "soci"
+title                 = "SOCI"
+summary               = "SOCI, database access with C++ stream syntax and one API over engines; the SQLite backend"
+summary_zh            = "SOCI：C++ 流式语法的数据库访问库，多引擎统一接口（内置 SQLite 后端）"
+homepage              = "https://soci.sourceforge.net"
+category              = "database"
+kind                  = "builtin"
+upstream              = "4.1.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcoro"
+title                 = "libcoro"
+summary               = "libcoro, C++20 coroutine tasks, generators, a thread pool and awaitable synchronisation"
+summary_zh            = "libcoro：C++20 协程库（task、generator、线程池与可等待的同步原语）"
+homepage              = "https://github.com/jbaldwin/libcoro"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.16.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libx11"
+title                 = "libX11"
+summary               = "Xlib, the C library of the X Window System: windows, events, drawing, keyboards and resources"
+summary_zh            = "X Window 系统的 C 客户端库 Xlib：窗口、事件、绘图、键盘与资源数据库"
+homepage              = "https://gitlab.freedesktop.org/xorg/lib/libx11"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.8.13"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xcb"
+title                 = "XCB"
+summary               = "The X C binding: the X11 protocol as asynchronous requests, replies, events and errors"
+summary_zh            = "X11 协议的 C 绑定：异步请求、应答、事件与错误"
+homepage              = "https://xcb.freedesktop.org"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.17.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libbsd"
+title                 = "libbsd"
+summary               = "The functions of the BSD C libraries for Linux: strlcpy, arc4random, getprogname, vis, humanize_number, queue and tree macros"
+summary_zh            = "面向 Linux 的 BSD C 库函数：strlcpy、arc4random、getprogname、vis、humanize_number、队列与树宏"
+homepage              = "https://libbsd.freedesktop.org"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.12.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libacl"
+title                 = "libacl"
+summary               = "POSIX.1e access control lists for Linux files: read, edit, check and write the ACL of a file"
+summary_zh            = "Linux 文件的 POSIX.1e 访问控制列表：读取、编辑、检查与写入文件的 ACL"
+homepage              = "https://savannah.nongnu.org/projects/acl"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.4.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "portaudio"
+title                 = "PortAudio"
+summary               = "Cross-platform audio input and output: streams with callbacks or blocking reads and writes"
+summary_zh            = "跨平台音频输入输出：回调或阻塞读写的音频流"
+homepage              = "https://www.portaudio.com"
+category              = "media"
+kind                  = "builtin"
+upstream              = "19.7.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jq"
+title                 = "jq"
+summary               = "libjq, the jq JSON query language in a program"
+summary_zh            = "libjq：在程序里执行 jq 的 JSON 查询与变换"
+homepage              = "https://jqlang.org"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.8.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libzip"
+title                 = "libzip"
+summary               = "Reading, creating and changing ZIP archives"
+summary_zh            = "读取、创建和修改 ZIP 压缩包"
+homepage              = "https://libzip.org"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.12.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libxslt"
+title                 = "libxslt"
+summary               = "XSLT 1.0 transformations and the EXSLT functions over libxml2"
+summary_zh            = "基于 libxml2 的 XSLT 1.0 变换与 EXSLT 扩展函数"
+homepage              = "https://gitlab.gnome.org/GNOME/libxslt"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.1.45"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nats_c"
+title                 = "nats.c"
+summary               = "The C client of the NATS messaging system, JetStream included"
+summary_zh            = "NATS 消息系统的官方 C 客户端，含 JetStream"
+homepage              = "https://github.com/nats-io/nats.c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "3.15.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libssh"
+title                 = "libssh"
+summary               = "The SSH client and server library with SFTP, over the collection's OpenSSL"
+summary_zh            = "SSH 客户端与服务端库（含 SFTP），使用集合中的 OpenSSL"
+homepage              = "https://www.libssh.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.12.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "leptonica"
+title                 = "Leptonica"
+summary               = "Image processing and image analysis: morphology, scaling, rotation, connected components, I/O"
+summary_zh            = "图像处理与图像分析：形态学、缩放、旋转、连通域与图像读写"
+homepage              = "http://leptonica.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.87.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lexbor"
+title                 = "lexbor"
+summary               = "An HTML5 parser with DOM, CSS parsing and selectors, URL and encodings"
+summary_zh            = "HTML5 解析器：DOM、CSS 解析与选择器、URL 与字符编码"
+homepage              = "https://lexbor.com"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "3.0.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "frozen"
+title                 = "Frozen"
+summary               = "constexpr, immutable containers with perfect hashing, and compile-time string search"
+summary_zh            = "编译期构造的不可变容器（完美哈希）与字符串搜索"
+homepage              = "https://github.com/serge-sans-paille/frozen"
+category              = "base"
+kind                  = "builtin"
+upstream              = "1.2.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ms_gsl"
+title                 = "Microsoft GSL"
+summary               = "the C++ Core Guidelines Support Library: not_null, span, narrow, finally, owner and contracts"
+summary_zh            = "C++ 核心指南支持库（not_null、span、narrow、finally、契约检查），微软实现"
+homepage              = "https://github.com/microsoft/GSL"
+category              = "base"
+kind                  = "builtin"
+upstream              = "5.0.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cxxopts"
+title                 = "cxxopts"
+summary               = "command-line option parsing with typed values, defaults and generated help, header only"
+summary_zh            = "命令行参数解析：带类型的取值、默认值与自动生成的帮助，只有头文件"
+homepage              = "https://github.com/jarro2783/cxxopts"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "3.3.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "immer"
+title                 = "immer"
+summary               = "persistent and immutable data structures (vector, map, set, box, atom) with structural sharing"
+summary_zh            = "持久化不可变数据结构（vector、map、set、box、atom），结构共享"
+homepage              = "https://github.com/arximboldi/immer"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.9.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "parallel_hashmap"
+title                 = "parallel-hashmap"
+summary               = "hash maps and sets (flat, node, parallel) and B-tree containers, drop-in for std::unordered_map and std::map"
+summary_zh            = "哈希表与哈希集合（flat、node、并行分片）以及 B 树容器，可替换 std::unordered_map 与 std::map"
+homepage              = "https://github.com/greg7mdp/parallel-hashmap"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.1.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "indicators"
+title                 = "indicators"
+summary               = "progress bars and spinners for terminals: single, block, indeterminate, multi and dynamic"
+summary_zh            = "终端进度条与转圈动画：单条、块状、不定长、多条并行与动态增减"
+homepage              = "https://github.com/p-ranav/indicators"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "2.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cereal"
+title                 = "cereal"
+summary               = "serialization: binary, portable binary, JSON and XML archives for your types and the standard library's"
+summary_zh            = "序列化库：二进制、可移植二进制、JSON、XML 归档，支持标准库类型与多态指针"
+homepage              = "https://uscilab.github.io/cereal/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2026.03.11"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ufbx"
+title                 = "ufbx"
+summary               = "FBX and OBJ scene loader: meshes, materials, animation, skinning"
+summary_zh            = "FBX 与 OBJ 场景装载：网格、材质、动画、蒙皮"
+homepage              = "https://github.com/ufbx/ufbx"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "0.25.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "qhull"
+title                 = "Qhull"
+summary               = "Convex hulls, Delaunay triangulations, Voronoi diagrams and halfspace intersections"
+summary_zh            = "凸包、Delaunay 三角剖分、Voronoi 图与半空间交"
+homepage              = "http://www.qhull.org/"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2020.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mpdecimal"
+title                 = "mpdecimal"
+summary               = "Correctly rounded arbitrary precision decimal arithmetic (libmpdec)"
+summary_zh            = "正确舍入的任意精度十进制运算（libmpdec）"
+homepage              = "https://www.bytereef.org/mpdecimal/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "4.0.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "osqp"
+title                 = "OSQP"
+summary               = "A solver for convex quadratic programs by operator splitting (OSQP)"
+summary_zh            = "基于算子分裂的凸二次规划求解器（OSQP）"
+homepage              = "https://osqp.org/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "1.0.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nlopt"
+title                 = "NLopt"
+summary               = "Nonlinear optimization, local and global, with and without derivatives (NLopt)"
+summary_zh            = "非线性优化：局部与全局、有导数与无导数算法（NLopt）"
+homepage              = "https://nlopt.readthedocs.io/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "2.11.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lame"
+title                 = "LAME"
+summary               = "The LAME MP3 encoder (libmp3lame)"
+summary_zh            = "LAME MP3 编码器（libmp3lame）"
+homepage              = "https://lame.sourceforge.io/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "4.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cfitsio"
+title                 = "CFITSIO"
+summary               = "Reading and writing FITS files, the data format of astronomy (CFITSIO)"
+summary_zh            = "读写天文学数据格式 FITS 文件（CFITSIO）"
+homepage              = "https://heasarc.gsfc.nasa.gov/fitsio/"
+category              = "data"
+kind                  = "builtin"
+upstream              = "4.8.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "rnnoise"
+title                 = "RNNoise"
+summary               = "Noise suppression for speech with a small recurrent neural network (RNNoise)"
+summary_zh            = "基于小型循环神经网络的语音降噪（RNNoise）"
+homepage              = "https://gitlab.xiph.org/xiph/rnnoise"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinyfiledialogs"
+title                 = "tinyfiledialogs"
+summary               = "Native message, input, file and colour dialogs from one C file"
+summary_zh            = "一个 C 文件实现的原生消息框、输入框、文件与颜色选择对话框"
+homepage              = "https://sourceforge.net/projects/tinyfiledialogs/"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.22.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "msdfgen"
+title                 = "msdfgen"
+summary               = "Multi-channel signed distance fields of shapes and font glyphs, with sharp corners"
+summary_zh            = "形状与字形的多通道有向距离场（MSDF）生成，保留尖角"
+homepage              = "https://github.com/Chlumsky/msdfgen"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.13"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vma"
+title                 = "Vulkan Memory Allocator"
+summary               = "Vulkan Memory Allocator: sub-allocation of Vulkan device memory, and a virtual allocator"
+summary_zh            = "Vulkan Memory Allocator（VMA）：Vulkan 显存子分配，附带虚拟分配器"
+homepage              = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "3.4.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "zxing_cpp"
+title                 = "ZXing-C++"
+summary               = "ZXing-C++: reading and writing of 1D and 2D barcodes (QR Code, Data Matrix, Aztec, PDF417, EAN, Code 128, ...)"
+summary_zh            = "ZXing-C++：一维、二维条码的识别与生成（QR、Data Matrix、Aztec、PDF417、EAN、Code 128 等）"
+homepage              = "https://github.com/zxing-cpp/zxing-cpp"
+category              = "image"
+kind                  = "builtin"
+upstream              = "3.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "thorvg"
+title                 = "ThorVG"
+summary               = "ThorVG: a CPU vector graphics engine (shapes, gradients, masks, scene effects) and Lottie animations"
+summary_zh            = "ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画"
+homepage              = "https://github.com/thorvg/thorvg"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.1.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "usockets"
+title                 = "uSockets"
+summary               = "uSockets: event loop, timers and TCP/UDP sockets on libuv, the layer under uWebSockets"
+summary_zh            = "uSockets：基于 libuv 的事件循环、定时器与 TCP/UDP 套接字，uWebSockets 的底层"
+homepage              = "https://github.com/uNetworking/uSockets"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.8.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "uwebsockets"
+title                 = "uWebSockets"
+summary               = "uWebSockets: HTTP and WebSocket servers with URL routing and permessage-deflate, on uSockets"
+summary_zh            = "uWebSockets：带 URL 路由与 permessage-deflate 的 HTTP / WebSocket 服务端，基于 uSockets"
+homepage              = "https://github.com/uNetworking/uWebSockets"
+category              = "net"
+kind                  = "builtin"
+upstream              = "20.79.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinyxml2"
+title                 = "TinyXML-2"
+summary               = "A small DOM XML parser and printer"
+summary_zh            = "小型 DOM 风格的 XML 解析与输出库"
+homepage              = "https://github.com/leethomason/tinyxml2"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "11.0.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "enkits"
+title                 = "enkiTS"
+summary               = "A small task scheduler for parallel loops and task graphs, with a C interface"
+summary_zh            = "轻量任务调度器：并行循环与任务依赖图，带 C 接口"
+homepage              = "https://github.com/dougbinks/enkiTS"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "1.12"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yoga"
+title                 = "Yoga"
+summary               = "A flexbox layout engine: sizes and positions for a tree of boxes"
+summary_zh            = "Flexbox 布局引擎：为盒子树计算尺寸与位置"
+homepage              = "https://www.yogalayout.dev"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.2.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "snappy"
+title                 = "Snappy"
+summary               = "Fast compression and decompression (the Snappy format)"
+summary_zh            = "快速压缩与解压（Snappy 格式）"
+homepage              = "https://github.com/google/snappy"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.3.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ada"
+title                 = "Ada"
+summary               = "A WHATWG-compliant URL parser, with URL search parameters and URLPattern"
+summary_zh            = "符合 WHATWG 标准的 URL 解析器，含查询参数与 URLPattern"
+homepage              = "https://www.ada-url.com"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "simdutf"
+title                 = "simdutf"
+summary               = "SIMD Unicode validation and transcoding (UTF-8, UTF-16, UTF-32, Latin-1) and base64"
+summary_zh            = "SIMD 加速的 Unicode 校验与转码（UTF-8/16/32、Latin-1）及 base64"
+homepage              = "https://github.com/simdutf/simdutf"
+category              = "text"
+kind                  = "builtin"
+upstream              = "9.6.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vk_bootstrap"
+title                 = "vk-bootstrap"
+summary               = "Vulkan instance, device, queue and swapchain setup without the boilerplate"
+summary_zh            = "省去样板代码的 Vulkan 实例、设备、队列与交换链初始化"
+homepage              = "https://github.com/charles-lunarg/vk-bootstrap"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "backward"
+title                 = "backward-cpp"
+summary               = "Stack traces with function names for C++, printed on demand or on a crash"
+summary_zh            = "C++ 调用栈回溯与打印，可手动调用或在崩溃时输出"
+homepage              = "https://github.com/bombela/backward-cpp"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hunspell"
+title                 = "Hunspell"
+summary               = "Spell checking and morphological analysis over Hunspell dictionaries"
+summary_zh            = "基于 Hunspell 词典的拼写检查与词形分析"
+homepage              = "https://github.com/hunspell/hunspell"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.7.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "benchmark"
+title                 = "Google Benchmark"
+summary               = "Microbenchmarks: registration macros, fixtures, counters, complexity fitting and reporters"
+summary_zh            = "微基准测试：注册宏、夹具、计数器、复杂度拟合与报告器"
+homepage              = "https://github.com/google/benchmark"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.10.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "date"
+title                 = "date (Howard Hinnant)"
+summary               = "Calendar dates, time zones, leap seconds and date formatting over std::chrono"
+summary_zh            = "基于 std::chrono 的日历日期、时区、闰秒与日期格式化"
+homepage              = "https://github.com/HowardHinnant/date"
+category              = "base"
+kind                  = "builtin"
+upstream              = "3.0.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "geographiclib"
+title                 = "GeographicLib"
+summary               = "Geodesics on the ellipsoid, map projections, UTM, MGRS and gravity and magnetic models"
+summary_zh            = "椭球面测地线、地图投影、UTM/MGRS 以及重力与地磁模型"
+homepage              = "https://geographiclib.sourceforge.io"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "spirv_cross"
+title                 = "SPIRV-Cross"
+summary               = "SPIR-V reflection and translation to GLSL, HLSL, MSL and C++, with the C interface"
+summary_zh            = "SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口"
+homepage              = "https://github.com/KhronosGroup/SPIRV-Cross"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.370.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ozz_animation"
+title                 = "ozz-animation"
+summary               = "Skeletal animation: sampling, blending, IK, skinning and offline builders"
+summary_zh            = "骨骼动画:采样、混合、IK、蒙皮以及离线构建"
+homepage              = "https://guillaumeblanc.github.io/ozz-animation/"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "0.17.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tracy"
+title                 = "Tracy"
+summary               = "Client of the Tracy frame profiler: zones, frames, plots, messages and lock tracking, inert unless enabled"
+summary_zh            = "Tracy 帧剖析器客户端:区段、帧、曲线、消息与锁跟踪,未启用时无任何动作"
+homepage              = "https://github.com/wolfpld/tracy"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "0.15.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "asmjit"
+title                 = "AsmJit"
+summary               = "Machine code generation at run time for x86, x86_64 and AArch64, with a register-allocating compiler"
+summary_zh            = "运行时生成 x86、x86_64 与 AArch64 机器码,含带寄存器分配的编译器"
+homepage              = "https://asmjit.com"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2026.11.25"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "minicoro"
+title                 = "minicoro"
+summary               = "Stackful asymmetric coroutines in C: resume, yield, values passed between them, own stacks"
+summary_zh            = "C 的有栈非对称协程：恢复、让出、双向传值，每个协程有自己的栈"
+homepage              = "https://github.com/edubart/minicoro"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.1.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "earcut"
+title                 = "earcut.hpp"
+summary               = "Fast ear-clipping triangulation of polygons with holes, in one C++ header"
+summary_zh            = "单头文件的 C++ 多边形（含孔洞）耳切三角剖分"
+homepage              = "https://github.com/mapbox/earcut.hpp"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "3.2.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "fastnoiselite"
+title                 = "FastNoise Lite"
+summary               = "Noise generation in one C++ header: OpenSimplex2, cellular, Perlin and value noise, fractals, domain warp"
+summary_zh            = "单头文件的 C++ 噪声生成：OpenSimplex2、细胞、Perlin、值噪声，分形与域扭曲"
+homepage              = "https://github.com/Auburn/FastNoiseLite"
+category              = "math"
+kind                  = "builtin"
+upstream              = "1.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nuklear"
+title                 = "Nuklear"
+summary               = "Immediate-mode GUI toolkit in C for any renderer: windows, widgets, layout, input, vertex output"
+summary_zh            = "可接任意渲染后端的 C 即时模式 GUI：窗口、控件、布局、输入、顶点输出"
+homepage              = "https://github.com/Immediate-Mode-UI/Nuklear"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "4.13.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pegtl"
+title                 = "PEGTL"
+summary               = "Parsing expression grammars as C++ types: rules, actions, controls, error messages, parse trees"
+summary_zh            = "用 C++ 类型写解析表达式文法（PEG）：规则、动作、控制、错误信息、解析树"
+homepage              = "https://github.com/taocpp/PEGTL"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.0.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "inja"
+title                 = "Inja"
+summary               = "A template engine in the style of Jinja over JSON data: loops, conditions, includes, inheritance, callbacks"
+summary_zh            = "Jinja 风格的模板引擎，数据是 JSON：循环、条件、包含、继承、回调"
+homepage              = "https://github.com/pantor/inja"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.5.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "entt"
+title                 = "EnTT"
+summary               = "Entity-component-system with signals, events, runtime reflection, type-safe containers and schedulers"
+summary_zh            = "实体组件系统（ECS），附信号与事件、运行时反射、类型安全容器与调度器"
+homepage              = "https://github.com/skypjack/entt"
+category              = "base"
+kind                  = "builtin"
+upstream              = "4.0.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sol2"
+title                 = "sol2"
+summary               = "C++ bindings for Lua: states, tables, functions, user types, containers, coroutines"
+summary_zh            = "Lua 的 C++ 绑定：状态机、表、函数、用户类型、容器与协程"
+homepage              = "https://github.com/ThePhD/sol2"
+category              = "scripting"
+kind                  = "builtin"
+upstream              = "2025.03.08"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xtensor"
+title                 = "xtensor"
+summary               = "Multidimensional arrays with NumPy-style broadcasting, views, lazy expressions and reducers"
+summary_zh            = "NumPy 风格的多维数组：广播、视图、惰性表达式与归约"
+homepage              = "https://github.com/xtensor-stack/xtensor"
+category              = "math"
+kind                  = "builtin"
+upstream              = "0.28.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "minhook"
+title                 = "MinHook"
+summary               = "API hooking for Windows on x86 and x86_64: detour a function and call the original"
+summary_zh            = "Windows x86/x86_64 的 API 挂钩：改道一个函数并仍可调用原函数"
+homepage              = "https://github.com/TsudaKageyu/minhook"
+category              = "system"
+kind                  = "builtin"
+upstream              = "1.3.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "qpdf"
+title                 = "qpdf"
+summary               = "Reading, transforming, encrypting and rewriting PDF files without rendering them"
+summary_zh            = "读取、变换、加密与重写 PDF 文件（不做渲染）"
+homepage              = "https://github.com/qpdf/qpdf"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "12.4.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "antlr4_runtime"
+title                 = "ANTLR 4 C++ runtime"
+summary               = "Runtime of the ANTLR 4 parser generator: streams, lexers, parsers, parse trees, listeners and visitors"
+summary_zh            = "ANTLR 4 解析器生成器的 C++ 运行时：输入流、词法与语法分析器、语法树、监听器与访问者"
+homepage              = "https://www.antlr.org"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.13.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libraw"
+title                 = "LibRaw"
+summary               = "Decoding of camera RAW files (CR3, NEF, ARW, DNG, RAF, ...) with demosaicing and colour conversion"
+summary_zh            = "相机 RAW 文件（CR3、NEF、ARW、DNG、RAF 等）解码，含去马赛克与色彩转换"
+homepage              = "https://www.libraw.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.22.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "draco"
+title                 = "Draco"
+summary               = "Compression of 3D meshes and point clouds, the codec of glTF's Draco extension"
+summary_zh            = "3D 网格与点云压缩，glTF Draco 扩展所用的编解码器"
+homepage              = "https://github.com/google/draco"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "1.5.9"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libyuv"
+title                 = "libyuv"
+summary               = "YUV and RGB format conversion, scaling and rotation with CPU dispatch, as used by Chrome and WebRTC"
+summary_zh            = "YUV 与 RGB 格式转换、缩放与旋转，按 CPU 分派，Chrome 与 WebRTC 使用"
+homepage              = "https://chromium.googlesource.com/libyuv/libyuv"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2026.12.22"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libheif"
+title                 = "libheif"
+summary               = "Reading and writing HEIF and AVIF image files, with HEVC and AV1 decoding"
+summary_zh            = "HEIF 与 AVIF 图像文件读写，含 HEVC 与 AV1 解码"
+homepage              = "https://github.com/strukturag/libheif"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.23.7"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libopenmpt"
+title                 = "libopenmpt"
+summary               = "Decoding of tracker music (MOD, XM, S3M, IT and more) to PCM"
+summary_zh            = "Tracker 模块音乐（MOD、XM、S3M、IT 等）解码为 PCM"
+homepage              = "https://lib.openmpt.org/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.8.11"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "taglib"
+title                 = "TagLib"
+summary               = "Reading and writing the metadata of audio files: ID3, Vorbis comments, MP4 atoms, APE, ASF and more"
+summary_zh            = "音频文件元数据读写：ID3、Vorbis 注释、MP4、APE、ASF 等"
+homepage              = "https://taglib.org"
+category              = "media"
+kind                  = "builtin"
+upstream              = "2.3.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "range_v3"
+title                 = "range-v3"
+summary               = "Ranges: lazy views, eager actions and algorithms over sequences, the library std::ranges grew from"
+summary_zh            = "区间库：惰性视图、就地动作与序列算法，std::ranges 的前身"
+homepage              = "https://github.com/ericniebler/range-v3"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.12.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sokol"
+title                 = "sokol"
+summary               = "3D graphics, application window, audio, time, logging, file streaming and arguments in single headers"
+summary_zh            = "单头文件的 3D 图形、应用窗口、音频、计时、日志、文件流式读取与参数解析"
+homepage              = "https://github.com/floooh/sokol"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2026.12.23"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "implot"
+title                 = "ImPlot"
+summary               = "Plots for Dear ImGui: lines, bars, heatmaps, histograms, pie charts, with axes and legends"
+summary_zh            = "Dear ImGui 的绘图扩展：折线、柱状、热力图、直方图、饼图，带坐标轴与图例"
+homepage              = "https://github.com/epezent/implot"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "imguizmo"
+title                 = "ImGuizmo"
+summary               = "3D transform gizmos for Dear ImGui, with sequencer, curve, gradient, node graph and vector editors"
+summary_zh            = "Dear ImGui 的 3D 变换手柄，附时间轴、曲线、渐变、节点图与矢量路径编辑器"
+homepage              = "https://github.com/CedricGuillemet/ImGuizmo"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.10"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_image"
+title                 = "SDL_image 3"
+summary               = "Image loading and saving for SDL 3: PNG, JPEG, WebP, AVIF, TIFF, GIF, SVG and more, with animations"
+summary_zh            = "SDL 3 的图像读写：PNG、JPEG、WebP、AVIF、TIFF、GIF、SVG 等，含动画"
+homepage              = "https://github.com/libsdl-org/SDL_image"
+category              = "image"
+kind                  = "builtin"
+upstream              = "3.4.10"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_ttf"
+title                 = "SDL_ttf 3"
+summary               = "Text for SDL 3 from TrueType and OpenType fonts, shaped by HarfBuzz: surfaces and text engines"
+summary_zh            = "SDL 3 的 TrueType/OpenType 文字渲染，HarfBuzz 排版：表面渲染与文本引擎"
+homepage              = "https://github.com/libsdl-org/SDL_ttf"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.2.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_mixer"
+title                 = "SDL_mixer 3"
+summary               = "Audio for SDL 3: loads FLAC, Vorbis, Opus, MP3, WAV and MIDI, and mixes tracks with gain and position"
+summary_zh            = "SDL 3 的音频混音：解码 FLAC、Vorbis、Opus、MP3、WAV、MIDI，多轨混音、增益与声像定位"
+homepage              = "https://github.com/libsdl-org/SDL_mixer"
+category              = "media"
+kind                  = "builtin"
+upstream              = "3.2.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "usrsctp"
+title                 = "usrsctp"
+summary               = "SCTP in userland over UDP or a callback: the transport of WebRTC data channels"
+summary_zh            = "用户态 SCTP 协议栈（UDP 封装或回调传输），WebRTC 数据通道的传输层"
+homepage              = "https://github.com/sctplab/usrsctp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.9.5.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libzmq"
+title                 = "ZeroMQ (libzmq)"
+summary               = "ZeroMQ: message sockets (request/reply, publish/subscribe, pipeline) over TCP, IPC and in-process"
+summary_zh            = "ZeroMQ 消息套接字：请求/应答、发布/订阅、管道模式，支持 TCP、IPC 与进程内传输"
+homepage              = "https://zeromq.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "4.3.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libdatachannel"
+title                 = "libdatachannel"
+summary               = "WebRTC data channels and media transport, and WebSockets, in C++ with a C API"
+summary_zh            = "WebRTC 数据通道与媒体传输、WebSocket（C++ 接口及 C API）"
+homepage              = "https://libdatachannel.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.25.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "srt"
+title                 = "SRT"
+summary               = "SRT (Secure Reliable Transport): low-latency, encrypted streaming over UDP"
+summary_zh            = "SRT 安全可靠传输：基于 UDP 的低延迟加密流传输协议"
+homepage              = "https://www.srtalliance.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.5.7"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpqxx"
+title                 = "libpqxx"
+summary               = "libpqxx, the official C++ client API of PostgreSQL"
+summary_zh            = "libpqxx：PostgreSQL 官方 C++ 客户端接口"
+homepage              = "https://pqxx.org"
+category              = "database"
+kind                  = "builtin"
+upstream              = "8.0.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "prometheus_cpp"
+title                 = "prometheus-cpp"
+summary               = "Prometheus client library for C++: metrics, an HTTP exposer and a Pushgateway client"
+summary_zh            = "Prometheus C++ 客户端库：指标、HTTP 抓取端点与 Pushgateway 推送"
+homepage              = "https://github.com/jupp0r/prometheus-cpp"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.3.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "workflow"
+title                 = "Workflow"
+summary               = "C++ Workflow: asynchronous HTTP, Redis and MySQL servers and clients with task flows"
+summary_zh            = "C++ Workflow：异步 HTTP、Redis、MySQL 服务端与客户端及任务流框架"
+homepage              = "https://github.com/sogou/workflow"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.1.1"
 associate-maintainers = ["Sunrisepeak"]
 
 [[library]]

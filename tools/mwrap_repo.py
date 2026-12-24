@@ -27,6 +27,10 @@ _MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
 # there is refused when the dependency is resolved. NOT_ON holds them for those two platforms (below the table), and the
 # umbrella is built without them there (tools/umbrella_features.py).
 LINUX_ONLY = {
+    "libacl": "compat.libacl is a Linux package (its index entry has no macosx or windows)",
+    "libbsd": "compat.libbsd is a Linux package (its index entry has no macosx or windows)",
+    "xcb": "compat.xcb is a Linux package (its index entry has no macosx or windows)",
+    "libx11": "compat.x11 is a Linux package (its index entry has no macosx or windows)",
     "libbpf": "compat.libbpf is a Linux package (its index entry has no macosx or windows)",
     "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
     "unixodbc": "compat.unixodbc is a Linux package (its index entry has no macosx or windows)",
@@ -46,6 +50,11 @@ LINUX_ONLY = {
     "alsa": "alsa-lib is the interface of the Linux sound drivers: compat.alsa-lib is a Linux package",
     "tinycc": "compat.tinycc hands tcc its runtime files through linker scripts, which the Mach-O backend of tcc "
               "does not read, and tcc's Windows runtime takes win32 headers and import definitions: a Linux package",
+}
+# The libraries that exist for Windows only. As for LINUX_ONLY, the other way round: NOT_ON holds them for Linux and macOS,
+# and the umbrella is built without them there, so CI runs tools/umbrella_features.py on Linux too.
+WINDOWS_ONLY: dict[str, str] = {
+    "minhook": "MinHook hooks Windows functions by rewriting x86 code: compat.minhook is a Windows package",
 }
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
@@ -67,37 +76,63 @@ NO_WINDOWS: dict[str, str] = {
     "ncurses": "ncurses is configured here for terminfo and termios; its Windows console driver is a different "
                "configuration: compat.ncurses has no Windows release",
     "openldap": "OpenLDAP builds for Windows with its configure under MinGW only: compat.openldap has no Windows release",
+    "jq": "libjq is written against POSIX (unistd.h, pthread.h, libgen.h) and upstream builds Windows with MinGW alone: compat.jq has no Windows release",
+    "workflow": "Workflow 1.1.1 has no Windows sources (epoll and kqueue pollers; upstream keeps Windows on a "
+                "branch of its own): compat.workflow has no Windows release",
 }
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
     "bdwgc": {"windows-arm64": "compat.bdwgc takes the compiler's atomic builtins, which cl.exe does not have"},
+    "backward": {"windows-arm64": "cl.exe: C2039, backward.hpp reads the x86 registers Eip, Esp and Ebp of CONTEXT on ARM64"},
     "basis_universal": {"windows-arm64": "cl.exe: C2129, static functions of basisu.h are undefined in an importer"},
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},
     "glaze": {"windows-arm64": "cl.exe: C2871, namespaces glaze names in using-directives are not found in an importer"},
+    "etl": {"windows-arm64": "cl.exe: C3857, the friend declarations of const_iterator in etl/io_port.h and etl/poly_span.h "
+                              "are rejected in the module"},
     "glfw": {"windows": _MTEST_GRAPH},
     "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
     "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
+    "immer": {"windows-arm64": "cl.exe: C3861 and C3313 in immer/detail/rbts when its containers are instantiated"},
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
+    "inja": {"windows-arm64": "cl.exe: C2375, wcslen is redefined with another linkage in a unit that imports std and inja"},
+    "imguizmo": {"windows-arm64": "it turns on imgui, which cl.exe does not build there (C1117, above)"},
+    "implot": {"windows-arm64": "it turns on imgui, which cl.exe does not build there (C1117, above)"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
+    "minhook": {"windows-arm64": "MinHook rewrites x86 and x86_64 code only: MinHook.h stops any other processor with #error"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
     "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},
     "opencv": {"windows-arm64": _NASM},
     "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
     "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},
+    "range_v3": {"windows-arm64": "cl.exe: C1001, an internal compiler error reading the module of the range-v3 "
+                                  "headers, and C3889 in range/v3/view/chunk.hpp"},
     "sheenbidi": {"windows-arm64": "cl.exe: C2872, names of the global module fragment are ambiguous in an importer"},
     "simdjson": {"windows-arm64": "cl.exe: C2129, static functions of simdjson.h are undefined in an importer"},
     "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},
+    "soci": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
+    "uwebsockets": {"windows-arm64": "cl.exe: LNK2019 __tlregdtor, the thread_local loop of uWS::Loop in an importer"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
+    "xsimd": {"windows-arm64": "cl.exe: C2440 in xsimd/arch/xsimd_neon64.hpp"},
+    "xtensor": {"windows-arm64": "cl.exe: C2975, a static_layout of xstrided_view is no constant in an importer"},
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
+# A Windows-only library may have a NOT_ON entry of its own (for windows-arm64), which is kept.
+for _name, _reason in WINDOWS_ONLY.items():
+    NOT_ON[_name] = {"linux": _reason, "macos": _reason, **NOT_ON.get(_name, {})}
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {
+    "soci/tests/spdlog": {
+        "windows": "compat.fmt, which compat.soci links, and the fmt spdlog bundles define the same symbols: link.exe and "
+                   "lld-link reject that (LNK2005), so one program cannot use both features on Windows"},
+    # implot and imguizmo turn on imgui, which links GLFW: their compat packages' tests and templates run on Windows.
+    "implot/tests": {"windows": _MTEST_GRAPH},
+    "imguizmo/tests": {"windows": _MTEST_GRAPH},
     # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
     "raylib/tests": {"windows": _MTEST_GRAPH},
     "raylib/tests/compat": {"windows": _MTEST_GRAPH},

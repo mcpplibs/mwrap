@@ -18,9 +18,9 @@ export namespace mcpplibs::mwrap {
 inline constexpr int version_year  = 2026;
 inline constexpr int version_month = 12;
 inline constexpr int version_day   = 24;
-inline constexpr int version_build = 2;
+inline constexpr int version_build = 3;
 
 // "year.month.day.build"
-inline constexpr char version_string[] = "2026.12.24.2";
+inline constexpr char version_string[] = "2026.12.24.3";
 
 }  // namespace mcpplibs::mwrap

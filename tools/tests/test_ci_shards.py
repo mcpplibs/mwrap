@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ci_shards import ARM_LEGS, CORE_LEGS, LEGS, MINUTES, OPENKAL_LEGS, on_runners, plan  # noqa: E402
 from mwrap_repo import NOT_ON, module_names, not_on, platforms  # noqa: E402
-from umbrella_features import left_out  # noqa: E402
+from umbrella_features import PROGRAM_USES, left_out, outside  # noqa: E402
 
 ALL = module_names()
 
@@ -39,12 +39,12 @@ class Plan(unittest.TestCase):
         self.assertEqual({job["label"] for job in jobs}, {"cjson, lz4"})
         self.assertEqual({job["modules"] for job in plan(["cjson"])}, {"cjson"})
 
-    def test_macos_only_when_asked(self):
+    def test_each_workflow_gets_its_own_runners(self):
         for legs in (LEGS, CORE_LEGS):
-            without = on_runners(legs, macos=False)
-            self.assertEqual(on_runners(legs, macos=True), legs)
-            self.assertEqual(len(without), len(legs) - 1)
-            self.assertFalse(any(leg[0].startswith("macos") for leg in without))
+            macos, others = on_runners(legs, macos=True), on_runners(legs, macos=False)
+            self.assertEqual([leg[0] for leg in macos], ["macos-15"])
+            self.assertEqual(sorted(macos + others), sorted(legs))
+            self.assertFalse(any(leg[0].startswith("macos") for leg in others))
 
     def test_no_library_no_job(self):
         self.assertEqual(plan([]), [])
@@ -81,6 +81,12 @@ class Platforms(unittest.TestCase):
         known = module_names()
         self.assertEqual(left_out(["zlib", "imgui", "imgui-docking", "concurrentqueue-c-api"], known),
                          ["imgui", "imgui-docking", "concurrentqueue-c-api"])
+
+    def test_the_umbrella_with_some_libraries_keeps_their_features_and_what_the_program_calls(self):
+        known = module_names()
+        features = [*PROGRAM_USES, "imgui", "imgui-docking", "lua"]
+        self.assertEqual(outside(features, known, ["imgui"]), ["lua"])
+        self.assertEqual(outside(features, known, []), ["imgui", "imgui-docking", "lua"])
 
 
 if __name__ == "__main__":

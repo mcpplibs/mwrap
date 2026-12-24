@@ -12,7 +12,7 @@ becomes an `import`. No library is on by default.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.24.2", features = ["zlib", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.24.3", features = ["zlib", "cjson"] }
 ```
 
 ```cpp
@@ -55,8 +55,8 @@ which libraries it would not touch, and ask what the user wants to know or do be
 ```
 mcpp search mwrap                                   # the packages of the collection and the standalone ones
 mcpp info mcpplibs.mwrap --fetch                    # features, versions, license
-mcpp new demo --template mcpplibs.mwrap@2026.12.24.2:zlib # a runnable project for the library
-mcpp new --list-templates mcpplibs.mwrap@2026.12.24.2
+mcpp new demo --template mcpplibs.mwrap@2026.12.24.3:zlib # a runnable project for the library
+mcpp new --list-templates mcpplibs.mwrap@2026.12.24.3
 ```
 
 A library's page is `modules/<lib>/README.md` in the package (features, modules, macros, one example);
@@ -69,30 +69,30 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
-- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `raylib`, `sfml`, `spirv_reflect`, `tinyobjloader`
-- Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `libass`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `silk_codec`, `speexdsp`, `vorbis`
-- Base libraries and runtime: `abseil`, `boost`, `hidapi`, `libc`, `libcap`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`
-- Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `lz4`, `xz`, `zlib`, `zstd`
+- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `ozz_animation`, `raylib`, `sfml`, `sokol`, `spirv_cross`, `spirv_reflect`, `thorvg`, `tinyobjloader`, `ufbx`, `vk_bootstrap`, `vma`, `volk`
+- Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `lame`, `libass`, `libopenmpt`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `portaudio`, `rnnoise`, `sdl3_mixer`, `silk_codec`, `speexdsp`, `taglib`, `vorbis`
+- Base libraries and runtime: `abseil`, `boost`, `date`, `entt`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `minicoro`, `ms_gsl`, `parallel_hashmap`, `range_v3`
+- Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `libdeflate`, `libzip`, `lz4`, `snappy`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
-- Cryptography and hashing: `blake3`, `cyrus_sasl`, `libfido2`, `liboqs`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`, `yara`
-- Data processing and analytics: `fast_float`, `flecs`, `hdf5`, `libxlsxwriter`, `rapidcsv`
-- Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `sqlite3`, `unixodbc`
-- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
-- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `ncurses`, `sdl3`, `slint`
-- Images: `basis_universal`, `giflib`, `lcms2`, `libavif`, `libexif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libspng`, `libtiff`, `libwebp`, `lodepng`, `nanosvg`, `pixman`, `qoi`, `stb`, `wuffs`
+- Cryptography and hashing: `blake3`, `cyrus_sasl`, `jwt_cpp`, `libfido2`, `liboqs`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`, `yara`
+- Data processing and analytics: `cfitsio`, `fast_float`, `flecs`, `hdf5`, `libxlsxwriter`, `rapidcsv`
+- Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `libpqxx`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `soci`, `sqlite3`, `sqlite_vec`, `sqlitecpp`, `unixodbc`
+- Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `draco`, `earcut`, `geographiclib`, `h3`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `qhull`, `recastnavigation`, `tinygltf`
+- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `imguizmo`, `implot`, `indicators`, `libinput`, `libx11`, `linenoise`, `ncurses`, `nuklear`, `sdl3`, `slint`, `tinyfiledialogs`, `xcb`, `yoga`
+- Images: `basis_universal`, `giflib`, `lcms2`, `leptonica`, `libavif`, `libexif`, `libheif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libraw`, `libspng`, `libtiff`, `libwebp`, `libyuv`, `lodepng`, `nanosvg`, `openjpeg`, `pixman`, `qoi`, `sdl3_image`, `stb`, `wuffs`, `zxing_cpp`
 - LLM infrastructure: `llamacpp`
-- Logging, testing and tooling: `capstone`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
+- Logging, testing and tooling: `backward`, `benchmark`, `capstone`, `cxxopts`, `libgit2`, `prometheus_cpp`, `spdlog`, `tinycc`, `tracy`, `tree_sitter`
 - Machine learning runtimes: `onnxruntime`
-- Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `mpfr`, `openblas`, `pocketfft`
-- Memory and concurrency: `bdwgc`, `concurrentqueue`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
-- Networking: `c_ares`, `civetweb`, `curl`, `kcp`, `libcoap`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh2`, `libuv`, `libwebsockets`, `llhttp`, `miniupnpc`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `wslay`
-- Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `uriparser`, `yaml_cpp`, `yyjson`
-- Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `wamr`
+- Mathematics and numerics: `eigen`, `fastnoiselite`, `gmp`, `kissfft`, `mpdecimal`, `mpfr`, `nlopt`, `openblas`, `osqp`, `pocketfft`, `xsimd`, `xtensor`
+- Memory and concurrency: `bdwgc`, `concurrentqueue`, `enkits`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
+- Networking: `c_ares`, `civetweb`, `curl`, `enet`, `kcp`, `libcoap`, `libdatachannel`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh`, `libssh2`, `libuv`, `libwebsockets`, `libzmq`, `llhttp`, `miniupnpc`, `nats_c`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `srt`, `trantor`, `usockets`, `usrsctp`, `uwebsockets`, `workflow`, `wslay`
+- Parsing and data formats: `ada`, `antlr4_runtime`, `cereal`, `cjson`, `expat`, `gumbo`, `inih`, `jq`, `jsoncpp`, `lexbor`, `libconfig`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libxslt`, `libyaml`, `md4c`, `pegtl`, `pugixml`, `qpdf`, `simdjson`, `tinyxml2`, `uriparser`, `yaml_cpp`, `yyjson`
+- Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `sol2`, `wamr`
 - Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `nanopb`, `protobuf`
-- System and devices: `cpu_features`, `hwloc`, `libbpf`, `libfuse`, `libmagic`, `libserialport`, `libsystemd`, `libunwind`, `littlefs`
-- Text, fonts and encodings: `freetype`, `fribidi`, `harfbuzz`, `libiconv`, `libintl`, `libpsl`, `libstemmer`, `libunibreak`, `oniguruma`, `pcre2`, `re2`, `sheenbidi`, `uchardet`, `utf8proc`, `utfcpp`
+- System and devices: `asmjit`, `cpu_features`, `hwloc`, `libbpf`, `libfuse`, `libmagic`, `libserialport`, `libsystemd`, `libunwind`, `littlefs`, `minhook`, `mio`, `reproc`
+- Text, fonts and encodings: `base64`, `freetype`, `fribidi`, `harfbuzz`, `hunspell`, `inja`, `libiconv`, `libintl`, `libpsl`, `libstemmer`, `libunibreak`, `msdfgen`, `oniguruma`, `pcre2`, `re2`, `sdl3_ttf`, `sheenbidi`, `simdutf`, `uchardet`, `utf8proc`, `utfcpp`
 - Vector search and embeddings: `hnswlib`, `usearch`
-- Sub-features: `civetweb-openssl`, `cjson-utils`, `clipper2-usingz`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `curl-http2`, `cyrus_sasl-openssl`, `cyrus_sasl-sasldb`, `glfw-vulkan`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libcoap-mbedtls`, `libpq-openssl`, `librdkafka-openssl`, `libsrtp-mbedtls`, `libsrtp-openssl`, `libwebp-demux`, `libwebp-mux`, `libwebsockets-openssl`, `mongo_c_driver-openssl`, `ngtcp2-openssl`, `nng-openssl`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `paho_mqtt_c-async`, `paho_mqtt_c-client`, `paho_mqtt_c-openssl`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `rabbitmq_c-openssl`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`, `trantor-openssl`, `wamr-instruction-metering`, `wamr-libc-builtin`, `wamr-libc-wasi`, `wamr-no-hw-bound-check`, `wamr-thread-mgr`
+- Sub-features: `civetweb-openssl`, `cjson-utils`, `clipper2-usingz`, `concurrentqueue-c-api`, `concurrentqueue-no-thread-local`, `curl-http2`, `cyrus_sasl-openssl`, `cyrus_sasl-sasldb`, `glfw-vulkan`, `grpc-codegen`, `harfbuzz-math`, `harfbuzz-no-aat-vertical`, `harfbuzz-no-freetype`, `harfbuzz-no-unused-api`, `imgui-app`, `imgui-docking`, `imgui-docking-full`, `imgui-viewports`, `libcoap-mbedtls`, `libpq-openssl`, `librdkafka-openssl`, `libsrtp-mbedtls`, `libsrtp-openssl`, `libwebp-demux`, `libwebp-mux`, `libwebsockets-openssl`, `libzip-openssl`, `libzmq-libsodium`, `mongo_c_driver-openssl`, `nats_c-openssl`, `ngtcp2-openssl`, `nng-openssl`, `opencv-all-modules`, `opencv-calib`, `opencv-dnn`, `opencv-features`, `opencv-flann`, `opencv-geometry`, `opencv-highgui`, `opencv-imgcodecs`, `opencv-imgcodecs-jpeg`, `opencv-imgcodecs-png`, `opencv-imgcodecs-webp`, `opencv-imgproc`, `opencv-objdetect`, `opencv-photo`, `opencv-ptcloud`, `opencv-stereo`, `opencv-stitching`, `opencv-video`, `opencv-videoio`, `opencv-videoio-ffmpeg`, `paho_mqtt_c-async`, `paho_mqtt_c-client`, `paho_mqtt_c-openssl`, `prometheus_cpp-push`, `protobuf-codegen`, `protobuf-gzip`, `protobuf-upb`, `rabbitmq_c-openssl`, `recastnavigation-crowd`, `recastnavigation-debug-utils`, `recastnavigation-tilecache`, `spdlog-std-format`, `tinygltf-fs`, `tracy-enable`, `tracy-no-broadcast`, `tracy-on-demand`, `tracy-only-localhost`, `trantor-openssl`, `wamr-instruction-metering`, `wamr-libc-builtin`, `wamr-libc-wasi`, `wamr-no-hw-bound-check`, `wamr-thread-mgr`
 
 Standalone features (complex wrappers, each kept in a repository of its own; the feature only forwards the dependency, at the release this version of the collection locks): `boost`, `ffmpeg`, `grpc`, `jolt`, `libjpeg_turbo`, `llamacpp`, `nanobind`, `onnxruntime`, `opencv`, `openssl`, `protobuf`, `sdl3`, `slint`. `mcpp info <package> --agent-skill-doc` prints a package's own sheet and how to use it; the package is `mcpplibs.mwrap.<feature>`. A feature of the package itself that the collection mirrors is the sub-feature `<feature>-<name>` (in the list above, and in modules/<feature>/README.md); a program that wants another release, or a feature that is not mirrored, depends on the package directly.
 

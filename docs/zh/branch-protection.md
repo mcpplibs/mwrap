@@ -24,23 +24,30 @@
 | 改动涉及 | CI 跑 |
 |---|---|
 | 文档（`docs/`、README、`.agents/`）、`catalog.toml`、issue 和 PR 模板、`CODEOWNERS`、rulesets | 只跑记录 job：`check_repo.py`、README 表格、工具的单元测试 |
-| `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库在各平台上的测试和模板（Linux 的 GCC 和 Clang、Windows；macOS 见下）；有 `surface.toml` 时还有它的导出审计 |
+| `modules/<lib>/`、`upstreams/<lib>/`、`include/mwrap/<lib>/`、`templates/<lib>[-<name>]/`，或 `mcpp.toml` 里该库自己的 feature | 该库在各平台上的测试和模板（Linux 的 GCC 和 Clang、Windows；Windows ARM64 和 macOS 见下）；有 `surface.toml` 时还有它的导出审计；同一个作业里再把改动的库开进伞模块构建一次 |
+| `tests/all-features/mcpp.toml` 里某个库的 feature、`tools/mwrap_repo.py` 平台表里它的条目、`tools/template_tests.toml` 里它模板的条目 | 只测这个库，同上一行：加库不会牵动核心 |
 | `mcpp/index/pkgs/compat/<名>.lua` | 需要这个包的库（直接依赖，或通过别的描述符依赖；在 feature 里或测试工程里） |
-| `tests/`、`templates/quickstart/` | 核心包 |
+| `tests/` 的其余部分、`templates/quickstart/` | 核心包，以及全部库一起开的伞模块 |
 | CI 运行所用的东西：`.github/workflows/`、`.github/actions/`、`xlings.toml`（锁定的 mcpp 和 Python）、工作流运行的脚本 | core（它的 umbrella 作业在四个 leg 上把全部库一起构建，`tests/all-features` 排除的除外），以及少数代表库（`zlib`、`cjson`、`sqlite3`、`abseil`、`quickjs_ng`、`slint`）的测试；其余靠手动全量运行（见下）和每周一的定时运行 |
 | 包本身：`src/`、`build.mcpp`、`mcpp/index/index.toml`、`mcpp.toml` 中各库 feature 之外的部分 | 全部 |
 | `tools/surface.py` | 每个有 `surface.toml` 的库的导出审计 |
 | `spec/` | 规范镜像检查 |
-| 每周一对 `main`（定时） | 全部；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue |
+| 每周一对 `main`（定时） | 全部；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue（`ci-macos.yml` 用 `macos-run`） |
 | 每周日对 `main`（定时），以及改动了某个已列出库的构建来源 | [`tools/openkal_members.toml`](../../tools/openkal_members.toml) 里的库，在 `openkal.yml` 中跑 openkal：不是必过检查，见下；周日的运行失败会开一个或更新已有的、带 `openkal-run` 标签的 issue |
 
 ### 作业
 
-PR 和 push 不测 macOS：GitHub 经常给 macOS 作业分不到 runner，必过检查会因此失败。每周的全量运行测 macOS，手动运行时勾选 `macos` 也会测。
+`ci.yml` 在 Linux 和 Windows 上跑。另有两组作业只报告、不是必过检查：
+
+- **macOS**，在 [`ci-macos.yml`](../../.github/workflows/ci-macos.yml)：同样的选择结果跑在 macOS 上，PR、每周一和手动运行时都跑。GitHub 经常给
+  macOS 作业分不到 runner，作业等约二十分钟后被取消；放在 `ci.yml` 里会让必过检查失败。被取消不挡合入；作业跑起来并失败了，就是要修的缺陷。
+- **Windows ARM64** 上各个改动库的测试（`ci.yml` 的 `module-arm`）：不牵动核心的 PR 和手动运行时跑。`core` 和伞模块在 ARM64 上有必过的一组。
 
 选中的库不是一库一个作业：一个矩阵最多 256 个作业，组织同时只能运行 20 个（macOS 5 个）。
 [`tools/ci_shards.py`](../../tools/ci_shards.py) 把它们分进每个平台的少数几个作业：GCC 和 Windows 最多 4 个，Linux 的 Clang
 和 macOS 最多 2 个，库少时每个平台 1 个。一个作业依次测试它的库，某个失败后继续测下一个，并在作业摘要里列出每个库的结果和用时。
+之后（除非伞模块作业本来就要构建全部库），作业在 `tests/all-features` 里打开本作业的库，构建导入 `mcpplibs.mwrap` 的程序
+（[`.github/actions/umbrella`](../../.github/actions/umbrella/action.yml)）。与本次没改动的库之间的冲突，由牵动核心的改动（发版会提升版本号，属于此类）和每周运行发现。
 要单独重跑某个库，手动运行工作流并填它的名字。
 
 ### openkal

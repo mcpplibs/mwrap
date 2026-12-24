@@ -14,6 +14,8 @@ class Symbols(unittest.TestCase):
         self.assertEqual(package_of(Path("target/x/y/obj/compat_quickjs-ng/096a/libunicode.o")), "quickjs-ng")
         self.assertEqual(package_of(Path("compat/compat.libpq@19.0/a1/obj/src/common/unicode_norm.o")), "libpq")
         self.assertIsNone(package_of(Path("target/x/y/obj/main.o")))
+        # A build with features or patches is in a directory of its own, of the same package.
+        self.assertEqual(package_of(Path("target/x/y/obj/compat_libspng+pfa89d/096a/spng.o")), "libspng")
 
     def test_weak_and_unique_definitions_are_not_counted(self):
         output = ("0000000000000000 T strong_function\n0000000000000000 B zeroed\n0000000000000004 C common\n"

@@ -113,6 +113,14 @@ ALL_FEATURES_EXCLUDED: dict[str, str] = {
               "(libvpx cannot find vpx/vpx_integer.h, or spdlog spdlog/spdlog.h), by timing. "
               "spdlog's own tests and audit run on four legs. Remove when openxlings/xlings#769 is fixed",
     "spdlog-std-format": "implies spdlog, excluded above for the same reason",
+    "tracy-enable": "an enabled Tracy client defines dlclose as a no-op on Linux, as upstream does (modules/tracy/"
+                    "README.md): mcpp reports that libc's is defined too, and --strict fails the build. tracy's own "
+                    "tests build it enabled; on here is tracy alone",
+    "tracy-on-demand": "implies tracy-enable, excluded above",
+    "tracy-only-localhost": "implies tracy-enable, excluded above",
+    "tracy-no-broadcast": "implies tracy-enable, excluded above",
+    "harfbuzz-no-freetype": "sdl3_ttf needs HarfBuzz's FreeType backend (hb_ft_*), which this switch leaves out. "
+                            "harfbuzz's own tests build with it",
 }
 
 

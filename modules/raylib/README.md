@@ -38,3 +38,6 @@ CloseWindow();
 Tests: [tests/](tests) (`python3 tools/test_module.py raylib`). On Windows the tests are not run (mtest's graph is
 openkal there, and GLFW requires the Windows kernel ABI): the template and the program that imports every library
 build it there. Export audit: [surface.toml](surface.toml).
+
+On Windows, not with `sokol` in one program: raylib defines `ShowCursor`, which `sokol_app` calls in user32, and the
+link fails.
