@@ -264,9 +264,13 @@ jobs:
         # A download that sends nothing for 45 s fails the build, and xorg.freedesktop.org does that to GitHub's runners now and
         # then (mcpp#1115, W4): that failure, and no other, is tried again.
         # Windows refuses a command line over 32767 characters, and mcpp gives clang-scan-deps every enabled library's include
-        # directory on it: there the libraries are built in three parts (tools/umbrella_features.py --group).
+        # directory on it: there the libraries are built in three parts (tools/umbrella_features.py --group). Clang has
+        # 2 GiB of source locations in one translation unit, and the umbrella module over every library's interface needs
+        # more ("ran out of source locations"): with llvm the other platforms build them in two parts. A clash between two
+        # libraries of different parts is then found by check_headers.py and check_symbols.py alone, which read all parts.
         run: |
           groups=1
+          case "${{ matrix.leg.toolchain }}" in llvm*) groups=2 ;; esac
           [ "$RUNNER_OS" != Windows ] || groups=3
           cp mcpp.toml "$RUNNER_TEMP/all-features.toml"
           for group in $(seq "$groups"); do
