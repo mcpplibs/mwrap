@@ -48,7 +48,9 @@ package = {
         language     = "c++23",
         import_std   = false,
         c_standard   = "c11",
-        include_dirs = { "*/include", "config/include", "*/compat" },
+        -- private_include_dirs: the directories of the package's own build, which its consumers do not search.
+        include_dirs         = { "*/include", "config/include", "*/compat" },
+        private_include_dirs = { "*/compat" },
         cflags       = { "-DHAVE_CONFIG_H" },
         sources = {
             "*/buffer.c", "*/bufferevent.c", "*/bufferevent_filter.c",

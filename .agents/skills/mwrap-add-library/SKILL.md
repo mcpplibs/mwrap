@@ -75,6 +75,16 @@ in `owned.toml`; taking it over ends its update bot, so say so in the pull reque
 - **Version.** The upstream's release. An upstream with no tag or release (stb) is pinned to its commit archive
   (`.../archive/<sha>.tar.gz`) and versioned by the commit's date, `YYYY.M.D` (`.N` for a second commit that day); say the commit in a
   comment. An upstream that offers no archive at all: say so in the add-a-library issue; the repository maintainer decides.
+- **Consumers see the public headers alone.** A directory of `include_dirs` is searched before the toolchain's own by every
+  consumer, so only the headers upstream installs may lie on it: name every directory of the build itself in
+  `private_include_dirs` as well. Where the public headers lie among internal ones (the source root, `src/`), make that
+  directory private and write one forwarding header each in `mcpp_generated/public` (`compat.libpcap`:
+  `#include "../../libpcap-1.11.1/pcap.h"`, a relative path). `"*"` matches every directory of the package, `mcpp_generated`
+  included. `tools/check_headers.py` refuses a public header that has a standard or system header's name, or another
+  package's.
+- **A symbol of its own.** In a static program no two packages may define one global symbol (`tools/check_symbols.py`,
+  and the link of tests/all-features). Where upstream's public name is another package's too, keep the source name and give
+  this package's copy its own symbol (`#pragma redefine_extname`, compat.libattr).
 - A single-header library (`*_IMPLEMENTATION`) has one generated implementation TU per header in the descriptor; consumers must not
   define the macro again (a late link error). A header whose implementation half is in the same file (`stb_vorbis.c`) needs its
   header-only switch in the global fragment of both `.cppm` files and in `defines` of `surface.toml`.

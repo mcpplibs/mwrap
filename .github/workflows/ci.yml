@@ -280,6 +280,11 @@ jobs:
             mcpp run
           done
 
+      # A compat package's public directories are searched before the toolchain's own, by every consumer.
+      - name: Check that no compat package's public headers shadow or repeat a header
+        if: runner.os != 'Windows'
+        run: python3 tools/check_headers.py tests/all-features
+
       # The linker refuses a symbol of two packages only where both objects go into one program.
       - name: Check that no two compat packages define one symbol
         if: runner.os == 'Linux'

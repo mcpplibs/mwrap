@@ -483,7 +483,18 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 头里的模板用到内部链接实体时，用依赖边补丁改成 `inline`（`modules/clipper2/patches/`）。
 - 头文件库的实现单元如果需要（单头带 `*_IMPLEMENTATION`），放进 compat 描述符的生成文件，不放进模块单元。
 
-### 10.6 发布（本批不做，记在这里）
+### 10.6 头文件隔离与符号重名（本批实现中发现）
+
+- 依赖方看到的目录会排在工具链自带目录之前。很多 compat 包把整个源码目录放进了 `include_dirs`：`compat.libpcap` 根目录的
+  `VERSION` 在不区分大小写的 macOS 上顶替了 C++ 的 `<version>`，全库编译因此失败；十个包同时公开了各自的 `config.h`。
+- 规则：只公开上游会安装的头。构建用目录同时写进 `private_include_dirs`；公开头和内部头混在一起的，把该目录设为私有，
+  在 `mcpp_generated/public` 里逐个写转发头（相对路径）。`"*"` 匹配包目录下的每一个目录，包括 `mcpp_generated`。
+- `tools/check_headers.py` 读全库编译的 `compile_commands.json`（依赖方的目录以 `-isystem` 出现），拒绝与标准头、系统头
+  或其他包重名的公开头；有意的替换在文件里列出并写原因。CI 的 "all libraries on" 在 Linux 和 macOS 上运行它。
+- 全库一起链接才会暴露的重名：`libattr`/`ncurses` 的 `attr_get`、`libbsd`/`libelf` 的 `nlist`、`libbsd`/`libpq` 的
+  `getpeereid`。做法是给其中一份换链接名（`#pragma redefine_extname`，内部函数用 `-D`），源码名不变。
+
+### 10.7 发布（本批不做，记在这里）
 
 - mcpp-index 同步前先把重名描述符从 `pkgs/compat` 挪到 `pkgs/mwrap-compat`，`git grep` 旧路径并跑 `tools/ci/tests`。
 - 版本要等索引的 "Publish Index Artifact" 跑完才能解析；CN 镜像用 gitany 补到 GitCode。
