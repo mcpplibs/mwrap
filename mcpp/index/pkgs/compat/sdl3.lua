@@ -228,9 +228,11 @@ package = {
         --
         -- Consumers search `*/include` alone, which is what SDL installs. The
         -- vendored Khronos headers would otherwise stand in front of
-        -- compat.vulkan-headers' and compat.opengl's, and are older. A consumer
-        -- of SDL_egl.h or SDL_opengles2.h brings EGL and GLES headers, or
-        -- defines SDL_USE_BUILTIN_OPENGL_DEFINITIONS, as with an installed SDL.
+        -- compat.vulkan-headers' and compat.opengl's, and are older. What
+        -- SDL_egl.h and SDL_opengles2.h include comes from compat.opengl and
+        -- compat.khrplatform (linux: through compat.glx-headers; macosx: listed
+        -- below), and with MSVC's ABI the two headers define it themselves. A
+        -- program that includes <vulkan/vulkan.h> depends on compat.vulkan-headers.
         include_dirs = {
             "mcpp_generated",
             "*/include",
@@ -1041,6 +1043,8 @@ typedef unsigned int uintptr_t;
         },
 
         macosx = {
+            -- EGL (compat.khrplatform, through compat.opengl) and GLES 2 for SDL_egl.h and SDL_opengles2.h.
+            deps = { ["compat.opengl"] = "2026.05.31" },
             -- Cocoa, CoreAudio, Metal and the MFI joystick backend are
             -- Objective-C, hence the .m globs alongside the .c ones.
             sources = {

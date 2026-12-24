@@ -525,6 +525,9 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 依赖方只搜上游会安装的目录。自带的第三方头（SDL 的 Khronos 头）设为私有；只为补一个头而存在的包只公开那个头
   （`compat.glx-headers` 只给 `GL/glx.h`，GL 头归 `compat.opengl`）。
 - 两个库有同名公开头（TagLib 与 libopusfile 的 `opusfile.h`）：一方只保留带前缀的写法。
+- 收窄公共头之后要核对依赖方拿到的内容没有变少：`glx-headers` 只留 `GL/glx.h` 时，SDL3 使用者的 `<GL/gl.h>` 退成
+  core profile，`glBegin` 一类没了，CI 没有发现。同一个头名只留一个提供者（`compat.opengl`），更完整的版本由它按
+  `__has_include` 转过去；用 compat 头测试钉住（`modules/sdl3_image/tests/compat`）。
 - clang 缓存的独立包 BMI 会记住某个测试目录里的头文件路径，目录删掉后要清掉对应缓存条目。
 - 全库编译、`check_headers.py`、`check_symbols.py` 要在汇总分支上每合几批就本地跑一次，不要留到最后一次 CI。
 - clang 一个编译单元只有 2 GiB 源码位置：汇总模块导入约 300 个库时 llvm 报 `ran out of source locations`。全库测试

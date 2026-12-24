@@ -19,11 +19,12 @@
 -- Header-only, the `compat.opengl` shape: one include root plus an anchor TU so
 -- the package still produces a buildable lib target.
 --
--- Consumers get `GL/glx.h` alone. libglvnd's tree also has GL, EGL, GLES and KHR
--- headers, and internal helpers (compiler.h, glheader.h): on the include path they
--- stood in front of compat.opengl's and compat.khrplatform's, and which one a
--- program read depended on the order of its directories. `GL/gl.h` and
--- `GL/glxext.h`, which glx.h includes, are compat.opengl's.
+-- Consumers get `GL/glx.h` and, as `mcpp/legacy_gl.h`, libglvnd's desktop `gl.h` with its fixed-function calls.
+-- libglvnd's tree also has EGL, GLES and KHR headers and internal helpers (compiler.h, glheader.h): on the include
+-- path they stood in front of compat.opengl's and compat.khrplatform's, and which one a program read depended on
+-- the order of its directories. `<GL/gl.h>` is compat.opengl's name, which takes `mcpp/legacy_gl.h` when this
+-- package is in the program; `GL/glext.h` and `GL/glxext.h` are compat.opengl's too.
+
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -42,7 +43,7 @@ package = {
                 },
                 sha256 = "073e7292788d4d3eeb45ea6c7bdcce9bfdb3b3eef8d7dbd47f2f30dce046ef98",
                 -- 1: GL/glx.h alone is public; GL/gl.h is compat.opengl's.
-                revision = 1,
+                revision = 2,
             },
         },
         macosx = { ref = "linux" },
@@ -56,6 +57,8 @@ package = {
         include_dirs = { "mcpp_generated/public", "*/include" },
         private_include_dirs = { "*/include" },
         generated_files = {
+            ["mcpp_generated/public/mcpp/legacy_gl.h"] =
+                "#include \"../../../libglvnd-1.7.0/include/GL/gl.h\"\n",
             ["mcpp_generated/public/GL/glx.h"] =
                 "#include \"../../../libglvnd-1.7.0/include/GL/glx.h\"\n",
             ["mcpp_generated/glx_headers_anchor.c"] =
