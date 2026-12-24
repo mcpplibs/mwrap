@@ -520,6 +520,8 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 从 mcpp-index 收编描述符，要取它 main 分支的当前版本，不取本机 registry 的快照，否则会丢 CN 镜像和 `revision`。
 - `compat_index.py adopt` 会覆盖合集里更新的同名描述符，执行后查 `git status`。
 - `private_include_dirs` 只对同时写在 `include_dirs` 里的条目生效。
+- 一个程序里同一个 compat 包只能有一种变体：某条依赖边打了补丁、另一条没打，解析时直接报错。被别的包依赖的库，修复写进
+  描述符（例如转发头），不写在特性边上（`libspng` 与 `libjpeg_turbo`）。
 - 一个依赖第一次进全库编译时（`sdl3_image` 带进 `compat.sdl3`），它公开的目录也第一次进来：SDL 自带的旧 Vulkan 头盖过
   了 `compat.vulkan-headers`。头文件扫描报出的重名不能当作存量忽略。
 - 依赖方只搜上游会安装的目录。自带的第三方头（SDL 的 Khronos 头）设为私有；只为补一个头而存在的包只公开那个头
