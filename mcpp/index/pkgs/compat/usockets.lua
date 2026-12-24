@@ -85,6 +85,7 @@ package = {
         cxxflags = { "-DLIBUS_USE_LIBUV", "-DLIBUS_NO_SSL" },
         targets  = { ["uSockets"] = { kind = "lib" } },
         deps     = { ["compat.libuv"] = "^1.53.0" },
-        windows  = { ldflags = { "-lws2_32" } },
+        -- A runtime library: link.exe ignores `-l` flags.
+        windows  = { runtime = { libraries = { "ws2_32" } } },
     },
 }

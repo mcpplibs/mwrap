@@ -24,6 +24,8 @@ uWS::App()
 - **Module compatibility patch.** [patches/0001-inline-linkage-for-modules.patch](patches/0001-inline-linkage-for-modules.patch)
   makes the namespace-scope `static` and `const` entities of eight headers `inline`: the templates an importer
   instantiates name them.
+- **Not on Windows on ARM64**: cl.exe cannot link the `thread_local` loop of `uWS::Loop` from an importer
+  (LNK2019, `__tlregdtor`). Windows x64 is tested with LLVM.
 - **No TLS**: `uWS::SSLApp` is declared but has nothing to terminate TLS with. Put a proxy in front.
 - **No HTTP/3**: `Http3App.h` needs lsquic.
 - **`CachingApp.h` and `LocalCluster.h`** do not compile in this release and are not part of the module.

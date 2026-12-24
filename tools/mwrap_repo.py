@@ -104,6 +104,7 @@ NOT_ON = {
     "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},
     "soci": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
+    "uwebsockets": {"windows-arm64": "cl.exe: LNK2019 __tlregdtor, the thread_local loop of uWS::Loop in an importer"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
     "xsimd": {"windows-arm64": "cl.exe: C2440 in xsimd/arch/xsimd_neon64.hpp"},
 }
