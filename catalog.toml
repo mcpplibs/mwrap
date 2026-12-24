@@ -2469,3 +2469,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "2022.1.23"
 associate-maintainers = ["ACG-j"]
+
+[[library]]
+name                  = "sfml"
+title                 = "SFML"
+summary               = "Simple and Fast Multimedia Library: windows, 2D graphics, audio and networking"
+summary_zh            = "简洁快速的多媒体库：窗口、2D 图形、音频与网络（zlib 许可）"
+homepage              = "https://www.sfml-dev.org"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "3.0.2"
+associate-maintainers = ["simewei"]

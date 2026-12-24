@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 8</summary>
+<summary>3D 图形与 GPU · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -179,6 +179,7 @@ flowchart LR
 | LVGL | `lvgl` | 嵌入式与小屏幕图形界面库：控件、样式、布局与动画（MIT 许可） | [`import mcpplibs.mwrap.lvgl;`](modules/lvgl/src/lvgl.cppm) | [9.6.1](https://lvgl.io) |
 | OpenCL | `opencl` | OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算 | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
 | raylib | `raylib` | 学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可） | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
+| SFML | `sfml` | 简洁快速的多媒体库：窗口、2D 图形、音频与网络（zlib 许可） | [`import mcpplibs.mwrap.sfml;`](modules/sfml/src/sfml.cppm) | [3.0.2](https://www.sfml-dev.org) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 

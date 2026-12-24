@@ -1,0 +1,65 @@
+# The export audit (tools/surface.py check sfml).
+lang               = "c++"
+std                = "c++23"
+headers            = ["SFML-3.0.2/include/SFML/System.hpp", "SFML-3.0.2/include/SFML/Window.hpp", "SFML-3.0.2/include/SFML/Network.hpp", "SFML-3.0.2/include/SFML/Graphics.hpp", "SFML-3.0.2/include/SFML/Audio.hpp", "SFML-3.0.2/include/SFML/GpuPreference.hpp"]
+include            = ["SFML-3.0.2/include"]
+defines            = ["SFML_STATIC"]
+prefixes           = ["SFML_"]
+namespaces         = ["sf", "sf::Clipboard", "sf::Glsl", "sf::Joystick", "sf::Keyboard", "sf::Listener", "sf::Literals", "sf::Mouse", "sf::PlaybackDevice", "sf::Sensor", "sf::Style", "sf::Touch", "sf::Vulkan"]
+exclude-namespaces = ["sf::priv"]
+
+[skip]
+# Export / visibility macros (empty when SFML_STATIC is defined)
+SFML_AUDIO_API = "symbol export/import attribute macro for sfml-audio"
+SFML_GRAPHICS_API = "symbol export/import attribute macro for sfml-graphics"
+SFML_NETWORK_API = "symbol export/import attribute macro for sfml-network"
+SFML_SYSTEM_API = "symbol export/import attribute macro for sfml-system"
+SFML_WINDOW_API = "symbol export/import attribute macro for sfml-window"
+
+# Out-of-line member definitions / conversion operators misclassified at namespace scope by Clang AST walker
+"sf::operator sf::Rect<type-parameter-1-0>" = "out-of-class conversion operator on sf::Rect misclassified at namespace scope by Clang AST walker"
+"sf::operator sf::Vector2<type-parameter-1-0>" = "out-of-class conversion operator on sf::Vector2 misclassified at namespace scope by Clang AST walker"
+"sf::operator sf::Vector3<type-parameter-1-0>" = "out-of-class conversion operator on sf::Vector3 misclassified at namespace scope by Clang AST walker"
+"sf::operator std::chrono::duration<type-parameter-0-0, type-parameter-0-1>" = "out-of-class conversion operator on sf::Time misclassified at namespace scope by Clang AST walker"
+"sf::Black" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Blue" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Cyan" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Green" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Identity" = "out-of-class static member definition of sf::Transform misclassified at namespace scope by Clang AST walker"
+"sf::Magenta" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Red" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Transparent" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::White" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Yellow" = "out-of-class static member definition of sf::Color misclassified at namespace scope by Clang AST walker"
+"sf::Zero" = "out-of-class static member definition of sf::Angle / sf::Time misclassified at namespace scope by Clang AST walker"
+"sf::copy" = "out-of-class member function definition of sf::Image / sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::count" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::decode" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::decodeAnsi" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::decodeWide" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::encode" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::encodeAnsi" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::encodeWide" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromAnsi" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromLatin1" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromUtf16" = "out-of-class member function definition of sf::String / sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromUtf32" = "out-of-class member function definition of sf::String / sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromUtf8" = "out-of-class member function definition of sf::String / sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::fromWide" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::getIf" = "out-of-class member function definition of sf::Event misclassified at namespace scope by Clang AST walker"
+"sf::handleEvents" = "out-of-class member function definition of sf::WindowBase misclassified at namespace scope by Clang AST walker"
+"sf::is" = "out-of-class member function definition of sf::Event misclassified at namespace scope by Clang AST walker"
+"sf::isReaderRegistered" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::isWriterRegistered" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::next" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::registerReader" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::registerWriter" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::toAnsi" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::toLatin1" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::toUtf16" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::toUtf32" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::toUtf8" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::toWide" = "out-of-class member function definition of sf::Utf misclassified at namespace scope by Clang AST walker"
+"sf::unregisterReader" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::unregisterWriter" = "out-of-class member function definition of sf::SoundFileFactory misclassified at namespace scope by Clang AST walker"
+"sf::visit" = "out-of-class member function definition of sf::Event misclassified at namespace scope by Clang AST walker"
