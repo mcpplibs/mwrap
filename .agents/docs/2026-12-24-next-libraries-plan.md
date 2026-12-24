@@ -500,6 +500,8 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 
 - 批次分支的 CI 只跑本批的库（`-f modules="<库…>"`，不带 `core`）；`core` 和全库任务只在汇总分支上跑一次。
 - 同一分支再次触发会取消上一次运行。
+- `test_module.py --clean` 现在也删 mcpp 缓存里独立包的模块：clang 缓存的模块记着构建时项目内的头文件路径，项目清掉后，
+  同一 runner 上的下一个库读不了它。
 
 **cl.exe 与 Windows**
 
@@ -508,6 +510,16 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
 - 上游的 `inline namespace` 在模块里要写全：`export namespace a::inline b`。
 - 导入方用到的、命名空间作用域的 `static` / `const` 实体要在特性边上补成 `inline`。
 - 导入的内联函数里用到带析构的 `thread_local` 会链接失败（`__tlregdtor`），只能记进 `NOT_ON`。
+- `link.exe` 忽略 `-l` 参数：Windows 的系统库写 `runtime = { libraries = {…} }`，不写进 `ldflags`。
+- ARM64 的 `cl.exe` 定义 `_UTF8`，按它选字符类型的库（`plog`）在那里是窄字符。
+- 导入方里 `cl.exe` 可能无法常量求值自定义字面量（`libpqxx` 的 `_zv`），在特性边上改成构造函数写法。
+- 上游头把 POSIX 名定义成宏（`usrsctp` 的 `SHUT_RD` 等）时，模块声明同名常量前要 `#undef`。
+
+**描述符**
+
+- 从 mcpp-index 收编描述符，要取它 main 分支的当前版本，不取本机 registry 的快照，否则会丢 CN 镜像和 `revision`。
+- `compat_index.py adopt` 会覆盖合集里更新的同名描述符，执行后查 `git status`。
+- `private_include_dirs` 只对同时写在 `include_dirs` 里的条目生效。
 
 **模块接口**
 
@@ -515,6 +527,11 @@ argparse、oneTBB）、需要构建期代码生成（capnproto、sentencepiece�
   找到而无限递归。在原辅助命名空间里导出，再导出同样的 `using namespace` 指令（`modules/range_v3`）。
 - AST 的 JSON 转储放不进内存的头文件库，在 `surface.toml` 里写 `dump = "text"`（range-v3：JSON 25 GB，文本 2.9 GB 流式读）。
 - 自带依赖副本又和合集里打过补丁的同名包冲突时，可以私有地用自带副本并改名编译（`compat.taglib` 的 utfcpp）。
+
+**已知问题**
+
+- `libdatachannel`：Windows x64 + LLVM 上，导入模块的程序调用 `rtc::Cleanup()` 会堆损坏；只用头文件正常，ARM64 的
+  `cl.exe` 正常。原因未定位（推测是 clang 在 MSVC ABI 下为模块导入方生成代码的问题）。模板不调用它，模块 README 写明。
 
 **暂不收**
 
