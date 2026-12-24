@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-292 libraries in 23 categories: 279 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+293 libraries in 23 categories: 280 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -619,7 +619,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 20</summary>
+<summary>Text, fonts and encodings · 21</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -638,6 +638,7 @@ flowchart LR
 | Oniguruma | `oniguruma` | Regular expression C library supporting UTF-8, UTF-16, UTF-32 and many legacy encodings | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8-bit Perl-compatible regular expressions with Unicode properties (libpcre2-8, JIT off) | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
 | RE2 | `re2` | Fast, safe, thread-friendly linear-time regular expression C++ library | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |
+| SDL_ttf 3 | `sdl3_ttf` | Text for SDL 3 from TrueType and OpenType fonts, shaped by HarfBuzz: surfaces and text engines | [`import mcpplibs.mwrap.sdl3_ttf;`](modules/sdl3_ttf/src/sdl3_ttf.cppm) | [3.2.2](https://github.com/libsdl-org/SDL_ttf) |
 | SheenBidi | `sheenbidi` | A fast Unicode bidirectional algorithm | [`import mcpplibs.mwrap.sheenbidi;`](modules/sheenbidi/src/sheenbidi.cppm) | [3.0.0](https://github.com/Tehreer/SheenBidi) |
 | simdutf | `simdutf` | SIMD Unicode validation and transcoding (UTF-8, UTF-16, UTF-32, Latin-1) and base64 | [`import mcpplibs.mwrap.simdutf;`](modules/simdutf/src/simdutf.cppm) | [9.6.0](https://github.com/simdutf/simdutf) |
 | uchardet | `uchardet` | Universal charset detection library with C API (MPL-1.1 / GPL-2.0-or-later / LGPL-2.1-or-later) | [`import mcpplibs.mwrap.uchardet;`](modules/uchardet/src/uchardet.cppm) | [0.0.8](https://gitlab.freedesktop.org/uchardet/uchardet) |

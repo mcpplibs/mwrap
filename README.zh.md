@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 292 个库，23 个分类：内置 279 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 293 个库，23 个分类：内置 280 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -607,7 +607,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>文本、字体与编码 · 20</summary>
+<summary>文本、字体与编码 · 21</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -626,6 +626,7 @@ flowchart LR
 | Oniguruma | `oniguruma` | 支持 UTF-8/UTF-16/UTF-32 与多种传统编码的纯 C 正则表达式库 | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8 位 Perl 兼容正则表达式库（支持 Unicode 属性，不含 JIT） | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
 | RE2 | `re2` | 高速、线程安全、保证线性时间的 C++ 正则表达式库（2022-04-01，无 Abseil 依赖） | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |
+| SDL_ttf 3 | `sdl3_ttf` | SDL 3 的 TrueType/OpenType 文字渲染，HarfBuzz 排版：表面渲染与文本引擎 | [`import mcpplibs.mwrap.sdl3_ttf;`](modules/sdl3_ttf/src/sdl3_ttf.cppm) | [3.2.2](https://github.com/libsdl-org/SDL_ttf) |
 | SheenBidi | `sheenbidi` | 快速的 Unicode 双向文本算法 | [`import mcpplibs.mwrap.sheenbidi;`](modules/sheenbidi/src/sheenbidi.cppm) | [3.0.0](https://github.com/Tehreer/SheenBidi) |
 | simdutf | `simdutf` | SIMD 加速的 Unicode 校验与转码（UTF-8/16/32、Latin-1）及 base64 | [`import mcpplibs.mwrap.simdutf;`](modules/simdutf/src/simdutf.cppm) | [9.6.0](https://github.com/simdutf/simdutf) |
 | uchardet | `uchardet` | 通用字符集编码检测库（源自 Mozilla，提供 C API） | [`import mcpplibs.mwrap.uchardet;`](modules/uchardet/src/uchardet.cppm) | [0.0.8](https://gitlab.freedesktop.org/uchardet/uchardet) |
