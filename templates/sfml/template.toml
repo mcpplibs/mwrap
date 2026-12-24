@@ -1,0 +1,2 @@
+[template]
+description = "Print the SFML version and verify headless Vector2, Packet and Image."

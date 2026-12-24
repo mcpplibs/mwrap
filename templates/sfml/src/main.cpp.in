@@ -1,0 +1,12 @@
+import std;
+import mcpplibs.mwrap.sfml;
+
+int main() {
+    using namespace mcpplibs::mwrap::sfml::macros;
+    const sf::Vector2f v{3.0f, 4.0f};
+    const sf::Image img({2u, 2u}, sf::Color::Cyan);
+    std::println("SFML {}.{}.{} len={} img={}x{}",
+                 SFML_VERSION_MAJOR, SFML_VERSION_MINOR, SFML_VERSION_PATCH,
+                 v.length(), img.getSize().x, img.getSize().y);
+    return 0;
+}
