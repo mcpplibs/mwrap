@@ -103,6 +103,8 @@ NOT_ON = {
     "opencv": {"windows-arm64": _NASM},
     "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
     "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},
+    "range_v3": {"windows-arm64": "cl.exe: C1001, an internal compiler error reading the module of the range-v3 "
+                                  "headers, and C3889 in range/v3/view/chunk.hpp"},
     "sheenbidi": {"windows-arm64": "cl.exe: C2872, names of the global module fragment are ambiguous in an importer"},
     "simdjson": {"windows-arm64": "cl.exe: C2129, static functions of simdjson.h are undefined in an importer"},
     "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},

@@ -16,3 +16,4 @@ int main() {
 
 The names are upstream's, in `ranges`, `meta` and `concepts`. The `CPP_` concept macros and `RANGES_FOR` are
 in `<mwrap/range_v3/macros.hpp>`; include it before the import. `range/v3/experimental/` is not in the module.
+It is not built with `cl.exe` on ARM64: the compiler stops with an internal error on the module (C1001).
