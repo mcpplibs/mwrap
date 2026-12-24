@@ -78,6 +78,7 @@ adopted = [
     "usockets",
     "utf8proc",
     "utfcpp",
+    "uwebsockets",
     "vulkan-headers",
     "vulkan-memory-allocator",
     "wamr",
