@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 287 个库，23 个分类：内置 274 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 288 个库，23 个分类：内置 275 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 21</summary>
+<summary>基础库与运行时 · 22</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -244,6 +244,7 @@ flowchart LR
 | Microsoft GSL | `ms_gsl` | C++ 核心指南支持库（not_null、span、narrow、finally、契约检查），微软实现 | [`import mcpplibs.mwrap.ms_gsl;`](modules/ms_gsl/src/ms_gsl.cppm) | [5.0.1](https://github.com/microsoft/GSL) |
 | minicoro | `minicoro` | C 的有栈非对称协程：恢复、让出、双向传值，每个协程有自己的栈 | [`import mcpplibs.mwrap.minicoro;`](modules/minicoro/src/minicoro.cppm) | [0.1.3](https://github.com/edubart/minicoro) |
 | parallel-hashmap | `parallel_hashmap` | 哈希表与哈希集合（flat、node、并行分片）以及 B 树容器，可替换 std::unordered_map 与 std::map | [`import mcpplibs.mwrap.parallel_hashmap;`](modules/parallel_hashmap/src/parallel_hashmap.cppm) | [2.1.0](https://github.com/greg7mdp/parallel-hashmap) |
+| range-v3 | `range_v3` | 区间库：惰性视图、就地动作与序列算法，std::ranges 的前身 | [`import mcpplibs.mwrap.range_v3;`](modules/range_v3/src/range_v3.cppm) | [0.12.0](https://github.com/ericniebler/range-v3) |
 
 </details>
 

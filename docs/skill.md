@@ -71,7 +71,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 
 - 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `ozz_animation`, `raylib`, `spirv_cross`, `spirv_reflect`, `thorvg`, `tinyobjloader`, `ufbx`, `vk_bootstrap`, `vma`, `volk`
 - Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `lame`, `libass`, `libopenmpt`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `portaudio`, `rnnoise`, `speexdsp`, `taglib`, `vorbis`
-- Base libraries and runtime: `abseil`, `boost`, `date`, `entt`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `minicoro`, `ms_gsl`, `parallel_hashmap`
+- Base libraries and runtime: `abseil`, `boost`, `date`, `entt`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `minicoro`, `ms_gsl`, `parallel_hashmap`, `range_v3`
 - Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `libdeflate`, `libzip`, `lz4`, `snappy`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `blake3`, `cyrus_sasl`, `jwt_cpp`, `libfido2`, `liboqs`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`, `yara`

@@ -432,6 +432,7 @@ libyuv      = { sources = ["modules/libyuv/src/*.cppm"] }
 libheif     = { sources = ["modules/libheif/src/*.cppm"] }
 libopenmpt  = { sources = ["modules/libopenmpt/src/*.cppm"] }
 taglib      = { sources = ["modules/taglib/src/*.cppm"] }
+range_v3    = { sources = ["modules/range_v3/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1341,6 +1342,9 @@ compat.libopenmpt = "0.8.11"
 
 [feature-deps.taglib]
 compat.taglib = "2.3.2"
+
+[feature-deps.range_v3]
+compat.range-v3 = { version = "0.12.0", patches = ["modules/range_v3/patches/0001-inline-constants-for-modules.patch"], patch_root = "range-v3-0.12.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
