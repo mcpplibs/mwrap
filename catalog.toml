@@ -718,7 +718,7 @@ homepage   = "https://github.com/libsdl-org/SDL"
 category   = "ui"
 kind       = "standalone"
 package    = "mcpplibs.mwrap.sdl3"
-version    = "3.4.18.1"
+version    = "3.4.18.2"
 upstream   = "3.4.18"
 repo       = "mcpplibs/sdl3-m"
 
