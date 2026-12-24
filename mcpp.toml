@@ -426,6 +426,7 @@ xtensor     = { sources = ["modules/xtensor/src/*.cppm"] }
 minhook     = { sources = ["modules/minhook/src/*.cppm"] }
 qpdf        = { sources = ["modules/qpdf/src/*.cppm"] }
 antlr4_runtime = { sources = ["modules/antlr4_runtime/src/*.cppm"] }
+libraw      = { sources = ["modules/libraw/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1317,6 +1318,9 @@ compat.qpdf = "12.4.4"
 
 [feature-deps.antlr4_runtime]
 compat.antlr4_runtime = "4.13.2"
+
+[feature-deps.libraw]
+compat.libraw = "0.22.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
