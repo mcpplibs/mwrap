@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-299 libraries in 23 categories: 286 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+300 libraries in 23 categories: 287 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -436,7 +436,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Logging, testing and tooling · 9</summary>
+<summary>Logging, testing and tooling · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -445,6 +445,7 @@ flowchart LR
 | cxxopts | `cxxopts` | command-line option parsing with typed values, defaults and generated help, header only | [`import mcpplibs.mwrap.cxxopts;`](modules/cxxopts/src/cxxopts.cppm) | [3.3.1](https://github.com/jarro2783/cxxopts) |
 | Google Benchmark | `benchmark` | Microbenchmarks: registration macros, fixtures, counters, complexity fitting and reporters | [`import mcpplibs.mwrap.benchmark;`](modules/benchmark/src/benchmark.cppm) | [1.10.0](https://github.com/google/benchmark) |
 | libgit2 | `libgit2` | Git as a library: clone, fetch, check out, read and write a repository with no git on the machine | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
+| prometheus-cpp | `prometheus_cpp` | Prometheus client library for C++: metrics, an HTTP exposer and a Pushgateway client | [`import mcpplibs.mwrap.prometheus_cpp;`](modules/prometheus_cpp/src/prometheus_cpp.cppm) | [1.3.0](https://github.com/jupp0r/prometheus-cpp) |
 | spdlog | `spdlog` | A fast C++ logging library with async loggers and portable sinks | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 | TinyCC (libtcc) | `tinycc` | The Tiny C Compiler as a library: C from a string to machine code in memory (Linux) | [`import mcpplibs.mwrap.tinycc;`](modules/tinycc/src/tinycc.cppm) | [2026.12.18](https://bellard.org/tcc/) |
 | Tracy | `tracy` | Client of the Tracy frame profiler: zones, frames, plots, messages and lock tracking, inert unless enabled | [`import mcpplibs.mwrap.tracy;`](modules/tracy/src/tracy.cppm) | [0.15.1](https://github.com/wolfpld/tracy) |

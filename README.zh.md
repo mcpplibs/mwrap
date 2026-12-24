@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 299 个库，23 个分类：内置 286 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 300 个库，23 个分类：内置 287 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -424,7 +424,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>日志、测试与开发工具 · 9</summary>
+<summary>日志、测试与开发工具 · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -433,6 +433,7 @@ flowchart LR
 | cxxopts | `cxxopts` | 命令行参数解析：带类型的取值、默认值与自动生成的帮助，只有头文件 | [`import mcpplibs.mwrap.cxxopts;`](modules/cxxopts/src/cxxopts.cppm) | [3.3.1](https://github.com/jarro2783/cxxopts) |
 | Google Benchmark | `benchmark` | 微基准测试：注册宏、夹具、计数器、复杂度拟合与报告器 | [`import mcpplibs.mwrap.benchmark;`](modules/benchmark/src/benchmark.cppm) | [1.10.0](https://github.com/google/benchmark) |
 | libgit2 | `libgit2` | 作为库的 Git：克隆、获取、检出、读写仓库，机器上不需要 git | [`import mcpplibs.mwrap.libgit2;`](modules/libgit2/src/libgit2.cppm) | [1.9.7](https://libgit2.org) |
+| prometheus-cpp | `prometheus_cpp` | Prometheus C++ 客户端库：指标、HTTP 抓取端点与 Pushgateway 推送 | [`import mcpplibs.mwrap.prometheus_cpp;`](modules/prometheus_cpp/src/prometheus_cpp.cppm) | [1.3.0](https://github.com/jupp0r/prometheus-cpp) |
 | spdlog | `spdlog` | 快速、支持异步与可移植 sink 的 C++ 日志库 | [`import mcpplibs.mwrap.spdlog;`](modules/spdlog/src/spdlog.cppm) | [1.17.0](https://github.com/gabime/spdlog) |
 | TinyCC (libtcc) | `tinycc` | Tiny C Compiler 库：运行时把 C 源码编译为内存中的机器码（仅 Linux） | [`import mcpplibs.mwrap.tinycc;`](modules/tinycc/src/tinycc.cppm) | [2026.12.18](https://bellard.org/tcc/) |
 | Tracy | `tracy` | Tracy 帧剖析器客户端:区段、帧、曲线、消息与锁跟踪,未启用时无任何动作 | [`import mcpplibs.mwrap.tracy;`](modules/tracy/src/tracy.cppm) | [0.15.1](https://github.com/wolfpld/tracy) |
