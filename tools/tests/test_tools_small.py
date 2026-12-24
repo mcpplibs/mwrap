@@ -54,6 +54,11 @@ class Umbrella(unittest.TestCase):
         self.assertEqual(left_out(features, features, ("windows",)), ["pixman"])
         self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["pixman", "simdjson", "imgui"])
 
+    def test_a_library_that_does_not_link_with_another_is_off_on_that_system_only(self):
+        features = ["raylib", "sokol"]
+        self.assertEqual(left_out(features, features, ("windows",)), ["sokol"])
+        self.assertEqual(left_out(features, features, ("linux",)), [])
+
     def test_a_library_without_windows_is_off_there_only(self):
         features = ["posix_only", "zlib"]
         with mock.patch.dict(NO_WINDOWS, {"posix_only": "no Windows release"}):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Turn off, in tests/all-features/mcpp.toml, the features this machine does not build: outside Linux, the libraries that
 exist for Linux only (tools/mwrap_repo.py, LINUX_ONLY), outside Windows those that exist for Windows only
-(WINDOWS_ONLY), on Windows those without a Windows release (NO_WINDOWS), and on Windows on ARM64 also those of its NOT_ON
-entries. The file is rewritten in place: CI runs this before the umbrella's build.
+(WINDOWS_ONLY), on Windows those without a Windows release (NO_WINDOWS), on Windows on ARM64 also those of its NOT_ON
+entries, and on a system those that do not link there into one program with another library of the umbrella (CLASHES). The file is rewritten in place: CI runs this before the umbrella's build.
 
 `--group I/N` also keeps only the I-th of N parts of the libraries that are left, a library with its sub-features in one
 part. Windows needs it: mcpp gives clang-scan-deps every enabled library's include directory on the command line, and
@@ -22,6 +22,11 @@ from mwrap_repo import (LINUX_ONLY, NO_WINDOWS, NOT_ON, ROOT, WINDOWS_ONLY, feat
                         module_names, platforms)
 
 PROJECT = ROOT / "tests" / "all-features" / "mcpp.toml"
+# Libraries that build on a system, and do not link there into one program with another of the umbrella: left out of it
+# there. Their own tests run.
+CLASHES: dict[str, dict[str, str]] = {
+    "windows": {"sokol": "raylib defines ShowCursor, which sokol_app calls in user32: one program cannot link both"},
+}
 # What tests/all-features/src/main.cpp calls: in every part.
 PROGRAM_USES = ("cjson", "lz4", "zlib")
 
@@ -35,6 +40,9 @@ def why_off(library: str, machine: tuple[str, ...]) -> str | None:
         return WINDOWS_ONLY[library]
     if "windows" in machine and library in NO_WINDOWS:
         return NO_WINDOWS[library]
+    for system, clashes in CLASHES.items():
+        if system in machine and library in clashes:
+            return clashes[library]
     return NOT_ON.get(library, {}).get("windows-arm64") if "windows-arm64" in machine else None
 
 

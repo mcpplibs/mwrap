@@ -24,6 +24,8 @@ The 3D backend and the system libraries are fixed per platform:
 - `SG_RANGE`, `SG_RANGE_REF`, `SAPP_RANGE` and `SFETCH_RANGE` are functions in
   `mcpplibs::mwrap::sokol::macros`. `SOKOL_IMPL` is not to be defined by the program.
 - The headers under upstream's `util/` are not part of the feature.
+- On Windows, not with `raylib` in one program: raylib defines `ShowCursor`, which `sokol_app` calls in user32, and
+  the link fails.
 
 ```cpp
 import mcpplibs.mwrap.sokol;
