@@ -19,11 +19,11 @@
 -- Header-only, the `compat.opengl` shape: one include root plus an anchor TU so
 -- the package still produces a buildable lib target.
 --
--- NOTE ON OVERLAP: this include root also carries `GL/gl.h`, `GL/glcorearb.h`
--- and `GL/glext.h`, which `compat.opengl` provides too. Depend on ONE of the
--- two, not both, or the winner depends on include-dir order. Consumers wanting
--- GLX should take this package; consumers wanting only core GL should keep
--- taking `compat.opengl`.
+-- Consumers get `GL/glx.h` alone. libglvnd's tree also has GL, EGL, GLES and KHR
+-- headers, and internal helpers (compiler.h, glheader.h): on the include path they
+-- stood in front of compat.opengl's and compat.khrplatform's, and which one a
+-- program read depended on the order of its directories. `GL/gl.h` and
+-- `GL/glxext.h`, which glx.h includes, are compat.opengl's.
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -41,6 +41,8 @@ package = {
                     CN     = "https://gitcode.com/mcpp-res/glx-headers/releases/download/1.7.0/glx-headers-1.7.0.tar.gz",
                 },
                 sha256 = "073e7292788d4d3eeb45ea6c7bdcce9bfdb3b3eef8d7dbd47f2f30dce046ef98",
+                -- 1: GL/glx.h alone is public; GL/gl.h is compat.opengl's.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },
@@ -51,8 +53,11 @@ package = {
         language     = "c++23",
         import_std   = false,
         c_standard   = "c11",
-        include_dirs = { "*/include" },
+        include_dirs = { "mcpp_generated/public", "*/include" },
+        private_include_dirs = { "*/include" },
         generated_files = {
+            ["mcpp_generated/public/GL/glx.h"] =
+                "#include \"../../../libglvnd-1.7.0/include/GL/glx.h\"\n",
             ["mcpp_generated/glx_headers_anchor.c"] =
                 "int mcpp_compat_glx_headers_anchor(void) { return 0; }\n",
         },
@@ -60,6 +65,7 @@ package = {
         targets = { ["glx-headers"] = { kind = "lib" } },
         -- GL/glx.h includes <X11/Xlib.h> and <X11/Xutil.h>.
         deps = {
+            ["compat.opengl"]    = "2026.05.31",
             ["compat.x11"]       = "1.8.13",
             ["compat.xorgproto"] = "2025.1",
         },

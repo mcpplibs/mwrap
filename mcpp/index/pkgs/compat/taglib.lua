@@ -9,6 +9,10 @@
 -- program may also use. Consumers get upstream's installed headers only, flat as it
 -- installs them (<taglib/fileref.h>, or <fileref.h>), each a forwarding header over the source tree. TAGLIB_STATIC,
 -- which the headers need for a static library on Windows, is a define every consumer gets.
+--
+-- One exception to the flat names: TagLib's Ogg Opus header is <taglib/opusfile.h> alone, because
+-- <opusfile.h> is libopusfile's (compat.opusfile), and which of the two a program read would depend on the
+-- order of its include directories. Its forwarding header is under mcpp_generated/prefixed.
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -35,6 +39,7 @@ package = {
         license_files = { "*/COPYING.LGPL", "*/COPYING.MPL" },
         include_dirs  = {
             "mcpp_generated/public", "mcpp_generated/public/taglib",
+            "mcpp_generated/prefixed",
             "mcpp_generated/include",
             "*/3rdparty/utfcpp/source",
             "*/taglib",
@@ -350,7 +355,7 @@ package = {
             ["mcpp_generated/public/taglib/oggflacfile.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/flac/oggflacfile.h"\n',
             ["mcpp_generated/public/taglib/speexfile.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/speex/speexfile.h"\n',
             ["mcpp_generated/public/taglib/speexproperties.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/speex/speexproperties.h"\n',
-            ["mcpp_generated/public/taglib/opusfile.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/opus/opusfile.h"\n',
+            ["mcpp_generated/prefixed/taglib/opusfile.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/opus/opusfile.h"\n',
             ["mcpp_generated/public/taglib/opusproperties.h"] = '#include "../../../taglib-2.3.2/taglib/ogg/opus/opusproperties.h"\n',
             ["mcpp_generated/public/taglib/flacfile.h"] = '#include "../../../taglib-2.3.2/taglib/flac/flacfile.h"\n',
             ["mcpp_generated/public/taglib/flacpicture.h"] = '#include "../../../taglib-2.3.2/taglib/flac/flacpicture.h"\n',

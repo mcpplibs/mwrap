@@ -172,7 +172,8 @@ package = {
                     CN     = "https://gitcode.com/mcpp-res/sdl3/releases/download/3.4.2/sdl3-3.4.2.tar.gz",
                 },
                 sha256 = "515ee4ad6e910e0ad8d8bbccb24ac52dd16c419e23eea3fb83541d20130c7aaa",
-                -- 1: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                -- 1: Windows names its system libraries as runtime libraries, so that cl.exe links
+                -- them; consumers search include/ alone.
                 revision = 1,
             },
             -- No CN mirror yet; plain-string url is the documented fallback
@@ -191,7 +192,8 @@ package = {
                 -- 3: posix_spawn_file_actions_addchdir by its _np name alone,
                 --    so a system C library older than glibc 2.40 builds it.
                 -- 4: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                -- 5: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                -- 5: Windows names its system libraries as runtime libraries, so that cl.exe links
+                --    them; consumers search include/ alone.
                 revision = 5,
                 floor    = 3,
             },
@@ -202,7 +204,8 @@ package = {
                 },
                 sha256 = "5cb56d4223a41283f3c2baf6f1263fba171692409ae405a50417a7c8e7e28deb",
                 -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                -- 2: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                -- 2: Windows names its system libraries as runtime libraries, so that cl.exe links
+                -- them; consumers search include/ alone.
                 revision = 2,
             },
         },
@@ -221,10 +224,22 @@ package = {
         -- dispatcher defers to the checked-in per-platform configs by name.
         -- `*/src` carries the private headers the sources include as
         -- `video/SDL_sysvideo.h` &c; `*/src/video/khronos` carries SDL's
-        -- vendored EGL/GLES headers.
+        -- vendored EGL, GLES and Vulkan headers.
+        --
+        -- Consumers search `*/include` alone, which is what SDL installs. The
+        -- vendored Khronos headers would otherwise stand in front of
+        -- compat.vulkan-headers' and compat.opengl's, and are older. A consumer
+        -- of SDL_egl.h or SDL_opengles2.h brings EGL and GLES headers, or
+        -- defines SDL_USE_BUILTIN_OPENGL_DEFINITIONS, as with an installed SDL.
         include_dirs = {
             "mcpp_generated",
             "*/include",
+            "*/include/build_config",
+            "*/src",
+            "*/src/video/khronos",
+        },
+        private_include_dirs = {
+            "mcpp_generated",
             "*/include/build_config",
             "*/src",
             "*/src/video/khronos",

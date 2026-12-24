@@ -31,7 +31,6 @@ package = {
         import_std           = false,
         license_files        = { "*/LICENSE.md" },
         -- No include_dirs of its own: <CivetServer.h> is in compat.civetweb's */include.
-        private_include_dirs = { "*/include" },
         sources              = { "*/src/CivetServer.cpp" },
         cxxflags             = { "-DUSE_WEBSOCKET", "-DUSE_IPV6" },
         deps = { ["compat.civetweb"] = "1.16" },

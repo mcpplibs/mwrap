@@ -58,6 +58,8 @@ REPLACES = {
 # Deliberate: header -> why more than one package has it.
 SHARED = {
     "khr/khrplatform.h": "the Khronos platform header, the same file in compat.glad and compat.khrplatform",
+    "x11/extensions/xkbgeom.h": "libX11's header and xorgproto's, whose further part is under XKB_IN_SERVER (the X "
+                                "server's build): a client reads the same declarations from either",
 }
 
 

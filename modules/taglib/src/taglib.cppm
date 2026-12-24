@@ -61,7 +61,7 @@ module;
 #include <oggflacfile.h>
 #include <speexfile.h>
 #include <speexproperties.h>
-#include <opusfile.h>
+#include <taglib/opusfile.h>
 #include <opusproperties.h>
 #include <flacfile.h>
 #include <flacpicture.h>
