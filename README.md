@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-284 libraries in 23 categories: 271 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+285 libraries in 23 categories: 272 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -387,7 +387,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 22</summary>
+<summary>Images · 23</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -396,6 +396,7 @@ flowchart LR
 | Leptonica | `leptonica` | Image processing and image analysis: morphology, scaling, rotation, connected components, I/O | [`import mcpplibs.mwrap.leptonica;`](modules/leptonica/src/leptonica.cppm) | [1.87.0](http://leptonica.org) |
 | libavif | `libavif` | reading and writing of AVIF images; decoding with dav1d | [`import mcpplibs.mwrap.libavif;`](modules/libavif/src/libavif.cppm) | [1.4.2](https://github.com/AOMediaCodec/libavif) |
 | libexif | `libexif` | Read, edit and save the EXIF data of JPEG images, camera maker notes included | [`import mcpplibs.mwrap.libexif;`](modules/libexif/src/libexif.cppm) | [0.6.26](https://libexif.github.io) |
+| libheif | `libheif` | Reading and writing HEIF and AVIF image files, with HEVC and AV1 decoding | [`import mcpplibs.mwrap.libheif;`](modules/libheif/src/libheif.cppm) | [1.23.7](https://github.com/strukturag/libheif) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | Reading and writing PNG images | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libqrencode | `libqrencode` | QR Code and Micro QR Code encoder: text or bytes to a matrix of modules (LGPL) | [`import mcpplibs.mwrap.libqrencode;`](modules/libqrencode/src/libqrencode.cppm) | [4.1.1](https://fukuchi.org/works/qrencode/) |
