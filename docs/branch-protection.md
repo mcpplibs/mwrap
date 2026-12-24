@@ -25,25 +25,35 @@ workflow would leave a documentation-only pull request waiting for a check that 
 | The change touches | CI runs |
 |---|---|
 | a document (`docs/`, READMEs, `.agents/`), `catalog.toml`, the templates of issues and pull requests, `CODEOWNERS`, the rulesets | the records job only: `check_repo.py`, the README tables, the tools' unit tests |
-| `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on each platform (GCC and Clang on Linux, Windows; macOS as below), and its export audit when it has a `surface.toml` |
+| `modules/<lib>/`, `upstreams/<lib>/`, `include/mwrap/<lib>/`, `templates/<lib>[-<name>]/`, or `<lib>`'s own feature in `mcpp.toml` | that library's tests and templates on each platform (GCC and Clang on Linux, Windows; Windows on ARM64 and macOS as below), its export audit when it has a `surface.toml`, and, in the same job, the umbrella with the changed libraries on |
+| `<lib>`'s features in `tests/all-features/mcpp.toml`, its entries in the platform tables of `tools/mwrap_repo.py`, its templates' in `tools/template_tests.toml` | that library, as above: adding a library does not reach the core |
 | `mcpp/index/pkgs/compat/<name>.lua` | the libraries that need that package, directly or through another descriptor, in their features or their test projects |
-| `tests/`, `templates/quickstart/` | the core package |
+| the rest of `tests/`, `templates/quickstart/` | the core package and the umbrella with every library on |
 | what CI runs with: `.github/workflows/`, `.github/actions/`, `xlings.toml` (the pinned mcpp and Python), the scripts the workflow runs | the core, whose umbrella job builds every library together on each platform (but those `tests/all-features` leaves out), and the tests of a few representative libraries (`zlib`, `cjson`, `sqlite3`, `abseil`, `quickjs_ng`, `slint`); the rest by a manual full run (below) and the weekly run |
 | the package itself: `src/`, `build.mcpp`, `mcpp/index/index.toml`, `mcpp.toml` outside the libraries' features | everything |
 | `tools/surface.py` | the export audit of every library that has a `surface.toml` |
 | `spec/` | the specification mirror check |
-| every Monday, on `main` (a schedule) | everything; a failure opens or updates the issue labelled `weekly-run` |
+| every Monday, on `main` (a schedule) | everything; a failure opens or updates the issue labelled `weekly-run` (`macos-run` for `ci-macos.yml`) |
 | every Sunday, on `main` (a schedule), and a change to what a listed library is built from | the libraries of [`tools/openkal_members.toml`](../tools/openkal_members.toml) on openkal, in `openkal.yml`: not a required check, see below; a failure of the Sunday run opens or updates the issue labelled `openkal-run` |
 
 ### Jobs
 
-macOS is not tested on a pull request or a push: GitHub often picks up no macOS runner for a job, and the required check
-would fail with it. The weekly run tests it, and so does a manual run with `macos` ticked.
+`ci.yml` runs on Linux and Windows. Two sets of jobs report and are not required:
+
+- **macOS**, in [`ci-macos.yml`](../.github/workflows/ci-macos.yml): the same selection on macOS, for a pull request, every Monday and by
+  hand. GitHub often picks up no macOS runner for a job, which is then cancelled after about twenty minutes; in `ci.yml` that
+  failed the required check. A cancelled job holds nothing up. A job that ran and failed is a defect to fix.
+- **Windows on ARM64**, each changed library's tests (`module-arm` of `ci.yml`): in a pull request that leaves the core alone, and in a
+  manual run. `core` and the umbrella have a required leg of it.
 
 The selected libraries do not get a job each: a matrix holds 256 jobs, and the organization runs 20 at once (5 on macOS).
 [`tools/ci_shards.py`](../tools/ci_shards.py) puts them into a few jobs for each leg: at most 4 for GCC and for Windows, 2 for Clang
 on Linux and for macOS, and one a leg when they are few. A job tests its libraries one after another, goes on after a failure and
-lists each with its time in the job summary. To run one library again, run the workflow by hand with its name.
+lists each with its time in the job summary. Then, unless the umbrella job builds every library anyway, it turns on the
+libraries of the job in `tests/all-features` and builds the program that imports `mcpplibs.mwrap`
+([`.github/actions/umbrella`](../.github/actions/umbrella/action.yml)). A clash with a library the change does not touch is
+found by a change that reaches the core (a release raises the version, which does) and by the weekly run.
+To run one library again, run the workflow by hand with its name.
 
 ### openkal
 

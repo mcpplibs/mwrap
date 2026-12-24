@@ -66,7 +66,7 @@ repository.
   commenting `/reviewed`. The bot records the commit and the state of CI, and `ai` becomes `ai-and-human`. A code owner then reviews
   ([review and CI](branch-protection.md)).
 - To set the label by hand, the author (or a maintainer) comments `/human`, `/ai` or `/ai-and-human`; on an issue too. Tests run
-  before the pull request is opened, by the agent or the author; CI repeats them on Linux and Windows, and weekly on macOS.
+  before the pull request is opened, by the agent or the author; CI repeats them on Linux and Windows, and on macOS, which is not required.
 
 ## A built-in library
 
@@ -114,8 +114,9 @@ repository.
    "{{self.version}}", ... }`: mcpp renders `{{self.name}}` bare, `mwrap`, for a package of the default namespace).
 5. `python3 tools/check_repo.py` (it runs `tools/compat_index.py check`) and `python3 tools/gen_readme.py` (it writes the README tables of both languages
    and the feature list of the agent sheet, `docs/skill.md`), then open the pull request.
-   CI runs the records, the export audit and this library's tests on Linux (GCC, Clang)
-   and Windows, and nothing else; macOS is tested in the weekly run.
+   CI runs the records, the export audit, this library's tests on Linux (GCC, Clang)
+   and Windows, and the umbrella with this library on, and nothing else. Windows on ARM64 and macOS run too and are not
+   required ([branch protection](branch-protection.md#jobs)).
 
 ### The compat descriptor
 
@@ -350,10 +351,11 @@ application issue once there is a record of maintaining it and of writing about 
   build (its Linux CI legs) and fails on a symbol two compat packages define.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `xlings.toml` is one that knows the key (2026.12.6.1 and later).
-- `tools/test_module.py <lib>` on four legs, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,
+- `tools/test_module.py <lib>` on each platform, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,
   the library's templates. Windows on ARM64
-  (`windows-11-arm`, `aarch64-windows-msvc`) is built with cl.exe, mcpp's default there: `core` and the umbrella on every run,
-  each library in a manual run. A library that does not build there is listed with its reason in `NOT_ON`
+  (`windows-11-arm`, `aarch64-windows-msvc`) is built with cl.exe, mcpp's default there: `core` and the umbrella on every run
+  that has them, each changed library in a pull request and a manual run (not required). A library that does not build there is listed with its reason in `NOT_ON`
   (`tools/mwrap_repo.py`, key `windows-arm64`), which also turns it off in the umbrella
   ([Windows on ARM64](#windows-on-arm64-and-clexe)).
-- A full run of `main` every Monday (`ci.yml`); a failure opens or updates an issue labelled `weekly-run`.
+- A full run of `main` every Monday (`ci.yml`, a failure opens or updates an issue labelled `weekly-run`; macOS in `ci-macos.yml`,
+  label `macos-run`).

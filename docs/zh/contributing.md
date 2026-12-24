@@ -47,7 +47,7 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
 - 描述按[模板](../../.github/pull_request_template.md)的版式写：每个主题一节，每条事实一个要点，跑过什么用复选框，长输出放进 `<details>`；库以外的改动、没按规则做的地方各用一张表（都是可选的，没有就不写这一节）。大段文字不是描述。
 - 作者读完全部内容、看过 CI，把 PR 从 draft 点成 "Ready for review"，或评论 `/reviewed`，就是确认。机器人记下提交和 CI 状态，`ai` 变成 `ai-and-human`；
   然后由 code owner 审（见[审阅与 CI](branch-protection.md)）。
-- 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 Linux 和 Windows 上再跑一遍，macOS 每周跑。
+- 想手动改标签，作者（或维护者）评论 `/human`、`/ai`、`/ai-and-human`，issue 也一样。测试在开 PR 之前由 agent 或作者跑；CI 在 Linux 和 Windows 上再跑一遍，macOS 上也跑，但不是必过项。
 
 ## 内置库
 
@@ -84,8 +84,8 @@ mwrap 欢迎 agent 和人协作处理 issue 和 PR；只要求**由人确认并�
 
 4. 写 `modules/<lib>/README.md`（feature、模块、宏、一个例子）和一个模板 `templates/<lib>/`（其清单写 `features = ["<lib>"]`，依赖的键写全：`mcpplibs.mwrap = { version = "{{self.version}}", ... }`，因为 mcpp 对默认命名空间的包把 `{{self.name}}` 渲染成不带前缀的 `mwrap`）。
 5. 运行 `python3 tools/check_repo.py`（它会运行 `tools/compat_index.py check`）和 `python3 tools/gen_readme.py`（它写两种语言的 README 表格，
-   以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计
-   和这个库在 Linux（GCC、Clang）、Windows 上的测试；macOS 在每周的运行里测。
+   以及 agent sheet `docs/skill.md` 里的 feature 列表），然后提 PR。CI 只跑记录检查、导出审计、
+   这个库在 Linux（GCC、Clang）、Windows 上的测试，以及打开这个库的伞模块构建。Windows ARM64 和 macOS 也跑，但不是必过项（[分支保护](branch-protection.md#作业)）。
 
 ### compat 描述符
 
@@ -288,6 +288,7 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `xlings.toml` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台，多个库合用一个作业（`tools/ci_shards.py`）：测试工程、嵌套测试工程、该库的模板。Windows ARM64（`windows-11-arm`，
-  `aarch64-windows-msvc`）用 mcpp 在那里的默认工具链 cl.exe 构建：`core` 和伞模块每次运行都测，各库在手动运行时测。在那里构建不了的库在
+  `aarch64-windows-msvc`）用 mcpp 在那里的默认工具链 cl.exe 构建：`core` 和伞模块在有它们的每次运行里都测，改动的库在 PR 和手动运行时测（非必过）。在那里构建不了的库在
   `NOT_ON`（`tools/mwrap_repo.py`，键 `windows-arm64`）里写明原因，伞模块也随之关掉它（[Windows ARM64 与 cl.exe](#windows-arm64-与-clexe)）。
-- 每周一对 `main` 做一次全量运行（`ci.yml`）；失败会开一个或更新已有的、带 `weekly-run` 标签的 issue。
+- 每周一对 `main` 做一次全量运行（`ci.yml`，失败会开一个或更新已有的、带 `weekly-run` 标签的 issue；macOS 在 `ci-macos.yml`，
+  标签 `macos-run`）。

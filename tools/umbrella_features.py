@@ -4,6 +4,9 @@ exist for Linux only (tools/mwrap_repo.py, LINUX_ONLY), outside Windows those th
 (WINDOWS_ONLY), on Windows those without a Windows release (NO_WINDOWS), on Windows on ARM64 also those of its NOT_ON
 entries, and on a system those that do not link there into one program with another library of the umbrella (CLASHES). The file is rewritten in place: CI runs this before the umbrella's build.
 
+`--only LIB...` also keeps only the named libraries: a pull request that changes some libraries builds them into the
+umbrella, and not the rest.
+
 `--group I/N` also keeps only the I-th of N parts of the libraries that are left, a library with its sub-features in one
 part. Windows needs it: mcpp gives clang-scan-deps every enabled library's include directory on the command line, and
 Windows refuses one over 32767 characters."""
@@ -55,7 +58,12 @@ def outside_group(features: list[str], known: list[str], index: int, count: int)
     """The features of `features` that are not in part `index` (from 1) of `count` parts, by library in name order."""
     libraries = sorted({feature_module(f, known) or f for f in features})
     size = -(-len(libraries) // count)
-    chosen = set(libraries[(index - 1) * size:index * size]) | set(PROGRAM_USES)
+    return outside(features, known, libraries[(index - 1) * size:index * size])
+
+
+def outside(features: list[str], known: list[str], libraries: list[str]) -> list[str]:
+    """The features of `features` that belong to none of `libraries`, nor to what the program calls."""
+    chosen = set(libraries) | set(PROGRAM_USES)
     return [f for f in features if (feature_module(f, known) or f) not in chosen]
 
 
@@ -72,6 +80,7 @@ def without(text: str, feature: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", nargs="+", metavar="LIB", help="keep only these libraries")
     parser.add_argument("--group", help="I/N: keep only the I-th of N parts of the libraries")
     arguments = parser.parse_args()
     text = PROJECT.read_text(encoding="utf-8")
@@ -82,6 +91,13 @@ def main() -> int:
     for feature in off:
         text = without(text, feature)
         print(f"off: {feature}: {why_off(feature_module(feature, known), machine)}")
+    if arguments.only:
+        rest = [f for f in features if f not in off]
+        other = outside(rest, known, arguments.only)
+        for feature in other:
+            text = without(text, feature)
+        off += other
+        print(f"only: {len(rest) - len(other)} of {len(rest)} features ({' '.join(arguments.only)})")
     if arguments.group:
         index, count = (int(n) for n in arguments.group.split("/"))
         if not 1 <= index <= count:

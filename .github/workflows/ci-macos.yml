@@ -1,0 +1,170 @@
+name: macOS
+
+# The tests of ci.yml on macOS: the same selection (tools/select_modules.py), the legs of macOS alone.
+#
+# NOT A REQUIRED CHECK. GitHub often picks up no runner for a macOS job of this organization: the job waits about twenty
+# minutes and is cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts". As part
+# of ci.yml that failed the check `CI` on changes that had nothing wrong. The branch rule names `CI` only; this workflow
+# reports on its own, so a job that got no runner shows as cancelled and holds nothing up. A job that ran and failed is a
+# defect on macOS like any other: fix it.
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: "'all', or library names separated by spaces; 'core' is the core package and the umbrella"
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-macos-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: selection (macOS)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      core: ${{ steps.select.outputs.core }}
+      legs: ${{ steps.select.outputs.legs }}
+      shards: ${{ steps.select.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-xlings
+
+      - name: Select what this run tests
+        id: select
+        env:
+          MODULES: ${{ inputs.modules }}
+          CI_MACOS: "true"
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) python3 tools/select_modules.py --modules "$MODULES" ;;
+            schedule)          python3 tools/select_modules.py --modules all ;;
+            # The checkout is the merge commit: its first parent is the base.
+            *)                 python3 tools/select_modules.py --base 'HEAD^1' ;;
+          esac
+
+  core:
+    name: core (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})
+    needs: select
+    if: needs.select.outputs.core == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: ${{ fromJSON(needs.select.outputs.legs) }}
+    runs-on: ${{ matrix.leg.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-xlings
+        with:
+          toolchain: ${{ matrix.leg.toolchain }}
+
+      - name: Build the collection with no library on
+        run: mcpp build
+
+      - name: Tests of the core module
+        run: mcpp test --strict
+
+      - name: The collection's own template, rendered, built against this checkout and run
+        run: python3 tools/test_template.py quickstart
+
+  module:
+    name: ${{ matrix.label }} (${{ matrix.os }}, ${{ matrix.toolchain }})
+    needs: select
+    if: needs.select.outputs.shards != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.shards) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-xlings
+        with:
+          toolchain: ${{ matrix.toolchain }}
+
+      - name: Tests and templates of each library
+        env:
+          MODULES: ${{ matrix.modules }}
+        run: python3 tools/test_module.py --clean --timeout 75 $MODULES
+
+      - name: The umbrella with these libraries on
+        if: needs.select.outputs.core != 'true'
+        uses: ./.github/actions/umbrella
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          libraries: ${{ matrix.modules }}
+
+  umbrella:
+    name: all libraries on (${{ matrix.leg.os }}, ${{ matrix.leg.toolchain }})
+    needs: select
+    if: needs.select.outputs.core == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: ${{ fromJSON(needs.select.outputs.legs) }}
+    runs-on: ${{ matrix.leg.os }}
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-xlings
+        with:
+          toolchain: ${{ matrix.leg.toolchain }}
+
+      - uses: ./.github/actions/umbrella
+        with:
+          toolchain: ${{ matrix.leg.toolchain }}
+
+  # The weekly run is the only one nobody is waiting for. Only a job that ran and failed is reported: one that got no runner is not.
+  report:
+    name: weekly macOS run report
+    needs: [select, core, module, umbrella]
+    if: always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create macos-run --repo "$GITHUB_REPOSITORY" --color 5319e7 \
+            --description "The weekly macOS run of main failed" 2>/dev/null || true
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label macos-run --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "The weekly macOS run failed again: $RUN_URL"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label macos-run \
+              --title "The weekly macOS run of main failed" \
+              --body "Every library on macOS: $RUN_URL
+
+          Open the failed jobs, find the library, and fix it in a pull request of its own. This issue stays open until a weekly run passes."
+          fi

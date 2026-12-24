@@ -1,0 +1,68 @@
+name: Umbrella build
+description: Build tests/all-features, which turns libraries on together and imports the umbrella module, and check what their packages put side by side. After setup-xlings.
+inputs:
+  toolchain:
+    description: "the job's toolchain, <name>@<version>"
+    required: true
+  libraries:
+    description: "the libraries to turn on, separated by spaces; empty for every built-in library"
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Turn off the libraries this platform does not build, and those not asked for
+      shell: bash
+      env:
+        LIBRARIES: ${{ inputs.libraries }}
+      run: python3 tools/umbrella_features.py ${LIBRARIES:+--only $LIBRARIES}
+
+    # compat is redirected to this repository and the collection is used by path, so nothing else fetches the default index
+    # before a descriptor asks it for another namespace (compat.libinput on freedesktop.libevdev).
+    - name: Fetch the default package index
+      shell: bash
+      run: mcpp index update
+
+    - name: Build and run the program that imports the umbrella module
+      shell: bash
+      working-directory: tests/all-features
+      env:
+        TOOLCHAIN: ${{ inputs.toolchain }}
+        LIBRARIES: ${{ inputs.libraries }}
+      # A download that sends nothing for 45 s fails the build, and xorg.freedesktop.org does that to GitHub's runners now and
+      # then (mcpp#1115, W4): that failure, and no other, is tried again.
+      # Windows refuses a command line over 32767 characters, and mcpp gives clang-scan-deps every enabled library's include
+      # directory on it: there the libraries are built in three parts (tools/umbrella_features.py --group). Clang has
+      # 2 GiB of source locations in one translation unit, and the umbrella module over every library's interface needs
+      # more ("ran out of source locations"): with llvm the other platforms build them in two parts. A clash between two
+      # libraries of different parts is then found by check_headers.py and check_symbols.py alone, which read all parts.
+      # A few libraries are one part.
+      run: |
+        groups=1
+        if [ -z "$LIBRARIES" ] || [ "$(wc -w <<< "$LIBRARIES")" -gt 60 ]; then
+          case "$TOOLCHAIN" in llvm*) groups=2 ;; esac
+          [ "$RUNNER_OS" != Windows ] || groups=3
+        fi
+        cp mcpp.toml "$RUNNER_TEMP/all-features.toml"
+        for group in $(seq "$groups"); do
+          cp "$RUNNER_TEMP/all-features.toml" mcpp.toml
+          [ "$groups" = 1 ] || python3 ../../tools/umbrella_features.py --group "$group/$groups"
+          for attempt in 1 2 3; do
+            mcpp build --strict 2>&1 | tee "$RUNNER_TEMP/build.log" && break
+            [ "$attempt" != 3 ] && grep -qE 'made no byte progress|install_packages failed \(exit 124\)' "$RUNNER_TEMP/build.log" || exit 1
+            echo "::warning::a download stalled; building again"
+          done
+          mcpp run
+        done
+
+    # A compat package's public directories are searched before the toolchain's own, by every consumer.
+    - name: Check that no compat package's public headers shadow or repeat a header
+      if: runner.os != 'Windows'
+      shell: bash
+      run: python3 tools/check_headers.py tests/all-features
+
+    # The linker refuses a symbol of two packages only where both objects go into one program.
+    - name: Check that no two compat packages define one symbol
+      if: runner.os == 'Linux'
+      shell: bash
+      run: python3 tools/check_symbols.py tests/all-features/target

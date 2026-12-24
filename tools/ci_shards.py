@@ -24,7 +24,7 @@ LEGS = (("ubuntu-24.04", "gcc@16.2.0", 4), ("ubuntu-24.04", "llvm@23.1.3", 2), (
 # The platforms of the core and umbrella jobs (.github/workflows/ci.yml).
 CORE_LEGS = (("ubuntu-24.04", "gcc@16.2.0"), ("ubuntu-24.04", "llvm@23.1.3"), ("macos-15", "llvm@23.1.3"),
              ("windows-2025", "llvm@23.1.3"), ("windows-11-arm", "msvc@system"))
-# Windows on ARM64, with cl.exe (msvc@system): tested library by library in a manual run only (.github/workflows/ci.yml).
+# Windows on ARM64, with cl.exe (msvc@system): tested library by library where no rule requires it (.github/workflows/ci.yml).
 ARM_LEGS = (("windows-11-arm", "msvc@system", 4),)
 # openkal runs on one kind of runner (.github/workflows/openkal.yml).
 OPENKAL_LEGS = (("ubuntu-24.04", "llvm@23.1.3", 2),)
@@ -40,9 +40,9 @@ DEFAULT = 1.5
 
 
 def on_runners(legs, macos: bool):
-    """`legs` as a run uses them. GitHub often picks up no macOS runner for a job, which fails the required check, so
-    macOS is left to the weekly run and to a manual run that asks for it."""
-    return tuple(leg for leg in legs if macos or not leg[0].startswith("macos"))
+    """The legs of `legs` that one workflow runs: macOS's in .github/workflows/ci-macos.yml, which no rule requires
+    (GitHub often picks up no macOS runner for a job), and every other in ci.yml."""
+    return tuple(leg for leg in legs if leg[0].startswith("macos") == macos)
 
 
 def minutes(name: str, runner: str) -> float:

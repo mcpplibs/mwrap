@@ -5,11 +5,14 @@ them (tools/ci_shards.py).
 A change under modules/<lib>/, upstreams/<lib>/, include/mwrap/<lib>/ or templates/<lib>[-<name>]/
 tests that library.
 A change to mcpp.toml is read by section: a library's own feature and feature-deps test that
-library, anything else in the manifest tests everything. A change to the core tests or the
+library, anything else in the manifest tests everything. Three files that every library shares are read by entry in
+the same way, so that adding a library stays a change of that library: a library's features in
+tests/all-features/mcpp.toml, its entries in the platform tables of tools/mwrap_repo.py, and its templates' in
+tools/template_tests.toml; any other change to one of them is read by its path. A change to the core tests or the
 collection's own template (templates/quickstart) tests the core package. A library's entry in the umbrella module is no file
 of the tree: build.mcpp writes it for the features of a build, so adding a library is a change of its feature. A change to what
 CI runs with (the workflows and actions, the scripts they run, xlings.toml) tests the core, whose umbrella job builds every
-library on four legs, and the tests of a few representative libraries (CANARIES); the manual full run and the weekly run test
+library on each leg, and the tests of a few representative libraries (CANARIES); the manual full run and the weekly run test
 the rest. A change to the package itself (src/, build.mcpp, the rest of mcpp.toml, the index contract mcpp/index/index.toml)
 tests everything.
 A change to a compat descriptor (mcpp/index/pkgs/compat/<name>.lua) tests the libraries that need that package,
@@ -28,6 +31,7 @@ Prints the selection as JSON and, in GitHub Actions, writes it to $GITHUB_OUTPUT
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import os
 import re
@@ -42,11 +46,12 @@ from mwrap_repo import ROOT, feature_module, module_names  # noqa: E402
 
 # A change to the package itself can change the result of every library's tests.
 EVERYTHING = ("src/", "build.mcpp", "mcpp/index/index.toml")
-# What CI runs with. A change here is tried on the core, on the umbrella (every library built together, on four legs) and on the
+# What CI runs with. A change here is tried on the core, on the umbrella (every library built together, on each leg) and on the
 # tests of CANARIES: C and C++, small and large, one with nested test projects and templates, one built for wasm32 too
 # (quickjs_ng) and one standalone, whose feature is resolved (slint). The manual full run and the weekly run test the rest.
 TOOLING = (".github/workflows/", ".github/actions/", "xlings.toml", "tools/test_module.py", "tools/test_template.py",
-           "tools/template_tests.toml", "tools/select_modules.py", "tools/ci_shards.py", "tools/mwrap_repo.py")
+           "tools/template_tests.toml", "tools/select_modules.py", "tools/ci_shards.py", "tools/mwrap_repo.py",
+           "tools/umbrella_features.py", "tools/check_headers.py", "tools/check_symbols.py")
 CANARIES = ("zlib", "cjson", "sqlite3", "abseil", "quickjs_ng", "slint")
 SPEC = ("spec/", "tools/check_spec_sync.py")
 AUDIT_TOOL = ("tools/surface.py",)
@@ -97,6 +102,80 @@ def manifest_changes(old_text: str | None, new_text: str | None, modules: list[s
     return touched
 
 
+def _owners(names, modules: list[str]) -> set[str] | None:
+    """The libraries that own `names` (features or templates), or None when one of them is no library's."""
+    owners = {feature_module(name, modules) for name in names}
+    return None if None in owners else owners
+
+
+def umbrella_changes(old_text: str, new_text: str, modules: list[str]) -> set[str] | None:
+    """The libraries whose features tests/all-features/mcpp.toml gained or lost, or None when more than that changed."""
+    def split(text: str) -> tuple[set[str], dict]:
+        manifest = tomllib.loads(text)
+        return set(manifest["dependencies"]["mcpplibs"]["mwrap"].pop("features")), manifest
+
+    old_features, old_rest = split(old_text)
+    new_features, new_rest = split(new_text)
+    return _owners(old_features ^ new_features, modules) if old_rest == new_rest else None
+
+
+# The tables of tools/mwrap_repo.py that hold one entry a library (PROJECTS_NOT_ON: one a test project of a library).
+PLATFORM_TABLES = ("LINUX_ONLY", "WINDOWS_ONLY", "NO_WINDOWS", "NOT_ON", "PROJECTS_NOT_ON")
+
+
+def _platform_tables(text: str) -> tuple[list[str], dict]:
+    """tools/mwrap_repo.py as its code without the tables (and without the reasons several entries share), and the
+    tables' values. It is the repository's own code, which the run executes anyway."""
+    code = []
+    for node in ast.parse(text).body:
+        target = node.targets[0] if isinstance(node, ast.Assign) else getattr(node, "target", None)
+        name = target.id if isinstance(target, ast.Name) else ""
+        shared_reason = name.startswith("_") and isinstance(getattr(node, "value", None), ast.Constant)
+        if name not in PLATFORM_TABLES and not shared_reason:
+            code.append(ast.dump(node))
+    namespace = {"__name__": "mwrap_repo_of_a_revision", "__file__": str(ROOT / "tools" / "mwrap_repo.py")}
+    exec(compile(text, "mwrap_repo.py", "exec"), namespace)
+    return code, {table: namespace.get(table, {}) for table in PLATFORM_TABLES}
+
+
+def platform_changes(old_text: str, new_text: str, modules: list[str]) -> set[str] | None:
+    """The libraries whose platform entries of tools/mwrap_repo.py changed, or None when more than entries changed."""
+    old_code, old_tables = _platform_tables(old_text)
+    new_code, new_tables = _platform_tables(new_text)
+    if old_code != new_code:
+        return None
+    names = {key.split("/")[0] for table in PLATFORM_TABLES
+             for key in old_tables[table].keys() | new_tables[table].keys()
+             if old_tables[table].get(key) != new_tables[table].get(key)}
+    return names if names <= set(modules) else None
+
+
+def template_changes(old_text: str, new_text: str, modules: list[str]) -> set[str] | None:
+    """The libraries whose templates' entries of tools/template_tests.toml changed, or None for any other template."""
+    old, new = tomllib.loads(old_text), tomllib.loads(new_text)
+    return _owners((name for name in old.keys() | new.keys() if old.get(name) != new.get(name)), modules)
+
+
+PER_LIBRARY = {
+    "tests/all-features/mcpp.toml": umbrella_changes,
+    "tools/mwrap_repo.py": platform_changes,
+    "tools/template_tests.toml": template_changes,
+}
+
+
+def shared_file_changes(path: str, versions, modules: list[str]) -> set[str] | None:
+    """The libraries a change of a PER_LIBRARY file touches; None when the path is to be read as any other is."""
+    if path not in PER_LIBRARY or versions is None:
+        return None
+    old_text, new_text = versions(path)
+    if old_text is None or new_text is None:
+        return None
+    try:
+        return PER_LIBRARY[path](old_text, new_text, modules)
+    except Exception:  # a file that cannot be read is no library's alone
+        return None
+
+
 COMPAT = "mcpp/index/pkgs/compat/"
 
 
@@ -122,13 +201,16 @@ def compat_libraries(name: str, modules: list[str]) -> set[str] | None:
 
 
 def select(changed: list[str], modules: list[str], old_manifest: str | None, new_manifest: str | None,
-           compat_users=None) -> dict:
+           compat_users=None, versions=None) -> dict:
     core = False
     spec = False
     everything = False
     chosen: set[str] = set()
     for path in changed:
-        if path.startswith(SPEC):
+        touched = shared_file_changes(path, versions, modules)
+        if touched is not None:
+            chosen |= touched
+        elif path.startswith(SPEC):
             spec = True
         elif path.startswith(TOOLING):
             core = True
@@ -182,8 +264,14 @@ def audit(selection: dict, changed: list[str] | None, audited: list[str]) -> lis
 
 
 def _git(*arguments: str) -> str | None:
-    result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True)
+    result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     return result.stdout if result.returncode == 0 else None
+
+
+def _versions(base: str, path: str) -> tuple[str | None, str | None]:
+    """The text of `path` at `base` and in the checkout; None where it is not there."""
+    file = ROOT / path
+    return _git("show", f"{base}:{path}"), file.read_text(encoding="utf-8") if file.is_file() else None
 
 
 def main() -> int:
@@ -213,12 +301,11 @@ def main() -> int:
             print("no usable base revision; selecting everything", file=sys.stderr)
             selection = {"core": True, "modules": modules, "spec": True}
         else:
-            manifest = ROOT / "mcpp.toml"
             selection = select(
                 changed_paths, modules,
-                _git("show", f"{arguments.base}:mcpp.toml"),
-                manifest.read_text(encoding="utf-8") if manifest.is_file() else None,
+                *_versions(arguments.base, "mcpp.toml"),
                 compat_users=lambda name: compat_libraries(name, modules),
+                versions=lambda path: _versions(arguments.base, path),
             )
 
     with_audit = [m for m in modules if (ROOT / "modules" / m / "surface.toml").is_file()]

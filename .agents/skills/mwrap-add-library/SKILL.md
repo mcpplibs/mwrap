@@ -132,8 +132,10 @@ Loop on `python3 tools/surface.py check <lib>` until it passes. Never edit an ex
   one fact per bullet, what ran as ticked checkboxes (tick only what ran), long output under `<details>`, the optional tables
   "Outside the library" and "Deviations" only when there is something to say; no paragraphs of prose. `Agent:` and `Model:` are two lines (the bot labels it `ai`; a commit trailer of an agent does the same).
   Do not tick, and do not write, the person's confirmation.
-- CI selects the library, the core and the umbrella (tools/select_modules.py); wait until the check `CI` is green on the head commit,
-  fix what is yours, say what is not (a failure that is already on `main` is its own pull request).
+- CI tests the library and builds the umbrella with it on (tools/select_modules.py); wait until the check `CI` is green on the head
+  commit, fix what is yours, say what is not (a failure that is already on `main` is its own pull request). The jobs on macOS
+  (ci-macos.yml) and the library's on Windows on ARM64 are not required: a macOS job that got no runner is ignored, one that ran
+  and failed is yours to fix or to list in tools/mwrap_repo.py with its reason.
 - Tell the person: the pull request is a draft; read all of it and look at CI; taking it out of draft ("Ready for review") or
   commenting `/reviewed` is their confirmation (the bot records the commit and the CI state, and `ai` becomes `ai-and-human`).
 
