@@ -26,7 +26,8 @@ descriptors"; .agents/docs/2026-12-12-mwrap-mcpp-index-compat-design.md).
   sync     what a submission of a mwrap version to mcpp-index needs, written into the checkout:
            pkgs/mwrap-compat/ is made a copy of mcpp/index/pkgs/compat/ (only added or changed files; a
            deletion is refused), tools/mwrap-compat/SYNC.toml records the version and the tree hash, and with
-           --version pkgs/mwrap/mwrap.lua gets that version (and no extensions.autoupdate). The pull request is
+           --version pkgs/mwrap/mwrap.lua gets that version (and no extensions.autoupdate) and
+           tools/mwrap-compat/LIBRARIES.toml lists the catalog's libraries for the site. The pull request is
            opened by a person. A repository administrator may, in a special case, change the mirror
            in mcpp-index directly: the pull request updates SYNC.toml (tree_sha256, and `hotfix = "<why>"`),
            `check --index` then fails until the change is made in mcpp/index too, and the next sync
@@ -38,6 +39,7 @@ The tree hash is the SHA-256 of the lines `<name>.lua NUL <sha256 of the file> L
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import os
 import re
@@ -330,8 +332,27 @@ def add_version(text: str, version: str, sha256: str) -> str:
     return text[:start] + body[:stop] + ("" if entry.endswith("\n") else "\n") + entry + body[stop:] + text[end:]
 
 
+def library_list(catalog: Path, recorded: Path, today: str) -> str:
+    """LIBRARIES.toml: the catalog's libraries, each with the day a release first carried it (a recorded day is kept).
+
+    The collection is one package to mcpp-index; its site reads this list to count the libraries.
+    """
+    days: dict[str, str] = {}
+    if recorded.is_file():
+        data = tomllib.loads(recorded.read_text(encoding="utf-8"))
+        days = {**data.get("builtin", {}), **data.get("standalone", {})}
+    rows = tomllib.loads(catalog.read_text(encoding="utf-8"))["library"]
+    lines = ["# Written by tools/compat_index.py sync (mcpplibs/mwrap). Do not edit.",
+             "# The libraries of the mwrap collection and the day a release first carried each."]
+    for kind in ("builtin", "standalone"):
+        lines += ["", f"[{kind}]"]
+        lines += [f'"{name}" = "{days.get(name, today)}"'
+                  for name in sorted(row["name"] for row in rows if row["kind"] == kind)]
+    return "\n".join(lines) + "\n"
+
+
 def sync(index: Path, version: str | None, sha256: str | None, packages: Path = PACKAGES,
-         acknowledge_hotfix: bool = False) -> list[str]:
+         acknowledge_hotfix: bool = False, catalog: Path = ROOT / "catalog.toml") -> list[str]:
     descriptors = owned(packages)
     record = index / RECORDS / "SYNC.toml"
     if record.is_file() and tomllib.loads(record.read_text(encoding="utf-8")).get("hotfix") and not acknowledge_hotfix:
@@ -362,12 +383,17 @@ def sync(index: Path, version: str | None, sha256: str | None, packages: Path = 
         target.write_text(add_version(strip_autoupdate(target.read_text(encoding="utf-8")), version, sha256),
                           encoding="utf-8", newline="\n")
     (index / RECORDS).mkdir(parents=True, exist_ok=True)
+    if version:
+        record = index / RECORDS / "LIBRARIES.toml"
+        today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        record.write_text(library_list(catalog, record, today), encoding="utf-8", newline="\n")
     (index / RECORDS / "README.md").write_text(
         "# pkgs/mwrap-compat (the notes are here, not in pkgs/: the site's build takes every file of pkgs/ for a package)\n\n"
         "The `compat.*` packages that the mwrap collection needs. They are written in\n"
         "[mcpplibs/mwrap](https://github.com/mcpplibs/mwrap) (`mcpp/index`) and copied to `pkgs/mwrap-compat/` by\n"
         "`tools/compat_index.py sync` when a mwrap version is submitted: do not edit them there, and report problems or\n"
-        "send changes to mwrap. `SYNC.toml` (here) records the version and the hash of that directory.\n", encoding="utf-8")
+        "send changes to mwrap. `SYNC.toml` (here) records the version and the hash of that directory, and\n"
+        "`LIBRARIES.toml` the libraries of the collection, which the site counts.\n", encoding="utf-8")
     (index / RECORDS / "SYNC.toml").write_text(
         "# Written by tools/compat_index.py sync (mcpplibs/mwrap). Do not edit.\n"
         'source      = "mcpplibs/mwrap"\n' + (f'version     = "{version}"\n' if version else "") +
