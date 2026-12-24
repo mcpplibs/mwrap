@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-295 libraries in 23 categories: 282 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+296 libraries in 23 categories: 283 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -496,7 +496,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 33</summary>
+<summary>Networking · 34</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -533,6 +533,7 @@ flowchart LR
 | usrsctp | `usrsctp` | SCTP in userland over UDP or a callback: the transport of WebRTC data channels | [`import mcpplibs.mwrap.usrsctp;`](modules/usrsctp/src/usrsctp.cppm) | [0.9.5.0](https://github.com/sctplab/usrsctp) |
 | uWebSockets | `uwebsockets` | uWebSockets: HTTP and WebSocket servers with URL routing and permessage-deflate, on uSockets | [`import mcpplibs.mwrap.uwebsockets;`](modules/uwebsockets/src/uwebsockets.cppm) | [20.79.0](https://github.com/uNetworking/uWebSockets) |
 | wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
+| ZeroMQ (libzmq) | `libzmq` | ZeroMQ: message sockets (request/reply, publish/subscribe, pipeline) over TCP, IPC and in-process | [`import mcpplibs.mwrap.libzmq;`](modules/libzmq/src/libzmq.cppm) | [4.3.5](https://zeromq.org) |
 
 </details>
 
