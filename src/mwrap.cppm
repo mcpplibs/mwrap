@@ -17,10 +17,10 @@ export namespace mcpplibs::mwrap {
 
 inline constexpr int version_year  = 2026;
 inline constexpr int version_month = 12;
-inline constexpr int version_day   = 24;
-inline constexpr int version_build = 3;
+inline constexpr int version_day   = 26;
+inline constexpr int version_build = 1;
 
 // "year.month.day.build"
-inline constexpr char version_string[] = "2026.12.24.3";
+inline constexpr char version_string[] = "2026.12.26.1";
 
 }  // namespace mcpplibs::mwrap
