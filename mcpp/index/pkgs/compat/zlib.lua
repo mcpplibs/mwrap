@@ -31,6 +31,12 @@ package = {
         windows = { ref = "linux" },
     },
 
+    -- What a program that uses the images of a prebuilt package needs told (mcpp `mcpp_metadata`):
+    -- the header it includes, and the structure the library writes through for as long as a stream lives.
+    mcpp_metadata = {
+        interface = { headers = { "zlib.h" }, lent = { "z_stream" } },
+    },
+
     mcpp = {
         language     = "c++23",
         import_std   = false,
