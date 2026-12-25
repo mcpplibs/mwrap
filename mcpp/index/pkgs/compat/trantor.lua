@@ -47,7 +47,6 @@ package = {
             "*/trantor/utils/ConcurrentTaskQueue.cc",
             "*/trantor/utils/Date.cc",
             "*/trantor/utils/LogStream.cc",
-            "*/trantor/utils/Logger.cc",
             "*/trantor/utils/MsgBuffer.cc",
             "*/trantor/utils/SerialTaskQueue.cc",
             "*/trantor/utils/TimingWheel.cc",
@@ -55,7 +54,6 @@ package = {
             "*/trantor/net/EventLoop.cc",
             "*/trantor/net/EventLoopThread.cc",
             "*/trantor/net/EventLoopThreadPool.cc",
-            "*/trantor/net/InetAddress.cc",
             "*/trantor/net/TcpClient.cc",
             "*/trantor/net/TcpServer.cc",
             "*/trantor/net/Channel.cc",
@@ -70,7 +68,6 @@ package = {
             "*/trantor/net/inner/Timer.cc",
             "*/trantor/net/inner/TimerQueue.cc",
             "*/trantor/net/inner/poller/EpollPoller.cc",
-            "*/trantor/net/inner/poller/KQueue.cc",
             "*/trantor/net/inner/poller/PollPoller.cc",
             "mcpp_generated/trantor_hashes.cc",  -- sha3 and blake2, when OpenSSL's file does not bring them
             "*/trantor/utils/crypto/md5.cc",
@@ -92,15 +89,40 @@ package = {
         targets = { trantor = { kind = "lib" } },
         deps = {},
         linux = {
-            sources  = { "*/trantor/net/inner/FileBufferNodeUnix.cc" },
+            sources  = {
+                "*/trantor/utils/Logger.cc",
+                "*/trantor/net/InetAddress.cc",
+                "*/trantor/net/inner/FileBufferNodeUnix.cc",
+            },
             cxxflags = { "-pthread" },
             ldflags  = { "-pthread" },
         },
+        openkal = {
+            -- openkal-musl provides <poll.h> (PollPoller), <time.h> timegm (under _GNU_SOURCE),
+            -- and in6_addr.s6_addr32 (__in6_union.__s6_addr32), but neither <sys/event.h>
+            -- (KQueue.cc) nor macOS pthread_threadid_np (Logger.cc).
+            sources  = {
+                "mcpp_generated/trantor_logger.cc",
+                "mcpp_generated/trantor_inet_address.cc",
+                "*/trantor/net/inner/FileBufferNodeUnix.cc",
+            },
+            cxxflags = { "-pthread", "-D_GNU_SOURCE" },
+        },
         macosx = {
-            sources = { "*/trantor/net/inner/FileBufferNodeUnix.cc" },
+            -- KQueue is only selected by Poller.cc on macOS/BSD; KQueue.h wrongly enables USE_KQUEUE
+            -- on non-Linux __unix__ targets such as openkal-musl, which has <poll.h> (PollPoller)
+            -- rather than <sys/event.h>.
+            sources = {
+                "*/trantor/utils/Logger.cc",
+                "*/trantor/net/InetAddress.cc",
+                "*/trantor/net/inner/poller/KQueue.cc",
+                "*/trantor/net/inner/FileBufferNodeUnix.cc",
+            },
         },
         windows = {
             sources = {
+                "*/trantor/utils/Logger.cc",
+                "*/trantor/net/InetAddress.cc",
                 "*/third_party/wepoll/Wepoll.c",
                 "*/trantor/utils/WindowsSupport.cc",
                 "*/trantor/net/inner/FileBufferNodeWin.cc",
@@ -113,6 +135,25 @@ package = {
             ['cfg(compiler = "msvc")'] = { cxxflags = { "/Zc:__cplusplus" } },
         },
         generated_files = {
+            -- openkal-musl lacks macOS pthread_threadid_np and Linux SYS_gettid; fall back to pthread_self().
+            ["mcpp_generated/trantor_logger.cc"] = [==[
+#include <cstddef>
+#include <cstdint>
+#include <pthread.h>
+static inline int pthread_threadid_np(std::nullptr_t, std::uint64_t* id)
+{
+    *id = static_cast<std::uint64_t>(pthread_self());
+    return 0;
+}
+#include <trantor/utils/Logger.cc>
+]==],
+            -- openkal-musl exposes in6_addr.__in6_union.__s6_addr32 (s6_addr32) rather than BSD __u6_addr.
+            ["mcpp_generated/trantor_inet_address.cc"] = [==[
+#include <netinet/in.h>
+#define __u6_addr __in6_union
+#define __u6_addr32 __s6_addr32
+#include <trantor/net/InetAddress.cc>
+]==],
             -- Upstream's crypto/openssl.cc includes these two itself, so its CMakeLists compiles them only without TLS.
             ["mcpp_generated/trantor_hashes.cc"] = [==[
 #ifndef USE_OPENSSL
