@@ -3558,3 +3558,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "3.0.2"
 associate-maintainers = ["simewei"]
+
+[[library]]
+name                  = "msgpack_c"
+title                 = "msgpack-c"
+summary               = "MessagePack binary serialization for C"
+summary_zh            = "MessagePack 的 C 语言二进制序列化库"
+homepage              = "https://github.com/msgpack/msgpack-c"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "7.0.2"
+associate-maintainers = ["simewei"]

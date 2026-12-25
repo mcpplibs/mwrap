@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 303 个库，23 个分类：内置 290 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 304 个库，23 个分类：内置 291 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -582,7 +582,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>序列化与 RPC · 6</summary>
+<summary>序列化与 RPC · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -590,6 +590,7 @@ flowchart LR
 | Glaze | `glaze` | 高性能 C++23 序列化、反射与 RPC 库（JSON、BEVE、CBOR、MessagePack、TOML、YAML） | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
 | gRPC | [`grpc`](modules/grpc/README.md) | 基于 HTTP/2 与 Protocol Buffers 的 RPC | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | libcbor | `libcbor` | libcbor：CBOR（RFC 8949）数据项的构造、序列化、解码与流式解析 | [`import mcpplibs.mwrap.libcbor;`](modules/libcbor/src/libcbor.cppm) | [0.15.2](https://github.com/PJK/libcbor) |
+| msgpack-c | `msgpack_c` | MessagePack 的 C 语言二进制序列化库 | [`import mcpplibs.mwrap.msgpack_c;`](modules/msgpack_c/src/msgpack_c.cppm) | [7.0.2](https://github.com/msgpack/msgpack-c) |
 | nanopb | `nanopb` | nanopb：静态内存的 C 语言 Protocol Buffers 运行时，负责消息的编码与解码 | [`import mcpplibs.mwrap.nanopb;`](modules/nanopb/src/nanopb.cppm) | [0.4.9.3](https://jpa.kapsi.fi/nanopb/) |
 | Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers 序列化 | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
 

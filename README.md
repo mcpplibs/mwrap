@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-303 libraries in 23 categories: 290 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+304 libraries in 23 categories: 291 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -594,7 +594,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Serialization and RPC · 6</summary>
+<summary>Serialization and RPC · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -602,6 +602,7 @@ flowchart LR
 | Glaze | `glaze` | Fast C++23 serialization, reflection and RPC (JSON, BEVE, CBOR, MessagePack, TOML, YAML) | [`import mcpplibs.mwrap.glaze;`](modules/glaze/src/glaze.cppm) | [9.1.0](https://github.com/stephenberry/glaze) |
 | gRPC | [`grpc`](modules/grpc/README.md) | RPC over HTTP/2 with Protocol Buffers | [`import mcpplibs.mwrap.grpc;`](https://github.com/mcpplibs/grpc-m) | [1.83.0](https://github.com/grpc/grpc) |
 | libcbor | `libcbor` | libcbor, CBOR (RFC 8949) items built, serialized, decoded and streamed | [`import mcpplibs.mwrap.libcbor;`](modules/libcbor/src/libcbor.cppm) | [0.15.2](https://github.com/PJK/libcbor) |
+| msgpack-c | `msgpack_c` | MessagePack binary serialization for C | [`import mcpplibs.mwrap.msgpack_c;`](modules/msgpack_c/src/msgpack_c.cppm) | [7.0.2](https://github.com/msgpack/msgpack-c) |
 | nanopb | `nanopb` | nanopb, Protocol Buffers for C with static memory: the runtime that encodes and decodes messages | [`import mcpplibs.mwrap.nanopb;`](modules/nanopb/src/nanopb.cppm) | [0.4.9.3](https://jpa.kapsi.fi/nanopb/) |
 | Protocol Buffers | [`protobuf`](modules/protobuf/README.md) | Protocol Buffers serialization | [`import mcpplibs.mwrap.protobuf;`](https://github.com/mcpplibs/protobuf-m) | [35.1](https://github.com/protocolbuffers/protobuf) |
 

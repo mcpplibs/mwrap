@@ -88,7 +88,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Networking: `c_ares`, `civetweb`, `curl`, `enet`, `kcp`, `libcoap`, `libdatachannel`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh`, `libssh2`, `libuv`, `libwebsockets`, `libzmq`, `llhttp`, `miniupnpc`, `nats_c`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `srt`, `trantor`, `usockets`, `usrsctp`, `uwebsockets`, `workflow`, `wslay`
 - Parsing and data formats: `ada`, `antlr4_runtime`, `cereal`, `cjson`, `expat`, `gumbo`, `inih`, `jq`, `jsoncpp`, `lexbor`, `libconfig`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libxslt`, `libyaml`, `md4c`, `pegtl`, `pugixml`, `qpdf`, `simdjson`, `tinyxml2`, `uriparser`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `sol2`, `wamr`
-- Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `nanopb`, `protobuf`
+- Serialization and RPC: `flatbuffers`, `glaze`, `grpc`, `libcbor`, `msgpack_c`, `nanopb`, `protobuf`
 - System and devices: `asmjit`, `cpu_features`, `hwloc`, `libbpf`, `libfuse`, `libmagic`, `libserialport`, `libsystemd`, `libunwind`, `littlefs`, `minhook`, `mio`, `reproc`
 - Text, fonts and encodings: `base64`, `freetype`, `fribidi`, `harfbuzz`, `hunspell`, `inja`, `libiconv`, `libintl`, `libpsl`, `libstemmer`, `libunibreak`, `msdfgen`, `oniguruma`, `pcre2`, `re2`, `sdl3_ttf`, `sheenbidi`, `simdutf`, `uchardet`, `utf8proc`, `utfcpp`
 - Vector search and embeddings: `hnswlib`, `usearch`

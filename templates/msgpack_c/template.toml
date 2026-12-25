@@ -1,0 +1,3 @@
+[template]
+description  = "msgpack-c with import mcpplibs.mwrap.msgpack_c: pack and unpack a map"
+post_message = "Run `mcpp run`."

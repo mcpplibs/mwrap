@@ -453,6 +453,7 @@ prometheus_cpp = { sources = ["modules/prometheus_cpp/src/*.cppm"] }
 prometheus_cpp-push = { sources = ["modules/prometheus_cpp/src/push/*.cppm"], implies = ["prometheus_cpp"], forward = ["compat.prometheus_cpp/push"] }
 workflow    = { sources = ["modules/workflow/src/*.cppm"] }
 sfml        = { sources = ["modules/sfml/src/*.cppm"] }
+msgpack_c   = { sources = ["modules/msgpack_c/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1428,6 +1429,9 @@ compat.workflow = { version = "1.1.1", patches = ["modules/workflow/patches/0001
 
 [feature-deps.sfml]
 compat.sfml = "3.0.2"
+
+[feature-deps.msgpack_c]
+compat.msgpack-c = "7.0.2"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

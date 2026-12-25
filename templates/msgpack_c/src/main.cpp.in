@@ -1,0 +1,31 @@
+// {{project.name}}: MessagePack for C through import mcpplibs.mwrap.msgpack_c.
+#include <cstddef>
+#include <cstdio>
+import mcpplibs.mwrap.msgpack_c;
+
+using namespace mcpplibs::mwrap::msgpack_c;
+
+int main() {
+    msgpack_sbuffer sbuf;
+    msgpack_sbuffer_init(&sbuf);
+    msgpack_packer pk;
+    msgpack_packer_init(&pk, &sbuf, msgpack_sbuffer_write);
+
+    msgpack_pack_map(&pk, 1);
+    msgpack_pack_str_with_body(&pk, "from", 4);
+    msgpack_pack_str_with_body(&pk, "mwrap", 5);
+
+    msgpack_unpacked result;
+    msgpack_unpacked_init(&result);
+    std::size_t off = 0;
+    if (msgpack_unpack_next(&result, sbuf.data, sbuf.size, &off) != MSGPACK_UNPACK_SUCCESS) {
+        msgpack_unpacked_destroy(&result);
+        msgpack_sbuffer_destroy(&sbuf);
+        return 1;
+    }
+    msgpack_object_print(stdout, result.data);
+    std::printf("\n");
+
+    msgpack_unpacked_destroy(&result);
+    msgpack_sbuffer_destroy(&sbuf);
+}
