@@ -5,6 +5,8 @@
 -- Trantor, the non-blocking TCP reactor under Drogon, built as upstream's CMakeLists builds it: the static
 -- library with the system resolver (no c-ares, no spdlog). Without a feature it has no TLS provider; the feature
 -- `openssl` builds upstream's OpenSSL provider and hashes over compat.openssl.
+--
+-- install() corrects four places where the sources assume a platform (FIXES, below).
 package = {
     spec = "1",
     namespace = "compat",
@@ -22,6 +24,8 @@ package = {
                     CN     = "https://gitcode.com/mcpp-res/trantor/releases/download/1.5.29/trantor-1.5.29.tar.gz",
                 },
                 sha256 = "0e6b9cc32720cbca61ac2e04d4d9b8e1afac3f4007b5978a91461d3eb21d653b",
+                -- 1: install() corrects the sources (FIXES); the payload is no longer the archive's.
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },
@@ -34,12 +38,14 @@ package = {
         c_standard = "c11",
         license_files = { "*/License", "*/third_party/wepoll/LICENSE" },
         -- private_include_dirs: the directories of the package's own build, which its consumers do not search.
+        -- "r1" is the payload's revision: the directory is on the command line of every consumer, so a new revision
+        -- compiles them again (mcpp keeps what it built from the old payload otherwise, mcpp-community/mcpp#1140).
         include_dirs         = {
             "*",
             "*/trantor/utils",
             "*/trantor/net",
             "*/trantor/net/inner",
-            "mcpp_generated/include",
+            "mcpp_generated/r1/include",
         },
         private_include_dirs = { "*/trantor/utils", "*/trantor/net", "*/trantor/net/inner" },
         sources = {
@@ -47,6 +53,7 @@ package = {
             "*/trantor/utils/ConcurrentTaskQueue.cc",
             "*/trantor/utils/Date.cc",
             "*/trantor/utils/LogStream.cc",
+            "*/trantor/utils/Logger.cc",
             "*/trantor/utils/MsgBuffer.cc",
             "*/trantor/utils/SerialTaskQueue.cc",
             "*/trantor/utils/TimingWheel.cc",
@@ -54,6 +61,7 @@ package = {
             "*/trantor/net/EventLoop.cc",
             "*/trantor/net/EventLoopThread.cc",
             "*/trantor/net/EventLoopThreadPool.cc",
+            "*/trantor/net/InetAddress.cc",
             "*/trantor/net/TcpClient.cc",
             "*/trantor/net/TcpServer.cc",
             "*/trantor/net/Channel.cc",
@@ -68,6 +76,7 @@ package = {
             "*/trantor/net/inner/Timer.cc",
             "*/trantor/net/inner/TimerQueue.cc",
             "*/trantor/net/inner/poller/EpollPoller.cc",
+            "*/trantor/net/inner/poller/KQueue.cc",
             "*/trantor/net/inner/poller/PollPoller.cc",
             "mcpp_generated/trantor_hashes.cc",  -- sha3 and blake2, when OpenSSL's file does not bring them
             "*/trantor/utils/crypto/md5.cc",
@@ -89,40 +98,21 @@ package = {
         targets = { trantor = { kind = "lib" } },
         deps = {},
         linux = {
-            sources  = {
-                "*/trantor/utils/Logger.cc",
-                "*/trantor/net/InetAddress.cc",
-                "*/trantor/net/inner/FileBufferNodeUnix.cc",
-            },
+            sources  = { "*/trantor/net/inner/FileBufferNodeUnix.cc" },
             cxxflags = { "-pthread" },
             ldflags  = { "-pthread" },
         },
-        openkal = {
-            -- openkal-musl provides <poll.h> (PollPoller), <time.h> timegm (under _GNU_SOURCE),
-            -- and in6_addr.s6_addr32 (__in6_union.__s6_addr32), but neither <sys/event.h>
-            -- (KQueue.cc) nor macOS pthread_threadid_np (Logger.cc).
-            sources  = {
-                "mcpp_generated/trantor_logger.cc",
-                "mcpp_generated/trantor_inet_address.cc",
-                "*/trantor/net/inner/FileBufferNodeUnix.cc",
-            },
-            cxxflags = { "-pthread", "-D_GNU_SOURCE" },
-        },
         macosx = {
-            -- KQueue is only selected by Poller.cc on macOS/BSD; KQueue.h wrongly enables USE_KQUEUE
-            -- on non-Linux __unix__ targets such as openkal-musl, which has <poll.h> (PollPoller)
-            -- rather than <sys/event.h>.
-            sources = {
-                "*/trantor/utils/Logger.cc",
-                "*/trantor/net/InetAddress.cc",
-                "*/trantor/net/inner/poller/KQueue.cc",
-                "*/trantor/net/inner/FileBufferNodeUnix.cc",
-            },
+            sources = { "*/trantor/net/inner/FileBufferNodeUnix.cc" },
+        },
+        -- openkal-musl has <poll.h> (PollPoller), and timegm() under _GNU_SOURCE. No `-pthread` at the link, which
+        -- ld.lld refuses there: threads are part of openkal-musl.
+        openkal = {
+            sources  = { "*/trantor/net/inner/FileBufferNodeUnix.cc" },
+            cxxflags = { "-pthread", "-D_GNU_SOURCE" },
         },
         windows = {
             sources = {
-                "*/trantor/utils/Logger.cc",
-                "*/trantor/net/InetAddress.cc",
                 "*/third_party/wepoll/Wepoll.c",
                 "*/trantor/utils/WindowsSupport.cc",
                 "*/trantor/net/inner/FileBufferNodeWin.cc",
@@ -135,25 +125,6 @@ package = {
             ['cfg(compiler = "msvc")'] = { cxxflags = { "/Zc:__cplusplus" } },
         },
         generated_files = {
-            -- openkal-musl lacks macOS pthread_threadid_np and Linux SYS_gettid; fall back to pthread_self().
-            ["mcpp_generated/trantor_logger.cc"] = [==[
-#include <cstddef>
-#include <cstdint>
-#include <pthread.h>
-static inline int pthread_threadid_np(std::nullptr_t, std::uint64_t* id)
-{
-    *id = static_cast<std::uint64_t>(pthread_self());
-    return 0;
-}
-#include <trantor/utils/Logger.cc>
-]==],
-            -- openkal-musl exposes in6_addr.__in6_union.__s6_addr32 (s6_addr32) rather than BSD __u6_addr.
-            ["mcpp_generated/trantor_inet_address.cc"] = [==[
-#include <netinet/in.h>
-#define __u6_addr __in6_union
-#define __u6_addr32 __s6_addr32
-#include <trantor/net/InetAddress.cc>
-]==],
             -- Upstream's crypto/openssl.cc includes these two itself, so its CMakeLists compiles them only without TLS.
             ["mcpp_generated/trantor_hashes.cc"] = [==[
 #ifndef USE_OPENSSL
@@ -171,7 +142,7 @@ static inline int pthread_threadid_np(std::nullptr_t, std::uint64_t* id)
 #endif
 #include <trantor/net/inner/tlsprovider/OpenSSLProvider.cc>
 ]==],
-            ["mcpp_generated/include/trantor/exports.h"] = [==[
+            ["mcpp_generated/r1/include/trantor/exports.h"] = [==[
 #pragma once
 #define TRANTOR_EXPORT
 #define TRANTOR_NO_EXPORT
@@ -194,3 +165,53 @@ static inline int pthread_threadid_np(std::nullptr_t, std::uint64_t* id)
         },
     },
 }
+
+import("xim.libxpkg.pkginfo")
+import("xim.libxpkg.log")
+
+-- What upstream 1.5.29 assumes about its platforms, each corrected where it says it: {file, text, replacement}. Every
+-- text must be found once, so a new upstream version stops here instead of building without a correction.
+local FIXES = {
+    -- InetAddress(sockaddr_in6) also carries the IPv4 address getsockname() leaves in that struct. Called IPv6, it
+    -- makes connect() pass 28 bytes for AF_INET, which macOS refuses with EINVAL (mcpplibs/mwrap#156).
+    { "trantor/net/InetAddress.h",
+      "isIpV6_(true)",
+      "isIpV6_(addr.sin6_family == AF_INET6)" },
+    -- kqueue is where Poller.cc selects it, not every Unix that is not Linux.
+    { "trantor/net/inner/poller/KQueue.h",
+      "(defined(__unix__) && !defined(__linux__))",
+      "defined(__FreeBSD__) || defined(__OpenBSD__)" },
+    -- s6_addr is the standard member; __u6_addr is the BSD spelling.
+    { "trantor/net/InetAddress.cc",
+      "return addr6_.sin6_addr.__u6_addr.__u6_addr32;",
+      "return reinterpret_cast<const uint32_t *>(addr6_.sin6_addr.s6_addr);" },
+    -- pthread_threadid_np() is Apple's.
+    { "trantor/utils/Logger.cc",
+      "        pthread_threadid_np(NULL, &threadId_);\n",
+      "#ifdef __APPLE__\n        pthread_threadid_np(NULL, &threadId_);\n#else\n"
+      .. "        threadId_ = static_cast<uint64_t>(pthread_self());\n#endif\n" },
+}
+
+function install()
+    local wrap = "trantor-" .. pkginfo.version()
+    for _, fix in ipairs(FIXES) do
+        local file, before, after = path.join(wrap, fix[1]), fix[2], fix[3]
+        local content = io.readfile(file)
+        if not content then
+            log.error("compat.trantor: cannot read %s", file)
+            return false
+        end
+        local patched, count = content:gsub((before:gsub("(%W)", "%%%1")), function() return after end)
+        if count ~= 1 then
+            log.error("compat.trantor: expected 1 match of %s in %s, found %d", before, file, count)
+            return false
+        end
+        io.writefile(file, patched)
+    end
+
+    local prefix = pkginfo.install_dir()
+    os.tryrm(prefix)
+    os.mkdir(prefix)
+    os.mv(wrap, path.join(prefix, wrap))
+    return true
+end
