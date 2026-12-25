@@ -56,3 +56,4 @@ recastnavigation = "ld.lld: unable to find library -lm: the `linux` block of the
 imgui = "`glfw@3.4` requires the c-abi to be `glibc`: the package manager stops before a build"
 accesskit = "ld.lld: unknown argument '-static-libgcc', then unable to find library -lm: both from the descriptor's `linux` block"
 stb = "ld.lld: unable to find library -lm: the `linux` block of the descriptor names it and an openkal target reads that block; an `openkal = { ldflags = {} }` block fixes it, as in compat.mimalloc"
+trantor = "builds; the TCP echo of `trantor_test` fails: getsockname() on openkal answers port 0 for a socket bound to port 0, so the client connects to port 0 (EIO)"

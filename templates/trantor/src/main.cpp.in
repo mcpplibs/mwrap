@@ -14,14 +14,18 @@ int main() {
     server.start();
     LOG_INFO << "listening on " << server.address().toIpPort();
 
+    bool echoed = false;
     auto client = std::make_shared<trantor::TcpClient>(&loop, server.address(), "client");
     client->setConnectionCallback([](const trantor::TcpConnectionPtr& connection) {
         if (connection->connected()) connection->send("hello");
     });
     client->setMessageCallback([&](const trantor::TcpConnectionPtr&, trantor::MsgBuffer* buffer) {
         std::println("echoed: {}", buffer->read(buffer->readableBytes()));
+        echoed = true;
         loop.quit();
     });
     client->connect();
+    loop.runAfter(10.0, [&] { loop.quit(); });  // a connection that fails ends the program too
     loop.loop();
+    return echoed ? 0 : 1;
 }

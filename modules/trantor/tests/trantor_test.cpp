@@ -14,6 +14,8 @@ UTest echo{"a TcpClient gets back what it sends through a TcpServer", tag{"api"}
         connection->send(buffer->read(buffer->readableBytes()));
     });
     server.start();
+    // Port 0 reads the address back from the socket. An IPv4 one stays IPv4, or macOS refuses the connect below.
+    expect(!server.address().isIpV6());
 
     std::string received;
     const std::string sent = "hello trantor";
