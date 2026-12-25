@@ -24,7 +24,7 @@ Windows ARM64 上 mcpp 使用 cl.exe 构建，[部分库暂时还构建不了](d
 
 ```toml
 [dependencies]
-mcpplibs.mwrap = { version = "2026.12.24.3", features = ["zlib", "lz4", "cjson"] }
+mcpplibs.mwrap = { version = "2026.12.26.1", features = ["zlib", "lz4", "cjson"] }
 ```
 
 ```cpp
@@ -53,9 +53,9 @@ I want to know or do before you change anything.
 每个库都有可运行的 template（`templates/<lib>*`），`quickstart`（cJSON 与 LZ4）是默认的。
 
 ```sh
-mcpp new app --template mcpplibs.mwrap@2026.12.24.3            # the default template
-mcpp new app --template mcpplibs.mwrap@2026.12.24.3:zlib       # a library's template
-mcpp new --list-templates mcpplibs.mwrap@2026.12.24.3
+mcpp new app --template mcpplibs.mwrap@2026.12.26.1            # the default template
+mcpp new app --template mcpplibs.mwrap@2026.12.26.1:zlib       # a library's template
+mcpp new --list-templates mcpplibs.mwrap@2026.12.26.1
 ```
 
 </details>
