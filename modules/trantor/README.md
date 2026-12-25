@@ -44,6 +44,8 @@ loop.loop();
   `<mwrap/trantor/macros.hpp>`. The constants are in `mcpplibs::mwrap::trantor::macros`.
 - **System resolver.** `trantor::Resolver` uses `getaddrinfo()` on its own threads; upstream's c-ares and spdlog options
   are off.
+- **openkal.** The library builds for `x86_64-openkal`. A socket bound to port 0 reports port 0 there, so listen on a
+  port you name.
 - **Not part of the module:** `trantor::detail`, and the headers under `net/inner/`, which upstream does not install.
 - **Link libraries** come with the package: `-pthread` on Linux, `ws2_32`, `rpcrt4`, `advapi32`, `crypt32` and `secur32` on Windows.
 
