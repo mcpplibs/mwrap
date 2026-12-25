@@ -44,6 +44,18 @@ package = {
         windows = { ref = "linux" },
     },
 
+    -- What a program that uses the images of a prebuilt package needs told (mcpp `mcpp_metadata`):
+    -- the header it includes, how many words follow the fixed parameters of the variadic calls, and the
+    -- names the header declares that the build does not define (they need a compile option upstream).
+    mcpp_metadata = {
+        interface = {
+            headers = { "sqlite3.h" },
+            words   = { sqlite3_config = 3, sqlite3_db_config = 3, sqlite3_vtab_config = 1, sqlite3_test_control = 4 },
+            absent  = { "sqlite3_column_*_name*", "sqlite3_win32_*", "sqlite3_snapshot_*", "sqlite3_stmt_scanstatus*",
+                        "sqlite3_rtree_*", "sqlite3_unlock_notify" },
+        },
+    },
+
     mcpp = {
         language     = "c++23",
         import_std   = false,
