@@ -34,6 +34,11 @@ namespace {
 #if defined(_WIN32)
 using socket_type = SOCKET;
 void close_socket(socket_type s) { closesocket(s); }
+// The server's sockets are made before the library starts Winsock, on first use.
+const bool winsock = [] {
+    WSADATA data;
+    return WSAStartup(MAKEWORD(2, 2), &data) == 0;
+}();
 #else
 using socket_type = int;
 void close_socket(socket_type s) { close(s); }
