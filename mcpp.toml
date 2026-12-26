@@ -392,6 +392,7 @@ msdfgen     = { sources = ["modules/msdfgen/src/*.cppm"] }
 vma         = { sources = ["modules/vma/src/*.cppm"] }
 zxing_cpp   = { sources = ["modules/zxing_cpp/src/*.cppm"] }
 thorvg      = { sources = ["modules/thorvg/src/*.cppm"] }
+thorvg-opengl = { implies = ["thorvg"], forward = ["compat.thorvg/opengl"] }
 usockets    = { sources = ["modules/usockets/src/*.cppm"] }
 uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usockets"] }
 tinyxml2    = { sources = ["modules/tinyxml2/src/*.cppm"] }

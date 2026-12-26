@@ -2979,8 +2979,8 @@ associate-maintainers = ["Sunrisepeak"]
 [[library]]
 name                  = "thorvg"
 title                 = "ThorVG"
-summary               = "ThorVG: a CPU vector graphics engine (shapes, gradients, masks, scene effects) and Lottie animations"
-summary_zh            = "ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画"
+summary               = "ThorVG vector graphics and Lottie animations with CPU and optional desktop OpenGL rendering"
+summary_zh            = "ThorVG 矢量图形与 Lottie 动画，支持 CPU 渲染和可选的桌面 OpenGL 渲染"
 homepage              = "https://github.com/thorvg/thorvg"
 category              = "graphics"
 kind                  = "builtin"

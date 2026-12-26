@@ -184,7 +184,7 @@ flowchart LR
 | sokol | `sokol` | 单头文件的 3D 图形、应用窗口、音频、计时、日志、文件流式读取与参数解析 | [`import mcpplibs.mwrap.sokol;`](modules/sokol/src/sokol.cppm) | [2026.12.23](https://github.com/floooh/sokol) |
 | SPIRV-Cross | `spirv_cross` | SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口 | [`import mcpplibs.mwrap.spirv_cross;`](modules/spirv_cross/src/spirv_cross.cppm) | [1.4.370.0](https://github.com/KhronosGroup/SPIRV-Cross) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
-| ThorVG | `thorvg` | ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画 | [`import mcpplibs.mwrap.thorvg;`](modules/thorvg/src/thorvg.cppm) | [1.1.3](https://github.com/thorvg/thorvg) |
+| ThorVG | `thorvg` | ThorVG 矢量图形与 Lottie 动画，支持 CPU 渲染和可选的桌面 OpenGL 渲染 | [`import mcpplibs.mwrap.thorvg;`](modules/thorvg/src/thorvg.cppm) | [1.1.3](https://github.com/thorvg/thorvg) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 | ufbx | `ufbx` | FBX 与 OBJ 场景装载：网格、材质、动画、蒙皮 | [`import mcpplibs.mwrap.ufbx;`](modules/ufbx/src/ufbx.cppm) | [0.25.0](https://github.com/ufbx/ufbx) |
 | vk-bootstrap | `vk_bootstrap` | 省去样板代码的 Vulkan 实例、设备、队列与交换链初始化 | [`import mcpplibs.mwrap.vk_bootstrap;`](modules/vk_bootstrap/src/vk_bootstrap.cppm) | [1.4.357](https://github.com/charles-lunarg/vk-bootstrap) |
