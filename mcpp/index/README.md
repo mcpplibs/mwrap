@@ -11,6 +11,9 @@ version is submitted; it is not edited there by hand.
 - The tests of the repository redirect `compat` to this directory (`[indices] compat = { path = ... }` in each test project), so a
   redirect hides the published `compat.*`: everything a project of this repository resolves has to be here, with what the
   descriptors depend on. `python3 tools/compat_index.py check` holds it.
+- A descriptor carries the generated C a release archive lacks (`generated_files`) without its comments and layout, licences
+  excepted: `python3 tools/compact_descriptor.py <name>` writes it so and refuses a file that would mean something else;
+  `--check`, among the tools' tests, holds every descriptor over 2,000 lines to it.
 - `owned.toml` lists the descriptors adopted from mcpp-index as they were; any other descriptor has a header test,
   `modules/<lib>/tests/compat/`.
 - `index.toml` is the index version contract (`[index] min_mcpp`), as in mcpp-index.
