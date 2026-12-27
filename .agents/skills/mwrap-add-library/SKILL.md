@@ -69,6 +69,11 @@ in `owned.toml`; taking it over ends its update bot, so say so in the pull reque
 
 - `namespace = "compat"`, `-- SPDX-License-Identifier: CC0-1.0`, the archive of the upstream's own release with its SHA-256,
   `mcpp xpkg parse` passes, a header test in `modules/<lib>/tests/compat/`.
+- **No binaries in a compat package** ([mcpp-index's distribution policy](https://github.com/mcpplibs/mcpp-index/blob/main/docs/specs/distribution-policy.md)).
+  A library that exists only as a binary (a Rust release, a vendor SDK) is published by xim first, and the descriptor binds it:
+  `deps = { "xim:<name>@<version>" }` on each platform, the license as the download, and an `install()` that places the
+  payload (`compat.accesskit`; `compat.openblas` on Windows), with the reason for the hook in the pull request. A `build.mcpp`
+  that downloads a binary itself breaks the same rule.
 - **`url` is one string, the upstream's own archive.** No `{GLOBAL, CN}` table and no fork or personal address: a maintainer adds the CN
   mirror (gitcode `mcpp-res`) later, and a CN address that does not exist fails mcpp-index's reachability check.
 - **No `extensions.autoupdate`**, in any descriptor of this repository: the version moves with the collection's pins, by hand.

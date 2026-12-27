@@ -164,6 +164,9 @@ in [`mcpp/index/pkgs/compat/<name>.lua`](../mcpp/index/README.md), and mcpp-inde
   hand (its `tools/mwrap-compat/SYNC.toml` records a hash of the directory, and a lint there holds it). Normally a change goes here first and reaches
   mcpp-index with the next mwrap version; a repository administrator may, in a special case, change the copy there directly, and the
   change is then made here too ([contributing](contributing.md#submitting-a-mwrap-version-to-mcpp-index)).
+- **No binaries.** A descriptor downloads source, or it binds a package of
+  [xim](https://github.com/openxlings/xim-pkgindex) that holds the binaries and downloads only the license (`compat.accesskit`,
+  `compat.openblas` on Windows), as mcpp-index's [distribution policy](https://github.com/mcpplibs/mcpp-index/blob/main/docs/specs/distribution-policy.md) says.
 - **No automatic updates.** A descriptor here has no `extensions.autoupdate`: its version moves with the collection's pins, by hand,
   and nothing in mcpp-index changes it. Taking a package over from mcpp-index therefore means giving up its update bot, and is
   decided package by package.
