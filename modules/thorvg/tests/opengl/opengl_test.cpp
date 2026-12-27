@@ -38,6 +38,15 @@ UTest opengl{"a red rectangle reaches the OpenGL framebuffer", tag{"thorvg"}, []
     std::unique_ptr<std::remove_pointer_t<SDL_GLContext>, decltype(&SDL_GL_DestroyContext)> context{
         SDL_GL_CreateContext(window.get()), SDL_GL_DestroyContext};
     if (!context) skip("no desktop OpenGL 3.3 context");
+    // A context is not yet a 3.3 context: without WGL_ARB_create_context, SDL on Windows returns a 1.1 one.
+    const auto text = reinterpret_cast<PFNGLGETSTRINGPROC>(SDL_GL_GetProcAddress("glGetString"));
+    const auto integer = reinterpret_cast<PFNGLGETINTEGERVPROC>(SDL_GL_GetProcAddress("glGetIntegerv"));
+    expect(fatal(text != nullptr && integer != nullptr));
+    std::println("OpenGL {}", reinterpret_cast<const char*>(text(GL_VERSION)));
+    int major = 0, minor = 0;  // before 3.0 these two names are invalid and leave 0
+    integer(GL_MAJOR_VERSION, &major);
+    integer(GL_MINOR_VERSION, &minor);
+    if (major < 3 || (major == 3 && minor < 3)) skip("no desktop OpenGL 3.3 context");
     int width = 0, height = 0;
     expect(fatal(SDL_GetWindowSizeInPixels(window.get(), &width, &height)));
     const auto read = reinterpret_cast<PFNGLREADPIXELSPROC>(SDL_GL_GetProcAddress("glReadPixels"));
