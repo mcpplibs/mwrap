@@ -15,7 +15,7 @@ package. On Linux and macOS it is built from source by the package's install ste
 `awk` and `sed` on the machine and takes a few minutes; the build is single-threaded, with the portable
 (`TARGET=GENERIC`) kernels, without LAPACK, bfloat16 and thread affinity. The headers declare those
 routines all the same, and a program that calls one does not link. Windows takes upstream's prebuilt x64
-library and ships its DLL beside the program.
+library, through `xim:openblas`, and ships its DLL beside the program.
 
 `openblas_complex_float` and its siblings are what the header makes them for the compiler: C99 complex
 numbers with GCC and Clang on glibc, structs of a real and an imaginary part elsewhere. The functions

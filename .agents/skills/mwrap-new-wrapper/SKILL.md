@@ -30,6 +30,11 @@ This skill is the same thing as steps for an AI. The developer reviews what you 
 Depend on `compat.<lib>` when it exists; vendor under `upstream/` only for a complex library. Never link a compat and a vendored
 copy of the same implementation.
 
+**Source only.** Neither the repository nor its release archive carries a library or a program: what mcpp-index serves follows its
+[distribution policy](https://github.com/mcpplibs/mcpp-index/blob/main/docs/specs/distribution-policy.md). A library that can be built is built from
+source. One that exists only as a binary is published by [xim](https://github.com/openxlings/xim-pkgindex) first (a new package
+there carries a `namespace`, whoever produced the binary) and reached through a compat descriptor that binds `xim:<name>`.
+
 ## 3. The module
 
 - Export the upstream's entities (`export using`), one owner each; audit against the public headers, never prune a failure silently.
