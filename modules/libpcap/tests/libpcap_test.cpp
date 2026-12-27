@@ -5,6 +5,7 @@
 #include <cstring>
 #include <filesystem>
 #include <string>
+#include <sys/types.h>  // u_char: on macOS no other header here declares it
 #include <unistd.h>
 
 import mcpplibs.mwrap.libpcap;
