@@ -11,4 +11,5 @@ only forwards the dependency.
   in the repository; a program that wants one of those depends on `mcpplibs.mwrap.sdl3` itself.
 - The library it links is the `compat.sdl3` package that the wrapper depends on.
 
-This directory holds only this file.
+[tests/](tests) checks the switch `wayland` of that package (`python3 tools/test_module.py sdl3`): windows on a Wayland compositor
+without Xwayland. A program asks for it with `compat.sdl3 = { version = "=3.4.18", features = ["wayland"] }` beside the feature.
