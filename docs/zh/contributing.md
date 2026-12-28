@@ -124,7 +124,7 @@ compat.acl = { version = "2.1.0",
 
 `python3 tools/compat_index.py check` 管着这些：本仓库的工程用到的每个 compat 包，以及描述符依赖的包，都在 `mcpp/index` 里
 （测试把 `compat` 重定向到那里，重定向会遮住整个命名空间）；描述符是 `<名>.lua` 里的 `compat.<名>`，以许可行开头，没有
-`extensions.autoupdate`。
+`extensions.autoupdate`，最多 2000 行（生成的长代码放进 `mcpplibs/<lib>-m`：[集合](collection.md#compat-描述符)）。
 
 ## 测试
 

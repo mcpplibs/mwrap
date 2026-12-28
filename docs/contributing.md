@@ -158,7 +158,8 @@ no `extensions.autoupdate`; an upstream with no tag or release is pinned to a co
 
 `python3 tools/compat_index.py check` holds all of it: every compat package a project of this repository names, and what the
 descriptors depend on, is in `mcpp/index` (the tests redirect `compat` there, and a redirect hides the whole namespace); a
-descriptor is `compat.<name>` in `<name>.lua`, starts with the licence line and has no `extensions.autoupdate`.
+descriptor is `compat.<name>` in `<name>.lua`, starts with the licence line, has no `extensions.autoupdate` and has 2,000 lines at most
+(what is generated at length goes to `mcpplibs/<lib>-m`: [collection](collection.md#the-compat-descriptors)).
 
 ## Tests
 

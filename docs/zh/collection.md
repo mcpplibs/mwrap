@@ -81,7 +81,7 @@ feature 带来的是包的默认 feature；要打开包自己的某个 feature�
   `modules/<lib>/patches/` 并挂到依赖边上）：在本仓库写成内置库（`tools/new_lib.py builtin`），或把已有的封装，
   无论是组织的还是个人的 `<owner>.mwrap.<lib>`，迁进来（`tools/migrate_repo.py`：模块名改为 `mcpplibs.mwrap.<lib>`，此后由集合维护，
   原仓库和它已发布的包不动）。
-- **复杂的**（实现无法用 compat 描述符表达：`build.mcpp` 生成、构建期工具或插件、改变行为的 port 或补丁集、依赖随目标平台不同，
+- **复杂的**（实现无法用 compat 描述符表达，或只能写成[超过 2000 行](#compat-描述符)的：`build.mcpp` 生成、构建期工具或插件、改变行为的 port 或补丁集、依赖随目标平台不同，
   或者规模与 feature 矩阵会主导 CI）：默认保持独立仓库 `mcpplibs/<lib>-m`，在那里维护，不内置。集合**列出**它（README 表格、sheet），而且仓库属于组织时**转发**它：
   一个 feature `<lib>`，内容只有 `[feature-deps.<lib>]`（钉住名单里的那个发布）和 umbrella 的重导出。每个这样的仓库提供自己的 sheet
   （`docs/skill.md`），用 `mcpp info <包> --agent-skill-doc` 查看。开发者自己的 `<owner>/<lib>-m` 只列出：集合只锁定组织维护的仓库的版本。
@@ -126,6 +126,9 @@ feature 带来的是包的默认 feature；要打开包自己的某个 feature�
   所以从 mcpp-index 接管一个包，意味着放弃它的更新机器人，逐个包决定。
 - **闭合。** 本仓库的测试把 `compat` 重定向到 `mcpp/index`（`[indices]`），测的就是发布出去的描述符。重定向会遮住整个命名空间，
   所以工程解析到的所有包都要在那里；`tools/compat_index.py check` 管着这一点。
+- **短。** 一个描述符最多 2000 行（`tools/compat_index.py check`）：它写的是一个库怎样构建。上游归档里缺的一两个文件（如 `config.h`）
+  写在里面；生成器写出的长代码（Bison、协议扫描器、汇编表）提交到这个库自己的仓库 `mcpplibs/<lib>-m`，放在 `generated/`，和生成它的
+  工具在一起，描述符指向那个仓库的发布归档。上限之前写成的几个列在工具里（`OVER_LIMIT`），只许变短。
 - **有测试。** 在这里新写的描述符有头文件测试（`modules/<lib>/tests/compat/`）；从 mcpp-index 接管的
   （`mcpp/index/owned.toml`）可以没有。
 

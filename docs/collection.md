@@ -103,7 +103,7 @@ reference for the reviewers, never a check.
   written here (`tools/new_lib.py builtin`), or an existing wrapper, the organization's or a personal
   `<owner>.mwrap.<lib>`, moved in (`tools/migrate_repo.py`: the module names become `mcpplibs.mwrap.<lib>`,
   the collection maintains it from then on, the original repository and its packages are not touched).
-- **Complex** (the implementation cannot be a compat descriptor: `build.mcpp` generation, build-time tools or
+- **Complex** (the implementation cannot be a compat descriptor, or only one [longer than 2,000 lines](#the-compat-descriptors): `build.mcpp` generation, build-time tools or
   plugins, a behaviour-changing port or patch set, target-dependent dependencies, or a size and feature matrix
   that would dominate CI): a repository of its own, `mcpplibs/<lib>-m` by default, maintained there, never built in.
   The collection **lists** it (the README tables, the sheet) and, when the repository is the organization's, **forwards** it:
@@ -173,6 +173,11 @@ in [`mcpp/index/pkgs/compat/<name>.lua`](../mcpp/index/README.md), and mcpp-inde
 - **Closed.** The tests of this repository redirect `compat` to `mcpp/index` (`[indices]`), so that what is tested is the descriptor
   that ships. A redirect hides the whole namespace, so everything a project resolves has to be there; `tools/compat_index.py check`
   holds that.
+- **Short.** A descriptor has 2,000 lines at most (`tools/compat_index.py check`): it says how a library is built. A file or two that a
+  release archive lacks (a `config.h`) are written into it; what a generator writes at length (Bison, a protocol scanner, a table of
+  assembler) is committed in the library's own repository, `mcpplibs/<lib>-m`, under `generated/` with the tool that writes it, and the
+  descriptor names a release archive of that. The ones written before the limit are listed in the tool (`OVER_LIMIT`), and may only
+  become shorter.
 - **Tested.** A descriptor written here has a header test (`modules/<lib>/tests/compat/`); the ones adopted from mcpp-index
   (`mcpp/index/owned.toml`) may have one.
 
