@@ -1,0 +1,20 @@
+# What compat.sdl3's switch `wayland` is built from, each package alone (Linux): headers without a library, and the
+# protocols as C.
+[package]
+name    = "sdl3-compat-tests"
+version = "0.0.0"
+
+[target.linux.dependencies]
+compat.wayland-headers   = "1.24.0"
+compat.xkbcommon-headers = "1.13.2"
+compat.libdecor-headers  = "0.2.4"
+compat.sdl3-wayland      = "3.4.18"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
