@@ -21,8 +21,8 @@ package = {
     xpm = {
         linux = {
             ["3.4.18"] = {
-                url    = "https://github.com/mcpplibs/sdl3-m/archive/eb1568c7c3dfd4f4360e49255ad262305473ea18.tar.gz",
-                sha256 = "03f532cfe983f724311d65ff50121655bd2b7578a4d5911d19503a0e85364ab9",
+                url    = "https://github.com/mcpplibs/sdl3-m/releases/download/mwrap-3.4.18.3/sdl3-m-3.4.18.3.tar.gz",
+                sha256 = "1ac330cac14dd9fd4cc624a40f6127f7373d83f3a50473d26e0d66adb81e9400",
             },
         },
     },
