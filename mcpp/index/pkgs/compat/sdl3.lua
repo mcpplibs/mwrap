@@ -875,8 +875,8 @@ typedef unsigned int uintptr_t;
 #include "SDL_end_config_private.h"
 #endif
 
-/* The switch `wayland`: the driver beside X11's, which it takes the place of where a compositor is there to be
-   reached. Like that one it opens its libraries where it runs; where they are not, X11 is. */
+/* The switch `wayland`: the driver beside X11's. Like that one it opens its libraries where it runs. Which of the two
+   is taken SDL decides: Wayland where the compositor has the protocol fifo-v1, or where no X server answers. */
 #ifdef MCPP_FEATURE_WAYLAND
 #define SDL_VIDEO_DRIVER_WAYLAND 1
 #define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC "libwayland-client.so.0"
@@ -1015,7 +1015,8 @@ typedef unsigned int uintptr_t;
         --              SDL_GPU itself stays for a program that uses it
         -- And one it may have besides:
         --   wayland    windows on a Wayland compositor without Xwayland (Linux);
-        --              X11's driver stays, and SDL takes the one that is there
+        --              X11's driver stays. SDL takes Wayland where the compositor
+        --              has fifo-v1 or no X server answers, and X11 otherwise
         features = {
             ["no-render"] = {},
             ["no-hidapi"] = {},
