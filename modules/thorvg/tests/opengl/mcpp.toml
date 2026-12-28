@@ -1,0 +1,20 @@
+# The tests of the thorvg-opengl feature.
+[package]
+name    = "thorvg-opengl-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../../..", features = ["thorvg-opengl"] }
+compat.opengl = "2026.05.31"
+compat.sdl3 = "=3.4.18"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

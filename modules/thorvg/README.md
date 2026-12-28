@@ -1,12 +1,13 @@
 # thorvg
 
-[ThorVG](https://github.com/thorvg/thorvg) 1.1.3, built in: vector graphics drawn by the CPU into a buffer
-(shapes, strokes, gradients, clipping, masks, blending, scene effects) and Lottie animations. MIT; `compat.thorvg`
-builds it and these units make it a module. Upstream record: [upstreams/thorvg](../../upstreams/thorvg/upstream.toml).
+[ThorVG](https://github.com/thorvg/thorvg) 1.1.3, built in: vector graphics and Lottie animations.
+The CPU renderer is always available. Desktop OpenGL is optional. MIT.
+`compat.thorvg` builds the library and these units make it a module. Upstream record: [upstreams/thorvg](../../upstreams/thorvg/upstream.toml).
 
 | Feature | Modules |
 |---|---|
 | `thorvg` | `import mcpplibs.mwrap.thorvg;`: namespace `tvg` (with `tvg::LottieAnimation`), re-exporting `mcpplibs.mwrap.thorvg.macros` |
+| `thorvg-opengl` | Implies `thorvg` and enables `tvg::GlCanvas` in the same module. |
 
 ```cpp
 import std;
@@ -27,17 +28,29 @@ delete canvas;
 tvg::Initializer::term();
 ```
 
+## Desktop OpenGL
+
+Request `features = ["thorvg-opengl"]` on `mcpplibs.mwrap`, or `features = ["opengl"]` on
+`compat.thorvg` when using the headers directly. The default build returns null from `tvg::GlCanvas::gen()`.
+
+Make a desktop OpenGL 3.3 or newer context current before calling `tvg::GlCanvas::gen()`.
+ThorVG loads the GL entry points at run time. The application owns the context and framebuffer
+and must keep them alive until the canvas is destroyed. Pass `tvg::ColorSpace::ABGR8888S` to
+`target()`. See the [framebuffer test](tests/opengl/opengl_test.cpp) for an example with SDL3.
+SDL3 is only a test dependency.
+
 ## What to know
 
-- **What is built** (`compat.thorvg`): the CPU engine, raw pixel images and the Lottie loader. There is no file
+- **Default build** (`compat.thorvg`) includes the CPU engine, raw pixel images and the Lottie loader. There is no file
   loading (`Picture::load(filename)` fails: pass the bytes and `"lot"`), no SVG, PNG, JPEG or WebP loader, no font
-  loader (so `tvg::Text` draws nothing), no saver, no GL or WebGPU canvas (`gen()` returns null), no Lottie
+  loader (so `tvg::Text` draws nothing), no saver, no WebGPU canvas, no Lottie
   expressions and no SIMD paths. The declarations are all there; these calls report it at run time.
-- **Lottie**: `tvg::LottieAnimation` is in the module; its header is `<thorvg_lottie.h>`. The loader parses JSON
+- **Lottie** provides `tvg::LottieAnimation` in the module and in `<thorvg_lottie.h>`. The loader parses JSON
   with the copy of RapidJSON that upstream bundles.
 - The C interface (`thorvg_capi.h`) is not built.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py thorvg`): pixel values of shapes, paths, transforms,
 gradients, clipping, masks, blending and a blur, a raw picture, a Lottie animation's frames and markers, what is
-not built, and a header mix. Export audit: [surface.toml](surface.toml).
+not built, and a header mix. The OpenGL project tests the software canvas too. Its pixel check
+skips when no display or suitable context is available. Export audit is in [surface.toml](surface.toml).
 Template: [templates/thorvg](../../templates/thorvg).

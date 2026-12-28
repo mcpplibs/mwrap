@@ -1,4 +1,4 @@
-// mcpplibs.mwrap.thorvg — ThorVG (vector graphics drawn by the CPU, and Lottie animations) as a C++ module. Every
+// mcpplibs.mwrap.thorvg — ThorVG (CPU and OpenGL vector graphics, and Lottie animations) as a C++ module. Every
 // exported name is the upstream entity of namespace tvg, unchanged, as tools/surface.py derives it; the macros
 // are in the .macros module, re-exported here.
 module;
