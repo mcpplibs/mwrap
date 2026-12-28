@@ -19,8 +19,6 @@ package = {
                 sha256 = "1fb3ee6c7c9e238d240772517753bedb2e09e29d21514fb86f19724fccb58cc1",
             },
         },
-        macosx = { ref = "linux" },
-        windows = { ref = "linux" },
     },
 
     mcpp = {
