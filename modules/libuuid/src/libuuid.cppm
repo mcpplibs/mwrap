@@ -28,9 +28,13 @@ export using ::uuid_get_template;
 export using ::uuid_is_null;
 export using ::uuid_parse;
 export using ::uuid_parse_range;
-export using ::uuid_time64;
 export using ::uuid_type;
 export using ::uuid_unparse;
 export using ::uuid_unparse_lower;
 export using ::uuid_unparse_upper;
 export using ::uuid_variant;
+
+// The name <uuid/uuid.h> gives uuid_time where glibc's time_t has 64 bits, and nowhere else.
+#if defined(__USE_TIME_BITS64) && defined(__GLIBC__)
+export using ::uuid_time64;
+#endif
