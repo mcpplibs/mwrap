@@ -76,6 +76,9 @@ in `owned.toml`; taking it over ends its update bot, so say so in the pull reque
   that downloads a binary itself breaks the same rule.
 - **`url` is one string, the upstream's own archive.** No `{GLOBAL, CN}` table and no fork or personal address: a maintainer adds the CN
   mirror (gitcode `mcpp-res`) later, and a CN address that does not exist fails mcpp-index's reachability check.
+- **2,000 lines at most** (`compat_index.py check`). What a generator writes at length is committed in the library's own repository,
+  `mcpplibs/<lib>-m`, under `generated/` with the tool that writes it; the descriptor's `url` is then a release archive of that repository.
+  Ask the repository maintainer before you create one, and do not add to `OVER_LIMIT`.
 - **No `extensions.autoupdate`**, in any descriptor of this repository: the version moves with the collection's pins, by hand.
 - **Version.** The upstream's release. An upstream with no tag or release (stb) is pinned to its commit archive
   (`.../archive/<sha>.tar.gz`) and versioned by the commit's date, `YYYY.M.D` (`.N` for a second commit that day); say the commit in a

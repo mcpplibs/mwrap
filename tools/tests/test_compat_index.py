@@ -214,6 +214,19 @@ class Mirror(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
+    def test_a_descriptor_has_a_limit_and_one_over_it_does_not_grow(self):
+        def lines(n):
+            return "\n" * n
+        most = ci.MOST_LINES
+        self.assertEqual(ci.over_limit({"a": lines(most), "long": lines(most + 9)}, {"long": most + 9}), [])
+        new = ci.over_limit({"a": lines(most + 1)}, {})
+        self.assertEqual(len(new), 1)
+        self.assertIn("-m", new[0])
+        self.assertIn("does not grow", ci.over_limit({"long": lines(most + 10)}, {"long": most + 9})[0])
+        self.assertIn("write that number", ci.over_limit({"long": lines(most + 5)}, {"long": most + 9})[0])
+        for short in ({"long": lines(most)}, {}):
+            self.assertIn("take 'long' out", ci.over_limit(short, {"long": most + 9})[0])
+
     def test_this_repository_is_closed_and_well_formed(self):
         self.assertEqual(ci.check(parse=False), [])
 

@@ -64,6 +64,22 @@ NOTE = ("-- Maintained in mcpplibs/mwrap (mcpp/index) and mirrored into mcpp-ind
 
 # ---------------------------------------------------------------------------- descriptors
 
+# The most lines a descriptor may have (docs/collection.md, "Short"): it says how a library is built, and what is generated
+# at length is a repository's, `mcpplibs/<lib>-m`, whose release archive the descriptor names.
+MOST_LINES = 2000
+# Those written before there was a limit, each with the lines it has. The list becomes shorter and never longer: a number is
+# lowered with its descriptor, and goes when the library has moved to its repository.
+OVER_LIMIT = {
+    "gmp": 5078,
+    "libidn2": 2203,
+    "libnl": 8187,
+    "liboqs": 6969,
+    "libpcap": 8598,
+    "ncurses": 17300,
+    "tinycc": 5998,
+}
+
+
 def identity(text: str) -> tuple[str, str]:
     namespace = re.search(r'^\s*namespace\s*=\s*"([^"]*)"', text, re.M)
     name = re.search(r'^\s*name\s*=\s*"([^"]*)"', text, re.M)
@@ -210,6 +226,25 @@ def xpkg_parse(path: Path) -> str | None:
     return None if result.returncode == 0 else (result.stderr or result.stdout).strip().splitlines()[-1]
 
 
+def over_limit(descriptors: dict[str, str], allowed: dict[str, int] = OVER_LIMIT) -> list[str]:
+    """What is wrong with the length of the descriptors: one that is too long, or a stale entry of `allowed`."""
+    problems = []
+    for name in sorted(descriptors.keys() | allowed.keys()):
+        lines = descriptors[name].count("\n") if name in descriptors else 0
+        label = f"mcpp/index/pkgs/compat/{name}.lua"
+        if name not in allowed:
+            if lines > MOST_LINES:
+                problems.append(f"{label}: {lines} lines, and a descriptor has {MOST_LINES} at most: what is generated goes to the "
+                                "library's own repository, mcpplibs/<lib>-m (docs/collection.md)")
+        elif lines <= MOST_LINES:
+            problems.append(f"{label}: within {MOST_LINES} lines or gone: take {name!r} out of OVER_LIMIT (tools/compat_index.py)")
+        elif lines > allowed[name]:
+            problems.append(f"{label}: {lines} lines, and it had {allowed[name]}: a descriptor over the limit does not grow")
+        elif lines < allowed[name]:
+            problems.append(f"{label}: {lines} lines: write that number into OVER_LIMIT (tools/compat_index.py)")
+    return problems
+
+
 def check(index: Path | None = None, parse: bool = True) -> list[str]:
     problems: list[str] = []
     descriptors = owned()
@@ -228,6 +263,7 @@ def check(index: Path | None = None, parse: bool = True) -> list[str]:
             failure = xpkg_parse(PACKAGES / f"{name}.lua")
             if failure:
                 problems.append(f"{label}: mcpp xpkg parse: {failure}")
+    problems += over_limit(descriptors)
     reached, missing = closure(needed(), descriptors)
     if missing:
         problems.append(f"{where}/pkgs/compat: no descriptor for {', '.join(sorted(missing))} (named by a manifest of "
