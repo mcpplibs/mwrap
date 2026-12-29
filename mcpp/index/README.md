@@ -14,6 +14,8 @@ version is submitted; it is not edited there by hand.
 - A descriptor carries the generated C a release archive lacks (`generated_files`) without its comments and layout, licences
   excepted: `python3 tools/compact_descriptor.py <name>` writes it so and refuses a file that would mean something else;
   `--check`, among the tools' tests, holds every descriptor over 2,000 lines to it.
+- Generated text of several lines is a long string, `[==[` … `]==]`, one line of the file to a line of the descriptor, and not one
+  line with `\n` in it.
 - A descriptor has 2,000 lines at most; what is generated at length goes to `mcpplibs/<lib>-m`. The seven that were longer before are
   listed in `tools/compat_index.py` and may only become shorter.
 - `owned.toml` lists the descriptors adopted from mcpp-index as they were; any other descriptor has a header test,
