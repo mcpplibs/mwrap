@@ -1,6 +1,6 @@
 # The export audit (tools/surface.py check curl).
-headers  = ["curl-curl-8_21_0/include/curl/curl.h", "curl-curl-8_21_0/include/curl/curlver.h", "curl-curl-8_21_0/include/curl/system.h", "curl-curl-8_21_0/include/curl/easy.h", "curl-curl-8_21_0/include/curl/multi.h", "curl-curl-8_21_0/include/curl/urlapi.h", "curl-curl-8_21_0/include/curl/options.h", "curl-curl-8_21_0/include/curl/header.h", "curl-curl-8_21_0/include/curl/websockets.h", "curl-curl-8_21_0/include/curl/mprintf.h"]
-include  = ["curl-curl-8_21_0/include"]
+headers  = ["curl-8.24.0/include/curl/curl.h", "curl-8.24.0/include/curl/curlver.h", "curl-8.24.0/include/curl/system.h", "curl-8.24.0/include/curl/easy.h", "curl-8.24.0/include/curl/multi.h", "curl-8.24.0/include/curl/urlapi.h", "curl-8.24.0/include/curl/options.h", "curl-8.24.0/include/curl/header.h", "curl-8.24.0/include/curl/websockets.h", "curl-8.24.0/include/curl/mprintf.h"]
+include  = ["curl-8.24.0/include"]
 prefixes = ["curl", "CURL", "LIBCURL"]
 defines  = ["CURL_STATICLIB"]
 

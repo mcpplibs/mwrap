@@ -852,7 +852,7 @@ compat.nghttp3 = "1.19.0"
 compat.ngtcp2 = "1.26.0"
 
 [feature-deps.curl]
-compat.curl = "8.21.0"
+compat.curl = "8.24.0"
 
 [feature-deps.wamr]
 compat.wamr = "2.4.5"

@@ -1576,7 +1576,7 @@ summary_zh            = "HTTP、HTTPS、FTP 等 URL 协议的数据传输"
 homepage              = "https://curl.se/libcurl/"
 category              = "net"
 kind                  = "builtin"
-upstream              = "8.21.0"
+upstream              = "8.24.0"
 associate-maintainers = ["Sunrisepeak"]
 
 [[library]]

@@ -498,7 +498,7 @@ flowchart LR
 | ENet | `enet` | UDP 之上的可靠与不可靠数据包传输，面向游戏等实时程序 | [`import mcpplibs.mwrap.enet;`](modules/enet/src/enet.cppm) | [1.3.18](http://enet.bespin.org) |
 | KCP | `kcp` | KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟 | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcoap | `libcoap` | CoAP（RFC 7252）客户端与服务端：资源、观察、分块传输、OSCORE、TCP 与 WebSocket | [`import mcpplibs.mwrap.libcoap;`](modules/libcoap/src/libcoap.cppm) | [4.3.5b](https://libcoap.net) |
-| libcurl | `curl` | HTTP、HTTPS、FTP 等 URL 协议的数据传输 | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
+| libcurl | `curl` | HTTP、HTTPS、FTP 等 URL 协议的数据传输 | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.24.0](https://curl.se/libcurl/) |
 | libdatachannel | `libdatachannel` | WebRTC 数据通道与媒体传输、WebSocket（C++ 接口及 C API） | [`import mcpplibs.mwrap.libdatachannel;`](modules/libdatachannel/src/libdatachannel.cppm) | [0.25.0](https://libdatachannel.org) |
 | libevent | `libevent` | 事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libidn2 | `libidn2` | 国际化域名：IDNA2008 与 UTS #46 映射、Punycode | [`import mcpplibs.mwrap.libidn2;`](modules/libidn2/src/libidn2.cppm) | [2.3.8](https://gitlab.com/libidn/libidn2) |

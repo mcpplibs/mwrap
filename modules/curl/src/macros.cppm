@@ -29,6 +29,7 @@ inline constexpr auto value_CURLAUTH_DIGEST = (CURLAUTH_DIGEST);
 inline constexpr auto value_CURLAUTH_DIGEST_IE = (CURLAUTH_DIGEST_IE);
 inline constexpr auto value_CURLAUTH_GSSAPI = (CURLAUTH_GSSAPI);
 inline constexpr auto value_CURLAUTH_GSSNEGOTIATE = (CURLAUTH_GSSNEGOTIATE);
+inline constexpr auto value_CURLAUTH_HTTPSIG = (CURLAUTH_HTTPSIG);
 inline constexpr auto value_CURLAUTH_NEGOTIATE = (CURLAUTH_NEGOTIATE);
 inline constexpr auto value_CURLAUTH_NONE = (CURLAUTH_NONE);
 inline constexpr auto value_CURLAUTH_NTLM = (CURLAUTH_NTLM);
@@ -110,6 +111,9 @@ inline constexpr auto value_CURLHEADER_SEPARATE = (CURLHEADER_SEPARATE);
 inline constexpr auto value_CURLHEADER_UNIFIED = (CURLHEADER_UNIFIED);
 inline constexpr auto value_CURLHSTS_ENABLE = (CURLHSTS_ENABLE);
 inline constexpr auto value_CURLHSTS_READONLYFILE = (CURLHSTS_READONLYFILE);
+inline constexpr auto value_CURLHTTPSIG_ED25519 = (CURLHTTPSIG_ED25519);
+inline constexpr auto value_CURLHTTPSIG_HMAC_SHA256 = (CURLHTTPSIG_HMAC_SHA256);
+inline constexpr auto value_CURLHTTPSIG_NONE = (CURLHTTPSIG_NONE);
 inline constexpr auto value_CURLH_1XX = (CURLH_1XX);
 inline constexpr auto value_CURLH_CONNECT = (CURLH_CONNECT);
 inline constexpr auto value_CURLH_HEADER = (CURLH_HEADER);
@@ -128,6 +132,7 @@ inline constexpr auto value_CURLINFO_TYPEMASK = (CURLINFO_TYPEMASK);
 inline constexpr auto value_CURLMIMEOPT_FORMESCAPE = (CURLMIMEOPT_FORMESCAPE);
 inline constexpr auto value_CURLMNOTIFY_EASY_DONE = (CURLMNOTIFY_EASY_DONE);
 inline constexpr auto value_CURLMNOTIFY_INFO_READ = (CURLMNOTIFY_INFO_READ);
+inline constexpr auto value_CURLMNOTIFY_LAST = (CURLMNOTIFY_LAST);
 inline constexpr auto value_CURLMNWC_CLEAR_ALL = (CURLMNWC_CLEAR_ALL);
 inline constexpr auto value_CURLMNWC_CLEAR_CONNS = (CURLMNWC_CLEAR_CONNS);
 inline constexpr auto value_CURLMNWC_CLEAR_DNS = (CURLMNWC_CLEAR_DNS);
@@ -288,6 +293,7 @@ inline constexpr auto value_CURL_GLOBAL_DEFAULT = (CURL_GLOBAL_DEFAULT);
 inline constexpr auto value_CURL_GLOBAL_NOTHING = (CURL_GLOBAL_NOTHING);
 inline constexpr auto value_CURL_GLOBAL_SSL = (CURL_GLOBAL_SSL);
 inline constexpr auto value_CURL_GLOBAL_WIN32 = (CURL_GLOBAL_WIN32);
+inline constexpr auto value_CURL_GLOBAL_WINSOCK = (CURL_GLOBAL_WINSOCK);
 inline constexpr auto value_CURL_HET_DEFAULT = (CURL_HET_DEFAULT);
 inline constexpr auto value_CURL_HTTPPOST_BUFFER = (CURL_HTTPPOST_BUFFER);
 inline constexpr auto value_CURL_HTTPPOST_CALLBACK = (CURL_HTTPPOST_CALLBACK);
@@ -439,6 +445,7 @@ inline constexpr auto value_LIBCURL_VERSION_PATCH = (LIBCURL_VERSION_PATCH);
 #undef CURLAUTH_DIGEST_IE
 #undef CURLAUTH_GSSAPI
 #undef CURLAUTH_GSSNEGOTIATE
+#undef CURLAUTH_HTTPSIG
 #undef CURLAUTH_NEGOTIATE
 #undef CURLAUTH_NONE
 #undef CURLAUTH_NTLM
@@ -520,6 +527,9 @@ inline constexpr auto value_LIBCURL_VERSION_PATCH = (LIBCURL_VERSION_PATCH);
 #undef CURLHEADER_UNIFIED
 #undef CURLHSTS_ENABLE
 #undef CURLHSTS_READONLYFILE
+#undef CURLHTTPSIG_ED25519
+#undef CURLHTTPSIG_HMAC_SHA256
+#undef CURLHTTPSIG_NONE
 #undef CURLH_1XX
 #undef CURLH_CONNECT
 #undef CURLH_HEADER
@@ -538,6 +548,7 @@ inline constexpr auto value_LIBCURL_VERSION_PATCH = (LIBCURL_VERSION_PATCH);
 #undef CURLMIMEOPT_FORMESCAPE
 #undef CURLMNOTIFY_EASY_DONE
 #undef CURLMNOTIFY_INFO_READ
+#undef CURLMNOTIFY_LAST
 #undef CURLMNWC_CLEAR_ALL
 #undef CURLMNWC_CLEAR_CONNS
 #undef CURLMNWC_CLEAR_DNS
@@ -837,6 +848,7 @@ inline constexpr auto value_LIBCURL_VERSION_PATCH = (LIBCURL_VERSION_PATCH);
 #undef curl_ftpssl
 
 #undef CURL_AT_LEAST_VERSION
+#undef CURL_GLOBAL_WINSOCK
 #undef CURL_VERSION_BITS
 
 export module mcpplibs.mwrap.curl.macros;
@@ -855,6 +867,7 @@ inline constexpr auto CURLAUTH_DIGEST = mwrap_curl_capture::value_CURLAUTH_DIGES
 inline constexpr auto CURLAUTH_DIGEST_IE = mwrap_curl_capture::value_CURLAUTH_DIGEST_IE;
 inline constexpr auto CURLAUTH_GSSAPI = mwrap_curl_capture::value_CURLAUTH_GSSAPI;
 inline constexpr auto CURLAUTH_GSSNEGOTIATE = mwrap_curl_capture::value_CURLAUTH_GSSNEGOTIATE;
+inline constexpr auto CURLAUTH_HTTPSIG = mwrap_curl_capture::value_CURLAUTH_HTTPSIG;
 inline constexpr auto CURLAUTH_NEGOTIATE = mwrap_curl_capture::value_CURLAUTH_NEGOTIATE;
 inline constexpr auto CURLAUTH_NONE = mwrap_curl_capture::value_CURLAUTH_NONE;
 inline constexpr auto CURLAUTH_NTLM = mwrap_curl_capture::value_CURLAUTH_NTLM;
@@ -936,6 +949,9 @@ inline constexpr auto CURLHEADER_SEPARATE = mwrap_curl_capture::value_CURLHEADER
 inline constexpr auto CURLHEADER_UNIFIED = mwrap_curl_capture::value_CURLHEADER_UNIFIED;
 inline constexpr auto CURLHSTS_ENABLE = mwrap_curl_capture::value_CURLHSTS_ENABLE;
 inline constexpr auto CURLHSTS_READONLYFILE = mwrap_curl_capture::value_CURLHSTS_READONLYFILE;
+inline constexpr auto CURLHTTPSIG_ED25519 = mwrap_curl_capture::value_CURLHTTPSIG_ED25519;
+inline constexpr auto CURLHTTPSIG_HMAC_SHA256 = mwrap_curl_capture::value_CURLHTTPSIG_HMAC_SHA256;
+inline constexpr auto CURLHTTPSIG_NONE = mwrap_curl_capture::value_CURLHTTPSIG_NONE;
 inline constexpr auto CURLH_1XX = mwrap_curl_capture::value_CURLH_1XX;
 inline constexpr auto CURLH_CONNECT = mwrap_curl_capture::value_CURLH_CONNECT;
 inline constexpr auto CURLH_HEADER = mwrap_curl_capture::value_CURLH_HEADER;
@@ -954,6 +970,7 @@ inline constexpr auto CURLINFO_TYPEMASK = mwrap_curl_capture::value_CURLINFO_TYP
 inline constexpr auto CURLMIMEOPT_FORMESCAPE = mwrap_curl_capture::value_CURLMIMEOPT_FORMESCAPE;
 inline constexpr auto CURLMNOTIFY_EASY_DONE = mwrap_curl_capture::value_CURLMNOTIFY_EASY_DONE;
 inline constexpr auto CURLMNOTIFY_INFO_READ = mwrap_curl_capture::value_CURLMNOTIFY_INFO_READ;
+inline constexpr auto CURLMNOTIFY_LAST = mwrap_curl_capture::value_CURLMNOTIFY_LAST;
 inline constexpr auto CURLMNWC_CLEAR_ALL = mwrap_curl_capture::value_CURLMNWC_CLEAR_ALL;
 inline constexpr auto CURLMNWC_CLEAR_CONNS = mwrap_curl_capture::value_CURLMNWC_CLEAR_CONNS;
 inline constexpr auto CURLMNWC_CLEAR_DNS = mwrap_curl_capture::value_CURLMNWC_CLEAR_DNS;
@@ -1114,6 +1131,7 @@ inline constexpr auto CURL_GLOBAL_DEFAULT = mwrap_curl_capture::value_CURL_GLOBA
 inline constexpr auto CURL_GLOBAL_NOTHING = mwrap_curl_capture::value_CURL_GLOBAL_NOTHING;
 inline constexpr auto CURL_GLOBAL_SSL = mwrap_curl_capture::value_CURL_GLOBAL_SSL;
 inline constexpr auto CURL_GLOBAL_WIN32 = mwrap_curl_capture::value_CURL_GLOBAL_WIN32;
+inline constexpr auto CURL_GLOBAL_WINSOCK = mwrap_curl_capture::value_CURL_GLOBAL_WINSOCK;
 inline constexpr auto CURL_HET_DEFAULT = mwrap_curl_capture::value_CURL_HET_DEFAULT;
 inline constexpr auto CURL_HTTPPOST_BUFFER = mwrap_curl_capture::value_CURL_HTTPPOST_BUFFER;
 inline constexpr auto CURL_HTTPPOST_CALLBACK = mwrap_curl_capture::value_CURL_HTTPPOST_CALLBACK;

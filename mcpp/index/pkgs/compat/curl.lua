@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: CC0-1.0
 -- Maintained in mcpplibs/mwrap (mcpp/index) and mirrored into mcpp-index at each mwrap release;
 -- report problems and send changes there. No extensions.autoupdate: the version moves with mwrap's pins.
--- compat.curl — libcurl 8.21.0, built from source as a static library.
+-- compat.curl — libcurl 8.24.0, built from source as a static library.
 --
 -- Full-source direct build (the `compat.ffmpeg` shape), not an install() hook
 -- around autotools/CMake. What makes that practical here is curl's own
@@ -36,7 +36,8 @@
 -- build, and Schannel is what upstream uses there anyway.
 --
 -- All `mcpp` paths are GLOBS relative to the verdir; the leading `*/` absorbs
--- the GitHub tarball's `curl-curl-8_21_0/` wrap layer.
+-- the `curl-<version>/` wrap layer. The archive is the one upstream publishes with a release: a library built
+-- from the tag's own tree says of itself `8.24.0-DEV`.
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -48,12 +49,12 @@ package = {
 
     xpm = {
         linux = {
-            ["8.21.0"] = {
+            ["8.24.0"] = {
                 url = {
-                    GLOBAL = "https://github.com/curl/curl/archive/refs/tags/curl-8_21_0.tar.gz",
-                    CN     = "https://gitcode.com/mcpp-res/curl/releases/download/8.21.0/curl-8.21.0.tar.gz",
+                    GLOBAL = "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.xz",
+                    CN     = "https://gitcode.com/mcpp-res/curl/releases/download/8.24.0/curl-8.24.0.tar.xz",
                 },
-                sha256 = "ec753aa6f408a3ca9f0d6d5f7a77417aecd1544db13c03ae5d443612bf367364",
+                sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
             },
         },
         macosx = { ref = "linux" },
@@ -73,6 +74,7 @@ package = {
             "*/lib/*.c",
             "!*/lib/dllmain.c",   -- DLL entry point; nothing to do in a static lib
             "*/lib/curlx/*.c",
+            "*/lib/vdns/*.c",
             "*/lib/vauth/*.c",
             "*/lib/vquic/*.c",    -- empty TUs without USE_HTTP3
             "*/lib/vssh/*.c",     -- empty TUs without libssh

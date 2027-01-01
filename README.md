@@ -510,7 +510,7 @@ flowchart LR
 | ENet | `enet` | Reliable, ordered and unordered packets over UDP, for games and other real-time programs | [`import mcpplibs.mwrap.enet;`](modules/enet/src/enet.cppm) | [1.3.18](http://enet.bespin.org) |
 | KCP | `kcp` | KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcoap | `libcoap` | CoAP (RFC 7252) client and server: resources, observe, block transfers, OSCORE, TCP and WebSockets | [`import mcpplibs.mwrap.libcoap;`](modules/libcoap/src/libcoap.cppm) | [4.3.5b](https://libcoap.net) |
-| libcurl | `curl` | Transfers over HTTP, HTTPS, FTP and other URL protocols | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |
+| libcurl | `curl` | Transfers over HTTP, HTTPS, FTP and other URL protocols | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.24.0](https://curl.se/libcurl/) |
 | libdatachannel | `libdatachannel` | WebRTC data channels and media transport, and WebSockets, in C++ with a C API | [`import mcpplibs.mwrap.libdatachannel;`](modules/libdatachannel/src/libdatachannel.cppm) | [0.25.0](https://libdatachannel.org) |
 | libevent | `libevent` | Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS | [`import mcpplibs.mwrap.libevent;`](modules/libevent/src/libevent.cppm) | [2.1.13](https://libevent.org) |
 | libidn2 | `libidn2` | Internationalized domain names: IDNA2008 and UTS #46 mapping, Punycode | [`import mcpplibs.mwrap.libidn2;`](modules/libidn2/src/libidn2.cppm) | [2.3.8](https://gitlab.com/libidn/libidn2) |
