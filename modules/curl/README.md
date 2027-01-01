@@ -1,6 +1,6 @@
 # libcurl
 
-[libcurl](https://curl.se/libcurl/) 8.21.0, built in: `compat.curl` builds the library (curl license) and
+[libcurl](https://curl.se/libcurl/) 8.24.0, built in: `compat.curl` builds the library (curl license) and
 these units make it a module. Upstream record: [upstreams/curl](../../upstreams/curl/upstream.toml).
 
 | Feature | Modules |

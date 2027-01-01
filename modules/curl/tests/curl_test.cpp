@@ -28,8 +28,8 @@ using namespace mcpplibs::mtest;
 namespace macros = mcpplibs::mwrap::curl::macros;
 
 static_assert(macros::LIBCURL_VERSION_MAJOR == 8);
-static_assert(macros::LIBCURL_VERSION_NUM == 0x081500);
-static_assert(macros::CURL_VERSION_BITS(8, 21, 0) == 0x081500);
+static_assert(macros::LIBCURL_VERSION_NUM == 0x081800);
+static_assert(macros::CURL_VERSION_BITS(8, 24, 0) == 0x081800);
 static_assert(macros::CURL_AT_LEAST_VERSION(8, 0, 0));
 static_assert(!macros::CURL_AT_LEAST_VERSION(9, 0, 0));
 static_assert(macros::CURLOPT_ENCODING == CURLOPT_ACCEPT_ENCODING);
