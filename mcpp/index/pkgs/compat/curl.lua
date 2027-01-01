@@ -55,6 +55,14 @@ package = {
                 },
                 sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
             },
+            -- What released versions of the collection, and others, name by an exact version.
+            ["8.21.0"] = {
+                url = {
+                    GLOBAL = "https://github.com/curl/curl/archive/refs/tags/curl-8_21_0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/curl/releases/download/8.21.0/curl-8.21.0.tar.gz",
+                },
+                sha256 = "ec753aa6f408a3ca9f0d6d5f7a77417aecd1544db13c03ae5d443612bf367364",
+            },
         },
         macosx = { ref = "linux" },
         windows = { ref = "linux" },
@@ -154,6 +162,7 @@ package = {
 #define HAVE_IOCTLSOCKET 1
 #define HAVE_IOCTLSOCKET_FIONBIO 1
 #define HAVE_RECV 1
+#define HAVE_SELECT 1   /* asked for until 8.21 */
 #define HAVE_SEND 1
 #define HAVE_SETLOCALE 1
 #define HAVE_SIGNAL 1
