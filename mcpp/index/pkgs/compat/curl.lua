@@ -13,18 +13,17 @@
 -- DLL entry point, meaningless in a static build.
 --
 -- THE CONFIG HEADER is the part upstream normally generates. curl_setup.h
--- picks it up as `#include "curl_config.h"` under HAVE_CONFIG_H, and ships
--- ready-made variants for some platforms but not for unix:
+-- picks it up as `#include "curl_config.h"` under HAVE_CONFIG_H. The
+-- `mcpp_generated/curl_config.h` below has a part for each system:
 --
---   * windows — `lib/config-win32.h` is checked in and curl_setup.h selects it
---     automatically when HAVE_CONFIG_H is absent. So Windows gets NO generated
---     config; it just must not define HAVE_CONFIG_H.
---   * linux / macosx — nothing checked in. The `mcpp_generated/curl_config.h`
---     below was produced by running curl's CMake configure against this
---     index's own gcc toolchain, then reduced to the entries that matter and
---     branched on `__linux__` / `__APPLE__`. Anything omitted merely costs curl
---     a fallback path, never correctness — which is why the Apple branch is
---     deliberately the conservative subset.
+--   * windows — what curl's CMake/win32-cache.cmake states. The checked-in
+--     `lib/config-win32.h` refuses every compiler after MSVC 2013.
+--   * linux / macosx — produced by running curl's CMake configure against
+--     this index's own gcc toolchain, then reduced to the entries that matter
+--     and branched on `__linux__` / `__APPLE__`. Anything omitted merely costs
+--     curl a fallback path, never correctness — which is why the Apple branch
+--     is deliberately the conservative subset.
+--   * an ok image — as linux, without a system's paths.
 --
 -- Generating that config against the RIGHT compiler turned out to matter: a
 -- first pass using the host `cc` produced a config claiming `ssize_t` did not
@@ -121,13 +120,86 @@ package = {
             ["mcpp_generated/curl_config.h"] = [==[
 /* curl_config.h — generated for mcpp-index from curl's CMake configure output.
  *
- * Windows never reaches this file: curl_setup.h selects the checked-in
- * lib/config-win32.h when HAVE_CONFIG_H is undefined, and the Windows profile
- * in the descriptor deliberately leaves it undefined.
+ * Windows has a part of its own: what CMake/win32-cache.cmake states for the
+ * compilers of today. The config-win32.h upstream ships is for the project
+ * files of MSVC 2010 to 2013 alone since 8.22.0.
  *
  * The common block is plain POSIX and holds on both linux and macOS. The
  * per-platform blocks below carry only what genuinely differs. */
 #pragma once
+
+#if defined(_WIN32)
+
+#if defined(_M_ARM64) || defined(__aarch64__)
+#define CURL_OS "aarch64-pc-win32"
+#else
+#define CURL_OS "x86_64-pc-win32"
+#endif
+
+#define HAVE_BOOL_T 1
+#define HAVE_FCNTL_H 1
+#define HAVE_IO_H 1
+#define HAVE_LOCALE_H 1
+#define HAVE_STDBOOL_H 1
+#define HAVE_SYS_TYPES_H 1
+#define HAVE_SYS_UTIME_H 1
+
+#define HAVE_CLOSESOCKET 1
+#define HAVE_FREEADDRINFO 1
+#define HAVE_GETADDRINFO 1
+#define HAVE_GETADDRINFO_THREADSAFE 1
+#define HAVE_GETHOSTNAME 1
+#define HAVE_GETPEERNAME 1
+#define HAVE_GETSOCKNAME 1
+#define HAVE_IOCTLSOCKET 1
+#define HAVE_IOCTLSOCKET_FIONBIO 1
+#define HAVE_RECV 1
+#define HAVE_SEND 1
+#define HAVE_SETLOCALE 1
+#define HAVE_SIGNAL 1
+#define HAVE_SOCKADDR_IN6_SIN6_SCOPE_ID 1
+#define HAVE_SOCKET 1
+#define HAVE_STRUCT_SOCKADDR_STORAGE 1
+#define HAVE_STRUCT_TIMEVAL 1
+#define HAVE_UTIME 1
+#define RECV_TYPE_ARG1 SOCKET
+#define RECV_TYPE_ARG2 char *
+#define RECV_TYPE_ARG3 int
+#define RECV_TYPE_ARG4 int
+#define RECV_TYPE_RETV int
+#define SEND_TYPE_ARG1 SOCKET
+#define SEND_TYPE_ARG2 char *
+#define SEND_TYPE_ARG3 int
+#define SEND_TYPE_ARG4 int
+#define SEND_TYPE_RETV int
+
+#define SIZEOF_INT 4
+#define SIZEOF_LONG 4
+#define SIZEOF_SIZE_T 8
+#define SIZEOF_TIME_T 8
+#define SIZEOF_CURL_OFF_T 8
+#define SIZEOF_CURL_SOCKET_T 8
+#if defined(__MINGW32__)
+#define HAVE_BASENAME 1
+#define HAVE_LIBGEN_H 1
+#define HAVE_STDATOMIC_H 1
+#define HAVE_ATOMIC 1
+#define HAVE_STRINGS_H 1
+#define HAVE_SYS_PARAM_H 1
+#define HAVE_UNISTD_H 1
+#define HAVE_UTIME_H 1
+#define _FILE_OFFSET_BITS 64
+#define SIZEOF_OFF_T 8
+#else
+#define SIZEOF_OFF_T 4
+#define ssize_t __int64
+#endif
+
+#define USE_IPV6 1
+#define USE_RESOLV_THREADED 1
+#define USE_UNIX_SOCKETS 1
+
+#else
 
 #define STDC_HEADERS 1
 #define _FILE_OFFSET_BITS 64
@@ -328,6 +400,8 @@ package = {
 #else
 #error "compat.curl: no curl_config.h branch for this platform"
 #endif
+
+#endif
 ]==],
         },
 
@@ -360,11 +434,9 @@ package = {
         },
 
         windows = {
-            -- No HAVE_CONFIG_H on purpose: that is what makes curl_setup.h
-            -- reach for the checked-in lib/config-win32.h.
             -- Schannel is the OS TLS stack; USE_WINDOWS_SSPI is what turns on
             -- the SSPI-based auth code paths it needs.
-            cflags  = { "-DUSE_SCHANNEL", "-DUSE_WINDOWS_SSPI" },
+            cflags  = { "-DHAVE_CONFIG_H", "-DUSE_SCHANNEL", "-DUSE_WINDOWS_SSPI" },
             -- The system libraries by name: cl.exe's link.exe does not read `-l`.
             runtime = { libraries = {
                 "ws2_32", "crypt32", "bcrypt", "advapi32", "normaliz",
