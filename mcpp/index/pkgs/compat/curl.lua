@@ -298,6 +298,14 @@ package = {
 #define CURL_CA_BUNDLE "/etc/ssl/certs/ca-certificates.crt"
 #define CURL_CA_PATH "/etc/ssl/certs"
 
+#elif defined(__OPENKAL__)
+
+/* An ok image: one program for every system openkal is on, over its own C library (musl's interface), and no system's
+ * macro. No path of certificates is one of them all, so none is stated: CURLOPT_CAINFO, SSL_CERT_FILE, or the command's
+ * CURL_CA_BUNDLE names the file. */
+#define CURL_OS "openkal"
+#define HAVE_POSIX_STRERROR_R 1
+
 #elif defined(__APPLE__)
 
 #define CURL_OS "Darwin"
@@ -327,6 +335,13 @@ package = {
             cflags  = { "-DHAVE_CONFIG_H", "-D_GNU_SOURCE" },
             deps    = { ["compat.openssl"] = "~3.5.9" },
             ldflags = { "-lpthread" },
+        },
+
+        -- The threads of an ok image are its C library's.
+        openkal = {
+            cflags  = { "-DHAVE_CONFIG_H", "-D_GNU_SOURCE" },
+            deps    = { ["compat.openssl"] = "~3.5.9" },
+            ldflags = {},
         },
 
         macosx = {
