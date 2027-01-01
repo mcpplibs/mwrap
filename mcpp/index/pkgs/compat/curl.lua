@@ -443,6 +443,8 @@ package = {
                 -- secur32 carries InitSecurityInterfaceA, which curl_sspi.c
                 -- needs for the SSPI auth Schannel builds on.
                 "secur32",
+                -- if_nametoindex, for the scope of an IPv6 address.
+                "iphlpapi",
             } },
         },
     },
