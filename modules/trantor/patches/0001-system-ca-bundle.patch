@@ -1,0 +1,56 @@
+Trantor 1.5.29: the system certificate store of a client on Linux and macOS is the host's CA bundle.
+
+Upstream calls SSL_CTX_set_default_verify_paths(), which reads the directory OpenSSL was built with. compat.openssl is
+built with OPENSSLDIR "/usr/local/ssl", which a Linux or macOS system does not use, so a default client policy verified
+no public server. With neither SSL_CERT_FILE nor SSL_CERT_DIR set, the first file of a fixed list that exists is
+loaded; with one of them set, or with none of the files present, upstream's call is made as before. The Windows
+branch is unchanged.
+
+diff --git a/trantor/net/inner/tlsprovider/OpenSSLProvider.cc b/trantor/net/inner/tlsprovider/OpenSSLProvider.cc
+index e876ee9..c85f6bc 100644
+--- a/trantor/net/inner/tlsprovider/OpenSSLProvider.cc
++++ b/trantor/net/inner/tlsprovider/OpenSSLProvider.cc
+@@ -13,6 +13,7 @@
+ #include <array>
+ #include <atomic>
+ #include <cstdint>
++#include <cstdlib>
+ #include <iterator>
+ #include <memory>
+ #include <mutex>
+@@ -1587,7 +1588,34 @@ SSLContextPtr trantor::newSSLContext(const TLSPolicy &policy, bool isServer)
+             throw std::runtime_error(
+                 "Failed to load the Windows system certificate store");
+ #else
+-        if (SSL_CTX_set_default_verify_paths(ctx->ctx()) != 1)
++        // compat.openssl is built with OPENSSLDIR "/usr/local/ssl", where a
++        // Linux or macOS system keeps no certificates: the default paths alone
++        // verify no public server there. SSL_CERT_FILE and SSL_CERT_DIR are
++        // the user's choice of a store, so neither is overridden.
++        const char *systemBundle = nullptr;
++        if (!std::getenv("SSL_CERT_FILE") && !std::getenv("SSL_CERT_DIR"))
++        {
++            for (const char *path :
++                 {"/etc/ssl/certs/ca-certificates.crt",
++                  "/etc/pki/tls/certs/ca-bundle.crt",
++                  "/etc/ssl/ca-bundle.pem",
++                  "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem",
++                  "/etc/ssl/cert.pem"})
++            {
++                struct stat info;
++                if (stat(path, &info) == 0)
++                {
++                    systemBundle = path;
++                    break;
++                }
++            }
++        }
++        const int loaded =
++            systemBundle ? SSL_CTX_load_verify_locations(ctx->ctx(),
++                                                         systemBundle,
++                                                         nullptr)
++                         : SSL_CTX_set_default_verify_paths(ctx->ctx());
++        if (loaded != 1)
+             throw std::runtime_error(
+                 "Failed to load the system certificate store");
+ #endif

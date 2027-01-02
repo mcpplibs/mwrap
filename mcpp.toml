@@ -796,7 +796,7 @@ compat.flac = "1.5.0"
 compat.libgit2 = "1.9.7"
 
 [feature-deps.trantor]
-compat.trantor = "1.5.29"
+compat.trantor = { version = "1.5.29", patches = ["modules/trantor/patches/0001-system-ca-bundle.patch"], patch_root = "trantor-1.5.29" }
 
 [feature-deps.brotli]
 compat.brotli = "1.2.1"

@@ -1,6 +1,8 @@
 // trantor-openssl: TLS on the loopback address. The server's certificate is made in memory by the test; a client
 // that trusts it and asks for "localhost" talks to the server, a client that trusts only the system's store does not.
+// Outside Windows, SSL_CERT_FILE names the store a default client policy reads.
 #include <cstddef>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -121,3 +123,25 @@ UTest untrusted{"a client that does not trust the certificate refuses it", tag{"
     expect(*outcome.error == trantor::SSLError::kSSLInvalidCertificate);
     expect(outcome.received.empty()) << outcome.received;
 }};
+
+#ifndef _WIN32
+// The module's patch loads the host's CA bundle; a store named by the environment is read instead of it.
+UTest environment{"a default client policy trusts the certificates SSL_CERT_FILE names", tag{"api"}, [] {
+    const Identity identity = make_identity();
+    const auto authority = std::filesystem::temp_directory_path() / "mwrap-trantor-openssl-test-env-ca.pem";
+    std::ofstream(authority, std::ios::binary) << identity.certificate;
+    const char* before = std::getenv("SSL_CERT_FILE");
+    const std::optional<std::string> saved = before ? std::optional<std::string>(before) : std::nullopt;
+    setenv("SSL_CERT_FILE", authority.string().c_str(), 1);
+
+    const Outcome outcome = talk(identity, trantor::TLSPolicy::defaultClientPolicy("localhost"));
+    if (saved)
+        setenv("SSL_CERT_FILE", saved->c_str(), 1);
+    else
+        unsetenv("SSL_CERT_FILE");
+    std::filesystem::remove(authority);
+
+    expect(!outcome.error.has_value());
+    expect(outcome.received == "hello over TLS") << outcome.received;
+}};
+#endif
